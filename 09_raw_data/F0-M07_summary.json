@@ -1,0 +1,119 @@
+{
+  "source_sha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "runs": 80,
+  "transitions": 958,
+  "terminal_counts": {
+    "none": 30,
+    "SOVEREIGN_DEFAULT": 23,
+    "RESERVE_EXHAUSTION": 17,
+    "BANKING_COLLAPSE": 10
+  },
+  "minimum_observed_car": 7,
+  "sanitize": [
+    [
+      -1,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      28,
+      28
+    ],
+    [
+      29,
+      28
+    ]
+  ],
+  "banking_cases": [
+    [
+      "TR",
+      65,
+      12,
+      7.02,
+      32
+    ],
+    [
+      "CN",
+      65,
+      9,
+      7,
+      29.29
+    ],
+    [
+      "Tip 1",
+      65,
+      9,
+      7,
+      28.59
+    ],
+    [
+      "Tip 2",
+      65,
+      13,
+      7.12,
+      30.55
+    ],
+    [
+      "Tip 4",
+      65,
+      15,
+      7.18,
+      32
+    ],
+    [
+      "Tip 5",
+      65,
+      9,
+      7,
+      28.86
+    ],
+    [
+      "Vaka 1",
+      null,
+      14,
+      7,
+      32
+    ],
+    [
+      "Vaka 1",
+      65,
+      12,
+      7,
+      32
+    ],
+    [
+      "Vaka 2",
+      65,
+      8,
+      7,
+      25.77
+    ],
+    [
+      "Vaka 3",
+      65,
+      5,
+      7,
+      23.08
+    ]
+  ],
+  "banking_columns": [
+    "preset",
+    "rate",
+    "quarter",
+    "car",
+    "npl"
+  ],
+  "scope": "macro only, no household feedback or shocks, no browser; full trace local, not yet uploaded"
+}
