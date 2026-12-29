@@ -1,0 +1,6260 @@
+{
+  "hash": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "sanitize": [
+    {
+      "input": -1,
+      "output": 6
+    },
+    {
+      "input": 0,
+      "output": 6
+    },
+    {
+      "input": 6,
+      "output": 6
+    },
+    {
+      "input": 7,
+      "output": 7
+    },
+    {
+      "input": 28,
+      "output": 28
+    },
+    {
+      "input": 29,
+      "output": 28
+    }
+  ],
+  "runs": [
+    {
+      "preset": "TR",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.72,
+          "npl": 2.61,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.75,
+          "npl": 3.01,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.69,
+          "npl": 3.62,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.54,
+          "npl": 4.41,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.29,
+          "npl": 5.43,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 16.95,
+          "npl": 6.62,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 16.54,
+          "npl": 7.94,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 16.07,
+          "npl": 9.38,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 15.57,
+          "npl": 10.84,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 15.01,
+          "npl": 12.39,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 14.42,
+          "npl": 13.99,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 13.81,
+          "npl": 15.62,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 13.18,
+          "npl": 17.26,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 12.54,
+          "npl": 18.9,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 11.89,
+          "npl": 20.54,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 11.22,
+          "npl": 22.17,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "TR",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.96,
+          "npl": 2.28,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.41,
+          "npl": 1.99,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 19.07,
+          "npl": 1.55,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 19.93,
+          "npl": 1.08,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 20.99,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 22.01,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 23.03,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 24.05,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "TR",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.74,
+          "npl": 2.55,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.79,
+          "npl": 2.89,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.75,
+          "npl": 3.44,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.63,
+          "npl": 4.17,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.43,
+          "npl": 5.08,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.12,
+          "npl": 6.21,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 16.74,
+          "npl": 7.46,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 16.3,
+          "npl": 8.83,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 15.83,
+          "npl": 10.22,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 15.3,
+          "npl": 11.71,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 14.74,
+          "npl": 13.24,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 14.15,
+          "npl": 14.81,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 13.54,
+          "npl": 16.4,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 12.92,
+          "npl": 17.99,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 12.29,
+          "npl": 19.58,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 11.65,
+          "npl": 21.16,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "TR",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.23,
+          "npl": 3.96,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.72,
+          "npl": 5.85,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.07,
+          "npl": 8.03,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 15.3,
+          "npl": 10.44,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 14.42,
+          "npl": 13.04,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 13.46,
+          "npl": 15.78,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 12.42,
+          "npl": 18.63,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 11.31,
+          "npl": 21.57,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 10.17,
+          "npl": 24.48,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 8.99,
+          "npl": 27.43,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 7.78,
+          "npl": 30.39,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 7.02,
+          "npl": 32,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "US",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.93,
+          "npl": 1.24,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.15,
+          "npl": 1.05,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.43,
+          "npl": 0.85,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.75,
+          "npl": 0.63,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.03,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.33,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 17.65,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 17.99,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 18.35,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 18.73,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 19.13,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 19.56,
+          "npl": 0.6,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "US",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.93,
+          "npl": 1.23,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.16,
+          "npl": 1.02,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.47,
+          "npl": 0.77,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.8,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.11,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.45,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 17.82,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 18.21,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 18.63,
+          "npl": 0.6,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "US",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.48,
+          "npl": 2.48,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.2,
+          "npl": 3.72,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 14.94,
+          "npl": 5.07,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.7,
+          "npl": 6.46,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 14.45,
+          "npl": 7.93,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 14.21,
+          "npl": 9.43,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 13.96,
+          "npl": 10.96,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 13.71,
+          "npl": 12.51,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "US",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 14.97,
+          "npl": 3.88,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.17,
+          "npl": 6.58,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.36,
+          "npl": 9.4,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 12.53,
+          "npl": 12.33,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 11.7,
+          "npl": 15.3,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 10.86,
+          "npl": 18.3,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "DE",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 18.48,
+          "npl": 1.19,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.61,
+          "npl": 1.03,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.78,
+          "npl": 0.83,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.98,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 19.13,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.3,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.5,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.72,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 19.97,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 20.25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 20.57,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 20.97,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 21.57,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 22.38,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 23.4,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 24.42,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "DE",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 18.48,
+          "npl": 1.19,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.62,
+          "npl": 1.02,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.81,
+          "npl": 0.8,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 19.02,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 19.19,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.39,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.62,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.88,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 20.17,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 20.49,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 20.84,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 21.29,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 21.94,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 22.8,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 23.82,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 24.84,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "DE",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 18.02,
+          "npl": 2.48,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.63,
+          "npl": 3.77,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.23,
+          "npl": 5.18,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.83,
+          "npl": 6.6,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.41,
+          "npl": 8.07,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 15.98,
+          "npl": 9.55,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 15.53,
+          "npl": 11.07,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 15.07,
+          "npl": 12.61,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 14.66,
+          "npl": 14,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 14.23,
+          "npl": 15.4,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 13.77,
+          "npl": 16.87,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 13.3,
+          "npl": 18.33,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 12.82,
+          "npl": 19.81,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 12.33,
+          "npl": 21.28,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 11.83,
+          "npl": 22.75,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 11.33,
+          "npl": 24.22,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "DE",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.51,
+          "npl": 3.87,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.59,
+          "npl": 6.65,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.63,
+          "npl": 9.54,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.64,
+          "npl": 12.48,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 13.62,
+          "npl": 15.45,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 12.58,
+          "npl": 18.45,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 11.52,
+          "npl": 21.47,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 10.44,
+          "npl": 24.49,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 9.38,
+          "npl": 27.41,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 8.3,
+          "npl": 30.32,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 7.64,
+          "npl": 32,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 7.59,
+          "npl": 32,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 7.56,
+          "npl": 32,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "GB",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.32,
+          "npl": 1.4,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.5,
+          "npl": 1.16,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.73,
+          "npl": 0.9,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.99,
+          "npl": 0.63,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.18,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 18.39,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 18.62,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 18.87,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 19.15,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 19.46,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 19.79,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 20.15,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 20.71,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 21.47,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 22.43,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 23.45,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "GB",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.33,
+          "npl": 1.39,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.53,
+          "npl": 1.13,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.78,
+          "npl": 0.83,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.04,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.26,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 18.51,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 18.79,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.1,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 19.44,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 19.82,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 20.23,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 20.84,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 21.66,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 22.68,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 23.7,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 24.72,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "GB",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.88,
+          "npl": 2.64,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.56,
+          "npl": 3.83,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.23,
+          "npl": 5.17,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 15.9,
+          "npl": 6.54,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 15.55,
+          "npl": 7.97,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 15.18,
+          "npl": 9.45,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 14.8,
+          "npl": 10.96,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 14.41,
+          "npl": 12.49,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 14.05,
+          "npl": 13.93,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 13.68,
+          "npl": 15.37,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 13.29,
+          "npl": 16.83,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 12.89,
+          "npl": 18.28,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 12.49,
+          "npl": 19.73,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 12.08,
+          "npl": 21.18,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 11.67,
+          "npl": 22.62,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "GB",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.37,
+          "npl": 4.04,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.52,
+          "npl": 6.72,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 14.63,
+          "npl": 9.53,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 13.7,
+          "npl": 12.44,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.74,
+          "npl": 15.38,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 11.76,
+          "npl": 18.35,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 10.77,
+          "npl": 21.34,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 9.77,
+          "npl": 24.33,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 8.78,
+          "npl": 27.22,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 7.78,
+          "npl": 30.1,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "JP",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.01,
+          "npl": 1.15,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.21,
+          "npl": 1.05,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.48,
+          "npl": 0.92,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.8,
+          "npl": 0.77,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.16,
+          "npl": 0.65,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "JP",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.01,
+          "npl": 1.15,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.22,
+          "npl": 1.05,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.5,
+          "npl": 0.9,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.83,
+          "npl": 0.76,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.2,
+          "npl": 0.63,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "JP",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.55,
+          "npl": 2.44,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.28,
+          "npl": 3.69,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.03,
+          "npl": 5.05,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 15.77,
+          "npl": 6.48,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 15.5,
+          "npl": 7.95,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "JP",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.05,
+          "npl": 3.83,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.26,
+          "npl": 6.54,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 14.42,
+          "npl": 9.42,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 13.57,
+          "npl": 12.35,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.7,
+          "npl": 15.31,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "CN",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.51,
+          "npl": 2.12,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.64,
+          "npl": 2.02,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.78,
+          "npl": 1.91,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 15.93,
+          "npl": 1.78,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.09,
+          "npl": 1.64,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 16.27,
+          "npl": 1.48,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 16.47,
+          "npl": 1.31,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 16.69,
+          "npl": 1.12,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 16.93,
+          "npl": 0.92,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 17.18,
+          "npl": 0.75,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 17.45,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 17.72,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 18.18,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 18.84,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 19.7,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 20.72,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "CN",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.51,
+          "npl": 2.12,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.64,
+          "npl": 2,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.79,
+          "npl": 1.85,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 15.96,
+          "npl": 1.68,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.15,
+          "npl": 1.49,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 16.37,
+          "npl": 1.28,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 16.62,
+          "npl": 1.05,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 16.9,
+          "npl": 0.83,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 17.19,
+          "npl": 0.66,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 17.49,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 17.97,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 18.65,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 19.53,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 20.55,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 21.57,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 22.59,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "CN",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.03,
+          "npl": 3.49,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.62,
+          "npl": 4.96,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 14.17,
+          "npl": 6.53,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 13.7,
+          "npl": 8.14,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 13.22,
+          "npl": 9.78,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 12.73,
+          "npl": 11.45,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 12.24,
+          "npl": 13.11,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 11.74,
+          "npl": 14.77,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 11.26,
+          "npl": 16.35,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 10.78,
+          "npl": 17.91,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 10.29,
+          "npl": 19.46,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 9.8,
+          "npl": 21,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 9.31,
+          "npl": 22.53,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 8.82,
+          "npl": 24.05,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 8.32,
+          "npl": 25.57,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 7.82,
+          "npl": 27.09,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "CN",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 14.53,
+          "npl": 4.89,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 13.61,
+          "npl": 7.77,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 12.62,
+          "npl": 10.8,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 11.6,
+          "npl": 13.88,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 10.56,
+          "npl": 16.99,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 9.51,
+          "npl": 20.1,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 8.45,
+          "npl": 23.2,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 7.38,
+          "npl": 26.29,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 7,
+          "npl": 29.29,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "IT",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.64,
+          "npl": 2.72,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.84,
+          "npl": 2.5,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.1,
+          "npl": 2.25,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.4,
+          "npl": 1.97,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.74,
+          "npl": 1.67,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.13,
+          "npl": 1.35,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.56,
+          "npl": 1.01,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 20.03,
+          "npl": 0.65,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 20.42,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 20.97,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 21.72,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 22.68,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 23.7,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 24.72,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "IT",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.65,
+          "npl": 2.71,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.87,
+          "npl": 2.47,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.15,
+          "npl": 2.19,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.48,
+          "npl": 1.88,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.86,
+          "npl": 1.54,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.29,
+          "npl": 1.18,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.77,
+          "npl": 0.79,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 20.22,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 20.77,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 21.53,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 22.5,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 23.52,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 24.54,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "IT",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.22,
+          "npl": 3.9,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.94,
+          "npl": 5.04,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.64,
+          "npl": 6.29,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.34,
+          "npl": 7.59,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.03,
+          "npl": 8.93,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 15.7,
+          "npl": 10.3,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 15.35,
+          "npl": 11.73,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 14.98,
+          "npl": 13.19,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 14.63,
+          "npl": 14.58,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 14.27,
+          "npl": 15.99,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "IT",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.71,
+          "npl": 5.3,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.89,
+          "npl": 7.9,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.02,
+          "npl": 10.65,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.12,
+          "npl": 13.46,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 13.19,
+          "npl": 16.35,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 12.24,
+          "npl": 19.27,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 11.27,
+          "npl": 22.22,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "FR",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.94,
+          "npl": 1.89,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.13,
+          "npl": 1.65,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.36,
+          "npl": 1.38,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.63,
+          "npl": 1.09,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.94,
+          "npl": 0.78,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.23,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.49,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.78,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 20.1,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 20.46,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 20.88,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 21.51,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 22.35,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 23.37,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 24.39,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "FR",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.94,
+          "npl": 1.89,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.14,
+          "npl": 1.63,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.39,
+          "npl": 1.34,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.69,
+          "npl": 1.02,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 19.03,
+          "npl": 0.68,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.31,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.6,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.93,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 20.3,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 20.74,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 21.38,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 22.23,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 23.25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 24.27,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "FR",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.48,
+          "npl": 3.17,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.16,
+          "npl": 4.37,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.83,
+          "npl": 5.68,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.5,
+          "npl": 7.02,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.14,
+          "npl": 8.44,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 15.77,
+          "npl": 9.89,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 15.39,
+          "npl": 11.36,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 15,
+          "npl": 12.85,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 14.63,
+          "npl": 14.27,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 14.25,
+          "npl": 15.71,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 13.86,
+          "npl": 17.16,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 13.47,
+          "npl": 18.61,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "FR",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.97,
+          "npl": 4.57,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.11,
+          "npl": 7.24,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.21,
+          "npl": 10.05,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.27,
+          "npl": 12.95,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 13.31,
+          "npl": 15.88,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 12.33,
+          "npl": 18.83,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 11.34,
+          "npl": 21.81,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 10.34,
+          "npl": 24.79,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "CA",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.62,
+          "npl": 0.89,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.81,
+          "npl": 0.65,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.97,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.14,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.34,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.57,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 17.82,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 18.1,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 18.4,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 18.73,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 19.09,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 19.48,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 19.98,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 20.67,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 21.57,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 22.59,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "CA",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.63,
+          "npl": 0.89,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.83,
+          "npl": 0.64,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.99,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.18,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.4,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.65,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 17.93,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 18.24,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 18.58,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 18.96,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 19.37,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 19.89,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 20.61,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 21.54,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 22.56,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 23.58,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "CA",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.16,
+          "npl": 2.18,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.83,
+          "npl": 3.42,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.49,
+          "npl": 4.82,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 15.15,
+          "npl": 6.27,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 14.8,
+          "npl": 7.76,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 14.44,
+          "npl": 9.27,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 14.08,
+          "npl": 10.81,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 13.71,
+          "npl": 12.36,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 13.36,
+          "npl": 13.83,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 13.01,
+          "npl": 15.29,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 12.65,
+          "npl": 16.75,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 12.29,
+          "npl": 18.2,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 11.92,
+          "npl": 19.65,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "CA",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.66,
+          "npl": 3.58,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.8,
+          "npl": 6.28,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.89,
+          "npl": 9.16,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 12.96,
+          "npl": 12.09,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.02,
+          "npl": 15.06,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 11.06,
+          "npl": 18.06,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 10.09,
+          "npl": 21.06,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 9.12,
+          "npl": 24.05,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 8.17,
+          "npl": 26.95,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "BR",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.86,
+          "npl": 3.58,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.92,
+          "npl": 3.78,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.98,
+          "npl": 4,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.03,
+          "npl": 4.23,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.08,
+          "npl": 4.48,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.12,
+          "npl": 4.74,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 17.16,
+          "npl": 5.01,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 17.19,
+          "npl": 5.29,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 17.27,
+          "npl": 5.43,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 17.34,
+          "npl": 5.59,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 17.4,
+          "npl": 5.77,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 17.45,
+          "npl": 5.97,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 17.47,
+          "npl": 6.23,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 17.48,
+          "npl": 6.52,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 17.48,
+          "npl": 6.84,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 17.48,
+          "npl": 7.18,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "BR",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17,
+          "npl": 3.33,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.23,
+          "npl": 3.18,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.5,
+          "npl": 2.96,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.79,
+          "npl": 2.72,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.11,
+          "npl": 2.46,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 18.54,
+          "npl": 2.17,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.16,
+          "npl": 1.86,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.99,
+          "npl": 1.52,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 21.03,
+          "npl": 1.14,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 22.2,
+          "npl": 0.72,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 23.26,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 24.28,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "BR",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.51,
+          "npl": 4.57,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.18,
+          "npl": 5.87,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.81,
+          "npl": 7.26,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 15.42,
+          "npl": 8.7,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 15,
+          "npl": 10.22,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 14.56,
+          "npl": 11.77,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 14.11,
+          "npl": 13.35,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 13.66,
+          "npl": 14.95,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 13.23,
+          "npl": 16.49,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 12.8,
+          "npl": 18.02,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 12.37,
+          "npl": 19.55,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 11.94,
+          "npl": 21.08,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 11.51,
+          "npl": 22.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 11.07,
+          "npl": 24.12,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 10.63,
+          "npl": 25.63,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 10.19,
+          "npl": 27.14,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "BR",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.01,
+          "npl": 5.97,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.16,
+          "npl": 8.7,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 14.24,
+          "npl": 11.56,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 13.28,
+          "npl": 14.52,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.29,
+          "npl": 17.52,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 11.28,
+          "npl": 20.55,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 10.26,
+          "npl": 23.59,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 9.24,
+          "npl": 26.63,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 8.23,
+          "npl": 29.59,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 7.4,
+          "npl": 32,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 1",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.56,
+          "npl": 2.77,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.7,
+          "npl": 2.65,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.83,
+          "npl": 2.54,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.95,
+          "npl": 2.43,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.07,
+          "npl": 2.32,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.18,
+          "npl": 2.21,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 17.29,
+          "npl": 2.1,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 17.4,
+          "npl": 1.99,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 17.51,
+          "npl": 1.88,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 17.62,
+          "npl": 1.76,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 17.73,
+          "npl": 1.64,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 17.84,
+          "npl": 1.52,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 17.95,
+          "npl": 1.4,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 18.07,
+          "npl": 1.28,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 18.19,
+          "npl": 1.15,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 18.31,
+          "npl": 1.02,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 1",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.58,
+          "npl": 2.76,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.77,
+          "npl": 2.59,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.97,
+          "npl": 2.39,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.18,
+          "npl": 2.18,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.4,
+          "npl": 1.96,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.64,
+          "npl": 1.73,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 17.92,
+          "npl": 1.49,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 18.39,
+          "npl": 1.23,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 19.05,
+          "npl": 0.95,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 19.9,
+          "npl": 0.65,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 20.85,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 21.87,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 22.89,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 23.91,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 24.93,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 1",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.17,
+          "npl": 3.85,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.86,
+          "npl": 4.99,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.47,
+          "npl": 6.28,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 15.02,
+          "npl": 7.67,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 14.52,
+          "npl": 9.12,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 13.97,
+          "npl": 10.66,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 13.39,
+          "npl": 12.24,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 12.78,
+          "npl": 13.85,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 12.18,
+          "npl": 15.4,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 11.57,
+          "npl": 16.95,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 10.94,
+          "npl": 18.5,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 10.3,
+          "npl": 20.04,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 9.65,
+          "npl": 21.57,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 8.98,
+          "npl": 23.1,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 8.3,
+          "npl": 24.62,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 7.61,
+          "npl": 26.14,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 1",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.67,
+          "npl": 5.25,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.82,
+          "npl": 7.84,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.85,
+          "npl": 10.63,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 12.79,
+          "npl": 13.55,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 11.66,
+          "npl": 16.56,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 10.5,
+          "npl": 19.57,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 9.31,
+          "npl": 22.61,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 8.1,
+          "npl": 25.64,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 7,
+          "npl": 28.59,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 2",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 13.9,
+          "npl": 6.1,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.83,
+          "npl": 5.84,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.92,
+          "npl": 5.6,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.02,
+          "npl": 5.37,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.12,
+          "npl": 5.15,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.22,
+          "npl": 4.92,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 20.33,
+          "npl": 4.68,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 2",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 14.25,
+          "npl": 6.04,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.47,
+          "npl": 5.5,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.74,
+          "npl": 4.79,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 2",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 14.12,
+          "npl": 6.1,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.08,
+          "npl": 5.82,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.2,
+          "npl": 5.55,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.32,
+          "npl": 5.28,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.44,
+          "npl": 5.01,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.56,
+          "npl": 4.73,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 2",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 13.35,
+          "npl": 6.95,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 13.42,
+          "npl": 7.73,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.33,
+          "npl": 8.8,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 13.11,
+          "npl": 10.12,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.8,
+          "npl": 11.65,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 12.39,
+          "npl": 13.4,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 11.88,
+          "npl": 15.36,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 11.27,
+          "npl": 17.53,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 10.58,
+          "npl": 19.88,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 9.81,
+          "npl": 22.39,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 8.97,
+          "npl": 25.02,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 8.07,
+          "npl": 27.76,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 7.12,
+          "npl": 30.55,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 3",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 14.03,
+          "npl": 6.97,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.26,
+          "npl": 6.73,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 14.49,
+          "npl": 6.5,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.72,
+          "npl": 6.27,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 14.96,
+          "npl": 6.04,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 15.24,
+          "npl": 5.81,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 15.69,
+          "npl": 5.58,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 16.33,
+          "npl": 5.34,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 17.17,
+          "npl": 5.08,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 18.21,
+          "npl": 4.79,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 19.34,
+          "npl": 4.48,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 20.48,
+          "npl": 4.14,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 21.64,
+          "npl": 3.76,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 22.81,
+          "npl": 3.33,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 23.97,
+          "npl": 2.93,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 2.62,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 3",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 14.04,
+          "npl": 6.96,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.3,
+          "npl": 6.68,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 14.58,
+          "npl": 6.38,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.88,
+          "npl": 6.07,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 15.23,
+          "npl": 5.75,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 15.78,
+          "npl": 5.42,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 16.53,
+          "npl": 5.07,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 17.49,
+          "npl": 4.7,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 18.65,
+          "npl": 4.3,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 19.83,
+          "npl": 3.86,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 21.02,
+          "npl": 3.38,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 22.17,
+          "npl": 3.01,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 3",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 13.61,
+          "npl": 8.13,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 13.36,
+          "npl": 9.22,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.02,
+          "npl": 10.52,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 12.66,
+          "npl": 11.88,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.27,
+          "npl": 13.29,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 11.85,
+          "npl": 14.77,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 11.42,
+          "npl": 16.29,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 10.98,
+          "npl": 17.84,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 10.56,
+          "npl": 19.34,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 10.13,
+          "npl": 20.85,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 9.7,
+          "npl": 22.36,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 9.28,
+          "npl": 23.86,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 8.86,
+          "npl": 25.35,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 3",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 13.11,
+          "npl": 9.53,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 12.3,
+          "npl": 12.14,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 11.41,
+          "npl": 14.93,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 10.48,
+          "npl": 17.8,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 9.51,
+          "npl": 20.76,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 8.52,
+          "npl": 23.76,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 7.52,
+          "npl": 26.78,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 7,
+          "npl": 29.79,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 4",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 18.02,
+          "npl": 3.59,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.23,
+          "npl": 3.39,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.42,
+          "npl": 3.22,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.6,
+          "npl": 3.07,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.77,
+          "npl": 2.93,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 18.93,
+          "npl": 2.81,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.08,
+          "npl": 2.7,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.23,
+          "npl": 2.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 19.38,
+          "npl": 2.49,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 19.53,
+          "npl": 2.38,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 19.68,
+          "npl": 2.26,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 19.83,
+          "npl": 2.14,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 19.98,
+          "npl": 2.01,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 20.13,
+          "npl": 1.87,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 20.28,
+          "npl": 1.73,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 20.42,
+          "npl": 1.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 4",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 18.06,
+          "npl": 3.57,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.48,
+          "npl": 3.29,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 19.09,
+          "npl": 2.97,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 19.88,
+          "npl": 2.64,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 20.85,
+          "npl": 2.3,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 22,
+          "npl": 1.95,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 23.15,
+          "npl": 1.6,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 24.25,
+          "npl": 1.37,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 25,
+          "npl": 1.12,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 25,
+          "npl": 0.86,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 25,
+          "npl": 0.61,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 4",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.72,
+          "npl": 4.43,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.55,
+          "npl": 5.28,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 17.26,
+          "npl": 6.38,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.91,
+          "npl": 7.59,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.48,
+          "npl": 8.97,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 16,
+          "npl": 10.42,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 15.47,
+          "npl": 11.96,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 14.91,
+          "npl": 13.54,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 14.34,
+          "npl": 15.1,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 13.75,
+          "npl": 16.69,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 13.14,
+          "npl": 18.29,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 12.52,
+          "npl": 19.88,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 11.89,
+          "npl": 21.47,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 11.25,
+          "npl": 23.05,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 10.6,
+          "npl": 24.62,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 9.94,
+          "npl": 26.18,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 4",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.22,
+          "npl": 5.83,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.48,
+          "npl": 8.19,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.6,
+          "npl": 10.83,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.63,
+          "npl": 13.62,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 13.58,
+          "npl": 16.54,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 12.47,
+          "npl": 19.56,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 11.32,
+          "npl": 22.62,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 10.14,
+          "npl": 25.71,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 8.96,
+          "npl": 28.74,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 7.76,
+          "npl": 31.76,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 7.54,
+          "npl": 32,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 7.42,
+          "npl": 32,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 7.32,
+          "npl": 32,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 7.24,
+          "npl": 32,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 7.18,
+          "npl": 32,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 5",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.07,
+          "npl": 3.24,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.22,
+          "npl": 3.08,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.36,
+          "npl": 2.93,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.49,
+          "npl": 2.78,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.62,
+          "npl": 2.64,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 16.74,
+          "npl": 2.5,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 16.86,
+          "npl": 2.36,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 16.98,
+          "npl": 2.22,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 17.1,
+          "npl": 2.08,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 17.22,
+          "npl": 1.94,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 17.34,
+          "npl": 1.8,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 17.46,
+          "npl": 1.65,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 17.58,
+          "npl": 1.5,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 17.71,
+          "npl": 1.35,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 17.84,
+          "npl": 1.19,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 18,
+          "npl": 1.04,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 5",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 16.09,
+          "npl": 3.23,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.29,
+          "npl": 3.02,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.51,
+          "npl": 2.77,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.74,
+          "npl": 2.51,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.98,
+          "npl": 2.24,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.26,
+          "npl": 1.97,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 17.72,
+          "npl": 1.68,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 18.37,
+          "npl": 1.38,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 19.22,
+          "npl": 1.05,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 20.27,
+          "npl": 0.7,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 21.33,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 22.35,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 23.37,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 24.39,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 5",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.69,
+          "npl": 4.29,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.4,
+          "npl": 5.37,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.02,
+          "npl": 6.6,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.58,
+          "npl": 7.95,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 14.09,
+          "npl": 9.36,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 13.56,
+          "npl": 10.86,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 13,
+          "npl": 12.4,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 12.42,
+          "npl": 13.97,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 11.84,
+          "npl": 15.49,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 11.25,
+          "npl": 17.02,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 10.65,
+          "npl": 18.54,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 10.05,
+          "npl": 20.06,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 9.44,
+          "npl": 21.57,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 8.82,
+          "npl": 23.08,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 8.19,
+          "npl": 24.58,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 7.55,
+          "npl": 26.08,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 5",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.19,
+          "npl": 5.69,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.35,
+          "npl": 8.24,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.39,
+          "npl": 10.99,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 12.35,
+          "npl": 13.87,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 11.25,
+          "npl": 16.85,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 10.12,
+          "npl": 19.86,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 8.97,
+          "npl": 22.88,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 7.8,
+          "npl": 25.91,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 7,
+          "npl": 28.86,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 6",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 18.25,
+          "npl": 1.63,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.35,
+          "npl": 1.73,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.49,
+          "npl": 1.8,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.65,
+          "npl": 1.84,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.84,
+          "npl": 1.86,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.06,
+          "npl": 1.86,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.3,
+          "npl": 1.84,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.56,
+          "npl": 1.8,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 19.84,
+          "npl": 1.77,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 20.13,
+          "npl": 1.75,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 20.44,
+          "npl": 1.72,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 20.77,
+          "npl": 1.67,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 21.13,
+          "npl": 1.61,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 21.54,
+          "npl": 1.54,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 22.14,
+          "npl": 1.45,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 22.93,
+          "npl": 1.34,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 6",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 18.25,
+          "npl": 1.63,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 18.35,
+          "npl": 1.73,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 18.49,
+          "npl": 1.8,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 18.65,
+          "npl": 1.84,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.84,
+          "npl": 1.86,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.06,
+          "npl": 1.86,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.3,
+          "npl": 1.84,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.56,
+          "npl": 1.8,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 19.84,
+          "npl": 1.77,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 20.13,
+          "npl": 1.75,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 20.44,
+          "npl": 1.72,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 20.77,
+          "npl": 1.67,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 21.13,
+          "npl": 1.61,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 21.54,
+          "npl": 1.54,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 22.14,
+          "npl": 1.45,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 22.93,
+          "npl": 1.34,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Tip 6",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.74,
+          "npl": 3.04,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 17.33,
+          "npl": 4.63,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.93,
+          "npl": 6.32,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.54,
+          "npl": 8.05,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 16.16,
+          "npl": 9.8,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "Tip 6",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 17.24,
+          "npl": 4.42,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 16.33,
+          "npl": 7.43,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.4,
+          "npl": 10.57,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.46,
+          "npl": 13.76,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 1",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 10.87,
+          "npl": 14.55,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 11.36,
+          "npl": 14.72,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 11.68,
+          "npl": 15.05,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 11.83,
+          "npl": 15.55,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 11.82,
+          "npl": 16.22,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 11.65,
+          "npl": 17.14,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 11.37,
+          "npl": 18.3,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 11,
+          "npl": 19.68,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 10.54,
+          "npl": 21.27,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 9.98,
+          "npl": 23.07,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 9.32,
+          "npl": 25.07,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 8.55,
+          "npl": 27.28,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 7.69,
+          "npl": 29.66,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 7,
+          "npl": 32,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 1",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 11.27,
+          "npl": 14.36,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 12.45,
+          "npl": 13.92,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 1",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 11.25,
+          "npl": 14.42,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 12.35,
+          "npl": 14.19,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.49,
+          "npl": 13.85,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 1",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 10.76,
+          "npl": 14.87,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 11.12,
+          "npl": 15.4,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 11.29,
+          "npl": 16.12,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 11.25,
+          "npl": 17.11,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 11.02,
+          "npl": 18.29,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 10.65,
+          "npl": 19.67,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 10.17,
+          "npl": 21.29,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 9.58,
+          "npl": 23.14,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 8.89,
+          "npl": 25.21,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 8.09,
+          "npl": 27.49,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 7.21,
+          "npl": 29.94,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 7,
+          "npl": 32,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 2",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 14.38,
+          "npl": 4.05,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.95,
+          "npl": 3.88,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.7,
+          "npl": 3.7,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.63,
+          "npl": 3.51,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.72,
+          "npl": 3.31,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 18.82,
+          "npl": 3.1,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 19.92,
+          "npl": 2.87,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 21.03,
+          "npl": 2.62,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 22.15,
+          "npl": 2.35,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 23.28,
+          "npl": 2.05,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 24.42,
+          "npl": 1.73,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 25,
+          "npl": 1.37,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 25,
+          "npl": 0.98,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 2",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.08,
+          "npl": 4.03,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.73,
+          "npl": 3.79,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.6,
+          "npl": 3.49,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.68,
+          "npl": 3.17,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.83,
+          "npl": 2.82,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.99,
+          "npl": 2.44,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 21.16,
+          "npl": 2.03,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 22.34,
+          "npl": 1.59,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 23.53,
+          "npl": 1.11,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 2",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 13.89,
+          "npl": 4.89,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 13.73,
+          "npl": 5.76,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.49,
+          "npl": 6.82,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 13.19,
+          "npl": 8.03,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.83,
+          "npl": 9.35,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 12.43,
+          "npl": 10.76,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 11.99,
+          "npl": 12.24,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 11.51,
+          "npl": 13.8,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 11.02,
+          "npl": 15.36,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 10.51,
+          "npl": 16.95,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 9.99,
+          "npl": 18.54,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 9.46,
+          "npl": 20.11,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 8.92,
+          "npl": 21.67,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 8.36,
+          "npl": 23.22,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 7.79,
+          "npl": 24.76,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 7.21,
+          "npl": 26.29,
+          "terminal": null
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 2",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 13.39,
+          "npl": 6.29,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 12.66,
+          "npl": 8.69,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 11.83,
+          "npl": 11.3,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 10.93,
+          "npl": 14.05,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 9.97,
+          "npl": 16.9,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 8.97,
+          "npl": 19.8,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 7.91,
+          "npl": 22.77,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 7,
+          "npl": 25.77,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 3",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 11.59,
+          "npl": 8.59,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 11.83,
+          "npl": 8.34,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 12.1,
+          "npl": 8.07,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 12.39,
+          "npl": 7.79,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.7,
+          "npl": 7.5,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 13.03,
+          "npl": 7.21,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 13.39,
+          "npl": 6.91,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 13.78,
+          "npl": 6.6,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 14.2,
+          "npl": 6.28,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 14.65,
+          "npl": 5.95,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 15.13,
+          "npl": 5.61,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 15.78,
+          "npl": 5.26,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 3",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 11.59,
+          "npl": 8.59,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 11.83,
+          "npl": 8.33,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 12.11,
+          "npl": 8.05,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 12.41,
+          "npl": 7.76,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 12.73,
+          "npl": 7.46,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 13.08,
+          "npl": 7.15,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 13.46,
+          "npl": 6.83,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 13.87,
+          "npl": 6.5,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 14.32,
+          "npl": 6.16,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 14.8,
+          "npl": 5.81,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 15.45,
+          "npl": 5.44,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 3",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 11.12,
+          "npl": 9.94,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 10.8,
+          "npl": 11.25,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 10.43,
+          "npl": 12.73,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 10.05,
+          "npl": 14.25,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 9.67,
+          "npl": 15.81,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 9.29,
+          "npl": 17.39,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 8.91,
+          "npl": 18.97,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 8.54,
+          "npl": 20.55,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 3",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 10.62,
+          "npl": 11.33,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 9.75,
+          "npl": 14.13,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 8.84,
+          "npl": 17.06,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 7.91,
+          "npl": 20.05,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 7,
+          "npl": 23.08,
+          "terminal": "BANKING_COLLAPSE"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 4",
+      "rate": null,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.43,
+          "npl": 3.02,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.69,
+          "npl": 2.84,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 15.97,
+          "npl": 2.66,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 16.4,
+          "npl": 2.47,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 17.01,
+          "npl": 2.27,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 17.81,
+          "npl": 2.06,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 18.79,
+          "npl": 1.83,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 19.9,
+          "npl": 1.58,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 21.02,
+          "npl": 1.31,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 22.15,
+          "npl": 1.02,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 23.28,
+          "npl": 0.7,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 24.34,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 25,
+          "npl": 0.6,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 4",
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.5,
+          "npl": 3.01,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 15.87,
+          "npl": 2.78,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 16.45,
+          "npl": 2.51,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 17.23,
+          "npl": 2.21,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 18.2,
+          "npl": 1.89,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 19.35,
+          "npl": 1.54,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 20.49,
+          "npl": 1.21,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 21.62,
+          "npl": 0.9,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 22.75,
+          "npl": 0.6,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 23.77,
+          "npl": 0.6,
+          "terminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 4",
+      "rate": 35,
+      "trace": [
+        {
+          "q": 1,
+          "car": 15.07,
+          "npl": 4.01,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 14.91,
+          "npl": 5.01,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 14.68,
+          "npl": 6.19,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 14.42,
+          "npl": 7.46,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 14.11,
+          "npl": 8.84,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 13.77,
+          "npl": 10.3,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 13.38,
+          "npl": 11.85,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 12.97,
+          "npl": 13.44,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 12.57,
+          "npl": 14.99,
+          "terminal": null
+        },
+        {
+          "q": 10,
+          "car": 12.15,
+          "npl": 16.56,
+          "terminal": null
+        },
+        {
+          "q": 11,
+          "car": 11.73,
+          "npl": 18.13,
+          "terminal": null
+        },
+        {
+          "q": 12,
+          "car": 11.31,
+          "npl": 19.69,
+          "terminal": null
+        },
+        {
+          "q": 13,
+          "car": 10.88,
+          "npl": 21.24,
+          "terminal": null
+        },
+        {
+          "q": 14,
+          "car": 10.45,
+          "npl": 22.79,
+          "terminal": null
+        },
+        {
+          "q": 15,
+          "car": 10.01,
+          "npl": 24.33,
+          "terminal": null
+        },
+        {
+          "q": 16,
+          "car": 9.57,
+          "npl": 25.87,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    },
+    {
+      "preset": "Vaka 4",
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "car": 14.57,
+          "npl": 5.41,
+          "terminal": null
+        },
+        {
+          "q": 2,
+          "car": 13.86,
+          "npl": 7.9,
+          "terminal": null
+        },
+        {
+          "q": 3,
+          "car": 13.07,
+          "npl": 10.58,
+          "terminal": null
+        },
+        {
+          "q": 4,
+          "car": 12.21,
+          "npl": 13.41,
+          "terminal": null
+        },
+        {
+          "q": 5,
+          "car": 11.29,
+          "npl": 16.37,
+          "terminal": null
+        },
+        {
+          "q": 6,
+          "car": 10.33,
+          "npl": 19.43,
+          "terminal": null
+        },
+        {
+          "q": 7,
+          "car": 9.35,
+          "npl": 22.5,
+          "terminal": null
+        },
+        {
+          "q": 8,
+          "car": 8.37,
+          "npl": 25.57,
+          "terminal": null
+        },
+        {
+          "q": 9,
+          "car": 7.4,
+          "npl": 28.57,
+          "terminal": "SOVEREIGN_DEFAULT"
+        }
+      ]
+    }
+  ]
+}
