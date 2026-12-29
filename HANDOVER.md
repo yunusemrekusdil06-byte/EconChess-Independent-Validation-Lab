@@ -1,2 +1,2 @@
 # Handover
-F0-M05 full inputs: 09_raw_data/F0-M05_full.json; harness 02_reference_engine/compare.cjs. F0-M06: node 02_reference_engine/banking.cjs index.html; results 09_raw_data/F0-M06_banking.json. Exact source hash enforced. Clamp supplied by harness; no full stepMacro or live browser test. Next F0-M07.
+Run node 02_reference_engine/reach.cjs index.html against exact source hash. Summary 09_raw_data/F0-M07_summary.json; full trace local /mnt/data/f0m07/results.json, not uploaded. 80 macro scenarios, 958 transitions; not full games. Next upload trace then F0-M08.
