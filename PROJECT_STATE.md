@@ -1,2 +1,2 @@
 # State
-Phase 0. GitHub write verified at 7f51573. Local v0.2.0 archive exists; evidence import pending. No full simulation or empirical acceptance yet.
+Phase 0. F0-M01 verified four isolated probes locally; 3 failed, 1 passed. Evidence b4c85d6ec4b734a8292d62f578ab5bbc437ccc66. Archive and HTML hashes are distinct objects, not conflicting versions. 31-file archive confirmed locally; import pending. No full simulation or empirical acceptance.
