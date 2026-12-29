@@ -1,2 +1,2 @@
 # State
-F0-M04: eight isolated Palma comparisons actually executed, 3 pass 5 fail. F0-M03 prior recorded results retained; independent execution evidence not checked in M04. Full simulations 0/250. Archive import pending.
+F0-M05: actual local Node execution of seven engine/panel comparisons, seven Gini and six Lorenz reruns. Three Palma discrepancies; quintile shares violate conservation. No live browser simulation. Archive import pending. Comparison harness local, upload pending.
