@@ -1,2 +1,2 @@
 # Next
-F0-M07 checkpoint: upload full local trace /mnt/data/f0m07/results.json; verify readback. F0-M08: audit corridor zero defaults and compare full macro transitions. No production writes.
+Transfer exact F0-M07 full trace using a file-capable GitHub workflow; verify bytes. F0-M09: corridor UI reachability and lagged real rate zero defaults. No production writes.
