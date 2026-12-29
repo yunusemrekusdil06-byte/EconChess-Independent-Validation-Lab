@@ -11,3 +11,4 @@ F0-M15: independent structural memory/dividend and transmission threshold tests;
 Complete F0-M15 memory decay, saturation and multi-quarter checks; verify F0-M14 ledger before claiming completion.
 F0-M15C: feedback counterfactual and no-update memory cap test; stop on terminal.
 F0-M16: verify structural memory import reachability and monetary lag pipeline; reconcile earlier manifest entries.
+F0-M17: lag clipping and tariff retaliation zero fallback; verify terminal and import contracts.
