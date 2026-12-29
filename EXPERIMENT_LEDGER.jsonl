@@ -25,3 +25,4 @@
 {"id":"F0-M22","macroCalls":82,"householdCalls":82,"agentTransitions":82000,"evidence":"09_raw_data/F0-M22_original.json"}
 {"id":"F0-M23","macroCalls":22,"evidence":"09_raw_data/F0-M23_original.json"}
 {"id":"F0-M23B","macroCalls":123,"householdCalls":41,"evidence":"09_raw_data/F0-M23B_original.json"}
+{"id":"F0-M24B","macroCalls":17,"evidence":"09_raw_data/F0-M24B_original.json"}
