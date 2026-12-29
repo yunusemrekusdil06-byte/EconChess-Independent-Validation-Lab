@@ -13,3 +13,4 @@
 {"id":"EC-F003","event":"ui_handler_review","note":"upper zero clamped to 0.5; lower absent from tested lever list; full browser untested"}
 {"id":"EC-F013","status":"reproduced_isolated","finding":"missing lagged real rates use 5 for zero policy rate or inflation; output gap differs 0.51 pp","evidence":"09_raw_data/F0-M09_results.json"}
 {"id":"EC-F014","status":"reproduced_isolated","finding":"risk compass ignores zero policy rate accepted by UI handler","evidence":"09_raw_data/F0-M09_results.json"}
+{"id":"EC-F004","event":"mechanical_reproduction","status":"reproduced_conditional","note":"6 active political friction cases leave debt unchanged despite final primary balance and CDS changes; same-period reference differs 0.2–0.5 pp rounded; intentional timing convention not ruled out","evidence":"09_raw_data/F0-M10_fiscal_summary.json"}
