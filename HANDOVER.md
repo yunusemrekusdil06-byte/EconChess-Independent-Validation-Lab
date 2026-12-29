@@ -1,2 +1,2 @@
 # Handover
-Read AGENTS.md, PROJECT_STATE.md and NEXT_ACTION.md. Local archive EconChess-Validation-Lab-v0.2.0.zip and source econchess_v178_security_hardened_deploy.zip. Public repo: sanitize before import. Prior probe results require reproduction.
+F0-M01 evidence: 09_raw_data/F0-M01_verified_reproduction.json. Prior raw record retained; ambiguous hash refers to index.html, not ZIP. Two isolated defect candidates reproduced; live reachability unverified. Next F0-M02. Archive import pending.
