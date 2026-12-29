@@ -1,2 +1,2 @@
 # Next
-Upload F0-M05 comparison harness and full raw inputs; audit prior records and archive import. Then test banking CAR. No production writes.
+F0-M07: test actual sanitizeState and full stepMacro reachability of CAR/NPL crisis; separate model calibration from implementation correctness. Review archive import. No production writes.
