@@ -2,3 +2,5 @@
 {"id":"EC-F002","status":"reproduced_isolated","tests":["C01","C02"],"live_reachability":"unverified"}
 {"id":"EC-F003-F006","status":"prior_claims_pending_review","note":"not independently verified in F0-M01"}
 {"id":"EC-F007","status":"reproduced_isolated","finding":"Lorenz grid uses next cumulative observation rather than interpolation; four of six cases above equality","evidence":"09_raw_data/F0-M03_lorenz.json","live_reachability":"unverified"}
+{"id":"EC-F008","status":"reproduced_isolated","finding":"Palma integer population cutoffs distort small populations","evidence":"09_raw_data/F0-M04_palma.json"}
+{"id":"EC-F009","status":"reproduced_isolated","finding":"Palma income floor masks zero and subunit incomes","related":"EC-F001","evidence":"09_raw_data/F0-M04_palma.json"}
