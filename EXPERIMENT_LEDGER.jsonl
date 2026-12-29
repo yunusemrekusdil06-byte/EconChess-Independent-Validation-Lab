@@ -9,3 +9,4 @@
 {"id":"F0-M08","executed":18,"passed":12,"failed":6,"identity_pass":18,"evidence":"09_raw_data/F0-M08_rates.json"}
 {"id":"F0-M09","ui_cases":3,"lag_cases":5,"macro_calls":10,"risk_calls":2,"evidence":"09_raw_data/F0-M09_results.json"}
 {"id":"F0-M10","pairs":9,"macro_calls":18,"active_event_pairs":6,"evidence":"09_raw_data/F0-M10_fiscal_summary.json"}
+{"id":"F0-M11","tax_cases":16,"passed":16,"macro_calls":112,"paired_paths":3,"evidence":"09_raw_data/F0-M11_summary.json"}
