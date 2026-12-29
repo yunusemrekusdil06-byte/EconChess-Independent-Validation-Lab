@@ -1,0 +1,97 @@
+{
+  "source_sha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "scope": "transcribed local execution summary; rounded state inputs; 18 calls",
+  "rows": [
+    {
+      "friction": 5,
+      "rate": 0,
+      "drift": 0,
+      "debt": 28.5,
+      "reference": 28.53287932608804,
+      "primary": 1.37,
+      "budget": 1.05,
+      "cds": 476
+    },
+    {
+      "friction": 5,
+      "rate": 36,
+      "drift": 0,
+      "debt": 29.4,
+      "reference": 29.408925235966226,
+      "primary": 1.27,
+      "budget": 0.03,
+      "cds": 256
+    },
+    {
+      "friction": 5,
+      "rate": 65,
+      "drift": 0,
+      "debt": 30.4,
+      "reference": 30.44254673361838,
+      "primary": 1.19,
+      "budget": -0.9,
+      "cds": 256
+    },
+    {
+      "friction": 70,
+      "rate": 0,
+      "drift": 1.08,
+      "debt": 28.5,
+      "reference": 28.815449421864923,
+      "primary": 0.29,
+      "budget": -0.03,
+      "cds": 493
+    },
+    {
+      "friction": 70,
+      "rate": 36,
+      "drift": 0.84,
+      "debt": 29.4,
+      "reference": 29.628547690014905,
+      "primary": 0.43,
+      "budget": -0.81,
+      "cds": 269
+    },
+    {
+      "friction": 70,
+      "rate": 65,
+      "drift": 0.83,
+      "debt": 30.4,
+      "reference": 30.658936064432734,
+      "primary": 0.36,
+      "budget": -1.73,
+      "cds": 268
+    },
+    {
+      "friction": 100,
+      "rate": 0,
+      "drift": 1.9,
+      "debt": 28.5,
+      "reference": 29.030061848047247,
+      "primary": -0.53,
+      "budget": -0.85,
+      "cds": 506
+    },
+    {
+      "friction": 100,
+      "rate": 36,
+      "drift": 1.9,
+      "debt": 29.4,
+      "reference": 29.90613089915549,
+      "primary": -0.63,
+      "budget": -1.87,
+      "cds": 286
+    },
+    {
+      "friction": 100,
+      "rate": 65,
+      "drift": 1.9,
+      "debt": 30.4,
+      "reference": 30.939770060654272,
+      "primary": -0.71,
+      "budget": -2.8,
+      "cds": 286
+    }
+  ]
+}
