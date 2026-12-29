@@ -17,3 +17,4 @@
 {"id":"F0-M15C","calls":67,"evidence":"09_raw_data/F0-M15C_original.json"}
 {"id":"F0-M16","calls":23,"evidence":"09_raw_data/F0-M16_original.json"}
 {"id":"F0-M17","calls":21,"sanitize":5,"evidence":"09_raw_data/F0-M17_original.json"}
+{"id":"F0-M18","calls":74,"assertions":40,"evidence":"09_raw_data/F0-M18_original.json"}
