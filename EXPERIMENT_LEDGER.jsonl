@@ -1,1 +1,2 @@
 {"event":"initialized","status":"prior local evidence pending import"}
+{"id":"F0-M01","executed":4,"passed":1,"failed":3,"evidence":"09_raw_data/F0-M01_verified_reproduction.json"}
