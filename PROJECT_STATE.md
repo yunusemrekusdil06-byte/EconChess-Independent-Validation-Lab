@@ -1,2 +1,2 @@
 # State
-F0-M05: actual local Node execution of seven engine/panel comparisons, seven Gini and six Lorenz reruns. Three Palma discrepancies; quintile shares violate conservation. No live browser simulation. Archive import pending. Comparison harness local, upload pending.
+F0-M06: local Node v22.16.0 executed 21 crisis boundary probes (19 pass) and six extracted CAR arithmetic probes (6 pass). F0-M05 comparison rerun matched local output exactly; harness and full inputs uploaded. CAR zero fallback reproduced, normal stepMacro clamps CAR to 7–25. Full game simulations 0/250; archive import pending.
