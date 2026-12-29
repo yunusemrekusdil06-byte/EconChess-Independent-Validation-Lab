@@ -13,3 +13,4 @@ F0-M15C: feedback counterfactual and no-update memory cap test; stop on terminal
 F0-M16: verify structural memory import reachability and monetary lag pipeline; reconcile earlier manifest entries.
 F0-M17: lag clipping and tariff retaliation zero fallback; verify terminal and import contracts.
 F0-M18: isolate tariff fallback counterfactual and trade balance/fiscal identities.
+F0-M19: rediscount zero fallback and credit transmission reference audit.
