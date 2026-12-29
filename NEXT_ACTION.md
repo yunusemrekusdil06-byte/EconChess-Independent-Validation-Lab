@@ -17,3 +17,4 @@ F0-M19: rediscount zero fallback and credit transmission reference audit.
 F0-M20: bank NIM/NPL/CAR equations and household credit eligibility, policy UI reachability.
 F0-M21: household income, consumption, debt and wealth accounting; agent aggregation and feedback contracts.
 F0-M21B: income and employment PRNG reference, debt stock-flow boundaries and savings accounting; no repeat of M21.
+F0-M22: isolate household debt cap correction and audit aggregate debt, default and feedback impacts.
