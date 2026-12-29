@@ -10,3 +10,4 @@
 {"id":"F0-M05","status":"done","evidence":"6e2b36fa55ce639d036b6829253b8360d3a48ebe"}
 {"id":"F0-M06","status":"done","evidence":"234cdb4119e78a7eeba5f7ed2082b81fc5d90b64"}
 {"id":"F0-M07","status":"pending"}
+{"id":"F0-M07","status":"partial","execution":"done","full_trace_upload":"pending","evidence":"8c081400b5a2b199ababcd32c1aa568d280d1bb1"}
