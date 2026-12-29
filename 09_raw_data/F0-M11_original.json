@@ -1,0 +1,535 @@
+{
+  "hash": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "tests": [
+    {
+      "w": 30,
+      "c": 22,
+      "revenue": 25.4585,
+      "expected": -0.15149999999999922,
+      "actual": -0.15,
+      "pass": true
+    },
+    {
+      "w": 30,
+      "c": 32,
+      "revenue": 27.261000000000003,
+      "expected": 1.6510000000000027,
+      "actual": 1.65,
+      "pass": true
+    },
+    {
+      "w": 30,
+      "c": 40,
+      "revenue": 25.721437019336836,
+      "expected": 0.111437019336836,
+      "actual": 0.11,
+      "pass": true
+    },
+    {
+      "w": 30,
+      "c": 50,
+      "revenue": 21.595239792256585,
+      "expected": -4.014760207743415,
+      "actual": -4.02,
+      "pass": true
+    },
+    {
+      "w": 42,
+      "c": 22,
+      "revenue": 28.0985,
+      "expected": 2.4885000000000015,
+      "actual": 2.49,
+      "pass": true
+    },
+    {
+      "w": 42,
+      "c": 32,
+      "revenue": 29.901000000000003,
+      "expected": 4.291000000000003,
+      "actual": 4.29,
+      "pass": true
+    },
+    {
+      "w": 42,
+      "c": 40,
+      "revenue": 28.361437019336837,
+      "expected": 2.7514370193368367,
+      "actual": 2.75,
+      "pass": true
+    },
+    {
+      "w": 42,
+      "c": 50,
+      "revenue": 24.235239792256586,
+      "expected": -1.3747602077434145,
+      "actual": -1.38,
+      "pass": true
+    },
+    {
+      "w": 50,
+      "c": 22,
+      "revenue": 27.20822179496607,
+      "expected": 1.5982217949660715,
+      "actual": 1.6,
+      "pass": true
+    },
+    {
+      "w": 50,
+      "c": 32,
+      "revenue": 29.010721794966074,
+      "expected": 3.4007217949660737,
+      "actual": 3.4,
+      "pass": true
+    },
+    {
+      "w": 50,
+      "c": 40,
+      "revenue": 27.471158814302907,
+      "expected": 1.8611588143029067,
+      "actual": 1.86,
+      "pass": true
+    },
+    {
+      "w": 50,
+      "c": 50,
+      "revenue": 23.344961587222656,
+      "expected": -2.265038412777344,
+      "actual": -2.27,
+      "pass": true
+    },
+    {
+      "w": 60,
+      "c": 22,
+      "revenue": 24.138268704228075,
+      "expected": -1.471731295771925,
+      "actual": -1.47,
+      "pass": true
+    },
+    {
+      "w": 60,
+      "c": 32,
+      "revenue": 25.940768704228077,
+      "expected": 0.330768704228077,
+      "actual": 0.33,
+      "pass": true
+    },
+    {
+      "w": 60,
+      "c": 40,
+      "revenue": 24.401205723564903,
+      "expected": -1.208794276435097,
+      "actual": -1.21,
+      "pass": true
+    },
+    {
+      "w": 60,
+      "c": 50,
+      "revenue": 20.275008496484652,
+      "expected": -5.334991503515348,
+      "actual": -5.34,
+      "pass": true
+    }
+  ],
+  "runs": [
+    {
+      "rate": 0,
+      "trace": [
+        {
+          "q": 1,
+          "actual": 28.5,
+          "corrected": 29,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 2,
+          "actual": 27,
+          "corrected": 28,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 3,
+          "actual": 25.3,
+          "corrected": 26.8,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 4,
+          "actual": 23.5,
+          "corrected": 25.4,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 5,
+          "actual": 21.7,
+          "corrected": 23.9,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 6,
+          "actual": 19.8,
+          "corrected": 22.4,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 7,
+          "actual": 18,
+          "corrected": 20.9,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 8,
+          "actual": 16.3,
+          "corrected": 19.4,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 9,
+          "actual": 14.7,
+          "corrected": 18,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 10,
+          "actual": 13.2,
+          "corrected": 16.7,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 11,
+          "actual": 11.8,
+          "corrected": 15.4,
+          "event": true,
+          "terminal": "SOVEREIGN_DEFAULT",
+          "correctedPreAdjustmentTerminal": "SOVEREIGN_DEFAULT"
+        },
+        {
+          "q": 12,
+          "actual": 10.6,
+          "corrected": 14.2,
+          "event": true,
+          "terminal": "SOVEREIGN_DEFAULT",
+          "correctedPreAdjustmentTerminal": "SOVEREIGN_DEFAULT"
+        },
+        {
+          "q": 13,
+          "actual": 9.5,
+          "corrected": 13.1,
+          "event": true,
+          "terminal": "SOVEREIGN_DEFAULT",
+          "correctedPreAdjustmentTerminal": "SOVEREIGN_DEFAULT"
+        },
+        {
+          "q": 14,
+          "actual": 8.5,
+          "corrected": 12.1,
+          "event": true,
+          "terminal": "SOVEREIGN_DEFAULT",
+          "correctedPreAdjustmentTerminal": "SOVEREIGN_DEFAULT"
+        },
+        {
+          "q": 15,
+          "actual": 7.4,
+          "corrected": 11,
+          "event": true,
+          "terminal": "RESERVE_EXHAUSTION",
+          "correctedPreAdjustmentTerminal": "RESERVE_EXHAUSTION"
+        },
+        {
+          "q": 16,
+          "actual": 6.5,
+          "corrected": 10,
+          "event": true,
+          "terminal": "RESERVE_EXHAUSTION",
+          "correctedPreAdjustmentTerminal": "RESERVE_EXHAUSTION"
+        }
+      ]
+    },
+    {
+      "rate": 36,
+      "trace": [
+        {
+          "q": 1,
+          "actual": 29.4,
+          "corrected": 29.9,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 2,
+          "actual": 29.2,
+          "corrected": 30.2,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 3,
+          "actual": 29.2,
+          "corrected": 30.7,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 4,
+          "actual": 29.4,
+          "corrected": 31.5,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 5,
+          "actual": 29.9,
+          "corrected": 32.5,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 6,
+          "actual": 30.6,
+          "corrected": 33.8,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 7,
+          "actual": 31.5,
+          "corrected": 35.3,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 8,
+          "actual": 32.6,
+          "corrected": 37,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 9,
+          "actual": 33.8,
+          "corrected": 38.9,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 10,
+          "actual": 35.2,
+          "corrected": 41.1,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 11,
+          "actual": 36.8,
+          "corrected": 43.5,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 12,
+          "actual": 38.6,
+          "corrected": 46.1,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 13,
+          "actual": 40.6,
+          "corrected": 49,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 14,
+          "actual": 42.8,
+          "corrected": 52.1,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 15,
+          "actual": 45.1,
+          "corrected": 55.5,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 16,
+          "actual": 47.6,
+          "corrected": 59.1,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        }
+      ]
+    },
+    {
+      "rate": 65,
+      "trace": [
+        {
+          "q": 1,
+          "actual": 30.4,
+          "corrected": 30.9,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 2,
+          "actual": 31.5,
+          "corrected": 32.5,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 3,
+          "actual": 33.1,
+          "corrected": 34.6,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 4,
+          "actual": 35.1,
+          "corrected": 37.2,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 5,
+          "actual": 37.6,
+          "corrected": 40.4,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 6,
+          "actual": 40.5,
+          "corrected": 44,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 7,
+          "actual": 43.8,
+          "corrected": 48.1,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 8,
+          "actual": 47.5,
+          "corrected": 52.7,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 9,
+          "actual": 51.6,
+          "corrected": 57.8,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 10,
+          "actual": 56.2,
+          "corrected": 63.5,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 11,
+          "actual": 61.3,
+          "corrected": 69.7,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 12,
+          "actual": 66.9,
+          "corrected": 76.6,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 13,
+          "actual": 73,
+          "corrected": 84.1,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 14,
+          "actual": 79.7,
+          "corrected": 92.4,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 15,
+          "actual": 87.1,
+          "corrected": 101.6,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        },
+        {
+          "q": 16,
+          "actual": 95.3,
+          "corrected": 111.8,
+          "event": true,
+          "terminal": null,
+          "correctedPreAdjustmentTerminal": null
+        }
+      ]
+    }
+  ]
+}
