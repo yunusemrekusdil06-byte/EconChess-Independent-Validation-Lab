@@ -23,3 +23,4 @@ F0-M23B: real household summary interventions and multi-quarter feedback, termin
 F0-M24: audit macro output gap and Phillips curve saturation, independent references and isolated interventions.
 F0-M24C: transfer exact M24 original files, verify manifest, isolate current rate coefficient if feasible.
 F0-M25: select next outstanding macro model audit from MASTER_PLAN; no production changes.
+F0-M25: audit FX/UIP, CDS and reserve dynamics with independent references and isolated interventions; stop at terminal; no production changes.
