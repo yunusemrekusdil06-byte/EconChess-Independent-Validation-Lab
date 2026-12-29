@@ -4,3 +4,5 @@
 {"id":"EC-F007","status":"reproduced_isolated","finding":"Lorenz grid uses next cumulative observation rather than interpolation; four of six cases above equality","evidence":"09_raw_data/F0-M03_lorenz.json","live_reachability":"unverified"}
 {"id":"EC-F008","status":"reproduced_isolated","finding":"Palma integer population cutoffs distort small populations","evidence":"09_raw_data/F0-M04_palma.json"}
 {"id":"EC-F009","status":"reproduced_isolated","finding":"Palma income floor masks zero and subunit incomes","related":"EC-F001","evidence":"09_raw_data/F0-M04_palma.json"}
+{"id":"EC-F010","status":"reproduced_isolated","finding":"Engine and rendered Palma disagree in three of seven cases","evidence":"09_raw_data/F0-M05_comparison.json"}
+{"id":"EC-F011","status":"reproduced_isolated","finding":"Quintile shares sum to 166.5 or 82.3 percent in positive-income cases","evidence":"09_raw_data/F0-M05_comparison.json"}
