@@ -9,3 +9,4 @@ F0-M12C: six remaining raw originals and M01 original JSON/probe uploaded with e
 F0-M14: trust dynamics, mandate transitions and expectation target discontinuity; test boundaries. No production writes.
 F0-M15: independent structural memory/dividend and transmission threshold tests; political friction interactions.
 Complete F0-M15 memory decay, saturation and multi-quarter checks; verify F0-M14 ledger before claiming completion.
+F0-M15C: feedback counterfactual and no-update memory cap test; stop on terminal.
