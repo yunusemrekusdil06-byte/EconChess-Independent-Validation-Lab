@@ -1,0 +1,54 @@
+{
+  "hash": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "results": [
+    {
+      "id": "equal20",
+      "reference": 0.25,
+      "actual": 0.25,
+      "pass": true
+    },
+    {
+      "id": "equal3",
+      "reference": 0.24999999999999997,
+      "actual": 1,
+      "pass": false
+    },
+    {
+      "id": "equal21",
+      "reference": 0.24999999999999967,
+      "actual": 0.38,
+      "pass": false
+    },
+    {
+      "id": "unequal20",
+      "reference": 1.0833333333333333,
+      "actual": 1.08,
+      "pass": true
+    },
+    {
+      "id": "scaled",
+      "reference": 1.0833333333333333,
+      "actual": 1.08,
+      "pass": true
+    },
+    {
+      "id": "subunit",
+      "reference": 1.083333333333333,
+      "actual": 0.25,
+      "pass": false
+    },
+    {
+      "id": "zero_bottom",
+      "reference": "Infinity",
+      "actual": 2.5,
+      "pass": false
+    },
+    {
+      "id": "all_zero",
+      "reference": null,
+      "actual": 0.25,
+      "pass": false
+    }
+  ]
+}
