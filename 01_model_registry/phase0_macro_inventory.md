@@ -1,0 +1,2 @@
+# Static inventory (not validation)
+stepMacro lines 5022–5328: Taylor rule, expected inflation, real rate, trust hysteresis, mandate and structural memory, credit multiplier, monetary transmission lags, foreign trade, IS, UIP/CDS, Phillips, Okun, fiscal/debt and political economy. Next: test units, stock-flow consistency, boundary values and parameter provenance. The regime named rational uses lagged inflation and target weighting; theoretical label needs justification. No full simulation yet.
