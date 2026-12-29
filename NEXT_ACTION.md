@@ -25,3 +25,4 @@ F0-M24C: transfer exact M24 original files, verify manifest, isolate current rat
 F0-M25: select next outstanding macro model audit from MASTER_PLAN; no production changes.
 F0-M25: audit FX/UIP, CDS and reserve dynamics with independent references and isolated interventions; stop at terminal; no production changes.
 F0-M25: mechanical audit evidence archive closed; prior 71 calls/497 recorded comparisons preserved and exact remote bytes verified. F0-M26: select next outstanding macro audit from MASTER_PLAN (candidate: isolated external-sector current-account/trade/terms-of-trade accounting and saturation); avoid repeating completed tests. No production changes.
+F0-M26 complete, exact evidence archived. F0-M27 candidate: audit external reserve stock/flow accounting, GDP ratio and currency-unit conversion, timing of lagged CA and financial flows/FX valuation; link EC-F023 without repeating M25 numerical tests. No production changes.
