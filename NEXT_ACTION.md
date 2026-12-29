@@ -19,3 +19,4 @@ F0-M21: household income, consumption, debt and wealth accounting; agent aggrega
 F0-M21B: income and employment PRNG reference, debt stock-flow boundaries and savings accounting; no repeat of M21.
 F0-M22: isolate household debt cap correction and audit aggregate debt, default and feedback impacts.
 F0-M23: audit household default feedback into bank NPL/CAR, consumption and aggregate debt, including saturation and timing; use isolated interventions.
+F0-M23B: real household summary interventions and multi-quarter feedback, terminal stops, saturation and bank equation references.
