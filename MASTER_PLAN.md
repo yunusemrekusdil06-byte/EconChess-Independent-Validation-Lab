@@ -1,0 +1,2 @@
+# Plan
+0 source inventory and evidence import; 1 reproducible harness; 2 mathematical verification; 3 pilot 250 browser runs including intentional failures before Q8 and Q9–16; 4 stress and agent ablation; 5 historical out-of-sample validation; 6 independent review. Counts provisional; no certification implied.
