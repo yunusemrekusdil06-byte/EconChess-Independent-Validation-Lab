@@ -1,2 +1,2 @@
 # Handover
-F0-M05 evidence 09_raw_data/F0-M05_comparison.json. Seven new cases, thirteen reruns. Local harness /mnt/data/f0m05/compare.cjs; upload pending. No live reachability claim.
+F0-M05 full inputs: 09_raw_data/F0-M05_full.json; harness 02_reference_engine/compare.cjs. F0-M06: node 02_reference_engine/banking.cjs index.html; results 09_raw_data/F0-M06_banking.json. Exact source hash enforced. Clamp supplied by harness; no full stepMacro or live browser test. Next F0-M07.
