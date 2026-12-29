@@ -20,3 +20,4 @@ F0-M21B: income and employment PRNG reference, debt stock-flow boundaries and sa
 F0-M22: isolate household debt cap correction and audit aggregate debt, default and feedback impacts.
 F0-M23: audit household default feedback into bank NPL/CAR, consumption and aggregate debt, including saturation and timing; use isolated interventions.
 F0-M23B: real household summary interventions and multi-quarter feedback, terminal stops, saturation and bank equation references.
+F0-M24: audit macro output gap and Phillips curve saturation, independent references and isolated interventions.
