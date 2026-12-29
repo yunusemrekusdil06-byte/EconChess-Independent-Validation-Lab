@@ -1,0 +1,109 @@
+{
+  "hash": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "method": "actual source functions with stub DOM; parsed rendered HTML",
+  "results": [
+    {
+      "id": "equal20",
+      "engine": 0.25,
+      "panel": 0.25,
+      "shares": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "share_sum": 100
+    },
+    {
+      "id": "equal3",
+      "engine": 1,
+      "panel": 1,
+      "shares": [
+        33.3,
+        33.3,
+        33.3,
+        33.3,
+        33.3
+      ],
+      "share_sum": 166.5
+    },
+    {
+      "id": "equal21",
+      "engine": 0.38,
+      "panel": 0.38,
+      "shares": [
+        19,
+        19,
+        19,
+        19,
+        23.8
+      ],
+      "share_sum": 99.8
+    },
+    {
+      "id": "unequal20",
+      "engine": 1.08,
+      "panel": 1.08,
+      "shares": [
+        4.8,
+        12.4,
+        20,
+        27.6,
+        35.2
+      ],
+      "share_sum": 100.00000000000001
+    },
+    {
+      "id": "subunit",
+      "engine": 0.25,
+      "panel": 1.08,
+      "shares": [
+        3.9,
+        10.2,
+        16.5,
+        22.7,
+        29
+      ],
+      "share_sum": 82.3
+    },
+    {
+      "id": "zero_bottom",
+      "engine": 2.5,
+      "panel": 20,
+      "shares": [
+        0,
+        0,
+        33.1,
+        33.1,
+        33.1
+      ],
+      "share_sum": 99.30000000000001
+    },
+    {
+      "id": "all_zero",
+      "engine": 0.25,
+      "panel": 0,
+      "shares": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "share_sum": 0
+    }
+  ],
+  "reruns": {
+    "gini": {
+      "cases": 7,
+      "pass": 3,
+      "fail": 4
+    },
+    "lorenz": {
+      "cases": 6,
+      "above_equality": 4
+    }
+  }
+}
