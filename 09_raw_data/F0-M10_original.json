@@ -1,0 +1,225 @@
+{
+  "hash": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "rows": [
+    {
+      "friction": 5,
+      "rate": 0,
+      "event": null,
+      "off": {
+        "debt": 28.5,
+        "primary": 1.37,
+        "budget": 1.05,
+        "cds": 476
+      },
+      "on": {
+        "debt": 28.5,
+        "primary": 1.37,
+        "budget": 1.05,
+        "cds": 476
+      },
+      "referenceOff": 28.53287932608804,
+      "referenceOn": 28.53287932608804,
+      "budgetOff": 1.0511489400000003,
+      "budgetOn": 1.0511489400000003
+    },
+    {
+      "friction": 5,
+      "rate": 36,
+      "event": null,
+      "off": {
+        "debt": 29.4,
+        "primary": 1.27,
+        "budget": 0.03,
+        "cds": 256
+      },
+      "on": {
+        "debt": 29.4,
+        "primary": 1.27,
+        "budget": 0.03,
+        "cds": 256
+      },
+      "referenceOff": 29.408925235966226,
+      "referenceOn": 29.408925235966226,
+      "budgetOff": 0.033308939999999954,
+      "budgetOn": 0.033308939999999954
+    },
+    {
+      "friction": 5,
+      "rate": 65,
+      "event": null,
+      "off": {
+        "debt": 30.4,
+        "primary": 1.19,
+        "budget": -0.9,
+        "cds": 256
+      },
+      "on": {
+        "debt": 30.4,
+        "primary": 1.19,
+        "budget": -0.9,
+        "cds": 256
+      },
+      "referenceOff": 30.44254673361838,
+      "referenceOn": 30.44254673361838,
+      "budgetOff": -0.9019540400000001,
+      "budgetOn": -0.9019540400000001
+    },
+    {
+      "friction": 70,
+      "rate": 0,
+      "event": {
+        "index": 77.7,
+        "fiscalDrift": 1.08,
+        "credDrag": 4,
+        "cdsDrag": 17
+      },
+      "off": {
+        "debt": 28.5,
+        "primary": 1.37,
+        "budget": 1.05,
+        "cds": 476
+      },
+      "on": {
+        "debt": 28.5,
+        "primary": 0.29,
+        "budget": -0.03,
+        "cds": 493
+      },
+      "referenceOff": 28.53287932608804,
+      "referenceOn": 28.815449421864923,
+      "budgetOff": 1.0511489400000003,
+      "budgetOn": -0.039996259999999895
+    },
+    {
+      "friction": 70,
+      "rate": 36,
+      "event": {
+        "index": 71.1,
+        "fiscalDrift": 0.84,
+        "credDrag": 3,
+        "cdsDrag": 13
+      },
+      "off": {
+        "debt": 29.4,
+        "primary": 1.27,
+        "budget": 0.03,
+        "cds": 256
+      },
+      "on": {
+        "debt": 29.4,
+        "primary": 0.43,
+        "budget": -0.81,
+        "cds": 269
+      },
+      "referenceOff": 29.408925235966226,
+      "referenceOn": 29.628547690014905,
+      "budgetOff": 0.033308939999999954,
+      "budgetOn": -0.8152138600000001
+    },
+    {
+      "friction": 70,
+      "rate": 65,
+      "event": {
+        "index": 70.7,
+        "fiscalDrift": 0.83,
+        "credDrag": 3,
+        "cdsDrag": 12
+      },
+      "off": {
+        "debt": 30.4,
+        "primary": 1.19,
+        "budget": -0.9,
+        "cds": 256
+      },
+      "on": {
+        "debt": 30.4,
+        "primary": 0.36,
+        "budget": -1.73,
+        "cds": 268
+      },
+      "referenceOff": 30.44254673361838,
+      "referenceOn": 30.658936064432734,
+      "budgetOff": -0.9019540400000001,
+      "budgetOn": -1.7398212400000004
+    },
+    {
+      "friction": 100,
+      "rate": 0,
+      "event": {
+        "index": 100,
+        "fiscalDrift": 1.9,
+        "credDrag": 7,
+        "cdsDrag": 30
+      },
+      "off": {
+        "debt": 28.5,
+        "primary": 1.37,
+        "budget": 1.05,
+        "cds": 476
+      },
+      "on": {
+        "debt": 28.5,
+        "primary": -0.53,
+        "budget": -0.85,
+        "cds": 506
+      },
+      "referenceOff": 28.53287932608804,
+      "referenceOn": 29.030061848047247,
+      "budgetOff": 1.0511489400000003,
+      "budgetOn": -0.8685190599999999
+    },
+    {
+      "friction": 100,
+      "rate": 36,
+      "event": {
+        "index": 100,
+        "fiscalDrift": 1.9,
+        "credDrag": 7,
+        "cdsDrag": 30
+      },
+      "off": {
+        "debt": 29.4,
+        "primary": 1.27,
+        "budget": 0.03,
+        "cds": 256
+      },
+      "on": {
+        "debt": 29.4,
+        "primary": -0.63,
+        "budget": -1.87,
+        "cds": 286
+      },
+      "referenceOff": 29.408925235966226,
+      "referenceOn": 29.90613089915549,
+      "budgetOff": 0.033308939999999954,
+      "budgetOn": -1.8863590600000002
+    },
+    {
+      "friction": 100,
+      "rate": 65,
+      "event": {
+        "index": 100,
+        "fiscalDrift": 1.9,
+        "credDrag": 7,
+        "cdsDrag": 30
+      },
+      "off": {
+        "debt": 30.4,
+        "primary": 1.19,
+        "budget": -0.9,
+        "cds": 256
+      },
+      "on": {
+        "debt": 30.4,
+        "primary": -0.71,
+        "budget": -2.8,
+        "cds": 286
+      },
+      "referenceOff": 30.44254673361838,
+      "referenceOn": 30.939770060654272,
+      "budgetOff": -0.9019540400000001,
+      "budgetOn": -2.8216220400000003
+    }
+  ]
+}
