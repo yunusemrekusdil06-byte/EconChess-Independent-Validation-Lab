@@ -6,3 +6,4 @@
 {"id":"F0-M05","executed":20,"new_cases":7,"reruns":13,"evidence":"09_raw_data/F0-M05_comparison.json"}
 {"id":"F0-M06","executed":27,"passed":25,"failed":2,"additional_reruns":7,"evidence":"09_raw_data/F0-M06_banking.json"}
 {"id":"F0-M07","macro_scenarios":80,"transitions":958,"banking_collapses":10,"evidence":"09_raw_data/F0-M07_summary.json","full_trace":"upload_pending"}
+{"id":"F0-M08","executed":18,"passed":12,"failed":6,"identity_pass":18,"evidence":"09_raw_data/F0-M08_rates.json"}
