@@ -1,0 +1,216 @@
+{
+  "hash": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "scope": "isolated crisis function and extracted CAR expression; clamp supplied by harness; not full stepMacro",
+  "crisis": [
+    {
+      "car": -1,
+      "npl": 21.99,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": -1,
+      "npl": 22,
+      "expected": "BANKING_COLLAPSE",
+      "actual": "BANKING_COLLAPSE",
+      "pass": true
+    },
+    {
+      "car": -1,
+      "npl": 25,
+      "expected": "BANKING_COLLAPSE",
+      "actual": "BANKING_COLLAPSE",
+      "pass": true
+    },
+    {
+      "car": 0,
+      "npl": 21.99,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 0,
+      "npl": 22,
+      "expected": "BANKING_COLLAPSE",
+      "actual": null,
+      "pass": false
+    },
+    {
+      "car": 0,
+      "npl": 25,
+      "expected": "BANKING_COLLAPSE",
+      "actual": null,
+      "pass": false
+    },
+    {
+      "car": 0.01,
+      "npl": 21.99,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 0.01,
+      "npl": 22,
+      "expected": "BANKING_COLLAPSE",
+      "actual": "BANKING_COLLAPSE",
+      "pass": true
+    },
+    {
+      "car": 0.01,
+      "npl": 25,
+      "expected": "BANKING_COLLAPSE",
+      "actual": "BANKING_COLLAPSE",
+      "pass": true
+    },
+    {
+      "car": 7,
+      "npl": 21.99,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 7,
+      "npl": 22,
+      "expected": "BANKING_COLLAPSE",
+      "actual": "BANKING_COLLAPSE",
+      "pass": true
+    },
+    {
+      "car": 7,
+      "npl": 25,
+      "expected": "BANKING_COLLAPSE",
+      "actual": "BANKING_COLLAPSE",
+      "pass": true
+    },
+    {
+      "car": 7.2,
+      "npl": 21.99,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 7.2,
+      "npl": 22,
+      "expected": "BANKING_COLLAPSE",
+      "actual": "BANKING_COLLAPSE",
+      "pass": true
+    },
+    {
+      "car": 7.2,
+      "npl": 25,
+      "expected": "BANKING_COLLAPSE",
+      "actual": "BANKING_COLLAPSE",
+      "pass": true
+    },
+    {
+      "car": 7.21,
+      "npl": 21.99,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 7.21,
+      "npl": 22,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 7.21,
+      "npl": 25,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 15,
+      "npl": 21.99,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 15,
+      "npl": 22,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "car": 15,
+      "npl": 25,
+      "expected": null,
+      "actual": null,
+      "pass": true
+    }
+  ],
+  "transition": [
+    {
+      "car": 15,
+      "npl": 5,
+      "nim": 2.5,
+      "nextNpl": 5,
+      "raw": 15,
+      "expected": 15,
+      "actual": 15,
+      "pass": true
+    },
+    {
+      "car": 15,
+      "npl": 5,
+      "nim": 4.5,
+      "nextNpl": 5,
+      "raw": 15.24,
+      "expected": 15.24,
+      "actual": 15.24,
+      "pass": true
+    },
+    {
+      "car": 15,
+      "npl": 5,
+      "nim": 2.5,
+      "nextNpl": 10,
+      "raw": 13.2,
+      "expected": 13.2,
+      "actual": 13.2,
+      "pass": true
+    },
+    {
+      "car": 7,
+      "npl": 20,
+      "nim": 0.6,
+      "nextNpl": 32,
+      "raw": 2.452,
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "car": 25,
+      "npl": 5,
+      "nim": 11,
+      "nextNpl": 1,
+      "raw": 27.46,
+      "expected": 25,
+      "actual": 25,
+      "pass": true
+    },
+    {
+      "car": 0,
+      "npl": 25,
+      "nim": 2.5,
+      "nextNpl": 25,
+      "raw": 0,
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    }
+  ]
+}
