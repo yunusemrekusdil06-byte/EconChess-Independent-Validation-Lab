@@ -3,3 +3,4 @@
 {"id":"F0-M02","reference_checks":11,"executed":7,"passed":3,"failed":4,"evidence":"09_raw_data/F0-M02_gini.json"}
 {"id":"F0-M03","executed":6,"above_equality_cases":4,"evidence":"09_raw_data/F0-M03_lorenz.json"}
 {"id":"F0-M04","executed":8,"passed":3,"failed":5,"evidence":"09_raw_data/F0-M04_palma.json"}
+{"id":"F0-M05","executed":20,"new_cases":7,"reruns":13,"evidence":"09_raw_data/F0-M05_comparison.json"}
