@@ -8,3 +8,4 @@
 {"id":"EC-F011","status":"reproduced_isolated","finding":"Quintile shares sum to 166.5 or 82.3 percent in positive-income cases","evidence":"09_raw_data/F0-M05_comparison.json"}
 {"id":"EC-F002","event":"additional_boundary_evidence","status":"reproduced_isolated","evidence":"09_raw_data/F0-M06_banking.json","note":"zero CAR fails at NPL 22 and 25; normal transition clamps CAR to 7–25"}
 {"id":"EC-F012","status":"calibration_review_candidate","finding":"CAR transition uses reduced-form equation and 7–25 bounds; not direct regulatory capital/RWA calculation","evidence":"09_raw_data/F0-M06_banking.json"}
+{"id":"EC-F002","event":"reachability_review","status":"isolated_zero_fallback_not_observed_in_macro","note":"sanitize maps zero to 6; minimum CAR across 958 transitions was 7; banking collapse itself reached 10 times","evidence":"09_raw_data/F0-M07_summary.json"}
