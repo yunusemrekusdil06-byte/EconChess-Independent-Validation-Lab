@@ -1,0 +1,2 @@
+# Decisions
+Public audit repository chosen by owner. Production and other repositories excluded. Raw source not published without review. Independent reference model and predeclared acceptance criteria required.
