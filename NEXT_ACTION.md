@@ -14,3 +14,4 @@ F0-M16: verify structural memory import reachability and monetary lag pipeline; 
 F0-M17: lag clipping and tariff retaliation zero fallback; verify terminal and import contracts.
 F0-M18: isolate tariff fallback counterfactual and trade balance/fiscal identities.
 F0-M19: rediscount zero fallback and credit transmission reference audit.
+F0-M20: bank NIM/NPL/CAR equations and household credit eligibility, policy UI reachability.
