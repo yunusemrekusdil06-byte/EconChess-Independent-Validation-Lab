@@ -10,3 +10,4 @@ F0-M14: trust dynamics, mandate transitions and expectation target discontinuity
 F0-M15: independent structural memory/dividend and transmission threshold tests; political friction interactions.
 Complete F0-M15 memory decay, saturation and multi-quarter checks; verify F0-M14 ledger before claiming completion.
 F0-M15C: feedback counterfactual and no-update memory cap test; stop on terminal.
+F0-M16: verify structural memory import reachability and monetary lag pipeline; reconcile earlier manifest entries.
