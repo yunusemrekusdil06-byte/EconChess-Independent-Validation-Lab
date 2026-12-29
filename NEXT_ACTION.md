@@ -8,3 +8,4 @@ F0-M12B: all five requested originals recovered and readback verified against lo
 F0-M12C: six remaining raw originals and M01 original JSON/probe uploaded with exact local Git blob matches. M01 archive/HTML/probe SHA-256 match recorded hashes; four results match. Canonical 22-file manifest 13_reproducibility/F0-M12C_SHA256SUMS; transfer protocol EVIDENCE_TRANSFER.md. F0-M12 archival gate closed on local SHA256 and remote blob equality, not scientific validation. No new experiments or production writes.
 F0-M14: trust dynamics, mandate transitions and expectation target discontinuity; test boundaries. No production writes.
 F0-M15: independent structural memory/dividend and transmission threshold tests; political friction interactions.
+Complete F0-M15 memory decay, saturation and multi-quarter checks; verify F0-M14 ledger before claiming completion.
