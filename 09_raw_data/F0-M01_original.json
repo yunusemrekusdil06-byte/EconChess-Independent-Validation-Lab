@@ -1,0 +1,26 @@
+[
+  {
+    "id": "G01",
+    "expected": 0,
+    "actual": 0.18,
+    "pass": false
+  },
+  {
+    "id": "G02",
+    "expected": 0.998001997004992,
+    "actual": 0.72,
+    "pass": false
+  },
+  {
+    "id": "C01",
+    "expected": "BANKING_COLLAPSE",
+    "actual": null,
+    "pass": false
+  },
+  {
+    "id": "C02",
+    "expected": "BANKING_COLLAPSE",
+    "actual": "BANKING_COLLAPSE",
+    "pass": true
+  }
+]
