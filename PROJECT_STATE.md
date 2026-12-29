@@ -1,2 +1,2 @@
 # State
-Phase 0. F0-M01 verified four isolated probes locally; 3 failed, 1 passed. Evidence b4c85d6ec4b734a8292d62f578ab5bbc437ccc66. Archive and HTML hashes are distinct objects, not conflicting versions. 31-file archive confirmed locally; import pending. No full simulation or empirical acceptance.
+Phase 0. F0-M02 executed 11 reference checks and seven comparisons (3 pass, 4 fail); F0-M01 four probes rerun. Source ZIP and HTML hashes confirmed. Gini clipping and income floor distort raw Gini; live reachability unknown. Archive import pending; full simulations 0/250.
