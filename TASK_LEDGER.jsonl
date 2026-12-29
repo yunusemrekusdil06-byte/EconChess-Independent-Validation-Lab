@@ -11,3 +11,4 @@
 {"id":"F0-M06","status":"done","evidence":"234cdb4119e78a7eeba5f7ed2082b81fc5d90b64"}
 {"id":"F0-M07","status":"pending"}
 {"id":"F0-M07","status":"partial","execution":"done","full_trace_upload":"pending","evidence":"8c081400b5a2b199ababcd32c1aa568d280d1bb1"}
+{"id":"F0-M08","status":"partial","execution":"done","F0-M07_full_trace":"pending","evidence":"62ec6e9d2236d7e281236fd4891fcbec87b8eb6c"}
