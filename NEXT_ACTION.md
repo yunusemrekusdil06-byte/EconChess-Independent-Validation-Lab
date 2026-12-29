@@ -1,2 +1,2 @@
 # Next
-Inspect and import sanitized v0.2.0 archive; reproduce four prior probes against exact source hash; inventory macro equations; establish independent reference tests. Do not touch production.
+F0-M02: build independent Gini reference and boundary tests; review public-safe archive files before import. Verify macro inventory separately. No production writes.
