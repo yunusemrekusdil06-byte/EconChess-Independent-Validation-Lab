@@ -1,2 +1,2 @@
 # Next
-F0-M03: independent Lorenz curve tests, especially small populations and Gini area consistency. Review archive for public-safe import. No production writes.
+F0-M05: compare second Palma calculation path with first; verify prior Gini/Lorenz harnesses from source. No production writes.
