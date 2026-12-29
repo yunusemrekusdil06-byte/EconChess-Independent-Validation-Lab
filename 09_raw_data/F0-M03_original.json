@@ -1,0 +1,66 @@
+{
+  "hash": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "results": [
+    {
+      "n": 1,
+      "equal": true,
+      "max_error_pp": 95,
+      "above_equality": 19,
+      "monotone": true,
+      "endpoints": true,
+      "reported_gini": 0.18,
+      "curve_gini": -0.9500000000000006
+    },
+    {
+      "n": 3,
+      "equal": true,
+      "max_error_pp": 31.70000000000001,
+      "above_equality": 19,
+      "monotone": true,
+      "endpoints": true,
+      "reported_gini": 0.18,
+      "curve_gini": -0.3167000000000002
+    },
+    {
+      "n": 3,
+      "equal": false,
+      "max_error_pp": 45.000000000000014,
+      "above_equality": 12,
+      "monotone": true,
+      "endpoints": true,
+      "reported_gini": 0.222,
+      "curve_gini": -0.10019999999999984
+    },
+    {
+      "n": 20,
+      "equal": true,
+      "max_error_pp": 7.105427357601002e-15,
+      "above_equality": 0,
+      "monotone": true,
+      "endpoints": true,
+      "reported_gini": 0.18,
+      "curve_gini": 0
+    },
+    {
+      "n": 21,
+      "equal": true,
+      "max_error_pp": 4.5,
+      "above_equality": 19,
+      "monotone": true,
+      "endpoints": true,
+      "reported_gini": 0.18,
+      "curve_gini": -0.04519999999999991
+    },
+    {
+      "n": 20,
+      "equal": false,
+      "max_error_pp": 0.04285714285715869,
+      "above_equality": 0,
+      "monotone": true,
+      "endpoints": true,
+      "reported_gini": 0.317,
+      "curve_gini": 0.31679999999999997
+    }
+  ]
+}
