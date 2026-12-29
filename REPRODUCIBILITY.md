@@ -1,2 +1,4 @@
-# Yeniden üretim
-Kaynak arşivi SHA-256: 0a23adf87b38f1698ab948ba8b40684a915b656a5986b0523f80977fdb556ff2. Kaynak kodu bu depoya dahil edilmedi.
+# Reproducibility
+ZIP SHA-256: 0a23adf87b38f1698ab948ba8b40684a915b656a5986b0523f80977fdb556ff2
+index.html SHA-256: d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e
+See 09_raw_data/F0-M01_verified_reproduction.json. Source not published.
