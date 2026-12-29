@@ -1,2 +1,2 @@
 # State
-F0-M06: local Node v22.16.0 executed 21 crisis boundary probes (19 pass) and six extracted CAR arithmetic probes (6 pass). F0-M05 comparison rerun matched local output exactly; harness and full inputs uploaded. CAR zero fallback reproduced, normal stepMacro clamps CAR to 7–25. Full game simulations 0/250; archive import pending.
+F0-M07: actual local Node v22.16.0 execution of 80 macro-only scenarios, 958 transitions, 10 banking collapses. Minimum observed CAR 7; sanitize maps zero to 6. No household feedback or shocks, no full game/browser tests. Harness and summary uploaded; full trace upload pending. Prior records retained; not all independently verified in this turn. Archive import pending.
