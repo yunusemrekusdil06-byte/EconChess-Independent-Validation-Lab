@@ -1,3 +1,4 @@
 {"event":"initialized","status":"prior local evidence pending import"}
 {"id":"F0-M01","executed":4,"passed":1,"failed":3,"evidence":"09_raw_data/F0-M01_verified_reproduction.json","rerun_confirmed_in":"F0-M02"}
 {"id":"F0-M02","reference_checks":11,"executed":7,"passed":3,"failed":4,"evidence":"09_raw_data/F0-M02_gini.json"}
+{"id":"F0-M03","executed":6,"above_equality_cases":4,"evidence":"09_raw_data/F0-M03_lorenz.json"}
