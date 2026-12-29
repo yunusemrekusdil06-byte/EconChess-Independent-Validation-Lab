@@ -1,0 +1,2 @@
+# Handover
+Read AGENTS.md, PROJECT_STATE.md and NEXT_ACTION.md. Local archive EconChess-Validation-Lab-v0.2.0.zip and source econchess_v178_security_hardened_deploy.zip. Public repo: sanitize before import. Prior probe results require reproduction.
