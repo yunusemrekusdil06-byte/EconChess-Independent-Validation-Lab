@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "task": "F0-M38",
+    "author": "Gemini",
+    "sourceSha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+    "nodeVersion": "v18.20.4",
+    "timestampUtc": "2026-12-29T20:14:02.198Z"
+  },
+  "tests": {
+    "zeroFallbackAndUiSplit": {
+      "policyRateZero": {
+        "motorActual": {
+          "inflationPressure": 51,
+          "recessionRisk": 48,
+          "financialStability": 74
+        },
+        "motorExpectedNullish": {
+          "inflationPressure": 98,
+          "recessionRisk": 36,
+          "financialStability": 8
+        },
+        "motorAt001": {
+          "inflationPressure": 98,
+          "recessionRisk": 36,
+          "financialStability": 8
+        },
+        "motorAtPrev36": {
+          "inflationPressure": 51,
+          "recessionRisk": 48,
+          "financialStability": 74
+        },
+        "uiContainsNegRealRateHint": true,
+        "uiDisplaysInflationScore": [
+          "51/100",
+          "48/100",
+          "74/100"
+        ],
+        "aiDiag": {
+          "inflationPressure": 51,
+          "recessionRisk": 48,
+          "financialStability": 74,
+          "financialStabilityDrags": [
+            "Yüksek CDS risk primi (284 bp, -8 puan)",
+            "Ani faiz değişimi (-36 puan)",
+            "Negatif reel faiz (-30.1 puan, -10 puan)"
+          ],
+          "recessionDrivers": [],
+          "inflationDrivers": [
+            "Negatif reel faiz (-30.1 puan)",
+            "Enflasyon ataleti ve 2 çeyreklik aktarım gecikmesi"
+          ]
+        }
+      },
+      "govSpendingZero": {
+        "motorAt0": {
+          "inflationPressure": 52,
+          "recessionRisk": 48,
+          "financialStability": 74
+        },
+        "motorExpectedNullish": {
+          "inflationPressure": 5,
+          "recessionRisk": 87,
+          "financialStability": 74
+        },
+        "motorAt001": {
+          "inflationPressure": 5,
+          "recessionRisk": 87,
+          "financialStability": 74
+        },
+        "motorAt26": {
+          "inflationPressure": 52,
+          "recessionRisk": 48,
+          "financialStability": 74
+        },
+        "jumpInflationPressure": 47,
+        "jumpRecessionRisk": -39
+      }
+    },
+    "thresholdCliffs": {
+      "inflation10Cliff": {
+        "at10_00": {
+          "inflationPressure": 43,
+          "recessionRisk": 35,
+          "financialStability": 74
+        },
+        "at10_01": {
+          "inflationPressure": 61,
+          "recessionRisk": 35,
+          "financialStability": 74
+        },
+        "deltaInflationPressure": 18
+      },
+      "realRate0Cliff": {
+        "at0_00": {
+          "inflationPressure": 66,
+          "recessionRisk": 35,
+          "financialStability": 82
+        },
+        "atMinus0_01": {
+          "inflationPressure": 66,
+          "recessionRisk": 35,
+          "financialStability": 66
+        },
+        "deltaFinancialStability": -16
+      }
+    },
+    "structuralBlindness": {
+      "healthyBaseline": {
+        "inflationPressure": 43,
+        "recessionRisk": 32,
+        "financialStability": 82
+      },
+      "bankingCollapse_CAR6": {
+        "inflationPressure": 43,
+        "recessionRisk": 32,
+        "financialStability": 82
+      },
+      "bopCollapse_Res3B_01mo_CAminus14": {
+        "inflationPressure": 43,
+        "recessionRisk": 32,
+        "financialStability": 82
+      },
+      "sovereignCrisis_Debt265": {
+        "inflationPressure": 43,
+        "recessionRisk": 32,
+        "financialStability": 82
+      },
+      "depression_GDPminus12_GapMinus11": {
+        "inflationPressure": 43,
+        "recessionRisk": 32,
+        "financialStability": 82
+      },
+      "extremeMacroPrudentialAndInstitutional": {
+        "inflationPressure": 43,
+        "recessionRisk": 32,
+        "financialStability": 82
+      },
+      "allFiveIdenticalToHealthy": true
+    },
+    "threeWayThresholdMismatch": {
+      "blindZoneCase": {
+        "inputs": {
+          "npl": 4.49,
+          "cds": 219,
+          "dRate": 2.95,
+          "unemployment": 9.8,
+          "govSpending": 22
+        },
+        "motorCompass": {
+          "inflationPressure": 24,
+          "recessionRisk": 62,
+          "financialStability": 67
+        },
+        "uiFinHintPresent": false,
+        "uiRecHintPresent": false,
+        "aiFinDrags": [
+          "Yüksek Takipteki Kredi / NPL (%4.5, -6 puan)",
+          "Yüksek CDS risk primi (219 bp, -4 puan)",
+          "Ani faiz değişimi (+2.9 puan)"
+        ],
+        "aiRecDrags": [
+          "Yüksek işsizlik (%9.8)",
+          "Daraltıcı kamu harcaması (%22.0)"
+        ]
+      }
+    },
+    "g20InitialCompass": [
+      {
+        "code": "TR",
+        "name": "Türkiye",
+        "initGovSpend": 25.5,
+        "fiscStimVsHardcoded26": -0.5,
+        "initInf": 30.08,
+        "initRate": 36,
+        "compass": {
+          "inflationPressure": 51,
+          "recessionRisk": 48,
+          "financialStability": 74
+        }
+      },
+      {
+        "code": "US",
+        "name": "ABD (Fed)",
+        "initGovSpend": 35.5,
+        "fiscStimVsHardcoded26": 9.5,
+        "initInf": 3.7,
+        "initRate": 4.25,
+        "compass": {
+          "inflationPressure": 65,
+          "recessionRisk": 18,
+          "financialStability": 82
+        }
+      },
+      {
+        "code": "DE",
+        "name": "Almanya (Euro Bölgesi)",
+        "initGovSpend": 44,
+        "fiscStimVsHardcoded26": 18,
+        "initInf": 2.6,
+        "initRate": 2.75,
+        "compass": {
+          "inflationPressure": 82,
+          "recessionRisk": 5,
+          "financialStability": 82
+        }
+      },
+      {
+        "code": "GB",
+        "name": "Birleşik Krallık (BoE)",
+        "initGovSpend": 42.5,
+        "fiscStimVsHardcoded26": 16.5,
+        "initInf": 3.6,
+        "initRate": 4,
+        "compass": {
+          "inflationPressure": 78,
+          "recessionRisk": 7,
+          "financialStability": 82
+        }
+      },
+      {
+        "code": "JP",
+        "name": "Japonya (BoJ)",
+        "initGovSpend": 40.5,
+        "fiscStimVsHardcoded26": 14.5,
+        "initInf": 2.5,
+        "initRate": 1.5,
+        "compass": {
+          "inflationPressure": 78,
+          "recessionRisk": 10,
+          "financialStability": 66
+        }
+      },
+      {
+        "code": "CN",
+        "name": "Çin (PBoC)",
+        "initGovSpend": 33,
+        "fiscStimVsHardcoded26": 7,
+        "initInf": 0.6,
+        "initRate": 3,
+        "compass": {
+          "inflationPressure": 56,
+          "recessionRisk": 23,
+          "financialStability": 82
+        }
+      },
+      {
+        "code": "IT",
+        "name": "İtalya (Euro Bölgesi)",
+        "initGovSpend": 44.5,
+        "fiscStimVsHardcoded26": 18.5,
+        "initInf": 5.4,
+        "initRate": 2.75,
+        "compass": {
+          "inflationPressure": 90,
+          "recessionRisk": 5,
+          "financialStability": 66
+        }
+      },
+      {
+        "code": "FR",
+        "name": "Fransa (Euro Bölgesi)",
+        "initGovSpend": 45,
+        "fiscStimVsHardcoded26": 19,
+        "initInf": 2.8,
+        "initRate": 2.75,
+        "compass": {
+          "inflationPressure": 84,
+          "recessionRisk": 5,
+          "financialStability": 66
+        }
+      },
+      {
+        "code": "CA",
+        "name": "Kanada (BoC)",
+        "initGovSpend": 41,
+        "fiscStimVsHardcoded26": 15,
+        "initInf": 2.4,
+        "initRate": 2.75,
+        "compass": {
+          "inflationPressure": 76,
+          "recessionRisk": 10,
+          "financialStability": 82
+        }
+      },
+      {
+        "code": "BR",
+        "name": "Brezilya (BCB)",
+        "initGovSpend": 38,
+        "fiscStimVsHardcoded26": 12,
+        "initInf": 4.82,
+        "initRate": 13.75,
+        "compass": {
+          "inflationPressure": 49,
+          "recessionRisk": 36,
+          "financialStability": 80
+        }
+      }
+    ]
+  },
+  "summary": {
+    "totalChecksPassed": 24,
+    "zeroErrors": true,
+    "newFindingsProven": [
+      "GEMINI-M38-01 (govSpending=0 silent fallback to 26 via || operator)",
+      "GEMINI-M38-02 (policyRate=0 UI-vs-Motor self-contradiction inside same Risk Compass box)",
+      "GEMINI-M38-03 (Abrupt +18pt cliff at inflation=10.0 and -16pt cliff at realRate=0.0)",
+      "GEMINI-M38-04 (100% blindness to CAR, FX reserves, Debt/GDP, GDP growth, Output Gap, CA, Macroprudential tools & unused institutional param)",
+      "GEMINI-M38-05 (Three-way threshold mismatch between Motor, Cockpit UI hints, and Gokboru AI diagnostics; plus hardcoded 26% fiscal anchor across all G20)"
+    ]
+  }
+}
