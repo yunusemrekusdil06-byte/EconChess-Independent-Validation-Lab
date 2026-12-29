@@ -8,3 +8,4 @@
 {"id":"F0-M07","macro_scenarios":80,"transitions":958,"banking_collapses":10,"evidence":"09_raw_data/F0-M07_summary.json","full_trace":"upload_pending"}
 {"id":"F0-M08","executed":18,"passed":12,"failed":6,"identity_pass":18,"evidence":"09_raw_data/F0-M08_rates.json"}
 {"id":"F0-M09","ui_cases":3,"lag_cases":5,"macro_calls":10,"risk_calls":2,"evidence":"09_raw_data/F0-M09_results.json"}
+{"id":"F0-M10","pairs":9,"macro_calls":18,"active_event_pairs":6,"evidence":"09_raw_data/F0-M10_fiscal_summary.json"}
