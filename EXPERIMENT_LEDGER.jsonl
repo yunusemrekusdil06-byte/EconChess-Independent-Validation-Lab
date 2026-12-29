@@ -19,3 +19,4 @@
 {"id":"F0-M17","calls":21,"sanitize":5,"evidence":"09_raw_data/F0-M17_original.json"}
 {"id":"F0-M18","calls":74,"assertions":40,"evidence":"09_raw_data/F0-M18_original.json"}
 {"id":"F0-M19","calls":50,"assertions":18,"evidence":"09_raw_data/F0-M19_original.json"}
+{"id":"F0-M20C","calls":0,"evidence":["09_raw_data/F0-M20_original.json","09_raw_data/F0-M20B_original.json"]}
