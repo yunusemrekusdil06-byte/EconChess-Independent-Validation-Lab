@@ -1,2 +1,2 @@
 # Handover
-Run node 02_reference_engine/reach.cjs index.html against exact source hash. Summary 09_raw_data/F0-M07_summary.json; full trace local /mnt/data/f0m07/results.json, not uploaded. 80 macro scenarios, 958 transitions; not full games. Next upload trace then F0-M08.
+F0-M08: node 02_reference_engine/rates.cjs index.html; 09_raw_data/F0-M08_rates.json is transcribed test results. F0-M07 full trace /mnt/data/f0m07/results.json remains unuploaded; do not mark complete. No production writes.
