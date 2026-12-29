@@ -1,2 +1,2 @@
 # Next
-F0-M05: compare second Palma calculation path with first; verify prior Gini/Lorenz harnesses from source. No production writes.
+Upload F0-M05 comparison harness and full raw inputs; audit prior records and archive import. Then test banking CAR. No production writes.
