@@ -1,1 +1,3 @@
-{"event":"initialized","status":"prior findings pending independent reproduction"}
+{"id":"EC-F001","status":"reproduced_isolated","tests":["G01","G02"],"live_reachability":"unverified"}
+{"id":"EC-F002","status":"reproduced_isolated","tests":["C01","C02"],"live_reachability":"unverified"}
+{"id":"EC-F003-F006","status":"prior_claims_pending_review","note":"not independently verified in F0-M01"}
