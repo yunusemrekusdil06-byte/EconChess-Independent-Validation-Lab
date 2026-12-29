@@ -1,0 +1,198 @@
+{
+  "hash": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "rows": [
+    {
+      "trust": 5,
+      "rate": 20,
+      "ref": 29.703799999999998,
+      "actual": 29.7,
+      "next": 30.66,
+      "pass": true
+    },
+    {
+      "trust": 5,
+      "rate": 60,
+      "ref": 29.703799999999998,
+      "actual": 29.7,
+      "next": 28.48,
+      "pass": true
+    },
+    {
+      "trust": 44,
+      "rate": 20,
+      "ref": 28.970209999999998,
+      "actual": 28.97,
+      "next": 29.89,
+      "pass": true
+    },
+    {
+      "trust": 44,
+      "rate": 60,
+      "ref": 28.970209999999998,
+      "actual": 28.97,
+      "next": 27.72,
+      "pass": true
+    },
+    {
+      "trust": 45,
+      "rate": 20,
+      "ref": 28.0736,
+      "actual": 28.07,
+      "next": 28.94,
+      "pass": true
+    },
+    {
+      "trust": 45,
+      "rate": 60,
+      "ref": 28.0736,
+      "actual": 28.07,
+      "next": 26.85,
+      "pass": true
+    },
+    {
+      "trust": 67,
+      "rate": 20,
+      "ref": 26.63422608695652,
+      "actual": 26.63,
+      "next": 27.41,
+      "pass": true
+    },
+    {
+      "trust": 67,
+      "rate": 60,
+      "ref": 26.63422608695652,
+      "actual": 26.63,
+      "next": 26.26,
+      "pass": true
+    },
+    {
+      "trust": 68,
+      "rate": 20,
+      "ref": 26.568799999999996,
+      "actual": 26.57,
+      "next": 27.34,
+      "pass": true
+    },
+    {
+      "trust": 68,
+      "rate": 60,
+      "ref": 26.568799999999996,
+      "actual": 26.57,
+      "next": 26.23,
+      "pass": true
+    },
+    {
+      "trust": 98,
+      "rate": 20,
+      "ref": 23.057599999999997,
+      "actual": 23.06,
+      "next": 25.59,
+      "pass": true
+    },
+    {
+      "trust": 98,
+      "rate": 60,
+      "ref": 23.057599999999997,
+      "actual": 23.06,
+      "next": 24.79,
+      "pass": true
+    }
+  ],
+  "guidance": [
+    {
+      "prev": "hawkish",
+      "rate": 20,
+      "inf": 30,
+      "delta": 1,
+      "cred": 70,
+      "expected": [
+        -14,
+        75,
+        1.35
+      ],
+      "actual": [
+        -14,
+        75,
+        1.35
+      ],
+      "nextCred": 56,
+      "pass": true
+    },
+    {
+      "prev": "hawkish",
+      "rate": 35,
+      "inf": 20,
+      "delta": -1,
+      "cred": 70,
+      "expected": [
+        0,
+        0,
+        -0.11
+      ],
+      "actual": [
+        0,
+        0,
+        -0.1
+      ],
+      "nextCred": 70,
+      "pass": true
+    },
+    {
+      "prev": "dovish",
+      "rate": 40,
+      "inf": 30,
+      "delta": 0,
+      "cred": 70,
+      "expected": [
+        -11,
+        42,
+        0.6
+      ],
+      "actual": [
+        -11,
+        42,
+        0.6
+      ],
+      "nextCred": 59,
+      "pass": true
+    },
+    {
+      "prev": "hawkish",
+      "rate": 36,
+      "inf": 30,
+      "delta": 0,
+      "cred": 98,
+      "expected": [
+        4,
+        0,
+        -0.64
+      ],
+      "actual": [
+        4,
+        0,
+        -0.64
+      ],
+      "nextCred": 98,
+      "pass": true
+    },
+    {
+      "prev": "neutral",
+      "rate": 36,
+      "inf": 30,
+      "delta": 0,
+      "cred": 70,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "nextCred": 70,
+      "pass": true
+    }
+  ]
+}
