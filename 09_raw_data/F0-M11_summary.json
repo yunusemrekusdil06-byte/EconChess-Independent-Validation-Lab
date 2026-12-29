@@ -1,0 +1,28 @@
+{
+  "source_sha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+  "runtime": "v22.16.0",
+  "scope": "transcribed summary of local execution, not raw trace",
+  "tests": 16,
+  "passed": 16,
+  "macro_calls": 112,
+  "final": [
+    {
+      "rate": 0,
+      "actual": 6.5,
+      "corrected": 10,
+      "first_original_terminal": 11,
+      "terminal": "RESERVE_EXHAUSTION"
+    },
+    {
+      "rate": 36,
+      "actual": 47.6,
+      "corrected": 59.1
+    },
+    {
+      "rate": 65,
+      "actual": 95.3,
+      "corrected": 111.8
+    }
+  ],
+  "limitations": "post-transition correction using rounded outputs; continued after terminal for stress only; no production edits"
+}
