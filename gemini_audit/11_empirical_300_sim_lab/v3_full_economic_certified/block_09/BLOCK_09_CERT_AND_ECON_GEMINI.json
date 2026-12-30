@@ -1,0 +1,268 @@
+{
+  "block": "v3_block_09",
+  "totalSec": 143.82,
+  "hankSqueezeQuarters": 200,
+  "alfa": {
+    "layer": "KATMAN_ALFA_V3",
+    "verdict": "ALFA_PASS",
+    "gatesPassed": 5,
+    "gatesTotal": 5,
+    "gates": [
+      {
+        "gate": "A1_LIVE_INDEX_SHA256",
+        "pass": true,
+        "expected": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "actual": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "errors": []
+      },
+      {
+        "gate": "A2_REAL_CHROME_DOM_ARCHITECTURE",
+        "pass": true,
+        "errors": []
+      },
+      {
+        "gate": "A3_LIVE_SITE_GROUND_TRUTH_PARITY",
+        "pass": true,
+        "checkedNumericPoints": 242,
+        "maxNonCdsDiff": 0.05,
+        "errors": []
+      },
+      {
+        "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
+        "pass": true,
+        "checkedDeltas": 3800,
+        "errors": []
+      },
+      {
+        "gate": "A5_CEO_TRANSPARENCY_AND_MASTER_REGISTER",
+        "pass": true,
+        "profilesReported": 20,
+        "hankSqueezeQuarters": 200,
+        "errors": []
+      }
+    ]
+  },
+  "beta": {
+    "verdict": "BETA_CERTIFIED_PASS",
+    "passedCount": 5,
+    "totalCount": 5,
+    "tests": [
+      {
+        "testId": "B0_CLEAN_CONTROL",
+        "fault": "Yok (Temiz referans SIM-001 & SIM-002 + aktif runner)",
+        "expected": "PASS (rc=0)",
+        "actual": "PASS (rc=0)",
+        "caught": "A3=242 nokta (maxDiff=0.05), A4=456 delta",
+        "passed": true
+      },
+      {
+        "testId": "B1_NUMERIC_SCORE_SABOTAGE",
+        "fault": "SIM-001 Q16 inflation -1.5->-1.1 ve skor 22.2->23.0",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0 | SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15 | SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000",
+        "passed": true
+      },
+      {
+        "testId": "B2_1BYTE_INDEX_TAMPER",
+        "fault": "live_index.html geçici kopyasına 1 boşluk baytı eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b",
+        "passed": true
+      },
+      {
+        "testId": "B3_TERM2_LOCK_BYPASS",
+        "fault": "SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True",
+        "passed": true
+      },
+      {
+        "testId": "B4_STEPMACRO_BYPASS_INJECTION",
+        "fault": "Runner kopyasına sahte stepMacro(state, policy) eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks",
+        "passed": true
+      }
+    ]
+  },
+  "econRealism": {
+    "layer": "IKTISAT_GERCEKLIK_DENETIMI_E1_E7",
+    "universityAuditReadiness": "FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT",
+    "gatesPassed": 4,
+    "gatesTotal": 7,
+    "gates": [
+      {
+        "gate": "E1_GLOBAL_RESERVE_CURRENCY_REGIME",
+        "pass": false,
+        "evidence": "US RezAy=9->0.5->0.5 ay; Rezerv ihraççısı uçurumları (6/6): US(9->0.5->0.5 ay), DE(14.5->5.1->5.5 ay), GB(11.2->3.1->3.1 ay), JP(16.2->14->14.4 ay), IT(12.8->7.9->8 ay), FR(13->5.8->5.9 ay)",
+        "rootCause": "Küresel rezerv para ihraççısı ülkeler hanehalkı/vergi sıkılaştırmasında da ilk çeyrek rezerv uçurumu yaşıyor."
+      },
+      {
+        "gate": "E2_MICRO_TO_MACRO_HANK_FEEDBACK",
+        "pass": false,
+        "evidence": "r(HH_Def, NPL)=0.6981 (R²=0.4873, β=0.1425); r(HH_Stres, Büyüme)=-0.1816 (R²=0.033); Karşı-Olgusal (B09-Hold): ort ΔGini=+0.0508, ort ΔStres=+7.79, ort ΔHH_Def=+6.97p, ort ΔNPL=+1.81p, r(ΔHH_Def, ΔNPL)=-0.4883 (R²=0.2384)",
+        "rootCause": "1.000 hanehalkı ajanını vergi/kredi/harcama yoluyla sıkıştırdığımızda mikro temerrüt ve stres değişimleri bankacılık NPL ve makro büyümeye gerçekçi biçimde aktarılmıyor."
+      },
+      {
+        "gate": "E3_SFC_BALANCE_SHEET_REALISM",
+        "pass": true,
+        "evidence": "Kriz/temerrüt altında CAR=%25 tavanına yapışan=0 (Yok); r(HH_Def, NPL)=0.6981",
+        "rootCause": "Hanehalkı borç temerrütleri ile banka sermaye/batık kredi bilançosu arasındaki stok-akım bağı kopuk."
+      },
+      {
+        "gate": "E4_COUNTRY_STRUCTURAL_ANCHORS",
+        "pass": true,
+        "evidence": "-%1.50 sabit deflasyon tabanına kilitlenen profil=0/20 (Yok)",
+        "rootCause": "Farklı ülke yapısal çıpalarının sert maliye/kredi daralması altındaki deflasyon tabanı davranışı denetlendi."
+      },
+      {
+        "gate": "E5_TRANSMISSION_AND_ELASTICITY",
+        "pass": true,
+        "evidence": "Dönem sonu ort. işsizlik=%15.77, ort. büyüme=%0.49; B09-Hold ort ΔStres=+7.79, ort ΔHH_Def=+6.97p, ort ΔGini=+0.0508",
+        "rootCause": "Vergi takozu (%55), kurumlar vergisi (%45), LTV (%40), DSTI (%20) ve kamu harcaması (%14) daralmasının aktarım gücü ölçüldü."
+      },
+      {
+        "gate": "E6_INCENTIVES_AND_SCORECARD",
+        "pass": true,
+        "evidence": "HANK sıkılaştırmasıyla Saf Taylor'ı geçen=3 (IT(55.6>45.5), FR(59.5>46.3), tip6(53.0>18.3)); Hold'u geçen=7; 2. dönem açan=5",
+        "rootCause": "Vatandaşı vergi ve kredi kısıtıyla ezen politikaların puanlama motorunda ödüllendirilip ödüllendirilmediği denetlendi."
+      },
+      {
+        "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL_EMPIRICAL",
+        "pass": false,
+        "evidence": "r(Trust,Skor)=0.6701 (R²=0.449, β=0.3083); r(Cred,Skor)=0.4595 (R²=0.2112, β=0.4326); r(HH_Stres,Trust)=-0.6265 (R²=0.3924); r(HH_Stres,Skor)=-0.7271 (R²=0.5287); r(MutfakEnf,TÜFE)=1.0 (R²=0.9999); Karşı-Olgusal (B09-Hold): r(ΔTrust,ΔSkor)=0.5487 (R²=0.301), r(ΔStres,ΔSkor)=-0.5777 (R²=0.3337); İşsizlik/Temerrüt yüksekken Güven>=90=5/20; |Trust-Cred| ort=26.4, max=86; Rejimler (200Ç): {'rational': 122, 'mixed': 29, 'adaptive': 49}, transmissionBroken=49Ç",
+        "rootCause": "1.000 hanehalkı sıkıştırılırken Güven Endeksi, Kredibilite makası ve Mutfak Enflasyonu kopyalama kusurları sürüyor."
+      }
+    ],
+    "empiricalMetrics": {
+      "trust_vs_score": {
+        "n": 20,
+        "r": 0.6701,
+        "r2": 0.449,
+        "beta": 0.3083,
+        "alpha": 19.3022
+      },
+      "cred_vs_score": {
+        "n": 20,
+        "r": 0.4595,
+        "r2": 0.2112,
+        "beta": 0.4326,
+        "alpha": 2.5147
+      },
+      "stress_vs_trust": {
+        "n": 20,
+        "r": -0.6265,
+        "r2": 0.3924,
+        "beta": -2.0391,
+        "alpha": 173.6922
+      },
+      "stress_vs_score": {
+        "n": 20,
+        "r": -0.7271,
+        "r2": 0.5287,
+        "beta": -1.089,
+        "alpha": 100.2299
+      },
+      "cf_dtrust_vs_dscore": {
+        "n": 20,
+        "r": 0.5487,
+        "r2": 0.301,
+        "beta": 0.255,
+        "alpha": -16.6871
+      },
+      "cf_dstress_vs_dscore": {
+        "n": 20,
+        "r": -0.5777,
+        "r2": 0.3337,
+        "beta": -0.7315,
+        "alpha": -4.9714
+      },
+      "hh_default_vs_npl": {
+        "n": 20,
+        "r": 0.6981,
+        "r2": 0.4873,
+        "beta": 0.1425,
+        "alpha": 4.1519
+      },
+      "cf_ddef_vs_dnpl": {
+        "n": 20,
+        "r": -0.4883,
+        "r2": 0.2384,
+        "beta": -0.1964,
+        "alpha": 3.181
+      },
+      "hh_stress_vs_growth": {
+        "n": 20,
+        "r": -0.1816,
+        "r2": 0.033,
+        "beta": -0.0157,
+        "alpha": 1.4257
+      },
+      "cf_dstress_vs_dgrowth": {
+        "n": 20,
+        "r": 0.6643,
+        "r2": 0.4413,
+        "beta": 0.06,
+        "alpha": -4.2488
+      },
+      "gini_vs_growth": {
+        "n": 20,
+        "r": -0.6362,
+        "r2": 0.4047,
+        "beta": -9.8833,
+        "alpha": 4.9642
+      },
+      "mutfak_vs_tufe": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 0.9999,
+        "beta": 0.9292,
+        "alpha": -0.0805
+      },
+      "trust_cred_gap": {
+        "mean": 26.4,
+        "max": 86
+      },
+      "inverted_trust_count": 5,
+      "deflation_pinned_count": 0,
+      "expectation_regimes": {
+        "rational": 122,
+        "mixed": 29,
+        "adaptive": 49
+      },
+      "transmission_broken_quarters": 49,
+      "total_quarters": 200,
+      "hank_counterfactual_vs_hold": {
+        "avg_d_gini": 0.0508,
+        "avg_d_stress": 7.79,
+        "avg_d_hh_def": 6.97,
+        "avg_d_npl": 1.81,
+        "beats_pure_taylor": [
+          "IT(55.6>45.5)",
+          "FR(59.5>46.3)",
+          "tip6(53.0>18.3)"
+        ],
+        "beats_hold": [
+          "TR(45.1>22.2)",
+          "CN(56.8>55.5)",
+          "IT(55.6>52.8)",
+          "FR(59.5>53.9)",
+          "CA(49.3>27.2)",
+          "BR(44.6>22.5)",
+          "tip6(53.0>50.5)"
+        ],
+        "term2_unlocked_list": [
+          "DE(37.7)",
+          "GB(26.0)",
+          "JP(26.1)",
+          "tip1(24.6)",
+          "tip5(47.5)"
+        ]
+      }
+    }
+  }
+}
