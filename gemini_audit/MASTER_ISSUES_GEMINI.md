@@ -51,3 +51,15 @@
 | **MI-036** | **P2** | Skor Kartı / Eşitsizlik | `index.html:L5554–5557` | `gini=0.20` vs `0.70` arasında 16Ç toplam skor farkı sadece `1.4 puan` (`19.5` vs `18.1`). |
 
 > **Güncel Toplam (`MI-001` – `MI-036`):** **36 Tekilleştirilmiş Kök Sorun** — `12 P0`, `14 P1`, `8 P2`, `2 P3`.
+
+## Görev 7 & Görev 8 Yeni Bulguları (`MI-037` – `MI-041`, Gemini)
+
+| Master ID | Öncelik | Kategori | Konum | Kanıtlanmış Özet |
+| :--- | :---: | :--- | :--- | :--- |
+| **MI-037** | **P1** | Ajan Motoru / PRNG | `index.html:L7260–7390` | `agents.reverse()` sonrası `948` gelir, `182` stres, `87` istihdam, `6` temerrüt ve toplam işsiz (`80→83`) değişiyor (sıra bağımlı PRNG). |
+| **MI-038** | **P0** | Makro-Mikro / Ablasyon | `index.html:L7260–7390`, `L5025–5310` | 100 tohumlu MC'de Q16 makro işsizlik `%24.41` vs HH `%21.40` (`-3.01p`), NPL `%26.60` vs temerrüt `%32.35` (`+5.75p`); %100 hanehalkı çöküşünde 16/16 makro fark `0.000000`. |
+| **MI-039** | **P0** | Uzun Dönem / Hiperenflasyon | `index.html:L5025–5295` | 80Ç `hold`'da 6/6 G20 çöküyor; `%130` hiperenflasyonda `+%6.07–6.25` kalıcı büyüme & `%1.8` işsizlik (`DE` GSYH 3x); Taylor kuralında 5/6 G20'de `CAR` `%25` tavanına yapışıyor. |
+| **MI-040** | **P0** | Bankacılık / Zombi CAR | `index.html:L5231–5234` | `nextCar` yalnızca `ΔNPL`'i düştüğü için `NPL=%32` tavanında `CAR` yükseliyor (`TR hold` Q25 çöküş sonrası `%7.43→%16.73`; `%75` faizli kemer sıkmada `%25.0`, sıfır çöküş). |
+| **MI-041** | **P1** | Terminal Çöküş Sınırları | `index.html:L4891–4934` | `car=0` (`L4924` falsy fallback), `reserveMonths=0.2 & cds=699`, `initDebt=170 & debt=244 & cds=1599` `null` dönüyor; 4 eşzamanlı çöküşte yalnızca `RESERVE_EXHAUSTION` raporlanıyor. |
+
+> **Güncel Toplam (`MI-001` – `MI-041`):** **41 Tekilleştirilmiş Kök Sorun** — `15 P0`, `16 P1`, `8 P2`, `2 P3`.
