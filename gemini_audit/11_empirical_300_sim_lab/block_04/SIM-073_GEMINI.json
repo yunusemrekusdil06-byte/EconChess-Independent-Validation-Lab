@@ -1,0 +1,1182 @@
+{
+  "simId": "SIM-073",
+  "profile": "tip3",
+  "executionMode": "REAL_CHROME_CDP_DOM_CLICKS",
+  "chromeBrowser": "Chrome/156.0.8078.114",
+  "chromeV8": "15.6.75.63",
+  "indexSha256": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+  "domClickCount": 14,
+  "domClicksSample": [
+    {
+      "label": "LANDING_START",
+      "selector": "#btn-landing-start",
+      "ts": "2026-12-30T06:26:24.774296+00:00"
+    },
+    {
+      "label": "SELECT_PROFILE_tip3",
+      "matched": {
+        "matchedBy": "dataset",
+        "dataset": {
+          "archetype": "tip3"
+        }
+      }
+    },
+    {
+      "label": "LAUNCH_COCKPIT",
+      "selector": "#btn-launch-cockpit",
+      "ts": "2026-12-30T06:26:25.207079+00:00"
+    },
+    {
+      "label": "BRIEFING_ENTER_COCKPIT",
+      "selector": "#btn-briefing-enter-cockpit"
+    },
+    {
+      "label": "ENABLE_INSTANT_MODE",
+      "selector": "#toggle-instant-mode"
+    },
+    {
+      "label": "EXECUTE_Q1",
+      "selector": "#btn-execute-quarter",
+      "ts": "2026-12-30T06:26:26.048232+00:00"
+    }
+  ],
+  "quartersPlayed": 8,
+  "term2Unlocked": false,
+  "q8MidtermScore": null,
+  "finalReportScore": 0.0,
+  "finalReportHead": "",
+  "q0": {
+    "turn": 0,
+    "maxTurns": 8,
+    "termNumber": 1,
+    "currentPage": "cockpit",
+    "politicalEconomyEnabled": false,
+    "policy": {
+      "policyRate": 5.5,
+      "govSpending": 34,
+      "ltvLimit": 70,
+      "dstiLimit": 42,
+      "taxWedge": 38,
+      "corpTaxRate": 25,
+      "tlReserveReq": 10,
+      "fxIntervention": 0,
+      "guidance": "neutral"
+    },
+    "macro": {
+      "inflation": 6.2,
+      "gdp": 820,
+      "gdpGrowth": 0.9,
+      "outputGap": -1.4,
+      "unemployment": 11.8,
+      "commercialLoanRate": 11.05,
+      "fxRate": 28.4,
+      "cds": 320,
+      "fxReserves": 62,
+      "reserveMonths": 4.2,
+      "car": 13.8,
+      "npl": 7.2,
+      "nim": 3.1,
+      "debtGdp": 115,
+      "budgetBalance": -4.9,
+      "primaryBalance": -1.2,
+      "credibility": 56,
+      "trustIndex": 56,
+      "expectationRegime": "mixed",
+      "transmissionBroken": false,
+      "terminalCollapse": null
+    },
+    "household": {
+      "gini": 0.359,
+      "hhGini": 0.359,
+      "palmaRatio": 1.48,
+      "defaultRate": 0,
+      "fragileCount": 0,
+      "avgDsti": 19.8,
+      "avgStress": 40.6,
+      "avgMutfakEnflasyonu": 6.9
+    },
+    "riskCompass": {
+      "inflationPressure": 65,
+      "recessionRisk": 32,
+      "financialStability": 40
+    },
+    "scorecard": {
+      "priceStability": 76,
+      "growthJobs": 92,
+      "fiscalDiscipline": 0,
+      "incomeEquity": 100,
+      "policyCredibility": 76,
+      "rawScore": 72,
+      "totalPenalty": 0,
+      "totalScore": 72,
+      "letterGrade": "B",
+      "gradeCap": null,
+      "penalties": [],
+      "credibilityAudit": {
+        "totalQuarters": 1,
+        "compliantQuarters": 1,
+        "guidanceBreaches": 0,
+        "mandateBreaches": 0,
+        "compliancePct": 100,
+        "finalTrustIndex": 65,
+        "expectationRegime": "mixed"
+      }
+    },
+    "reportVisible": false,
+    "term2ButtonVisible": false,
+    "execButtonDisabled": false,
+    "execButtonText": "1. ÇEYREĞİ HESAPLA",
+    "reportScoreMatch": "72",
+    "reportGrade": null,
+    "reportTextHead": ""
+  },
+  "quarters": [
+    {
+      "quarter": "Q1",
+      "elapsedMs": 205.96,
+      "timestampUtc": "2026-12-30T06:26:26.206397+00:00",
+      "preQuarterAction": {
+        "policyRate": {
+          "found": true,
+          "target": 65,
+          "actual": 65,
+          "matched": true
+        },
+        "govSpending": {
+          "found": true,
+          "target": 14,
+          "actual": 14,
+          "matched": true
+        },
+        "corpTaxRate": {
+          "found": true,
+          "target": 40,
+          "actual": 40,
+          "matched": true
+        },
+        "taxWedge": {
+          "found": true,
+          "target": 55,
+          "actual": 55,
+          "matched": true
+        },
+        "hawkClicked": true,
+        "guidanceAfter": "hawkish"
+      },
+      "policyApplied": {
+        "policyRate": 65,
+        "govSpending": 14,
+        "ltvLimit": 70,
+        "dstiLimit": 42,
+        "taxWedge": 55,
+        "corpTaxRate": 40,
+        "tlReserveReq": 10,
+        "fxIntervention": 0,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 6.2,
+        "gdp": 820,
+        "gdpGrowth": 0.9,
+        "outputGap": -1.4,
+        "unemployment": 11.8,
+        "commercialLoanRate": 11.05,
+        "fxRate": 28.4,
+        "cds": 320,
+        "fxReserves": 62,
+        "reserveMonths": 4.2,
+        "car": 13.8,
+        "npl": 7.2,
+        "nim": 3.1,
+        "debtGdp": 115,
+        "budgetBalance": -4.9,
+        "primaryBalance": -1.2,
+        "credibility": 56,
+        "trustIndex": 56,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroAfter": {
+        "inflation": 5.54,
+        "gdp": 820.8,
+        "gdpGrowth": 0.4,
+        "outputGap": -3.68,
+        "unemployment": 12.62,
+        "commercialLoanRate": 66.95,
+        "fxRate": 26.65,
+        "cds": 287,
+        "fxReserves": 68.9,
+        "reserveMonths": 4.2,
+        "car": 13,
+        "npl": 9.83,
+        "nim": 3.72,
+        "debtGdp": 120.6,
+        "budgetBalance": 1.88,
+        "primaryBalance": 10,
+        "credibility": 56,
+        "trustIndex": 59,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroDelta": {
+        "inflation": -0.66,
+        "gdp": 0.8,
+        "gdpGrowth": -0.5,
+        "outputGap": -2.28,
+        "unemployment": 0.82,
+        "commercialLoanRate": 55.9,
+        "fxRate": -1.75,
+        "cds": -33,
+        "fxReserves": 6.9,
+        "reserveMonths": 0.0,
+        "car": -0.8,
+        "npl": 2.63,
+        "nim": 0.62,
+        "debtGdp": 5.6,
+        "budgetBalance": 6.78,
+        "primaryBalance": 11.2,
+        "credibility": 0,
+        "trustIndex": 3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.38,
+        "hhGini": 0.38,
+        "palmaRatio": 1.65,
+        "defaultRate": 50,
+        "fragileCount": 766,
+        "avgDsti": 70.6,
+        "avgStress": 44.2,
+        "avgMutfakEnflasyonu": 5.9
+      },
+      "riskCompass": {
+        "inflationPressure": 5,
+        "recessionRisk": 98,
+        "financialStability": 48
+      }
+    },
+    {
+      "quarter": "Q2",
+      "elapsedMs": 219.02,
+      "timestampUtc": "2026-12-30T06:26:26.540225+00:00",
+      "preQuarterAction": {
+        "policyRate": {
+          "found": true,
+          "target": 65,
+          "actual": 65,
+          "matched": true
+        },
+        "govSpending": {
+          "found": true,
+          "target": 14,
+          "actual": 14,
+          "matched": true
+        },
+        "corpTaxRate": {
+          "found": true,
+          "target": 40,
+          "actual": 40,
+          "matched": true
+        },
+        "taxWedge": {
+          "found": true,
+          "target": 55,
+          "actual": 55,
+          "matched": true
+        },
+        "hawkClicked": true,
+        "guidanceAfter": "hawkish"
+      },
+      "policyApplied": {
+        "policyRate": 65,
+        "govSpending": 14,
+        "ltvLimit": 70,
+        "dstiLimit": 42,
+        "taxWedge": 55,
+        "corpTaxRate": 40,
+        "tlReserveReq": 10,
+        "fxIntervention": 0,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 5.54,
+        "gdp": 820.8,
+        "gdpGrowth": 0.4,
+        "outputGap": -3.68,
+        "unemployment": 12.62,
+        "commercialLoanRate": 66.95,
+        "fxRate": 26.65,
+        "cds": 287,
+        "fxReserves": 68.9,
+        "reserveMonths": 4.2,
+        "car": 13,
+        "npl": 9.83,
+        "nim": 3.72,
+        "debtGdp": 120.6,
+        "budgetBalance": 1.88,
+        "primaryBalance": 10,
+        "credibility": 56,
+        "trustIndex": 59,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroAfter": {
+        "inflation": 3.62,
+        "gdp": 816.8,
+        "gdpGrowth": -1.95,
+        "outputGap": -8.15,
+        "unemployment": 14.35,
+        "commercialLoanRate": 66.79,
+        "fxRate": 25.03,
+        "cds": 264,
+        "fxReserves": 76,
+        "reserveMonths": 4.6,
+        "car": 12.08,
+        "npl": 12.65,
+        "nim": 3.3,
+        "debtGdp": 127.6,
+        "budgetBalance": 1.55,
+        "primaryBalance": 10,
+        "credibility": 60,
+        "trustIndex": 62,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroDelta": {
+        "inflation": -1.92,
+        "gdp": -4.0,
+        "gdpGrowth": -2.35,
+        "outputGap": -4.47,
+        "unemployment": 1.73,
+        "commercialLoanRate": -0.16,
+        "fxRate": -1.62,
+        "cds": -23,
+        "fxReserves": 7.1,
+        "reserveMonths": 0.4,
+        "car": -0.92,
+        "npl": 2.82,
+        "nim": -0.42,
+        "debtGdp": 7.0,
+        "budgetBalance": -0.33,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.404,
+        "hhGini": 0.404,
+        "palmaRatio": 1.87,
+        "defaultRate": 47.6,
+        "fragileCount": 785,
+        "avgDsti": 69.8,
+        "avgStress": 48.1,
+        "avgMutfakEnflasyonu": 3.9
+      },
+      "riskCompass": {
+        "inflationPressure": 5,
+        "recessionRisk": 98,
+        "financialStability": 38
+      }
+    },
+    {
+      "quarter": "Q3",
+      "elapsedMs": 221.75,
+      "timestampUtc": "2026-12-30T06:26:26.885081+00:00",
+      "preQuarterAction": {
+        "policyRate": {
+          "found": true,
+          "target": 65,
+          "actual": 65,
+          "matched": true
+        },
+        "govSpending": {
+          "found": true,
+          "target": 14,
+          "actual": 14,
+          "matched": true
+        },
+        "corpTaxRate": {
+          "found": true,
+          "target": 40,
+          "actual": 40,
+          "matched": true
+        },
+        "taxWedge": {
+          "found": true,
+          "target": 55,
+          "actual": 55,
+          "matched": true
+        },
+        "hawkClicked": true,
+        "guidanceAfter": "hawkish"
+      },
+      "policyApplied": {
+        "policyRate": 65,
+        "govSpending": 14,
+        "ltvLimit": 70,
+        "dstiLimit": 42,
+        "taxWedge": 55,
+        "corpTaxRate": 40,
+        "tlReserveReq": 10,
+        "fxIntervention": 0,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 3.62,
+        "gdp": 816.8,
+        "gdpGrowth": -1.95,
+        "outputGap": -8.15,
+        "unemployment": 14.35,
+        "commercialLoanRate": 66.79,
+        "fxRate": 25.03,
+        "cds": 264,
+        "fxReserves": 76,
+        "reserveMonths": 4.6,
+        "car": 12.08,
+        "npl": 12.65,
+        "nim": 3.3,
+        "debtGdp": 127.6,
+        "budgetBalance": 1.55,
+        "primaryBalance": 10,
+        "credibility": 60,
+        "trustIndex": 62,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroAfter": {
+        "inflation": 2.09,
+        "gdp": 811,
+        "gdpGrowth": -2.83,
+        "outputGap": -11,
+        "unemployment": 16.33,
+        "commercialLoanRate": 66.88,
+        "fxRate": 23.6,
+        "cds": 278,
+        "fxReserves": 83.5,
+        "reserveMonths": 5.1,
+        "car": 11.08,
+        "npl": 15.59,
+        "nim": 3.02,
+        "debtGdp": 135.8,
+        "budgetBalance": 1.02,
+        "primaryBalance": 10,
+        "credibility": 64,
+        "trustIndex": 65,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroDelta": {
+        "inflation": -1.53,
+        "gdp": -5.8,
+        "gdpGrowth": -0.88,
+        "outputGap": -2.85,
+        "unemployment": 1.98,
+        "commercialLoanRate": 0.09,
+        "fxRate": -1.43,
+        "cds": 14,
+        "fxReserves": 7.5,
+        "reserveMonths": 0.5,
+        "car": -1.0,
+        "npl": 2.94,
+        "nim": -0.28,
+        "debtGdp": 8.2,
+        "budgetBalance": -0.53,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.426,
+        "hhGini": 0.426,
+        "palmaRatio": 2.12,
+        "defaultRate": 48.2,
+        "fragileCount": 792,
+        "avgDsti": 69.1,
+        "avgStress": 51.2,
+        "avgMutfakEnflasyonu": 2.2
+      },
+      "riskCompass": {
+        "inflationPressure": 5,
+        "recessionRisk": 98,
+        "financialStability": 26
+      }
+    },
+    {
+      "quarter": "Q4",
+      "elapsedMs": 212.95,
+      "timestampUtc": "2026-12-30T06:26:27.215174+00:00",
+      "preQuarterAction": {
+        "policyRate": {
+          "found": true,
+          "target": 65,
+          "actual": 65,
+          "matched": true
+        },
+        "govSpending": {
+          "found": true,
+          "target": 14,
+          "actual": 14,
+          "matched": true
+        },
+        "corpTaxRate": {
+          "found": true,
+          "target": 40,
+          "actual": 40,
+          "matched": true
+        },
+        "taxWedge": {
+          "found": true,
+          "target": 55,
+          "actual": 55,
+          "matched": true
+        },
+        "hawkClicked": true,
+        "guidanceAfter": "hawkish"
+      },
+      "policyApplied": {
+        "policyRate": 65,
+        "govSpending": 14,
+        "ltvLimit": 70,
+        "dstiLimit": 42,
+        "taxWedge": 55,
+        "corpTaxRate": 40,
+        "tlReserveReq": 10,
+        "fxIntervention": 0,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 2.09,
+        "gdp": 811,
+        "gdpGrowth": -2.83,
+        "outputGap": -11,
+        "unemployment": 16.33,
+        "commercialLoanRate": 66.88,
+        "fxRate": 23.6,
+        "cds": 278,
+        "fxReserves": 83.5,
+        "reserveMonths": 5.1,
+        "car": 11.08,
+        "npl": 15.59,
+        "nim": 3.02,
+        "debtGdp": 135.8,
+        "budgetBalance": 1.02,
+        "primaryBalance": 10,
+        "credibility": 64,
+        "trustIndex": 65,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroAfter": {
+        "inflation": 0.62,
+        "gdp": 806.3,
+        "gdpGrowth": -2.31,
+        "outputGap": -11,
+        "unemployment": 17.95,
+        "commercialLoanRate": 67.1,
+        "fxRate": 22.28,
+        "cds": 309,
+        "fxReserves": 91.3,
+        "reserveMonths": 5.6,
+        "car": 10.06,
+        "npl": 18.53,
+        "nim": 2.81,
+        "debtGdp": 145,
+        "budgetBalance": 0.35,
+        "primaryBalance": 10,
+        "credibility": 68,
+        "trustIndex": 68,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroDelta": {
+        "inflation": -1.47,
+        "gdp": -4.7,
+        "gdpGrowth": 0.52,
+        "outputGap": 0,
+        "unemployment": 1.62,
+        "commercialLoanRate": 0.22,
+        "fxRate": -1.32,
+        "cds": 31,
+        "fxReserves": 7.8,
+        "reserveMonths": 0.5,
+        "car": -1.02,
+        "npl": 2.94,
+        "nim": -0.21,
+        "debtGdp": 9.2,
+        "budgetBalance": -0.67,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.446,
+        "hhGini": 0.446,
+        "palmaRatio": 2.39,
+        "defaultRate": 49.8,
+        "fragileCount": 784,
+        "avgDsti": 68.3,
+        "avgStress": 53.3,
+        "avgMutfakEnflasyonu": 0.7
+      },
+      "riskCompass": {
+        "inflationPressure": 5,
+        "recessionRisk": 98,
+        "financialStability": 13
+      }
+    },
+    {
+      "quarter": "Q5",
+      "elapsedMs": 189.82,
+      "timestampUtc": "2026-12-30T06:26:27.531152+00:00",
+      "preQuarterAction": {
+        "policyRate": {
+          "found": true,
+          "target": 65,
+          "actual": 65,
+          "matched": true
+        },
+        "govSpending": {
+          "found": true,
+          "target": 14,
+          "actual": 14,
+          "matched": true
+        },
+        "corpTaxRate": {
+          "found": true,
+          "target": 40,
+          "actual": 40,
+          "matched": true
+        },
+        "taxWedge": {
+          "found": true,
+          "target": 55,
+          "actual": 55,
+          "matched": true
+        },
+        "hawkClicked": true,
+        "guidanceAfter": "hawkish"
+      },
+      "policyApplied": {
+        "policyRate": 65,
+        "govSpending": 14,
+        "ltvLimit": 70,
+        "dstiLimit": 42,
+        "taxWedge": 55,
+        "corpTaxRate": 40,
+        "tlReserveReq": 10,
+        "fxIntervention": 0,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 0.62,
+        "gdp": 806.3,
+        "gdpGrowth": -2.31,
+        "outputGap": -11,
+        "unemployment": 17.95,
+        "commercialLoanRate": 67.1,
+        "fxRate": 22.28,
+        "cds": 309,
+        "fxReserves": 91.3,
+        "reserveMonths": 5.6,
+        "car": 10.06,
+        "npl": 18.53,
+        "nim": 2.81,
+        "debtGdp": 145,
+        "budgetBalance": 0.35,
+        "primaryBalance": 10,
+        "credibility": 68,
+        "trustIndex": 68,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroAfter": {
+        "inflation": -0.28,
+        "gdp": 801.4,
+        "gdpGrowth": -2.42,
+        "outputGap": -11,
+        "unemployment": 19.49,
+        "commercialLoanRate": 67.31,
+        "fxRate": 20.99,
+        "cds": 341,
+        "fxReserves": 99.5,
+        "reserveMonths": 6.2,
+        "car": 8.99,
+        "npl": 21.53,
+        "nim": 2.61,
+        "debtGdp": 155.3,
+        "budgetBalance": -0.4,
+        "primaryBalance": 10,
+        "credibility": 72,
+        "trustIndex": 71,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroDelta": {
+        "inflation": -0.9,
+        "gdp": -4.9,
+        "gdpGrowth": -0.11,
+        "outputGap": 0,
+        "unemployment": 1.54,
+        "commercialLoanRate": 0.21,
+        "fxRate": -1.29,
+        "cds": 32,
+        "fxReserves": 8.2,
+        "reserveMonths": 0.6,
+        "car": -1.07,
+        "npl": 3.0,
+        "nim": -0.2,
+        "debtGdp": 10.3,
+        "budgetBalance": -0.75,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.464,
+        "hhGini": 0.464,
+        "palmaRatio": 2.66,
+        "defaultRate": 50.9,
+        "fragileCount": 758,
+        "avgDsti": 67.4,
+        "avgStress": 54.9,
+        "avgMutfakEnflasyonu": -0.3
+      },
+      "riskCompass": {
+        "inflationPressure": 5,
+        "recessionRisk": 98,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q6",
+      "elapsedMs": 213.38,
+      "timestampUtc": "2026-12-30T06:26:27.867184+00:00",
+      "preQuarterAction": {
+        "policyRate": {
+          "found": true,
+          "target": 65,
+          "actual": 65,
+          "matched": true
+        },
+        "govSpending": {
+          "found": true,
+          "target": 14,
+          "actual": 14,
+          "matched": true
+        },
+        "corpTaxRate": {
+          "found": true,
+          "target": 40,
+          "actual": 40,
+          "matched": true
+        },
+        "taxWedge": {
+          "found": true,
+          "target": 55,
+          "actual": 55,
+          "matched": true
+        },
+        "hawkClicked": true,
+        "guidanceAfter": "hawkish"
+      },
+      "policyApplied": {
+        "policyRate": 65,
+        "govSpending": 14,
+        "ltvLimit": 70,
+        "dstiLimit": 42,
+        "taxWedge": 55,
+        "corpTaxRate": 40,
+        "tlReserveReq": 10,
+        "fxIntervention": 0,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": -0.28,
+        "gdp": 801.4,
+        "gdpGrowth": -2.42,
+        "outputGap": -11,
+        "unemployment": 19.49,
+        "commercialLoanRate": 67.31,
+        "fxRate": 20.99,
+        "cds": 341,
+        "fxReserves": 99.5,
+        "reserveMonths": 6.2,
+        "car": 8.99,
+        "npl": 21.53,
+        "nim": 2.61,
+        "debtGdp": 155.3,
+        "budgetBalance": -0.4,
+        "primaryBalance": 10,
+        "credibility": 72,
+        "trustIndex": 71,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroAfter": {
+        "inflation": -1.15,
+        "gdp": 796.3,
+        "gdpGrowth": -2.55,
+        "outputGap": -11,
+        "unemployment": 20.95,
+        "commercialLoanRate": 67.56,
+        "fxRate": 19.77,
+        "cds": 378,
+        "fxReserves": 107.9,
+        "reserveMonths": 6.7,
+        "car": 7.89,
+        "npl": 24.55,
+        "nim": 2.41,
+        "debtGdp": 167,
+        "budgetBalance": -1.27,
+        "primaryBalance": 10,
+        "credibility": 76,
+        "trustIndex": 74,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroDelta": {
+        "inflation": -0.87,
+        "gdp": -5.1,
+        "gdpGrowth": -0.13,
+        "outputGap": 0,
+        "unemployment": 1.46,
+        "commercialLoanRate": 0.25,
+        "fxRate": -1.22,
+        "cds": 37,
+        "fxReserves": 8.4,
+        "reserveMonths": 0.5,
+        "car": -1.1,
+        "npl": 3.02,
+        "nim": -0.2,
+        "debtGdp": 11.7,
+        "budgetBalance": -0.87,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.481,
+        "hhGini": 0.481,
+        "palmaRatio": 3,
+        "defaultRate": 52.2,
+        "fragileCount": 728,
+        "avgDsti": 66.7,
+        "avgStress": 56.1,
+        "avgMutfakEnflasyonu": -1.2
+      },
+      "riskCompass": {
+        "inflationPressure": 5,
+        "recessionRisk": 98,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q7",
+      "elapsedMs": 216.24,
+      "timestampUtc": "2026-12-30T06:26:28.192918+00:00",
+      "preQuarterAction": {
+        "policyRate": {
+          "found": true,
+          "target": 65,
+          "actual": 65,
+          "matched": true
+        },
+        "govSpending": {
+          "found": true,
+          "target": 14,
+          "actual": 14,
+          "matched": true
+        },
+        "corpTaxRate": {
+          "found": true,
+          "target": 40,
+          "actual": 40,
+          "matched": true
+        },
+        "taxWedge": {
+          "found": true,
+          "target": 55,
+          "actual": 55,
+          "matched": true
+        },
+        "hawkClicked": true,
+        "guidanceAfter": "hawkish"
+      },
+      "policyApplied": {
+        "policyRate": 65,
+        "govSpending": 14,
+        "ltvLimit": 70,
+        "dstiLimit": 42,
+        "taxWedge": 55,
+        "corpTaxRate": 40,
+        "tlReserveReq": 10,
+        "fxIntervention": 0,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": -1.15,
+        "gdp": 796.3,
+        "gdpGrowth": -2.55,
+        "outputGap": -11,
+        "unemployment": 20.95,
+        "commercialLoanRate": 67.56,
+        "fxRate": 19.77,
+        "cds": 378,
+        "fxReserves": 107.9,
+        "reserveMonths": 6.7,
+        "car": 7.89,
+        "npl": 24.55,
+        "nim": 2.41,
+        "debtGdp": 167,
+        "budgetBalance": -1.27,
+        "primaryBalance": 10,
+        "credibility": 76,
+        "trustIndex": 74,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroAfter": {
+        "inflation": -1.5,
+        "gdp": 791,
+        "gdpGrowth": -2.69,
+        "outputGap": -11,
+        "unemployment": 22.34,
+        "commercialLoanRate": 67.86,
+        "fxRate": 18.62,
+        "cds": 421,
+        "fxReserves": 116.5,
+        "reserveMonths": 7.3,
+        "car": 7,
+        "npl": 27.59,
+        "nim": 2.25,
+        "debtGdp": 180.1,
+        "budgetBalance": -2.28,
+        "primaryBalance": 10,
+        "credibility": 80,
+        "trustIndex": 77,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": {
+          "code": "BANKING_COLLAPSE",
+          "titleTr": "Sistemik Bankacılık Çöküşü",
+          "titleEn": "Systemic Banking Insolvency",
+          "reasonTr": "Sermaye yeterliliği %7.0 ve takipteki krediler %27.6 ile kredi sistemi kilitlendi.",
+          "reasonEn": "Bank CAR (7.0%) and NPL ratio (27.6%) triggered systemic insolvency."
+        }
+      },
+      "macroDelta": {
+        "inflation": -0.35,
+        "gdp": -5.3,
+        "gdpGrowth": -0.14,
+        "outputGap": 0,
+        "unemployment": 1.39,
+        "commercialLoanRate": 0.3,
+        "fxRate": -1.15,
+        "cds": 43,
+        "fxReserves": 8.6,
+        "reserveMonths": 0.6,
+        "car": -0.89,
+        "npl": 3.04,
+        "nim": -0.16,
+        "debtGdp": 13.1,
+        "budgetBalance": -1.01,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.497,
+        "hhGini": 0.497,
+        "palmaRatio": 3.34,
+        "defaultRate": 53.2,
+        "fragileCount": 696,
+        "avgDsti": 65.9,
+        "avgStress": 56.9,
+        "avgMutfakEnflasyonu": -1.6
+      },
+      "riskCompass": {
+        "inflationPressure": 5,
+        "recessionRisk": 98,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q8",
+      "elapsedMs": 212.68,
+      "timestampUtc": "2026-12-30T06:26:28.513320+00:00",
+      "preQuarterAction": {
+        "policyRate": {
+          "found": true,
+          "target": 65,
+          "actual": 65,
+          "matched": true
+        },
+        "govSpending": {
+          "found": true,
+          "target": 14,
+          "actual": 14,
+          "matched": true
+        },
+        "corpTaxRate": {
+          "found": true,
+          "target": 40,
+          "actual": 40,
+          "matched": true
+        },
+        "taxWedge": {
+          "found": true,
+          "target": 55,
+          "actual": 55,
+          "matched": true
+        },
+        "hawkClicked": true,
+        "guidanceAfter": "hawkish"
+      },
+      "policyApplied": {
+        "policyRate": 65,
+        "govSpending": 14,
+        "ltvLimit": 70,
+        "dstiLimit": 42,
+        "taxWedge": 55,
+        "corpTaxRate": 40,
+        "tlReserveReq": 10,
+        "fxIntervention": 0,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": -1.5,
+        "gdp": 791,
+        "gdpGrowth": -2.69,
+        "outputGap": -11,
+        "unemployment": 22.34,
+        "commercialLoanRate": 67.86,
+        "fxRate": 18.62,
+        "cds": 421,
+        "fxReserves": 116.5,
+        "reserveMonths": 7.3,
+        "car": 7,
+        "npl": 27.59,
+        "nim": 2.25,
+        "debtGdp": 180.1,
+        "budgetBalance": -2.28,
+        "primaryBalance": 10,
+        "credibility": 80,
+        "trustIndex": 77,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": {
+          "code": "BANKING_COLLAPSE",
+          "titleTr": "Sistemik Bankacılık Çöküşü",
+          "titleEn": "Systemic Banking Insolvency",
+          "reasonTr": "Sermaye yeterliliği %7.0 ve takipteki krediler %27.6 ile kredi sistemi kilitlendi.",
+          "reasonEn": "Bank CAR (7.0%) and NPL ratio (27.6%) triggered systemic insolvency."
+        }
+      },
+      "macroAfter": {
+        "inflation": -1.5,
+        "gdp": 785.4,
+        "gdpGrowth": -2.84,
+        "outputGap": -11,
+        "unemployment": 23.66,
+        "commercialLoanRate": 68.16,
+        "fxRate": 17.53,
+        "cds": 465,
+        "fxReserves": 125.3,
+        "reserveMonths": 7.9,
+        "car": 7,
+        "npl": 30.63,
+        "nim": 2.08,
+        "debtGdp": 194.7,
+        "budgetBalance": -3.42,
+        "primaryBalance": 10,
+        "credibility": 84,
+        "trustIndex": 80,
+        "expectationRegime": "rational",
+        "transmissionBroken": false,
+        "terminalCollapse": {
+          "code": "BANKING_COLLAPSE",
+          "titleTr": "Sistemik Bankacılık Çöküşü",
+          "titleEn": "Systemic Banking Insolvency",
+          "reasonTr": "Sermaye yeterliliği %7.0 ve takipteki krediler %30.6 ile kredi sistemi kilitlendi.",
+          "reasonEn": "Bank CAR (7.0%) and NPL ratio (30.6%) triggered systemic insolvency."
+        }
+      },
+      "macroDelta": {
+        "inflation": 0.0,
+        "gdp": -5.6,
+        "gdpGrowth": -0.15,
+        "outputGap": 0,
+        "unemployment": 1.32,
+        "commercialLoanRate": 0.3,
+        "fxRate": -1.09,
+        "cds": 44,
+        "fxReserves": 8.8,
+        "reserveMonths": 0.6,
+        "car": 0,
+        "npl": 3.04,
+        "nim": -0.17,
+        "debtGdp": 14.6,
+        "budgetBalance": -1.14,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.511,
+        "hhGini": 0.511,
+        "palmaRatio": 3.71,
+        "defaultRate": 54.3,
+        "fragileCount": 653,
+        "avgDsti": 65.1,
+        "avgStress": 57.5,
+        "avgMutfakEnflasyonu": -1.6
+      },
+      "riskCompass": {
+        "inflationPressure": 5,
+        "recessionRisk": 98,
+        "financialStability": 8
+      }
+    }
+  ],
+  "totalWallSec": 6.02,
+  "block": "block_04",
+  "regime": "EXTREME_AUSTERITY_TIGHTENING_DOM_SLIDERS",
+  "liveUrl": "https://econchess.com.tr/",
+  "platformVersion": "EconChess Platform v1.7.0"
+}
