@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "task": "TASK5_POLITICAL_ECONOMY_PPK_GUIDANCE",
+    "indexSha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+    "timestampUtc": "2026-12-30T02:28:26.875Z"
+  },
+  "tests": {
+    "A1_pe_post_computation_stock_flow_break": {
+      "peEvent": {
+        "index": 84.8,
+        "fiscalDrift": 1.34,
+        "credDrag": 5,
+        "cdsDrag": 21
+      },
+      "politicalFriction_off": 66,
+      "politicalFriction_on": 84.8,
+      "primaryBalance_diff": -1.34,
+      "budgetBalance_diff": -1.34,
+      "debtGdp_diff": 0,
+      "inflation_diff": 0,
+      "gdpGrowth_diff": 0,
+      "fxRate_diff": 0,
+      "unemployment_diff": 0,
+      "npl_diff": 0,
+      "car_diff": 0,
+      "loanRate_diff": 0,
+      "cds_diff": 21,
+      "credibility_diff": -5,
+      "trustIndex_off": 41,
+      "trustIndex_on": 36,
+      "expectationRegime_off": "adaptive",
+      "expectationRegime_on": "adaptive",
+      "transmissionBroken_off": true,
+      "transmissionBroken_on": true
+    },
+    "A2_cds_ceiling_mismatch_and_drag_swallowed": {
+      "sanitizeState_cds_2400": 2400,
+      "cds_without_pe": 2200,
+      "cds_with_pe": 2200,
+      "cds_delta": 0,
+      "peEvent": {
+        "index": 100,
+        "fiscalDrift": 1.9,
+        "credDrag": 7,
+        "cdsDrag": 30
+      }
+    },
+    "A3_pe_trust_regime_desync": {
+      "off": {
+        "trustIndex": 48,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false
+      },
+      "on": {
+        "trustIndex": 41,
+        "expectationRegime": "mixed",
+        "transmissionBroken": false,
+        "credDrag": 7
+      }
+    },
+    "A4_hardcoded_eu_taxwedge_friction": {
+      "startFriction": 28,
+      "pathQ0toQ16": [
+        28,
+        32.4,
+        34.9,
+        36.6,
+        38.8,
+        41.5,
+        44.7,
+        48.5,
+        53,
+        58.3,
+        64.5,
+        71.7,
+        80.3,
+        91.2,
+        100,
+        100,
+        100
+      ],
+      "endInflation": 59.26,
+      "endFriction": 100
+    },
+    "B1_stealth_rate_cut_loophole": {
+      "startRate": 45,
+      "endRate": 37.16,
+      "totalCutPp": 7.84,
+      "anyBreach": false,
+      "totalCredDelta": 0,
+      "avgExpShift": -0.25,
+      "sampleFirst3": [
+        {
+          "q": 1,
+          "rate": 44.51,
+          "breach": false,
+          "credDelta": 0,
+          "cdsPenalty": 0,
+          "expShift": -0.25
+        },
+        {
+          "q": 2,
+          "rate": 44.02,
+          "breach": false,
+          "credDelta": 0,
+          "cdsPenalty": 0,
+          "expShift": -0.25
+        },
+        {
+          "q": 3,
+          "rate": 43.53,
+          "breach": false,
+          "credDelta": 0,
+          "cdsPenalty": 0,
+          "expShift": -0.25
+        }
+      ]
+    },
+    "B2_same_quarter_contradiction_blindness": {
+      "breach": false,
+      "nextCredibility": 70,
+      "credDelta": 0,
+      "cdsPenalty": 0,
+      "expShift": -0.31,
+      "noteTr": "Şahin sözlü yönlendirme beklentiler kanalını aşağı çekiyor.",
+      "noteEn": "Hawkish forward guidance is anchoring inflation expectations downward."
+    },
+    "B3_calibrated_cut_rising_inflation_gaming": {
+      "breach": false,
+      "nextCredibility": 70,
+      "credDelta": 0,
+      "cdsPenalty": 0,
+      "expShift": -0.1,
+      "noteTr": "ÖLÇÜLÜ NORMALLEŞME: Enflasyon düşerken pozitif reel faiz çıpası (+3.5p) korundu; Kydland-Prescott ihlali oluşmadı.",
+      "noteEn": "CALIBRATED NORMALIZATION: Positive real-rate anchor (+3.5pp) preserved during disinflation; no Kydland-Prescott breach."
+    },
+    "B4_deflation_hawkish_credibility_farming": {
+      "startCred": 50,
+      "endCredAfter12Q": 98,
+      "gain": 48
+    },
+    "B5_sanitize_preserves_prevInflationDelta": {
+      "prevInflationDelta": 2.5
+    },
+    "C1_press_bypasses_terminal_F_cap": {
+      "before": {
+        "score": 39,
+        "grade": "F",
+        "gradeCap": "F"
+      },
+      "after": {
+        "delta": 8,
+        "score": 47,
+        "grade": "D",
+        "gradeCap": "F"
+      }
+    },
+    "C2_press_bypasses_crisis_C_cap": {
+      "before": {
+        "score": 69,
+        "grade": "C",
+        "gradeCap": "C"
+      },
+      "after": {
+        "delta": 8,
+        "score": 77,
+        "grade": "B",
+        "gradeCap": "C"
+      }
+    },
+    "C3_repeat_call_compounding_without_baseTotalScore": {
+      "initial": 60,
+      "afterCall1": 68,
+      "afterCall2": 76,
+      "compoundedGain": 16
+    }
+  },
+  "assertionsPassed": 15,
+  "assertionsTotal": 15
+}
