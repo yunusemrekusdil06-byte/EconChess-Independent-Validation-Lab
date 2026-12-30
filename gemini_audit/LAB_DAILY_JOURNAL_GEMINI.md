@@ -121,3 +121,13 @@
 - **Katman Alfa A1/A4 Denetimi:** SHA-256 doğrulandı; `3040/3040` iç delta tutarlı (`0` hata).
 - **Çıktılar:** `block_04/SIM-061_GEMINI.json`–`SIM-080_GEMINI.json`, `BLOCK_04_SUMMARY_GEMINI.csv` (`8159f7eb37`), `BLOCK_04_OBSERVATION_REPORT_GEMINI.md` (`627d85bff0`).
 - **Özet:** 2. dönem açılan: `0/20`; Deflasyon: `17/20`; Derin daralma (`<=-3%`): `3/20`; Terminal çöküşler: JP (Q6:SOVEREIGN_DEFAULT), CN (Q8:BANKING_COLLAPSE), tip3 (Q7:BANKING_COLLAPSE), tip6 (Q6:SOVEREIGN_DEFAULT), hist_1970s (Q8:BANKING_COLLAPSE), hist_2008 (Q5:BANKING_COLLAPSE). Sıradaki blok: **Blok 05 (`SIM-081` – `SIM-100`, Popülist Maliye + Rezerv Yakma Saldırısı)** — kullanıcı `d` yazdığında başlanacak.
+---
+
+# DENETİM SIFIRLAMA VE YENİDEN BAŞLATMA ÇİZGİSİ (30 Aralık 2026)
+
+> **Resmî Kayıt Notu:** Bu çizginin üstünde yer alan kayıtlar **silinmeden tarihsel arşiv olarak korunmuştur**. Önceki sürümlerde yaşanan teknik aksamalar, eksik denetim kapsamı (Katman Beta'nın her blokta koşturulmaması ve Katman Alfa A2/A3/A5 kapılarının blok bazında raporlanmaması) ve özet düzeyde kalan raporlama nedeniyle gelinen noktadan sonra **tüm denetimler 1. Faz / Blok 01'den itibaren sıfırdan yeniden başlatılacaktır**.
+
+### Yeni Dönem Zorunlu Denetim ve Şeffaflık Protokolü (`v2_alfa_beta_certified`)
+- **Tam 3'lü Kalkan:** Her blokta **`@alfa-denetimi` (`A1–A5`)**, **`@beta-denetimi` (`B0–B4` gerçek hata enjeksiyonu)** ve **`@hardwork-team`** eksiksiz koşturulur; tek bir kapı veya tek bir sabotaj testi `FAIL` verirse ilerleme durdurulur.
+- **Eksiksiz Kayıt Zorunluluğu:** Her blokta kullanılan tüm ekonomiler (10 G20 ülkesi, 6 arketip, 4 tarihsel kriz ve **"Kendi Ülkeni Yarat"** özel ekonomileri), uygulanan politikalar, başlangıç–bitiş çeyrekleri (`Q0 → Q8/Q16`), durdurma/kilit noktaları, Q8/final puanları, her ekonomide yakalanan somut hatalar ve Alfa+Beta ham denetim çıktıları hem bu dosyalara hem de sohbete CEO özeti olarak yazılır.
+- **Sıfır Silme Kuralı:** Eski `block_01` – `block_04` arşiv dosyaları silinmez; yeni sıfırdan başlatılan sertifikalı koşular `gemini_audit/11_empirical_300_sim_lab/v2_alfa_beta_certified/` dizini altında kaydedilir.
