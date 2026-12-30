@@ -58,3 +58,8 @@
 | **Blok 14** | `SIM-261` – `SIM-280` | 20 | **Çoklu Tohum (Multi-Seed) & Farklı Başlangıç Stres Taraması** (hanehalkı dağılım duyarlılığı) |
 | **Blok 15** | `SIM-281` – `SIM-300` | 20 | **Çekişmeli (Adversarial) & Rastgele Politika Uzayı Taraması** (öngörülmeyen kombinasyonlar) |
 | **TOPLAM** | **`SIM-001` – `SIM-300`** | **300** | **15 Blok × 20 = Tam 300 Bağımsız Ampirik Simülasyon** |
+
+#### Blok 01 Tamamlandı (`SIM-001` – `SIM-020` | `20/300`)
+- **Toplam Süre:** `25.72 sn` (hesaplama: `2390.45 ms`, ort. simülasyon: `119.52 ms`, ort. anlık GitHub push: `1164.9 ms`).
+- **Kayıt Konumu:** `gemini_audit/11_empirical_300_sim_lab/block_01/` (`20` bireysel `SIM-XXX_GEMINI.json` + `BLOCK_01_SUMMARY_GEMINI.csv` + `BLOCK_01_OBSERVATION_REPORT_GEMINI.md`).
+- **Öne Çıkan Veri:** 8/10 G20 ülkesi şoksuz sabit politikada `%32.98–68.11` enflasyon ve `655–1,560 bp` CDS'e çıkarken `CAR` `%20.3–25.0`'a yükseldi; `TR` `%30.08 → -1.5%` deflasyona düştü (`13.7/F`).
