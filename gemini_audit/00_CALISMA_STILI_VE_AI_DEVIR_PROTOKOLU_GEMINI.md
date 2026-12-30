@@ -11,7 +11,7 @@
 - **Ana Misyon:** EconChess makro-mikro iktisat motorunu üniversite ve bağımsız denetim kuruluşu standartlarında **15 Blok × 20 Simülasyon = 300 Simülasyon (`SIM-001` – `SIM-300`)** boyunca 4'lü kalkan altında test etmek; her blokta pür ampirik ekonometrik regresyonlar çalıştırmak ve kullanıcının kendi Python ortamında bağımsız doğrulayabileceği **çeyreklik ham panel CSV veri setini (~3.500 satır)** biriktirmek.
 - **Mevcut İlerleme (`30 Aralık 2026` itibarıyla):** **60 / 300 tamamlandı** (`V3 Blok 01`, `V3 Blok 02`, `V3 Blok 03`).
 - **Sıradaki Adımlar:**
-  1. **Geriye Dönük Panel & Regresyon Eşitlemesi (Kullanıcı Komutu Bekleniyor):** `V3 Blok 01` ve `V3 Blok 02` ham JSON kayıtlarından eksik kalan `BLOCK_01_PANEL_QUARTERLY_GEMINI.csv` ve `BLOCK_02_PANEL_QUARTERLY_GEMINI.csv` dosyalarının aynı 25 sütunlu şemayla üretilmesi ve OLS $\beta$ / karşı-olgusal istatistiklerin Blok 03 standardına eşitlenmesi.
+  1. **Geriye Dönük Panel & Regresyon Eşitlemesi (TAMAMLANDI):** `BLOCK_01_PANEL_QUARTERLY_GEMINI.csv` (256 satır), `BLOCK_02_PANEL_QUARTERLY_GEMINI.csv` (240 satır) ve birleşik `MASTER_PANEL_BLOCKS_01_TO_03_GEMINI.csv` (712 satır, 60 simülasyon) + tam OLS ($r, R^2, \beta, \alpha$) paketleri `main` dalına işlendi.
   2. **V3 Blok 04 (`SIM-061` – `SIM-080`, Aşırı Sıkılaştırma / Kemer Sıkma Şoku)** ile başlayarak **Blok 15'e kadar** tek tek devam etmek.
 
 ## 2. Kırmızı Çizgiler (ASLA İhlal Edilemez)
@@ -146,8 +146,8 @@ Her blok, kullanıcının kendi Python ortamında (`pandas`, `statsmodels`, `lin
 
 | Blok | Sim Aralığı | Senaryo / Rejim | Durum |
 | :---: | :---: | :--- | :---: |
-| **01** | `SIM-001` – `SIM-020` | Sabit Hold (Baz Çizgi — Sıfır Müdahale) | **TAMAMLANDI** *(Panel CSV eklenecek)* |
-| **02** | `SIM-021` – `SIM-040` | Ortodoks Taylor Kuralı (`#btn-apply-taylor-rate`) | **TAMAMLANDI** *(Panel CSV eklenecek)* |
+| **01** | `SIM-001` – `SIM-020` | Sabit Hold (Baz Çizgi — Sıfır Müdahale) | **TAMAMLANDI** *(Panel CSV: 256 satır + OLS)* |
+| **02** | `SIM-021` – `SIM-040` | Ortodoks Taylor Kuralı (`#btn-apply-taylor-rate`) | **TAMAMLANDI** *(Panel CSV: 240 satır + OLS)* |
 | **03** | `SIM-041` – `SIM-060` | Ani `%0` Politika Faizi Şoku (`policyRate=0`) | **TAMAMLANDI** *(Panel CSV: 216 satır)* |
 | **04** | `SIM-061` – `SIM-080` | Aşırı Sıkılaştırma / Kemer Sıkma Şoku | **SIRADAKİ** |
 | **05** | `SIM-081` – `SIM-100` | Popülist Maliye Genişlemesi + Rezerv Yakma | Bekliyor |
