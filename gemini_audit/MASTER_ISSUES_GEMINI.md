@@ -37,3 +37,17 @@
 | **MI-027** | **P1** | Tarihsel Kriz Q1 Büyüme Sıçraması & 0/20 Otomatik Terminal | Gemini | `GEMINI-PROF-02, GEMINI-PROF-03` | hist_2001 (+7.66p) ve hist_2008 (+6.49p) şoksuz hold'da daha Q1'de devasa büyüme sıçraması yapıyor; tip2 (%82.35 TÜFE, $3B rezerv) ve hist_2001 (CAR=7, NPL=32) sınırlarına vurduğu halde 20/20 profilde stepMacro terminal:null döndürüyor. |
 | **MI-028** | **P2** | Monolitik index.html Base64 Şişkinliği (%64.24) | Gemini | `GEMINI-ARCH-02` | 3.16 MB index.html'in %64.24'ü (2.03 MB) gömülü base64 görsel ve 21 ayrı inline script bloğu tek dosyada; tiplenmemiş global yapı şema kaymalarını ve mükerrer fonksiyon gölgelemelerini besliyor. |
 | **MI-029** | **P3** | Yetim Kodlar (Orphan Functions & Unused Exports) | Gemini | `GEMINI-ARCH-04` | getActiveUiControls tanımlı ama hiç çağrılmıyor; EconChessExport.downloadCalibrationTemplate dışa aktarılmış ama hiçbir yerden çağrılmıyor. |
+
+## Görev 5 & Görev 6 Yeni Bulguları (`MI-030` – `MI-036`, Gemini)
+
+| Master ID | Öncelik | Kategori | Konum | Kanıtlanmış Özet |
+| :--- | :---: | :--- | :--- | :--- |
+| **MI-030** | **P0** | Politik Ekonomi / Stok-Akım | `index.html:L5238–5269` | `politicalFriction >= 70` sonrası `fiscalDrift (-1.34..-1.90p)` bütçeyi bozarken `nextDebtGdp` değişimi `0.0000`; `cdsDrag`/`credDrag` eşzamanlı makro etkisi `0.0000`. |
+| **MI-031** | **P1** | Politik Ekonomi / Tutarlılık | `index.html:L5244–5261`, `L4809` | `credDrag` sonrası `trustIndex` `48→41` (`<45`) düşse de `expectationRegime='mixed'` & `transmissionBroken=false`; `2200` CDS tavanı `+30 bp` `cdsDrag`'ı yutuyor; `taxWedge-34` Almanya'yı `friction=100`'e itiyor. |
+| **MI-032** | **P1** | Sözlü Yönlendirme | `index.html:L4937–5005` | 16Ç x `-0.49p` (`-7.84p`) gizli kesinti `hawkish` altında `breach=false`; `neutral→hawkish` + `-25p` kesinti `expShift=-0.31` ödülü veriyor; `-3%` deflasyonda `hawkish` sabit `cred: 50→98`. |
+| **MI-033** | **P0** | PPK Basın Toplantısı / Not Tavanı | `index.html:L12858–12895` | `applyPressScoreImpact` `gradeCap`'i yok sayarak `TERMINAL_COLLAPSE (39/F)` oyuncusunu `47/D`'ye, `RESERVE_DEPLETION (69/C)` oyuncusunu `77/B`'ye çıkarıyor; `baseTotalScore` yoksa 2 çağrıda `+16` birikiyor. |
+| **MI-034** | **P0** | Gelir Dağılımı / Gini Matematiği | `index.html:L7184–7224`, `L4808`, `L5465` | %100 gelir 1 kişideyken gerçek Gini `0.9990`, Lorenz ima `0.9491`, Palma `2500.25`, ama motor Gini `0.720` (`sanitizeState`: `0.700`); tam eşitlikte `0.180/0.200`; negatif/sıfır gelirler `+1.0` yapılıyor. |
+| **MI-035** | **P0** | Makro-Mikro Geri Besleme | `index.html:L5273`, `L5243–5250` | `gini=0.20` vs `0.70` arasında 16Ç'de 16 makro & PE değişkeninde max fark `0.000000`; %100 servet yoğunlaşması görünmez; `%99.9` hanehalkı temerrüdü `NPL/CAR`'a yansımıyor. |
+| **MI-036** | **P2** | Skor Kartı / Eşitsizlik | `index.html:L5554–5557` | `gini=0.20` vs `0.70` arasında 16Ç toplam skor farkı sadece `1.4 puan` (`19.5` vs `18.1`). |
+
+> **Güncel Toplam (`MI-001` – `MI-036`):** **36 Tekilleştirilmiş Kök Sorun** — `12 P0`, `14 P1`, `8 P2`, `2 P3`.
