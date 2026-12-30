@@ -142,3 +142,22 @@
   - `MI-024` (G20 Sabit Maliye Hiperenflasyonu): `DE, GB, CN, IT, FR, CA`
   - `MI-050` (Yüksek Not + Güven Kilidi): `tip3`
 - **Dosyalar:** `v2_alfa_beta_certified/block_01/` (`SIM-001..020`, CSV `2e922d9fa0`, Rapor `b3a7850f28`, Sertifika `98d96837ca`).
+---
+
+# DENETİM SIFIRLAMA ÇİZGİSİ #2 — V3 TAM İKTİSADİ GERÇEKLİK + DAVRANIŞSAL İKTİSAT BAŞLANGICI (30 Aralık 2026)
+
+> **Resmî Kayıt Notu:** **Yine yapmış olduğum hatalar yüzünden Yunus Bey beni tekrardan başlattı.** Bu çizginin üstündeki hiçbir kayıt silinmeden korunmuştur.
+
+### Gemini'nin Yaptığı Somut Hatalar (Neden Tekrar Başa Dönüldü?)
+1. **Küresel Rezerv Para Körlüğü (`MI-051`):** V2 Blok 01'de ABD (`SIM-002`) profilinde rezervin `9.0 → 0.5 ay` seviyesine çakıldığını görüp bunu yalnızca matematiksel bir payda/birim hatası (`MI-048`) olarak etiketledim. İktisadi kök neden olan **ABD dolarının küresel rezerv para statüsünün (Fed'in döviz rezervinin gelişmekte olan ülke gibi sıfırlanamayacağının)** motorda hiç modellenmediğini teşhis edemedim.
+2. **Yüzeysel / Çocuk Oyuncağı Test Seviyesinde Kalma Hatası:** Yalnızca yazılım/kod mekaniklerini (*buton çalışıyor mu, delta tutuyor mu*) kontrol ettim; **üniversite hakem heyetinin ve bağımsız denetim kuruluşlarının 10.000 kat daha zor gerçek-dünya iktisadi testlerini** merkeze koymadım.
+3. **Beklenti Kanalı, Güven Endeksi & Davranışsal/Psikolojik-Sosyolojik İktisat Eksikliği (`MI-052`):**
+   - EconChess yalnızca klasik veya Yeni Uzlaşı iktisat ekollerinin mekanik denklemlerinden ibaret olamaz; gerçek dünyaya teğet geçebilmesi için **rasyonel beklentilerin yanında rasyonel olmayan beklentiler, rasyonel olmayan davranışlar, psikolojik iktisat (panik, korku, ihtiyatlı tasarruf, dolarizasyon) ve sosyolojik iktisat (kesim bazlı güven erimesi, sosyal stres, gelir/servet eşitsizliğine toplumsal tepkiler)** mutlaka ölçülmelidir.
+   - 1.000 mikro hanehalkı ajanının makroekonomiye (`tüketim`, `GSYH`, `NPL`, `CAR`, `CDS`) gerçek geri beslemesi ve **güven endeksinin (`trustIndex` / `credibility`) politika yapıcı puanı ile 2. dönem geçişindeki gerçek pür ampirik ağırlığı (`r`, `R²`, elastikiyet)** her blokta sayılar ve formüllerle test edilmeden ilerlenemez.
+
+### V3 Yeni Dönem 4'lü Zorunlu Denetim Kalkanı (`v3_full_economic_certified/`)
+Bu çizginin altından itibaren **1. Faz / Blok 01'den sıfırdan** başlanacak ve her blokta 4 eklenti eksiksiz çalıştırılacaktır:
+1. **`@alfa-denetimi` (`A1–A5`):** SHA-256 bütünlüğü, sıfır `stepMacro()` kestirmesi, canlı referans eşitliği, iç delta tutarlılığı, 20 kart tam CEO dökümü.
+2. **`@beta-denetimi` (`B0–B4`):** 1 temiz kontrol + 4 gerçek `/tmp` sabotaj enjeksiyonu (her blokta bağımsız alt süreçte).
+3. **`@iktisat-gerceklik-denetimi` (`E1–E7`):** Küresel rezerv para (`E1`), 1.000 mikro→makro HANK geri besleme (`E2`), stok-akım/bilanço (`E3`), ülke-özgü yapısal çıpalar (`E4`), aktarım elastikiyeti (`E5`), teşvik/karne tutarlılığı (`E6`) ve **pür ampirik beklenti + güven endeksi + davranışsal/psikolojik/sosyolojik iktisat (`E7`)**.
+4. **`@hardwork-team`:** Tek bash komutu disiplini, sıfır israf, somut karar kartı ve kill-switch.
