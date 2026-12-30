@@ -139,3 +139,6 @@
 ### [V3 4'LÜ KALKAN] Faz 1 / Blok 12 Durumu (`240/300` — Özel Güven Endeksi, Beklenti Kanalı, PE=ON & Davranışsal İktisat)
 - **`@alfa-denetimi`:** `5/5 PASS` (`216` çeyrek) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `0/7` (`NOT_READY_REQUIRES_MODEL_REFORMS`).
 - Python Panel CSV (`216` satır): `c030635299` | Birleşik Master Panel 01–12 (`240` sim, `2608` satır): `8c071fe8c3` | Rapor (Sade Türkçe ülke dökümlü): `bb7fe1b782`.
+### [V3 4'LÜ KALKAN] Faz 1 / Blok 13 Durumu (`260/300` — Bankacılık, Ödemeler Dengesi & Rezerv Para İkiz Kriz Stresi)
+- **`@alfa-denetimi`:** `5/5 PASS` (`160` çeyrek) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `2/7` (`NOT_READY_REQUIRES_MODEL_REFORMS`).
+- Python Panel CSV (`160` satır): `767ab0d01d` | Birleşik Master Panel 01–13 (`260` sim, `2768` satır): `d96e25046b` | Rapor (Sade Türkçe ülke dökümlü): `a9f94eff2e`.
