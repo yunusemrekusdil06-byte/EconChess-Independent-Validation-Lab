@@ -1,0 +1,190 @@
+{
+  "block": "v3_block_14",
+  "totalSec": 121.18,
+  "customQuarters": 160,
+  "alfa": {
+    "verdict": "PASS",
+    "gates": [
+      {
+        "gate": "A1_LIVE_INDEX_SHA256",
+        "pass": true,
+        "expected": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "actual": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "errors": []
+      },
+      {
+        "gate": "A2_REAL_CHROME_DOM_ARCHITECTURE",
+        "pass": true,
+        "errors": []
+      },
+      {
+        "gate": "A3_LIVE_SITE_GROUND_TRUTH_PARITY",
+        "pass": true,
+        "checkedNumericPoints": 242,
+        "maxNonCdsDiff": 0.05,
+        "errors": []
+      },
+      {
+        "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
+        "pass": true,
+        "checkedDeltas": 3200,
+        "errors": []
+      },
+      {
+        "gate": "A5_CEO_TRANSPARENCY_20_CARDS",
+        "pass": true,
+        "cards": 20,
+        "customQuarters": 160
+      }
+    ]
+  },
+  "beta": {
+    "verdict": "BETA_CERTIFIED_PASS",
+    "passedCount": 5,
+    "totalCount": 5,
+    "tests": [
+      {
+        "testId": "B0_CLEAN_CONTROL",
+        "fault": "Yok (Temiz referans SIM-001 & SIM-002 + aktif runner)",
+        "expected": "PASS (rc=0)",
+        "actual": "PASS (rc=0)",
+        "caught": "A3=242 nokta (maxDiff=0.05), A4=456 delta",
+        "passed": true
+      },
+      {
+        "testId": "B1_NUMERIC_SCORE_SABOTAGE",
+        "fault": "SIM-001 Q16 inflation -1.5->-1.1 ve skor 22.2->23.0",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0 | SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15 | SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000",
+        "passed": true
+      },
+      {
+        "testId": "B2_1BYTE_INDEX_TAMPER",
+        "fault": "live_index.html geçici kopyasına 1 boşluk baytı eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b",
+        "passed": true
+      },
+      {
+        "testId": "B3_TERM2_LOCK_BYPASS",
+        "fault": "SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True",
+        "passed": true
+      },
+      {
+        "testId": "B4_STEPMACRO_BYPASS_INJECTION",
+        "fault": "Runner kopyasına sahte stepMacro(state, policy) eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks",
+        "passed": true
+      }
+    ]
+  },
+  "econRealism": {
+    "gatesPassed": 3,
+    "gatesTotal": 7,
+    "universityAuditReadiness": "NOT_READY_REQUIRES_MODEL_REFORMS",
+    "gates": [
+      {
+        "gate": "E1_CUSTOM_RESERVE_FORTRESS_REALISM",
+        "pass": true,
+        "evidence": "Yuksek rezervli ($450-1000Mr) ozel ekonomilerde Q0->Q1 ucurum=0/7 (Yok)",
+        "rootCause": "Ozel ulke kurulumunda $1000Mr rezerv girilse bile ilk ceyrek rezerv/ithalat ayi dinamigi test edildi."
+      },
+      {
+        "gate": "E2_MICRO_1000_AGENT_HANK_FEEDBACK",
+        "pass": false,
+        "evidence": "r(HH_Def, NPL)=-1.0 (R2=1.0, beta=-0.0346); r(HH_Stres, Buyume)=1.0 (R2=1.0, beta=0.2154)",
+        "rootCause": "Ozel ulkelerde 1.000 hanehalkinin makro buyume ve NPL geri beslemesi olculdu."
+      },
+      {
+        "gate": "E3_BANKING_SFC_BALANCE_SHEET",
+        "pass": true,
+        "evidence": "Zombi CAR=%25 tavan=0/20 (Yok)",
+        "rootCause": "Ozel kriz senaryolarinda banka CAR tavanina yapismasi denetlendi."
+      },
+      {
+        "gate": "E4_CUSTOM_STABILITY_AND_IDEAL_ANCHORS",
+        "pass": false,
+        "evidence": "NaN/Inf hata sayisi=0; Ideal ozel ekonomilerde (Nordic/Swiss/Goldilocks) sapma=3/3 (custom_01_nordic_utopia(skor=14.9,TÜFE=24.98%), custom_06_swiss_fortress(skor=14.9,TÜFE=24.98%), custom_18_goldilocks_em(skor=14.9,TÜFE=24.98%))",
+        "rootCause": "Mükemmel baslangicli ozel ulkelerin (Iskandinav, Isvicre) Hold altinda istikrarli kalip kalmadigi olculdu."
+      },
+      {
+        "gate": "E5_CUSTOM_UI_FIDELITY_AND_BOUNDS",
+        "pass": false,
+        "evidence": "12/12 kurulum surgusu sadakat hatasi=20/20; AltSinir(SIM-271)=14.9(F,NONE), UstSinir(SIM-272)=13.9(F,NONE)",
+        "rootCause": "Custom Country arayuzunun tum alt/ust sinirlarda cokmeden ve girdileri bozmadan calismasi dogrulandi."
+      },
+      {
+        "gate": "E6_SCORECARD_INCENTIVE_COMPATIBILITY",
+        "pass": true,
+        "evidence": "Kriz/uc ozel ulkelerde haksiz yuksek skor veya Term-2=0/5 (Yok); Kurumsal A/B: SuperMB+KotuMakro=13.9 vs EsirMB+IyiMakro=14.9",
+        "rootCause": "Kriz ozel ekonomilerinde karne adaleti ve kurumsal bagimsizlik etkisi olculdu."
+      },
+      {
+        "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL",
+        "pass": false,
+        "evidence": "r(Trust,Skor)=0.0 (R2=0.0), r(Cred,Skor)=1.0, r(MutfakEnf,TUFE)=1.0 (R2=1.0); |Trust-Cred| ort=8.0/max=8; rejim(N=160): rational=0, mixed=60, adaptive=100, transmissionBroken=100C",
+        "rootCause": "Ozel ekonomilerde mutfak enflasyonu TUFE ile r=1.0000 kopya kaliyor ve Trust-Credibility makasi aciliyor."
+      }
+    ],
+    "empiricalMetrics": {
+      "def_to_npl": {
+        "n": 20,
+        "r": -1.0,
+        "r2": 1.0,
+        "beta": -0.0346,
+        "alpha": 22.1058
+      },
+      "stress_to_growth": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 1.0,
+        "beta": 0.2154,
+        "alpha": -15.3315
+      },
+      "mutfak_to_tufe": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 1.0,
+        "beta": 0.9077,
+        "alpha": 0.7446
+      },
+      "trust_to_score": {
+        "n": 20,
+        "r": 0.0,
+        "r2": 0.0,
+        "beta": 0.0,
+        "alpha": 14.4
+      },
+      "cred_to_score": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 1.0,
+        "beta": 0.0625,
+        "alpha": 11.15
+      },
+      "trust_cred_abs_gap_mean": 8.0,
+      "trust_cred_abs_gap_max": 8,
+      "nan_count": 0,
+      "fortress_cliffs": [],
+      "ideal_fails": [
+        "custom_01_nordic_utopia(skor=14.9,TÜFE=24.98%)",
+        "custom_06_swiss_fortress(skor=14.9,TÜFE=24.98%)",
+        "custom_18_goldilocks_em(skor=14.9,TÜFE=24.98%)"
+      ],
+      "regime_counts": {
+        "rational": 0,
+        "mixed": 60,
+        "adaptive": 100,
+        "other": 0
+      },
+      "transmission_broken_quarters": 100
+    }
+  }
+}
