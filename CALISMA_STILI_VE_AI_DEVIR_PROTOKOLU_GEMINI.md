@@ -9,7 +9,7 @@
 - **Mühürlü Canlı Kaynak SHA-256 (`live_index.html`):** `d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256`
 - **GitHub Deposu:** `https://github.com/yunusemrekusdil06-byte/EconChess-Independent-Validation-Lab` (`main` dalı)
 - **Ana Misyon:** EconChess makro-mikro iktisat motorunu üniversite ve bağımsız denetim kuruluşu standartlarında **15 Blok × 20 Simülasyon = 300 Simülasyon (`SIM-001` – `SIM-300`)** boyunca 4'lü kalkan altında test etmek; her blokta pür ampirik ekonometrik regresyonlar çalıştırmak ve kullanıcının kendi Python ortamında bağımsız doğrulayabileceği **çeyreklik ham panel CSV veri setini (~3.500 satır)** biriktirmek.
-- **Mevcut İlerleme (`30 Aralık 2026` itibarıyla):** **60 / 300 tamamlandı** (`V3 Blok 01`, `V3 Blok 02`, `V3 Blok 03`).
+- **Mevcut İlerleme (`30 Aralık 2026` itibarıyla):** **80 / 300 tamamlandı** (`V3 Blok 01`, `V3 Blok 02`, `V3 Blok 03`, `V3 Blok 04`).
 - **Sıradaki Adımlar:**
   1. **Geriye Dönük Panel & Regresyon Eşitlemesi (TAMAMLANDI):** `BLOCK_01_PANEL_QUARTERLY_GEMINI.csv` (256 satır), `BLOCK_02_PANEL_QUARTERLY_GEMINI.csv` (240 satır) ve birleşik `MASTER_PANEL_BLOCKS_01_TO_03_GEMINI.csv` (712 satır, 60 simülasyon) + tam OLS ($r, R^2, \beta, \alpha$) paketleri `main` dalına işlendi.
   2. **V3 Blok 04 (`SIM-061` – `SIM-080`, Aşırı Sıkılaştırma / Kemer Sıkma Şoku)** ile başlayarak **Blok 15'e kadar** tek tek devam etmek.
@@ -149,8 +149,8 @@ Her blok, kullanıcının kendi Python ortamında (`pandas`, `statsmodels`, `lin
 | **01** | `SIM-001` – `SIM-020` | Sabit Hold (Baz Çizgi — Sıfır Müdahale) | **TAMAMLANDI** *(Panel CSV: 256 satır + OLS)* |
 | **02** | `SIM-021` – `SIM-040` | Ortodoks Taylor Kuralı (`#btn-apply-taylor-rate`) | **TAMAMLANDI** *(Panel CSV: 240 satır + OLS)* |
 | **03** | `SIM-041` – `SIM-060` | Ani `%0` Politika Faizi Şoku (`policyRate=0`) | **TAMAMLANDI** *(Panel CSV: 216 satır)* |
-| **04** | `SIM-061` – `SIM-080` | Aşırı Sıkılaştırma / Kemer Sıkma Şoku | **SIRADAKİ** |
-| **05** | `SIM-081` – `SIM-100` | Popülist Maliye Genişlemesi + Rezerv Yakma | Bekliyor |
+| **04** | `SIM-061` – `SIM-080` | Aşırı Sıkılaştırma / Kemer Sıkma Şoku | **TAMAMLANDI** *(Panel CSV: 160 satır + OLS)* |
+| **05** | `SIM-081` – `SIM-100` | Popülist Maliye Genişlemesi + Rezerv Yakma | **SIRADAKİ** |
 | **06** | `SIM-101` – `SIM-120` | 8Ç Kötü Politika + 8Ç Ortodoks Kurtarma | Bekliyor |
 | **07** | `SIM-121` – `SIM-140` | 8Ç İyi Politika + 8Ç Sabotaj | Bekliyor |
 | **08** | `SIM-141` – `SIM-160` | Kademeli vs. Ani Şok (Yol Bağımlılığı) | Bekliyor |
