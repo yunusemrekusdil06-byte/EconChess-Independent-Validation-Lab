@@ -4,6 +4,9 @@
   "compatibility_date": "2026-12-30",
   "workers_dev": true,
   "preview_urls": true,
+  "vars": {
+    "GOOGLE_CLIENT_ID": "900069276205-6gkqbemvv4hrgj1adp5ro60ktlnl575g.apps.googleusercontent.com"
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS"
