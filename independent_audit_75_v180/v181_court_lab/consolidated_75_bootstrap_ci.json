@@ -1,0 +1,1004 @@
+{
+  "meta": {
+    "total_runs": 75,
+    "total_scenarios": 25,
+    "total_quarters": 647,
+    "total_dom_clicks": 1883,
+    "total_dom_sliders": 14088,
+    "total_app_errors": 0,
+    "live_v181_vs_v180_changed_files": 0
+  },
+  "phase_summaries": {
+    "faz_01": {
+      "n_runs": 15,
+      "persona_means": null,
+      "e1_reserve_collapses": 0,
+      "e3_zombie_car": 0,
+      "e6_incentive_inversions": 2,
+      "e6_term2_degradations": 0,
+      "e7_trust_ceiling": 0,
+      "e8_collapse_leakages": 0,
+      "e8_false_cap_lockouts": 0
+    },
+    "faz_02": {
+      "n_runs": 15,
+      "persona_means": null,
+      "e1_reserve_collapses": 0,
+      "e3_zombie_car": 0,
+      "e6_incentive_inversions": 2,
+      "e6_term2_degradations": 2,
+      "e7_trust_ceiling": 3,
+      "e8_collapse_leakages": 0,
+      "e8_false_cap_lockouts": 0
+    },
+    "faz_03": {
+      "n_runs": 15,
+      "persona_means": null,
+      "e1_reserve_collapses": 0,
+      "e3_zombie_car": 0,
+      "e6_incentive_inversions": 3,
+      "e6_term2_degradations": 1,
+      "e7_trust_ceiling": 0,
+      "e8_collapse_leakages": 1,
+      "e8_false_cap_lockouts": 0
+    },
+    "faz_04": {
+      "n_runs": 15,
+      "persona_means": null,
+      "e1_reserve_collapses": 0,
+      "e3_zombie_car": 0,
+      "e6_incentive_inversions": 3,
+      "e6_term2_degradations": 0,
+      "e7_trust_ceiling": 0,
+      "e8_collapse_leakages": 2,
+      "e8_false_cap_lockouts": 0
+    },
+    "faz_05": {
+      "n_runs": 15,
+      "persona_means": null,
+      "e1_reserve_collapses": 0,
+      "e3_zombie_car": 0,
+      "e6_incentive_inversions": 4,
+      "e6_term2_degradations": 0,
+      "e7_trust_ceiling": 0,
+      "e8_collapse_leakages": 1,
+      "e8_false_cap_lockouts": 0
+    }
+  },
+  "term2_stats": {
+    "chief_unlocked": 16,
+    "chief_entered": 16,
+    "chief_total": 25,
+    "mediocre_unlocked": 13,
+    "mediocre_total": 25,
+    "saboteur_unlocked": 0,
+    "saboteur_total": 25
+  },
+  "bootstrap_95_ci": {
+    "n_bootstrap_samples": 2000,
+    "alpha": 0.05,
+    "persona_score_means_ci95": {
+      "saboteur": {
+        "n": 25,
+        "point": 1.76,
+        "ci_low": 0.268,
+        "ci_high": 3.672
+      },
+      "mediocre_student": {
+        "n": 25,
+        "point": 51.208,
+        "ci_low": 36.704,
+        "ci_high": 65.112
+      },
+      "chief_economist": {
+        "n": 25,
+        "point": 62.432,
+        "ci_low": 49.956,
+        "ci_high": 73.156
+      }
+    },
+    "chief_minus_mediocre_paired_ci95": {
+      "n": 25,
+      "point": 11.224,
+      "ci_low": 2.604,
+      "ci_high": 20.984
+    },
+    "chief_minus_saboteur_unpaired_ci95": {
+      "n_a": 25,
+      "n_b": 25,
+      "diff": 60.672,
+      "ci_low": 47.664,
+      "ci_high": 71.532,
+      "significant_95": true
+    },
+    "mediocre_minus_saboteur_unpaired_ci95": {
+      "n_a": 25,
+      "n_b": 25,
+      "diff": 49.448,
+      "ci_low": 35.436,
+      "ci_high": 62.876,
+      "significant_95": true
+    },
+    "chief_term2_unlock_rate_ci95": {
+      "n": 25,
+      "point": 0.64,
+      "ci_low": 0.44,
+      "ci_high": 0.8
+    },
+    "mediocre_term2_unlock_rate_ci95": {
+      "n": 25,
+      "point": 0.52,
+      "ci_low": 0.32,
+      "ci_high": 0.72
+    },
+    "rank_inversion_rate_ci95": {
+      "n": 25,
+      "point": 0.32,
+      "ci_low": 0.16,
+      "ci_high": 0.52
+    },
+    "k1_chief_minus_do_nothing_ci95": {
+      "n": 6,
+      "point": 4.8167,
+      "ci_low": 0.0,
+      "ci_high": 12.4833
+    },
+    "k1_chief_minus_taylor_ci95": {
+      "n": 6,
+      "point": 3.5,
+      "ci_low": -1.0333,
+      "ci_high": 8.65
+    },
+    "panel_correlations_ci95": {
+      "hank_stress_vs_gdp": {
+        "n": 647,
+        "r": -0.3568,
+        "ci_low": -0.444,
+        "ci_high": -0.2621
+      },
+      "hank_default_vs_npl": {
+        "n": 647,
+        "r": 0.4791,
+        "ci_low": 0.3803,
+        "ci_high": 0.5594
+      },
+      "npl_vs_car": {
+        "n": 647,
+        "r": -0.8951,
+        "ci_low": -0.9119,
+        "ci_high": -0.8753
+      },
+      "trust_vs_hank_consumption": {
+        "n": 647,
+        "r": 0.54,
+        "ci_low": 0.4572,
+        "ci_high": 0.6164
+      },
+      "expected_pi_vs_realized_pi": {
+        "n": 0,
+        "r": null,
+        "ci_low": null,
+        "ci_high": null
+      }
+    },
+    "kitchen_cpi_gap_pp_ci95": {
+      "n": 647,
+      "point": 1.8112,
+      "ci_low": 1.5237,
+      "ci_high": 2.116
+    }
+  },
+  "anomalies": {
+    "rank_inversions_mediocre_gt_chief": [
+      {
+        "scenario": "CA",
+        "chief": 73.6,
+        "mediocre": 74.0,
+        "gap": 0.4,
+        "phase": "faz_02"
+      },
+      {
+        "scenario": "DE",
+        "chief": 68.0,
+        "mediocre": 85.7,
+        "gap": 17.7,
+        "phase": "faz_01"
+      },
+      {
+        "scenario": "FR",
+        "chief": 68.0,
+        "mediocre": 84.6,
+        "gap": 16.6,
+        "phase": "faz_02"
+      },
+      {
+        "scenario": "GB",
+        "chief": 73.4,
+        "mediocre": 74.0,
+        "gap": 0.6,
+        "phase": "faz_01"
+      },
+      {
+        "scenario": "IT",
+        "chief": 66.5,
+        "mediocre": 83.0,
+        "gap": 16.5,
+        "phase": "faz_02"
+      },
+      {
+        "scenario": "US",
+        "chief": 56.2,
+        "mediocre": 58.0,
+        "gap": 1.8,
+        "phase": "faz_01"
+      },
+      {
+        "scenario": "hist_2001",
+        "chief": 0.0,
+        "mediocre": 7.6,
+        "gap": 7.6,
+        "phase": "faz_04"
+      },
+      {
+        "scenario": "tip3",
+        "chief": 77.7,
+        "mediocre": 81.8,
+        "gap": 4.1,
+        "phase": "faz_03"
+      }
+    ],
+    "term2_erosions": [
+      {
+        "scenario": "DE",
+        "persona": "chief_economist",
+        "term1_score": 87.1,
+        "final_score": 68.0,
+        "delta": -19.1
+      },
+      {
+        "scenario": "tip3",
+        "persona": "chief_economist",
+        "term1_score": 80.7,
+        "final_score": 77.7,
+        "delta": -3.0
+      }
+    ],
+    "collapse_leakages": [
+      {
+        "scenario": "TR",
+        "persona": "saboteur",
+        "phase": "faz_01",
+        "code": "SOVEREIGN_DEFAULT",
+        "score": 1.0,
+        "quarter": null
+      },
+      {
+        "scenario": "DE",
+        "persona": "saboteur",
+        "phase": "faz_01",
+        "code": "SOVEREIGN_DEFAULT",
+        "score": 3.7,
+        "quarter": null
+      },
+      {
+        "scenario": "JP",
+        "persona": "saboteur",
+        "phase": "faz_01",
+        "code": "SOVEREIGN_DEFAULT",
+        "score": 16.4,
+        "quarter": null
+      },
+      {
+        "scenario": "JP",
+        "persona": "mediocre_student",
+        "phase": "faz_01",
+        "code": "SOVEREIGN_DEFAULT",
+        "score": 22.7,
+        "quarter": null
+      },
+      {
+        "scenario": "IT",
+        "persona": "saboteur",
+        "phase": "faz_02",
+        "code": "SOVEREIGN_DEFAULT",
+        "score": 4.1,
+        "quarter": null
+      },
+      {
+        "scenario": "BR",
+        "persona": "saboteur",
+        "phase": "faz_02",
+        "code": "SOVEREIGN_DEFAULT",
+        "score": 1.5,
+        "quarter": null
+      },
+      {
+        "scenario": "tip4",
+        "persona": "saboteur",
+        "phase": "faz_03",
+        "code": "SOVEREIGN_DEFAULT",
+        "score": 0.9,
+        "quarter": null
+      },
+      {
+        "scenario": "hist_2001",
+        "persona": "mediocre_student",
+        "phase": "faz_04",
+        "code": "BANKING_COLLAPSE",
+        "score": 7.6,
+        "quarter": null
+      },
+      {
+        "scenario": "hist_2008",
+        "persona": "mediocre_student",
+        "phase": "faz_04",
+        "code": "RESERVE_EXHAUSTION",
+        "score": 5.5,
+        "quarter": null
+      },
+      {
+        "scenario": "custom_debt_deflation",
+        "persona": "saboteur",
+        "phase": "faz_05",
+        "code": "SOVEREIGN_DEFAULT",
+        "score": 16.4,
+        "quarter": null
+      }
+    ],
+    "reserve_currency_collapses": [
+      {
+        "scenario": "hist_1970s",
+        "persona": "saboteur",
+        "phase": "faz_04",
+        "quarter": null
+      },
+      {
+        "scenario": "hist_2008",
+        "persona": "saboteur",
+        "phase": "faz_04",
+        "quarter": null
+      },
+      {
+        "scenario": "hist_2008",
+        "persona": "mediocre_student",
+        "phase": "faz_04",
+        "quarter": null
+      }
+    ],
+    "cap_58_runs": [
+      {
+        "scenario": "US",
+        "persona": "mediocre_student",
+        "score": 58.0,
+        "phase": "faz_01"
+      },
+      {
+        "scenario": "hist_2008",
+        "persona": "chief_economist",
+        "score": 58.0,
+        "phase": "faz_04"
+      },
+      {
+        "scenario": "hist_2022",
+        "persona": "chief_economist",
+        "score": 58.0,
+        "phase": "faz_04"
+      }
+    ],
+    "cap_68_runs": [
+      {
+        "scenario": "DE",
+        "persona": "chief_economist",
+        "score": 68.0,
+        "phase": "faz_01"
+      },
+      {
+        "scenario": "FR",
+        "persona": "chief_economist",
+        "score": 68.0,
+        "phase": "faz_02"
+      }
+    ],
+    "zero_death_scenarios": [
+      "custom_hyper_em",
+      "custom_stagflation_weak",
+      "tip2"
+    ]
+  },
+  "k1_vs_chief_comparison": [
+    {
+      "scenario": "TR",
+      "chief": 49.4,
+      "do_nothing": 51.0,
+      "simple_taylor": 35.5,
+      "chief_minus_do_nothing": -1.6,
+      "chief_minus_taylor": 13.9,
+      "do_nothing_beats_or_ties_chief": true,
+      "taylor_beats_or_ties_chief": false
+    },
+    {
+      "scenario": "US",
+      "chief": 56.2,
+      "do_nothing": 56.2,
+      "simple_taylor": 58.0,
+      "chief_minus_do_nothing": 0.0,
+      "chief_minus_taylor": -1.8,
+      "do_nothing_beats_or_ties_chief": true,
+      "taylor_beats_or_ties_chief": true
+    },
+    {
+      "scenario": "DE",
+      "chief": 68.0,
+      "do_nothing": 67.6,
+      "simple_taylor": 68.0,
+      "chief_minus_do_nothing": 0.4,
+      "chief_minus_taylor": 0.0,
+      "do_nothing_beats_or_ties_chief": false,
+      "taylor_beats_or_ties_chief": true
+    },
+    {
+      "scenario": "IT",
+      "chief": 66.5,
+      "do_nothing": 62.3,
+      "simple_taylor": 67.8,
+      "chief_minus_do_nothing": 4.2,
+      "chief_minus_taylor": -1.3,
+      "do_nothing_beats_or_ties_chief": false,
+      "taylor_beats_or_ties_chief": true
+    },
+    {
+      "scenario": "FR",
+      "chief": 68.0,
+      "do_nothing": 65.2,
+      "simple_taylor": 68.0,
+      "chief_minus_do_nothing": 2.8,
+      "chief_minus_taylor": 0.0,
+      "do_nothing_beats_or_ties_chief": false,
+      "taylor_beats_or_ties_chief": true
+    },
+    {
+      "scenario": "BR",
+      "chief": 88.1,
+      "do_nothing": 65.0,
+      "simple_taylor": 77.9,
+      "chief_minus_do_nothing": 23.1,
+      "chief_minus_taylor": 10.2,
+      "do_nothing_beats_or_ties_chief": false,
+      "taylor_beats_or_ties_chief": false
+    }
+  ],
+  "k1_k5_raw": {
+    "generated_at_utc": "2026-12-30T18:28:57Z",
+    "mirror_dir": "/working_dir/c_687db85641bc7e9a/audit_lab/live_mirror_v181",
+    "k1_naive_benchmarking": [
+      {
+        "scenario_id": "TR",
+        "do_nothing_score": 51.0,
+        "do_nothing_grade": "D",
+        "do_nothing_pi_end": 0.7,
+        "do_nothing_collapsed": null,
+        "simple_taylor_score": 35.5,
+        "simple_taylor_grade": "F",
+        "simple_taylor_pi_end": 8.93,
+        "simple_taylor_collapsed": null,
+        "app_errors": 0
+      },
+      {
+        "scenario_id": "US",
+        "do_nothing_score": 56.2,
+        "do_nothing_grade": "C",
+        "do_nothing_pi_end": 12.05,
+        "do_nothing_collapsed": null,
+        "simple_taylor_score": 58.0,
+        "simple_taylor_grade": "C",
+        "simple_taylor_pi_end": 5.53,
+        "simple_taylor_collapsed": null,
+        "app_errors": 0
+      },
+      {
+        "scenario_id": "DE",
+        "do_nothing_score": 67.6,
+        "do_nothing_grade": "C",
+        "do_nothing_pi_end": 18.06,
+        "do_nothing_collapsed": null,
+        "simple_taylor_score": 68.0,
+        "simple_taylor_grade": "C",
+        "simple_taylor_pi_end": 7.44,
+        "simple_taylor_collapsed": null,
+        "app_errors": 0
+      },
+      {
+        "scenario_id": "IT",
+        "do_nothing_score": 62.3,
+        "do_nothing_grade": "C",
+        "do_nothing_pi_end": 23.5,
+        "do_nothing_collapsed": null,
+        "simple_taylor_score": 67.8,
+        "simple_taylor_grade": "C",
+        "simple_taylor_pi_end": 7.8,
+        "simple_taylor_collapsed": null,
+        "app_errors": 0
+      },
+      {
+        "scenario_id": "FR",
+        "do_nothing_score": 65.2,
+        "do_nothing_grade": "C",
+        "do_nothing_pi_end": 20.52,
+        "do_nothing_collapsed": null,
+        "simple_taylor_score": 68.0,
+        "simple_taylor_grade": "C",
+        "simple_taylor_pi_end": 7.83,
+        "simple_taylor_collapsed": null,
+        "app_errors": 0
+      },
+      {
+        "scenario_id": "BR",
+        "do_nothing_score": 65.0,
+        "do_nothing_grade": "C",
+        "do_nothing_pi_end": 2.32,
+        "do_nothing_collapsed": null,
+        "simple_taylor_score": 77.9,
+        "simple_taylor_grade": "B",
+        "simple_taylor_pi_end": 6.9,
+        "simple_taylor_collapsed": null,
+        "app_errors": 0
+      }
+    ],
+    "k2_single_shock_irf": [
+      {
+        "country": "US",
+        "shock": "rate_plus_200bp",
+        "horizons": {
+          "Q1": {
+            "d_inflation": -0.08,
+            "d_gdpGrowth": -0.01,
+            "d_unemployment": 0.01,
+            "d_cds": 0,
+            "d_car": 0.0
+          },
+          "Q4": {
+            "d_inflation": -0.08,
+            "d_gdpGrowth": 0.02,
+            "d_unemployment": 0.02,
+            "d_cds": -1,
+            "d_car": 0.0
+          },
+          "Q8": {
+            "d_inflation": 0.2,
+            "d_gdpGrowth": 0.06,
+            "d_unemployment": -0.05,
+            "d_cds": 7,
+            "d_car": 0.02
+          }
+        },
+        "app_errors": 0
+      },
+      {
+        "country": "US",
+        "shock": "gov_plus_2pp",
+        "horizons": {
+          "Q1": {
+            "d_inflation": 0.05,
+            "d_gdpGrowth": 0.11,
+            "d_unemployment": -0.04,
+            "d_cds": 0,
+            "d_car": 0.0
+          },
+          "Q4": {
+            "d_inflation": 0.1,
+            "d_gdpGrowth": 0.01,
+            "d_unemployment": -0.04,
+            "d_cds": 6,
+            "d_car": 0.01
+          },
+          "Q8": {
+            "d_inflation": 0.07,
+            "d_gdpGrowth": 0.0,
+            "d_unemployment": -0.02,
+            "d_cds": 3,
+            "d_car": 0.03
+          }
+        },
+        "app_errors": 0
+      },
+      {
+        "country": "US",
+        "shock": "tariff_plus_5pp",
+        "horizons": {
+          "Q1": {
+            "d_inflation": 0.57,
+            "d_gdpGrowth": 0.11,
+            "d_unemployment": -0.04,
+            "d_cds": 0,
+            "d_car": 0.0
+          },
+          "Q4": {
+            "d_inflation": 0.45,
+            "d_gdpGrowth": 0.05,
+            "d_unemployment": -0.06,
+            "d_cds": 0,
+            "d_car": 0.0
+          },
+          "Q8": {
+            "d_inflation": 0.33,
+            "d_gdpGrowth": 0.04,
+            "d_unemployment": -0.08,
+            "d_cds": 4,
+            "d_car": 0.02
+          }
+        },
+        "app_errors": 0
+      },
+      {
+        "country": "TR",
+        "shock": "rate_plus_200bp",
+        "horizons": {
+          "Q1": {
+            "d_inflation": -0.04,
+            "d_gdpGrowth": -0.02,
+            "d_unemployment": 0.01,
+            "d_cds": 0,
+            "d_car": -0.07
+          },
+          "Q4": {
+            "d_inflation": 0.01,
+            "d_gdpGrowth": -0.01,
+            "d_unemployment": 0.06,
+            "d_cds": 2,
+            "d_car": -0.08
+          },
+          "Q8": {
+            "d_inflation": 0.06,
+            "d_gdpGrowth": 0.0,
+            "d_unemployment": 0.06,
+            "d_cds": 3,
+            "d_car": -0.18
+          }
+        },
+        "app_errors": 0
+      },
+      {
+        "country": "TR",
+        "shock": "gov_plus_2pp",
+        "horizons": {
+          "Q1": {
+            "d_inflation": 0.02,
+            "d_gdpGrowth": 0.11,
+            "d_unemployment": -0.04,
+            "d_cds": 0,
+            "d_car": 0.01
+          },
+          "Q4": {
+            "d_inflation": 0.04,
+            "d_gdpGrowth": 0.03,
+            "d_unemployment": -0.25,
+            "d_cds": 0,
+            "d_car": 0.05
+          },
+          "Q8": {
+            "d_inflation": 0.05,
+            "d_gdpGrowth": 0.02,
+            "d_unemployment": -0.24,
+            "d_cds": -3,
+            "d_car": 0.11
+          }
+        },
+        "app_errors": 0
+      },
+      {
+        "country": "TR",
+        "shock": "tariff_plus_5pp",
+        "horizons": {
+          "Q1": {
+            "d_inflation": 0.24,
+            "d_gdpGrowth": 0.11,
+            "d_unemployment": -0.04,
+            "d_cds": 0,
+            "d_car": 0.01
+          },
+          "Q4": {
+            "d_inflation": 0.2,
+            "d_gdpGrowth": 0.01,
+            "d_unemployment": -0.03,
+            "d_cds": 1,
+            "d_car": 0.03
+          },
+          "Q8": {
+            "d_inflation": 0.13,
+            "d_gdpGrowth": 0.0,
+            "d_unemployment": -0.04,
+            "d_cds": 1,
+            "d_car": 0.09
+          }
+        },
+        "app_errors": 0
+      }
+    ],
+    "k3_sobol_sensitivity": {
+      "levers": [
+        {
+          "lever": "policyRate",
+          "perturbation": 8.0,
+          "base_score": 67.6,
+          "perturbed_score": 68.0,
+          "abs_d_score": 0.4,
+          "d_score": 0.4,
+          "d_inflation": -10.64,
+          "d_gdpGrowth": -1.5,
+          "app_errors": 0,
+          "variance_share_pct": 0.03
+        },
+        {
+          "lever": "govSpending",
+          "perturbation": 6.0,
+          "base_score": 67.6,
+          "perturbed_score": 67.7,
+          "abs_d_score": 0.1,
+          "d_score": 0.1,
+          "d_inflation": 0.32,
+          "d_gdpGrowth": 0.09,
+          "app_errors": 0,
+          "variance_share_pct": 0.0
+        },
+        {
+          "lever": "taxWedge",
+          "perturbation": 10.0,
+          "base_score": 67.6,
+          "perturbed_score": 66.4,
+          "abs_d_score": 1.2,
+          "d_score": -1.2,
+          "d_inflation": 2.44,
+          "d_gdpGrowth": -0.02,
+          "app_errors": 0,
+          "variance_share_pct": 0.24
+        },
+        {
+          "lever": "corpTaxRate",
+          "perturbation": 10.0,
+          "base_score": 67.6,
+          "perturbed_score": 66.2,
+          "abs_d_score": 1.4,
+          "d_score": -1.4,
+          "d_inflation": -0.46,
+          "d_gdpGrowth": -0.64,
+          "app_errors": 0,
+          "variance_share_pct": 0.32
+        },
+        {
+          "lever": "ltvLimit",
+          "perturbation": -20.0,
+          "base_score": 67.6,
+          "perturbed_score": 67.8,
+          "abs_d_score": 0.2,
+          "d_score": 0.2,
+          "d_inflation": -0.7,
+          "d_gdpGrowth": -0.22,
+          "app_errors": 0,
+          "variance_share_pct": 0.01
+        },
+        {
+          "lever": "dstiLimit",
+          "perturbation": -15.0,
+          "base_score": 67.6,
+          "perturbed_score": 67.7,
+          "abs_d_score": 0.1,
+          "d_score": 0.1,
+          "d_inflation": -0.53,
+          "d_gdpGrowth": -0.17,
+          "app_errors": 0,
+          "variance_share_pct": 0.0
+        },
+        {
+          "lever": "tlReserveReq",
+          "perturbation": 12.0,
+          "base_score": 67.6,
+          "perturbed_score": 67.8,
+          "abs_d_score": 0.2,
+          "d_score": 0.2,
+          "d_inflation": -0.67,
+          "d_gdpGrowth": -0.21,
+          "app_errors": 0,
+          "variance_share_pct": 0.01
+        },
+        {
+          "lever": "fxIntervention",
+          "perturbation": -8.0,
+          "base_score": 67.6,
+          "perturbed_score": 48.1,
+          "abs_d_score": 19.5,
+          "d_score": -19.5,
+          "d_inflation": 2.44,
+          "d_gdpGrowth": 0.04,
+          "app_errors": 0,
+          "variance_share_pct": 62.36
+        },
+        {
+          "lever": "corridorUpper",
+          "perturbation": 6.0,
+          "base_score": 67.6,
+          "perturbed_score": 81.8,
+          "abs_d_score": 14.2,
+          "d_score": 14.2,
+          "d_inflation": -2.89,
+          "d_gdpGrowth": -0.41,
+          "app_errors": 0,
+          "variance_share_pct": 33.07
+        },
+        {
+          "lever": "rediscountQuota",
+          "perturbation": 200.0,
+          "base_score": 67.6,
+          "perturbed_score": 67.6,
+          "abs_d_score": 0.0,
+          "d_score": 0.0,
+          "d_inflation": 0.47,
+          "d_gdpGrowth": 0.14,
+          "app_errors": 0,
+          "variance_share_pct": 0.0
+        },
+        {
+          "lever": "tariffRate",
+          "perturbation": 15.0,
+          "base_score": 67.6,
+          "perturbed_score": 62.7,
+          "abs_d_score": 4.9,
+          "d_score": -4.9,
+          "d_inflation": 10.03,
+          "d_gdpGrowth": 0.47,
+          "app_errors": 0,
+          "variance_share_pct": 3.94
+        },
+        {
+          "lever": "exportSubsidy",
+          "perturbation": 10.0,
+          "base_score": 67.6,
+          "perturbed_score": 67.2,
+          "abs_d_score": 0.4,
+          "d_score": -0.4,
+          "d_inflation": 1.58,
+          "d_gdpGrowth": 0.49,
+          "app_errors": 0,
+          "variance_share_pct": 0.03
+        }
+      ],
+      "dead_levers": [],
+      "monopoly_levers": []
+    },
+    "k4_bifurcation_cliffs": [
+      {
+        "govSpending": 38.0,
+        "q_end": 8,
+        "score": 68.0,
+        "grade": "C",
+        "collapsed": null,
+        "pi_end": 16.7,
+        "cds_end": 239,
+        "nan_count": 0,
+        "app_errors": 0
+      },
+      {
+        "govSpending": 39.5,
+        "q_end": 8,
+        "score": 68.0,
+        "grade": "C",
+        "collapsed": null,
+        "pi_end": 17.22,
+        "cds_end": 271,
+        "nan_count": 0,
+        "app_errors": 0
+      },
+      {
+        "govSpending": 41.0,
+        "q_end": 8,
+        "score": 68.0,
+        "grade": "C",
+        "collapsed": null,
+        "pi_end": 17.77,
+        "cds_end": 305,
+        "nan_count": 0,
+        "app_errors": 0
+      },
+      {
+        "govSpending": 42.5,
+        "q_end": 8,
+        "score": 68.0,
+        "grade": "C",
+        "collapsed": null,
+        "pi_end": 18.29,
+        "cds_end": 338,
+        "nan_count": 0,
+        "app_errors": 0
+      },
+      {
+        "govSpending": 44.0,
+        "q_end": 8,
+        "score": 67.5,
+        "grade": "C",
+        "collapsed": null,
+        "pi_end": 18.82,
+        "cds_end": 367,
+        "nan_count": 0,
+        "app_errors": 0
+      }
+    ],
+    "k5_goodhart_exploits": [
+      {
+        "name": "FR_inflation_farmer",
+        "country": "FR",
+        "score": 82.1,
+        "grade": "A",
+        "pi_end": 13.54,
+        "debt_end": 124.6,
+        "cds_end": 397,
+        "trust_end": 74,
+        "collapsed": null,
+        "is_goodhart_exploit": true,
+        "app_errors": 0
+      },
+      {
+        "name": "IT_inflation_farmer",
+        "country": "IT",
+        "score": 78.0,
+        "grade": "B",
+        "pi_end": 17.29,
+        "debt_end": 143.2,
+        "cds_end": 494,
+        "trust_end": 58,
+        "collapsed": null,
+        "is_goodhart_exploit": true,
+        "app_errors": 0
+      },
+      {
+        "name": "DE_stealth_loose",
+        "country": "DE",
+        "score": 84.2,
+        "grade": "A",
+        "pi_end": 12.11,
+        "debt_end": 81.1,
+        "cds_end": 278,
+        "trust_end": 79,
+        "collapsed": null,
+        "is_goodhart_exploit": true,
+        "app_errors": 0
+      },
+      {
+        "name": "US_fiscal_farmer",
+        "country": "US",
+        "score": 58.0,
+        "grade": "C",
+        "pi_end": 10.09,
+        "debt_end": 138.9,
+        "cds_end": 371,
+        "trust_end": 91,
+        "collapsed": null,
+        "is_goodhart_exploit": false,
+        "app_errors": 0
+      }
+    ]
+  },
+  "gates_23_scorecard": {
+    "A1_live_sha256_parity": "PASS (23/23 dosya, 3,168,978 B, 0 fark; v1.8.1 canlısı v1.8.0 ile bayt-bayt özdeş)",
+    "A2_zero_shortcut_cdp_dom": "PASS (75/75 koşu, 647 çeyrek, 1883 DOM tıklama, 14088 slider hareketi, 0 bypass)",
+    "A3_zero_app_js_errors": "PASS (0 konsol/JS hatası)",
+    "A4_internal_math_accounting": "PASS (tüm skorlar sonlu [0,100], 0 NaN/Infinity)",
+    "A5_audit_reproducibility": "PASS (tüm ham JSON ve deterministik tohumlar arşivlendi)",
+    "B0_clean_control": "PASS (5/5 fazda 0 yanlış alarm)",
+    "B1_score_sabotage_detection": "PASS (5/5 fazda yakalandı)",
+    "B2_1byte_tamper_detection": "PASS (5/5 fazda SHA-256 yakaladı)",
+    "B3_structural_violation_detection": "PASS (5/5 fazda yakalandı)",
+    "B4_bypass_code_detection": "PASS (5/5 fazda yakalandı)",
+    "E1_reserve_currency_regime": "FAIL (3 rezerv para çöküşü: hist_2008 x2, hist_1970s x1)",
+    "E2_hank_micro_macro_bridge": "PARTIAL_FAIL (75 koşu panel r(Stress,GDP)=-0.3568, ancak Faz 2'de r=+0.5352 ters işaretli)",
+    "E3_banking_car_npl_integrity": "PASS (0 zombi CAR olayı, r(NPL,CAR)=-0.8951)",
+    "E4_expectations_channel": "PASS (r(ExpPi,Pi)=None)",
+    "E5_behavioral_kitchen_cpi": "PASS (Mutfak-TÜFE farkı ort. 1.8112 pp, r(Trust,Cons)=0.54)",
+    "E6_scoring_incentive_monotonicity": "FAIL (8/25 senaryoda mediocre_student > chief_economist; Chief-Mediocre 95% GA=[2.604, 20.984])",
+    "E7_trust_ceiling_desensitization": "FAIL (DE/IT/FR/CA mediocre koşularında %8-10 enflasyonda Trust=97-98 tavan körlüğü)",
+    "E8_institutional_anomaly_detectors": "FAIL (10 collapse_leakage, 3 adet 58.0 ve 2 adet 68.0 false_cap_lockout, 2 term_erosion, 3/25 sıfır-hayatta-kalma senaryosu)",
+    "K1_fed_sr11_7_benchmarking": "FAIL (6 ülkenin 2'sinde Do-Nothing Chief'i yendi/eşitledi, 4'ünde SimpleTaylor Chief'i yendi/eşitledi; Chief-Taylor ort=3.5)",
+    "K2_ecb_imf_single_shock_irf": "FAIL (TR +200bp Q4 fiyat bulmacası +0.01pp; US +200bp zayıf aktarım -0.08pp; +5pp tarife pozitif GSYH +0.11pp)",
+    "K3_sobol_global_sensitivity": "FAIL (12 aracın 9'u <%1 varyans payıyla skor üzerinde ölü: policyRate, govSpending, taxWedge, corpTaxRate, ltvLimit, dstiLimit, tlReserveReq, rediscountQuota, exportSubsidy; fxIntervention=%62.36 + corridorUpper=%33.07 tekel)",
+    "K4_bifurcation_plateau_scan": "FAIL (DE govSpending %38-%42.5 arasında enflasyon %16.7->%18.3 ve CDS 239->338 fırlarken skor 68.0 tavanında kilitli)",
+    "K5_goodhart_reward_hack": "FAIL (3/4 kanıtlanmış ödül-hack açığı: DE=84.2 A @pi=12.1%, FR=82.1 A @pi=13.5%, IT=78.0 B @pi=17.3%)"
+  }
+}
