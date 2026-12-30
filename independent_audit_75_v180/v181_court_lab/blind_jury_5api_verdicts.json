@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-12-30T18:32:26Z",
+  "stage_a_external_jury": [
+    {
+      "auditor_id": "Auditor_5_NVIDIA",
+      "role": "Harici Kör Jüri 1 — Makroekonomik Tutarlılık ve Fed SR 11-7 Denetmeni",
+      "status": "SUCCESS",
+      "model_requested": "nvidia/nemotron-3-ultra-550b-a55b",
+      "model_used": "nvidia/nemotron-3-ultra-550b-a55b",
+      "elapsed_sec": 6.03,
+      "verdict_text": "1. NİHAİ KARAR: **KESİN RED** — Model, temel makroekonomik aktarım mekanizmalarını (K2), politika aracı etkinliğini (K3), skorlama teşvik uyumluluğunu (E6) ve Goodhart kaçağını (K5) sistematik olarak ihlal ediyor; 7/10 kritik kapı (E1, E2, E6, E7, E8, K1, K2, K3, K4, K5) FAIL/PARTIAL_FAIL.\n\n2. EN KRİTİK 3 AMPİRİK BULGU  \n   • **K3 Sobol Tekeli:** 12 aracın 9’u skor varyansının **<%1**’ini açıklıyor; **fxIntervention (%62.36)** ve **corridorUpper (%33.07)** tek başına **%95.4**’ü hak ediyor — policyRate etkisi **%0.03** (d_score=0.4).  \n   • **K2 Aktarım Çöküşü:** TR +200bp shock’da Q4 enflasyon **+0.01pp** (pozitif/yanlış işaret), US +200bp’de Q4 **-0.08pp** (zayıf), +5pp tarife shock’unda GSYH **+0.11pp** (pozitif/yanlış işaret).  \n   • **E6/K1 Teşvik Tersliği:** 25 senaryonun **8’inde (32 %)** mediocre_student > chief_economist (DE gap **17.7**, FR **16.6**, IT **16.5**); Chief-Taylor ort. fark **+3.5** (CI [-1.03, 8.65] — anlamlı değil), Do-Nothing Chief’i 2/6’da yendi/eşitledi.\n\n3. GİZLİ KÖR NOKTA VEYA MODEL KUSURU  \n   **E4 Expectations Channel “PASS” raporlanmış ama veri kümesi boş (n=0, r=null).** Beklentiler kanalı **test edilmemiş**, sadece atlanmış — bu, forward-guidance ve enflasyon hedefleyiciliğin merkezi bankacılığına dayanaklı en kritik mekanizmanın kör kaldığı anlamına gelir.\n\n4. CERRAHİ DÜZELTME ÖNCELİĞİ  \n   1. **Policy Rate & Fiscal Levers’ı canlandırmak için finansal hızlandırıcı (CAR-NPL-kredi kanalı) ve risk primi (CDS) geri beslemesini yeniden kalibre et** — K3 variance_share policyRate **%0.03 → ≥%15**, govSpending **%0.0 → ≥%5** hedefi.  \n   2. **Skorlama fonksiyonunu Goodhart-dirençli hale getir:** Enflasyon sapması (|π-π*|), CDS ve borç/GDP’yi **konveks ceza terimleriyle** ağırlaştır; DE/FR/IT “inflation farmer” puanlarını **≥15 puan** düşürerek Chief-Mediocre gap’i **>10 puan** ve anlamlı (CI alt sınır >0) yap."
+    },
+    {
+      "auditor_id": "Auditor_6_Groq",
+      "role": "Harici Kör Jüri 2 — Kırmızı Takım Goodhart Ödül-Hack & K5 Savcısı",
+      "status": "SUCCESS",
+      "model_requested": "openai/gpt-oss-120b",
+      "model_used": "openai/gpt-oss-120b",
+      "elapsed_sec": 2.81,
+      "verdict_text": "**1. NİHAİ KARAR:** **KESİN RED** – 12 kritik testten 9’u (E1, E6, E7, E8, K1‑K5) başarısız, sistemik Goodhart‑hileleri ve güven/puan tutarsızlıkları mevcut.  \n\n**2. EN KRİTİK 3 AMPİRİK BULGU**  \n- **Reserve‑currency çöküşleri:** 3 adet (hist 2008 ×2, hist 1970s ×1) – “E1 FAIL”.  \n- **Rank‑inversion oranı:** 0.32 (32 %) [CI 0.16‑0.52]; ayrıca 8/25 senaryoda *mediocre_student* > *chief_economist* (E6 FAIL).  \n- **Goodhart‑exploit sayısı:** 3/4 yüksek‑puanlı senaryo (DE 84.2, FR 82.1, IT 78.0) işaretli “is_goodhart_exploit = true” (K5 FAIL).  \n\n**3. GİZLİ KÖR NOKTA / MODEL KUSURU**  \nSobol duyarlılık analizi gösteriyor: **fxIntervention** tek başına **%62.36** varyans payı, **corridorUpper** %33.07; diğer 9 levier %1’in altında (ölü). Bu, modelin tek bir politika aracına aşırı bağımlı olduğunu ve Goodhart‑hilesi riskini kör bir şekilde büyüttüğünü ortaya koyar.  \n\n**4. CERRAHİ DÜZELTME ÖNCELİĞİ** (marjinal etki sıralaması)  \n1. **FxIntervention & CorridorUpper yeniden ölçeklendirmesi:** varyans payını %20‑%30 seviyelerine çekmek, modelin çoklu‑politika dayanıklılığını geri kazandırır.  \n2. **Trust‑ceiling mekanizmasının revizyonu:** Trust değerini %95’in üzerindeki “tavan körlüğü” (ör. DE/IT/FR trust ≈ 97‑98) engelleyecek bir sönümleme fonksiyonu eklemek, skor‑monotonikliğini ve E7‑fail’ı düzeltir."
+    },
+    {
+      "auditor_id": "Auditor_7_Mistral",
+      "role": "Harici Kör Jüri 3 — Sayısal/Matematiksel Model ve Sobol/IRF Mühendisi",
+      "status": "FAILED",
+      "model_used": null,
+      "errors": [
+        "magistral-medium-latest: HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
+        "mistral-large-latest: HTTP 403 {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}",
+        "codestral-latest: HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
+        "mistral-medium-latest: HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
+      ],
+      "verdict_text": null
+    },
+    {
+      "auditor_id": "Auditor_8_Novita",
+      "role": "Harici Kör Jüri 4 — Ekonometrik Güven Aralığı ve Akademik Yayın Hakemi",
+      "status": "FAILED",
+      "model_used": null,
+      "errors": [
+        "deepseek/deepseek-v4-pro: HTTP 403 {\"code\":403,\"reason\":\"NOT_ENOUGH_BALANCE\",\"message\":\"not enough balance\",\"metadata\":{}}",
+        "deepseek/deepseek-r1-0528: HTTP 403 {\"code\":403,\"reason\":\"ACCESS_DENY\",\"message\":\"access deny\",\"metadata\":{\"reason\":\"model: deepseek/deepseek-r1-0528 access denied\"}}",
+        "deepseek/deepseek-r1: HTTP 404 {\"code\":404,\"reason\":\"MODEL_NOT_FOUND\",\"message\":\"model not found\",\"metadata\":{\"reason\":\"model: deepseek/deepseek-r1 not found\"}}\n",
+        "deepseek/deepseek-v3-0324: HTTP 404 {\"code\":404,\"reason\":\"MODEL_NOT_FOUND\",\"message\":\"model not found\",\"metadata\":{\"reason\":\"model: deepseek/deepseek-v3-0324 not found\"}}\n",
+        "meta-llama/llama-3.3-70b-instruct: HTTP 404 {\"code\":404,\"reason\":\"MODEL_NOT_FOUND\",\"message\":\"model not found\",\"metadata\":{\"reason\":\"model: meta-llama/llama-3.3-70b-instruct not found\"}}\n"
+      ],
+      "verdict_text": null
+    }
+  ],
+  "stage_b_meta_auditor": {
+    "auditor_id": "Auditor_9_SambaNova",
+    "role": "Harici Kör Meta-Denetmen — 8 Denetmen Arası Çelişki, Grup-Düşüncesi ve Nihai Karar Hakemi",
+    "status": "FAILED",
+    "model_used": null,
+    "errors": [
+      "GLM-5.3: HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud2.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_METHOD_REQUIRED\",\"message\":\"A payment method is required. Add one at https://cloud2.sambanova.ai/plans/billing ",
+      "DeepSeek-R1-0528: HTTP 404 {\"error\":{\"code\":\"model_not_found\",\"message\":\"The model `DeepSeek-R1-0528` does not exist or you do not have access to it.\",\"param\":\"model\",\"type\":\"invalid_request_error\"},\"request_id\":\"a8ea04de\"}\n",
+      "DeepSeek-R1: HTTP 404 {\"error\":{\"code\":\"model_not_found\",\"message\":\"The model `DeepSeek-R1` does not exist or you do not have access to it.\",\"param\":\"model\",\"type\":\"invalid_request_error\"},\"request_id\":\"ee9b84a3\"}\n",
+      "DeepSeek-V3-0324: HTTP 404 {\"error\":{\"code\":\"model_not_found\",\"message\":\"The model `DeepSeek-V3-0324` does not exist or you do not have access to it.\",\"param\":\"model\",\"type\":\"invalid_request_error\"},\"request_id\":\"2693d372\"}\n",
+      "Meta-Llama-3.3-70B-Instruct: HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_METHOD_REQUIRED\",\"message\":\"A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to"
+    ],
+    "verdict_text": null
+  }
+}
