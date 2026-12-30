@@ -63,3 +63,13 @@
 - **Toplam Süre:** `25.72 sn` (hesaplama: `2390.45 ms`, ort. simülasyon: `119.52 ms`, ort. anlık GitHub push: `1164.9 ms`).
 - **Kayıt Konumu:** `gemini_audit/11_empirical_300_sim_lab/block_01/` (`20` bireysel `SIM-XXX_GEMINI.json` + `BLOCK_01_SUMMARY_GEMINI.csv` + `BLOCK_01_OBSERVATION_REPORT_GEMINI.md`).
 - **Öne Çıkan Veri:** 8/10 G20 ülkesi şoksuz sabit politikada `%32.98–68.11` enflasyon ve `655–1,560 bp` CDS'e çıkarken `CAR` `%20.3–25.0`'a yükseldi; `TR` `%30.08 → -1.5%` deflasyona düştü (`13.7/F`).
+
+#### Blok 01 Ek Bulgular & Yeni Tarayıcı Oturumu İçin Zorunlu Devir Notu (30 Aralık 2026)
+- **6 Temel Gözlem (Blok 01 + Görev 1–10 Özeti):**
+  1. **Gelişmiş Ülkelerde Sabit Politikada Hiperenflasyon + Sahte Büyüme Patlaması:** `DE (%2.6→%52.21 TÜFE, +5.96% büyüme, %1.8 işsizlik, 57.6/C)`, `IT (%5.4→%68.11 TÜFE, 57.1/C)`, `FR (%2.8→%65.33 TÜFE, 58.1/C)` — hardcoded `%26` kamu harcaması çapası kaynaklı.
+  2. **ABD Rezerv Para Körlüğü (Kritik Gerçekçilik Eksikliği):** `SIM-002 (US)` sabit politikada rezervleri `9.0 → 0.4` aya düşerek **Q10'da `RESERVE_EXHAUSTION` (Ödemeler Dengesi ve Rezerv Çöküşü)** yedi (`6.2/F`). Motorda dolar/rezerv para ayrıcalığı mekanizması yok.
+  3. **Türkiye (`TR`) Sabit Faizde Deflasyon ve Derin Daralma:** `SIM-001 (TR)` enflasyon `%30.08 → -%1.50`, işsizlik `%8.3 → %21.45`, `NPL %2.4 → %22.03`, hanehalkı temerrüdü `%21.4`, Gini `0.415 → 0.560`, politik sürtünme `100`, ama `CAR %12.14` kaldığı için bankacılık çöküşü tetiklenmedi (`13.7/F`).
+  4. **Kriz Altında Banka `CAR` Tavanı (`%25`) ve Zombi Toparlanma:** `tip2 (%95.43 TÜFE, 1672 bp CDS, %69.4 hanehalkı temerrüdü)` içinde `CAR %25.0`, `NPL %2.06`; `hist_2001 (%32 NPL, %52.7 hanehalkı temerrüdü)` içinde `CAR %10.2 → %15.75` yükseldi.
+  5. **Normal Çalışan Profiller:** Kamu harcaması `%26` bandındaki `tip1 (83.4/A)` ve `tip4 (89.0/A)` dengeli kaldı.
+  6. **1.000 Hanehalkı Ajanı Gerçek Bağlantı Durumu (`index.html:L5131` & `L18789`):** 1.000 ajan gerçekten çalışıyor (V8'de çeyrek başına `~6.4 ms`, 20 simülasyonda `~2.05 sn`), ancak gerçek uygulamada `stepMacro`'ya giden **tek bağlantı** `householdSummary.avgConsumptionIdx` üzerinden `hhMod = clamp((avgConsumptionIdx - 1.0) * 1.8, -1.5, 1.4)` (`L5131`). Hanehalkı `defaultRate`, `gini`, `palmaRatio`, `unemployedCount`, `avgStress` ve `avgDsti` değişkenlerinin `stepMacro`'ya **sıfır geri beslemesi** var.
+- **Düzeltme / Geçersizlik Uyarısı:** `gemini_audit/11_empirical_300_sim_lab/block_01/` içindeki ilk 20 dosya, `stepMacro` çağrısında 5. (`app.households`) ve 6. (`prevGuidance`) parametreler ile ülke `institutional` değerleri eksik geçildiği için **geçersiz sayılmalı** ve yeni canlı tarayıcı oturumunda doğrudan `https://econchess.com.tr` üzerinden sıfırdan oynanarak üzerine yazılmalıdır.
