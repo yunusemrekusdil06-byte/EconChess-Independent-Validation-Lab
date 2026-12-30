@@ -133,3 +133,6 @@
 ### [V3 4'LÜ KALKAN] Faz 1 / Blok 10 Durumu (`200/300` — Tek-Değişken Maliye Şoku / Saf Mali Çarpan)
 - **`@alfa-denetimi`:** `5/5 PASS` (`232` çeyrek) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `1/7` (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`).
 - Python Panel CSV (`232` satır): `deece288f1` | Birleşik Master Panel 01–10 (`200` sim, `2168` satır): `3b8d81993a` | Rapor (Sade Türkçe ülke dökümlü): `216cd0082a`.
+### [V3 4'LÜ KALKAN] Faz 1 / Blok 11 Durumu (`220/300` — Makro-İhtiyati & Döviz Müdahalesi Şokları)
+- **`@alfa-denetimi`:** `5/5 PASS` (`224` çeyrek) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `1/7` (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`).
+- Python Panel CSV (`224` satır): `2a13ba2ba6` | Birleşik Master Panel 01–11 (`220` sim, `2392` satır): `7eeead18fc` | Rapor (Sade Türkçe ülke dökümlü): `d3100e40d2`.
