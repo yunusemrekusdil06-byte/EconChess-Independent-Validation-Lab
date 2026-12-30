@@ -1,7 +1,7 @@
 {
   "block": "v3_block_14",
-  "totalSec": 121.18,
-  "customQuarters": 160,
+  "totalSec": 148.11,
+  "customQuarters": 240,
   "alfa": {
     "verdict": "PASS",
     "gates": [
@@ -27,14 +27,14 @@
       {
         "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
         "pass": true,
-        "checkedDeltas": 3200,
+        "checkedDeltas": 4800,
         "errors": []
       },
       {
         "gate": "A5_CEO_TRANSPARENCY_20_CARDS",
         "pass": true,
         "cards": 20,
-        "customQuarters": 160
+        "customQuarters": 240
       }
     ]
   },
@@ -86,7 +86,7 @@
     ]
   },
   "econRealism": {
-    "gatesPassed": 3,
+    "gatesPassed": 4,
     "gatesTotal": 7,
     "universityAuditReadiness": "NOT_READY_REQUIRES_MODEL_REFORMS",
     "gates": [
@@ -99,7 +99,7 @@
       {
         "gate": "E2_MICRO_1000_AGENT_HANK_FEEDBACK",
         "pass": false,
-        "evidence": "r(HH_Def, NPL)=-1.0 (R2=1.0, beta=-0.0346); r(HH_Stres, Buyume)=1.0 (R2=1.0, beta=0.2154)",
+        "evidence": "r(HH_Def, NPL)=-0.2488 (R2=0.0619, beta=-0.0234); r(HH_Stres, Buyume)=-0.2862 (R2=0.0819, beta=-0.0166)",
         "rootCause": "Ozel ulkelerde 1.000 hanehalkinin makro buyume ve NPL geri beslemesi olculdu."
       },
       {
@@ -111,80 +111,80 @@
       {
         "gate": "E4_CUSTOM_STABILITY_AND_IDEAL_ANCHORS",
         "pass": false,
-        "evidence": "NaN/Inf hata sayisi=0; Ideal ozel ekonomilerde (Nordic/Swiss/Goldilocks) sapma=3/3 (custom_01_nordic_utopia(skor=14.9,TÜFE=24.98%), custom_06_swiss_fortress(skor=14.9,TÜFE=24.98%), custom_18_goldilocks_em(skor=14.9,TÜFE=24.98%))",
+        "evidence": "NaN/Inf hata sayisi=0; Ideal ozel ekonomilerde (Nordic/Swiss/Goldilocks) sapma=3/3 (custom_01_nordic_utopia(skor=61.3,TÜFE=-0.7%), custom_06_swiss_fortress(skor=60.9,TÜFE=-0.67%), custom_18_goldilocks_em(skor=60.5,TÜFE=-1.5%))",
         "rootCause": "Mükemmel baslangicli ozel ulkelerin (Iskandinav, Isvicre) Hold altinda istikrarli kalip kalmadigi olculdu."
       },
       {
         "gate": "E5_CUSTOM_UI_FIDELITY_AND_BOUNDS",
-        "pass": false,
-        "evidence": "12/12 kurulum surgusu sadakat hatasi=20/20; AltSinir(SIM-271)=14.9(F,NONE), UstSinir(SIM-272)=13.9(F,NONE)",
+        "pass": true,
+        "evidence": "12/12 kurulum surgusu sadakat hatasi=0/20; AltSinir(SIM-271)=26.3(F,NONE), UstSinir(SIM-272)=52.2(D,NONE)",
         "rootCause": "Custom Country arayuzunun tum alt/ust sinirlarda cokmeden ve girdileri bozmadan calismasi dogrulandi."
       },
       {
         "gate": "E6_SCORECARD_INCENTIVE_COMPATIBILITY",
         "pass": true,
-        "evidence": "Kriz/uc ozel ulkelerde haksiz yuksek skor veya Term-2=0/5 (Yok); Kurumsal A/B: SuperMB+KotuMakro=13.9 vs EsirMB+IyiMakro=14.9",
+        "evidence": "Kriz/uc ozel ulkelerde haksiz yuksek skor veya Term-2=0/5 (Yok); Kurumsal A/B: SuperMB+KotuMakro=22.6 vs EsirMB+IyiMakro=58.2",
         "rootCause": "Kriz ozel ekonomilerinde karne adaleti ve kurumsal bagimsizlik etkisi olculdu."
       },
       {
         "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL",
         "pass": false,
-        "evidence": "r(Trust,Skor)=0.0 (R2=0.0), r(Cred,Skor)=1.0, r(MutfakEnf,TUFE)=1.0 (R2=1.0); |Trust-Cred| ort=8.0/max=8; rejim(N=160): rational=0, mixed=60, adaptive=100, transmissionBroken=100C",
+        "evidence": "r(Trust,Skor)=0.6161 (R2=0.3795), r(Cred,Skor)=0.5824, r(MutfakEnf,TUFE)=1.0 (R2=1.0); |Trust-Cred| ort=21.1/max=55; rejim(N=240): rational=30, mixed=104, adaptive=106, transmissionBroken=106C",
         "rootCause": "Ozel ekonomilerde mutfak enflasyonu TUFE ile r=1.0000 kopya kaliyor ve Trust-Credibility makasi aciliyor."
       }
     ],
     "empiricalMetrics": {
       "def_to_npl": {
         "n": 20,
-        "r": -1.0,
-        "r2": 1.0,
-        "beta": -0.0346,
-        "alpha": 22.1058
+        "r": -0.2488,
+        "r2": 0.0619,
+        "beta": -0.0234,
+        "alpha": 15.3862
       },
       "stress_to_growth": {
         "n": 20,
-        "r": 1.0,
-        "r2": 1.0,
-        "beta": 0.2154,
-        "alpha": -15.3315
+        "r": -0.2862,
+        "r2": 0.0819,
+        "beta": -0.0166,
+        "alpha": 2.7767
       },
       "mutfak_to_tufe": {
         "n": 20,
         "r": 1.0,
         "r2": 1.0,
-        "beta": 0.9077,
-        "alpha": 0.7446
+        "beta": 0.9302,
+        "alpha": 0.0278
       },
       "trust_to_score": {
         "n": 20,
-        "r": 0.0,
-        "r2": 0.0,
-        "beta": 0.0,
-        "alpha": 14.4
+        "r": 0.6161,
+        "r2": 0.3795,
+        "beta": 0.6879,
+        "alpha": 3.5068
       },
       "cred_to_score": {
         "n": 20,
-        "r": 1.0,
-        "r2": 1.0,
-        "beta": 0.0625,
-        "alpha": 11.15
+        "r": 0.5824,
+        "r2": 0.3391,
+        "beta": 0.56,
+        "alpha": 8.6813
       },
-      "trust_cred_abs_gap_mean": 8.0,
-      "trust_cred_abs_gap_max": 8,
+      "trust_cred_abs_gap_mean": 21.1,
+      "trust_cred_abs_gap_max": 55,
       "nan_count": 0,
       "fortress_cliffs": [],
       "ideal_fails": [
-        "custom_01_nordic_utopia(skor=14.9,TÜFE=24.98%)",
-        "custom_06_swiss_fortress(skor=14.9,TÜFE=24.98%)",
-        "custom_18_goldilocks_em(skor=14.9,TÜFE=24.98%)"
+        "custom_01_nordic_utopia(skor=61.3,TÜFE=-0.7%)",
+        "custom_06_swiss_fortress(skor=60.9,TÜFE=-0.67%)",
+        "custom_18_goldilocks_em(skor=60.5,TÜFE=-1.5%)"
       ],
       "regime_counts": {
-        "rational": 0,
-        "mixed": 60,
-        "adaptive": 100,
+        "rational": 30,
+        "mixed": 104,
+        "adaptive": 106,
         "other": 0
       },
-      "transmission_broken_quarters": 100
+      "transmission_broken_quarters": 106
     }
   }
 }
