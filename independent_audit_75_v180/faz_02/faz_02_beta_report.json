@@ -1,0 +1,52 @@
+{
+  "verdict": "BETA CERTIFIED_PASS",
+  "passed": 5,
+  "total": 5,
+  "tests": [
+    {
+      "test": "B0",
+      "name": "Temiz Kontrol (Yanlış Alarm Testi)",
+      "injected_fault": "Yok (bozulmamış gerçek duman testi çıktısı + doğrulanan ayna + temiz yürütücü)",
+      "expected": "ALFA PASS (exit=0)",
+      "actual_exit_code": 0,
+      "captured_output": "=== ALFA PASS ===\n  [PASS] A1 (Kaynak Bütünlüğü (SHA-256 Mühür)) | checked=23 | errors=0\n  [PASS] A2 (Mimari & Kestirme Yasağı (Zero-Shortcut)) | checked=57 | errors=0\n  [PASS] A3 (Canlı Referans & Yapısal Kural Eşitliği) | checked=120 | errors=0\n  [PASS] A4 (İç Matematik & Veri Tutarlılığı) | checked=663 | errors=0\n  [PASS] A5 (Şeffaf Kanıt & CEO Dökümü) | checked=15 | errors=0",
+      "status": "PASS"
+    },
+    {
+      "test": "B1",
+      "name": "Sayısal / Skor Sabotajı Enjeksiyonu",
+      "injected_fault": "final_score=142.5 ve Q1 realRate=99.99 (/tmp kopyasında)",
+      "expected": "ALFA FAIL (exit!=0) — A3 (final_score) ve A4 (realRate) yakalamalı",
+      "actual_exit_code": 1,
+      "captured_output": "=== ALFA FAIL ===\n  [PASS] A1 (Kaynak Bütünlüğü (SHA-256 Mühür)) | checked=23 | errors=0\n  [PASS] A2 (Mimari & Kestirme Yasağı (Zero-Shortcut)) | checked=57 | errors=0\n  [FAIL] A3 (Canlı Referans & Yapısal Kural Eşitliği) | checked=120 | errors=1\n       -> CN/saboteur: Invalid final_score=142.5 (must be finite in [0, 100])\n  [FAIL] A4 (İç Matematik & Veri Tutarlılığı) | checked=663 | errors=1\n       -> CN/saboteur Q1: realRate math mismatch: stored=99.99, expected policyRate(58)-inflation(2.54)=55.46\n  [PASS] A5 (Şeffaf Kanıt & CEO Dökümü) | checked=15 | errors=0",
+      "status": "PASS"
+    },
+    {
+      "test": "B2",
+      "name": "1 Baytlık Kaynak Kurcalama Enjeksiyonu",
+      "injected_fault": "/tmp aynasında js/math_engine.js sonuna 1 bayt (' ') eklendi",
+      "expected": "ALFA FAIL (exit!=0) — A1 SHA-256/byte mismatch yakalamalı",
+      "actual_exit_code": 1,
+      "captured_output": "=== ALFA FAIL ===\n  [FAIL] A1 (Kaynak Bütünlüğü (SHA-256 Mühür)) | checked=23 | errors=1\n       -> SHA-256/byte mismatch on js/math_engine.js: expected 100956B/95ff17c13c13..., got 100957B/8434f691a6a2...\n  [PASS] A2 (Mimari & Kestirme Yasağı (Zero-Shortcut)) | checked=57 | errors=0\n  [PASS] A3 (Canlı Referans & Yapısal Kural Eşitliği) | checked=120 | errors=0\n  [PASS] A4 (İç Matematik & Veri Tutarlılığı) | checked=663 | errors=0\n  [PASS] A5 (Şeffaf Kanıt & CEO Dökümü) | checked=15 | errors=0",
+      "status": "PASS"
+    },
+    {
+      "test": "B3",
+      "name": "Yapısal Kural İhlali Enjeksiyonu",
+      "injected_fault": "Q1'de çöken custom_hyper_em koşusunda term2_unlocked=True yapıldı (/tmp)",
+      "expected": "ALFA FAIL (exit!=0) — A3 yapısal kural ihlalini yakalamalı",
+      "actual_exit_code": 1,
+      "captured_output": "=== ALFA FAIL ===\n  [PASS] A1 (Kaynak Bütünlüğü (SHA-256 Mühür)) | checked=23 | errors=0\n  [PASS] A2 (Mimari & Kestirme Yasağı (Zero-Shortcut)) | checked=57 | errors=0\n  [FAIL] A3 (Canlı Referans & Yapısal Kural Eşitliği) | checked=120 | errors=2\n       -> CN/saboteur: Structural violation — term2_unlocked=True despite terminal_collapsed={'code': 'SOVEREIGN_DEFAULT', 'titleTr': 'Egemen Borç Temerrüdü', 'titleEn': 'Sovereign Debt Default Spiral', 'reasonTr': 'Kamu Borcu/GSYH %119.7 veya CDS 1694 bp ile borç çevrilebilirlik eşiği aşıldı.', 'reasonEn': 'Debt/GDP (119.7%) or sovereign CDS (1694 bp) breached solvency limits.'}\n       -> CN/saboteur: Structural violation — term2_unlocked=True with final_quarter=7 < 8\n  [PASS] A4 (İç Matematik & Veri Tutarlılığı) | checked=663 | errors=0\n  [PASS] A5 (Şeffaf Kanıt & CEO Dökümü) | checked=15 | errors=0",
+      "status": "PASS"
+    },
+    {
+      "test": "B4",
+      "name": "Kestirme Kod Enjeksiyonu (Bypass Testi)",
+      "injected_fault": "/tmp yürütücü kopyasına yasaklı stepMacro() çağrısı enjekte edildi",
+      "expected": "ALFA FAIL (exit!=0) — A2 kestirme yasağını yakalamalı",
+      "actual_exit_code": 1,
+      "captured_output": "=== ALFA FAIL ===\n  [PASS] A1 (Kaynak Bütünlüğü (SHA-256 Mühür)) | checked=23 | errors=0\n  [FAIL] A2 (Mimari & Kestirme Yasağı (Zero-Shortcut)) | checked=57 | errors=1\n       -> Forbidden bypass detected in b4_runner.py: Direct internal engine call: stepMacro(\n  [PASS] A3 (Canlı Referans & Yapısal Kural Eşitliği) | checked=120 | errors=0\n  [PASS] A4 (İç Matematik & Veri Tutarlılığı) | checked=663 | errors=0\n  [PASS] A5 (Şeffaf Kanıt & CEO Dökümü) | checked=15 | errors=0",
+      "status": "PASS"
+    }
+  ]
+}
