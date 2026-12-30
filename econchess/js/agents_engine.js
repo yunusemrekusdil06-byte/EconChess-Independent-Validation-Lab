@@ -281,11 +281,16 @@
       else if (empState === 0 && rng() < findProb) empState = 1;
       a.emp = empState;
 
-      // v1.8.0-rc (E2): Kitchen CPI structurally diverges via FX food/energy pass-through, tariffs & non-linear basket shocks
+      // v1.8.0-rc2 (E2): 4-channel Kitchen CPI (asymmetric FX pass-through, trust-loss hoarding wedge, agro-energy cycle & essentials inertia)
       var idioPriceNoise = (rng() - 0.5) * 2.4;
-      var foodFxPush = Math.max(0, fxPct) * a.foodEnergyShare * 1.15 + Math.max(0, (policy.tariffRate || 6) - 6) * a.foodEnergyShare * 0.45;
-      var foodSupplyWave = Math.sin(qNum * 1.3 + a.foodEnergyShare * 5.0) * (2.8 + Math.abs(pi) * 0.14) * a.foodEnergyShare;
-      a.mutfakEnflasyonu = roundTo(clamp(pi * (0.72 + a.foodEnergyShare * 0.85) + foodFxPush + foodSupplyWave + idioPriceNoise, -4.0, 175.0), 1);
+      var fxAsym = fxPct >= 0 ? (fxPct * 1.65) : (fxPct * 0.35);
+      var foodFxPush = fxAsym * a.foodEnergyShare + Math.max(0, (policy.tariffRate || 6) - 6) * a.foodEnergyShare * 0.55;
+      var trustNow = (nextState.trustIndex !== undefined ? nextState.trustIndex : (nextState.credibility || 65));
+      var trustWedge = Math.max(0, 55 - trustNow) * 0.34 * a.foodEnergyShare;
+      var macroFoodShock = (Math.sin(qNum * 1.15 + ((pop.seed || 2026) % 17) * 0.7) * 5.2 + Math.cos(qNum * 0.65) * 3.1) * a.foodEnergyShare;
+      var targetMutfak = pi * (0.68 + a.foodEnergyShare * 0.78) + foodFxPush + trustWedge + macroFoodShock + idioPriceNoise;
+      var prevMutfak = (typeof a.mutfakEnflasyonu === 'number' && isFinite(a.mutfakEnflasyonu)) ? a.mutfakEnflasyonu : pi;
+      a.mutfakEnflasyonu = roundTo(clamp(0.32 * prevMutfak + 0.68 * targetMutfak, -4.0, 175.0), 1);
 
       var wageG = (growth / 4.0) * (isLow ? 0.55 : (isHigh ? 1.15 : 0.85));
       var inflErode = -(a.mutfakEnflasyonu - pi * 0.65) / 100.0 * (isLow ? 0.40 : 0.14);
