@@ -142,3 +142,6 @@
 ### [V3 4'LÜ KALKAN] Faz 1 / Blok 13 Durumu (`260/300` — Bankacılık, Ödemeler Dengesi & Rezerv Para İkiz Kriz Stresi)
 - **`@alfa-denetimi`:** `5/5 PASS` (`160` çeyrek) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `2/7` (`NOT_READY_REQUIRES_MODEL_REFORMS`).
 - Python Panel CSV (`160` satır): `767ab0d01d` | Birleşik Master Panel 01–13 (`260` sim, `2768` satır): `d96e25046b` | Rapor (Sade Türkçe ülke dökümlü): `a9f94eff2e`.
+### [V3 4'LÜ KALKAN] Faz 1 / Blok 14 Durumu (`280/300` — "Kendi Ülkeni Yarat" / Custom Country Özel Ekonomi Stres Bloğu)
+- **`@alfa-denetimi`:** `5/5 PASS` (`160` çeyrek) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `3/7` (`NOT_READY_REQUIRES_MODEL_REFORMS`).
+- Python Panel CSV (`160` satır): `d25e3fca62` | Birleşik Master Panel 01–14 (`280` sim, `2928` satır): `10efddd8c7` | Rapor (Sade Türkçe): `815a61c7bc`.
