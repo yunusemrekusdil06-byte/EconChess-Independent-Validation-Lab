@@ -226,7 +226,25 @@
     var initState = M.sanitizeState(clone(app.setup.state));
     initState.potentialGdp = initState.gdp / (1 + (initState.outputGap || 0) / 100);
     if (typeof initState.gdpGrowth !== 'number' || !isFinite(initState.gdpGrowth)) initState.gdpGrowth = 3.0;
-    if (typeof initState.credibility !== 'number' || !isFinite(initState.credibility)) {
+    if (app.setup.archetypeId === 'custom_free') {
+      // v1.8.0 (B14 fix): Derive initial CAR, NPL, credibility, trustIndex, depositRate & FX reserve months from custom sliders
+      var cbInd = Number((app.setup.institutional && app.setup.institutional.cbIndependence) || 62);
+      var rol = Number((app.setup.institutional && app.setup.institutional.ruleOfLaw) || cbInd);
+      var cds0 = Number(initState.cds || 120);
+      var inf0 = Number(initState.inflation || 3.0);
+      var u0 = Number(initState.unemployment || 5.0);
+      var calCred = M.clamp(Math.round(cbInd * 0.48 + rol * 0.32 + 16 - Math.max(0, cds0 - 150) * 0.035 - Math.max(0, inf0 - 6) * 0.65), 18, 95);
+      initState.credibility = calCred;
+      initState.trustIndex = calCred;
+      initState.npl = M.roundTo(M.clamp(1.6 + Math.max(0, cds0 - 80) / 140.0 + Math.max(0, u0 - 5.5) * 0.35 + Math.max(0, inf0 - 12) * 0.08, 1.2, 20.0), 1);
+      initState.car = M.roundTo(M.clamp(17.8 - Math.max(0, initState.npl - 2.5) * 0.42 - Math.max(0, cds0 - 250) / 260.0 + (rol - 60) * 0.03, 9.5, 20.5), 1);
+      initState.depositRate = M.roundTo(M.clamp(Number(initState.policyRate || 3) * 0.92 + cds0 / 500.0, 0.2, 70.0), 2);
+      if (typeof initState.fxReserves === 'number' && isFinite(initState.fxReserves)) {
+        var gdpB = Math.max(50, Number(initState.gdp || 500));
+        initState.fxReserveMonths = M.roundTo(M.clamp(initState.fxReserves / (gdpB * 0.025), 0.4, 24.0), 1);
+      }
+      initState = M.sanitizeState(initState);
+    } else if (typeof initState.credibility !== 'number' || !isFinite(initState.credibility)) {
       initState.credibility = Math.round((app.setup.institutional.cbIndependence || 62) * 0.7 + 25);
     }
 
