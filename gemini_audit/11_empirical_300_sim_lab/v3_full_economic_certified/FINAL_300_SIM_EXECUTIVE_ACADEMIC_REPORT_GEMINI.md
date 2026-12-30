@@ -2,15 +2,16 @@
 
 - **Kapsam:** `15` Blok × `20` Simülasyon = **`300` Gerçek Chrome DOM Simülasyonu (`SIM-001` – `SIM-300`)**, toplam **`3168` çeyreklik gözlem**.
 - **Denetim Mühürleri:** 15/15 blokta **`@alfa-denetimi` 5/5 PASS** (canlı `index.html` SHA-256 birebir, `0` `stepMacro()` bypass, `0` delta hatası) ve 15/15 blokta **`@beta-denetimi` 5/5 CERTIFIED_PASS**.
-- **Final Python Master Panel:** `MASTER_PANEL_BLOCKS_01_TO_15_GEMINI.csv` (`300` sim, `3168` satır, commit `0d362d3618`) | Ekonometri JSON: `f12a79f7c9`.
+- **Final Python Master Panel:** `MASTER_PANEL_BLOCKS_01_TO_15_GEMINI.csv` (`300` sim, `3168` satır, commit `0d362d3618`) | Ekonometri JSON: `eb3069e579`.
 
 ## 1. 300 Simülasyonluk Birleşik Ekonometri & Yapısal Bulgular (`N = 3168` Çeyrek)
 
-- **1.000 Ajan HANK Geri Beslemesi:** Hanehalkı Temerrüdü → Banka NPL: **`r = None`** (`R² = None`, `β = None`, `n = 0`). Hanehalkı Stresi → GSYH Büyümesi: **`r = None`** (`R² = None`, `β = None`).
-- **Mutfak Enflasyonu Ayrışması:** Hanehalkı Mutfak Enflasyonu → Resmi TÜFE: **`r = None`** (`R² = None`) — 300 simülasyonun tamamında resmi TÜFE'nin birebir kopyası.
+- **1.000 Ajan HANK Geri Beslemesi:** Hanehalkı Temerrüdü → Banka NPL: **`r = 0.6169`** (`R² = 0.3806`, `β = 0.1972`, `n = 3168`). Hanehalkı Stresi → GSYH Büyümesi: **`r = -0.1662`** (`R² = 0.0276`, `β = -0.0283`).
+- **Mutfak Enflasyonu Ayrışması:** Hanehalkı Mutfak Enflasyonu → Resmi TÜFE: **`r = 0.9999`** (`R² = 0.9998`) — 300 simülasyonun tamamında resmi TÜFE'nin birebir kopyası.
+- **Politika Aktarımı (`N = 3168` Çeyrek):** Politika Faizi → Enflasyon: **`r = 0.0111`** (`β = 0.0081`); Kamu Harcaması → GSYH Büyümesi: **`r = 0.6274`** (`β = 0.1394`); Güven → CDS: **`r = -0.6178`**; Güven → Kredibilite: **`r = 0.5019`**.
 - **Güven Endeksi & Kredibilite (`N = 300` Final Skor):** `r(Trust, Skor) = 0.0167` (`R² = 0.0003`), `r(Credibility, Skor) = 0.2056` (`R² = 0.0423`), `|Trust - Credibility|` ortalama **`32.2`** / maksimum **`93`** puan.
-- **`Trust < 45` Kırık Aktarım Eşik Testi (`N = 3168` Çeyrek):** `Trust < 45` (`0` çeyrek) vs `Trust >= 45` (`0` çeyrek) — Ortalama TÜFE **`%None` vs `%None`**, Ortalama CDS **`None` vs `None`**, Ortalama Büyüme **`%None` vs `%None`**, Ortalama NPL **`%None` vs `%None`**.
-- **300 Simülasyonda Tetiklenen Terminal Çöküşler:** `{"SOVEREIGN_DEFAULT": 22, "RESERVE_EXHAUSTION": 31, "BANKING_COLLAPSE": 4}` | Toplam 2. Dönem Açılan: **`98/300`** | Toplam `0.0 (F)` Skor: **`59/300`**.
+- **`Trust < 45` Kırık Aktarım Eşik Testi (`N = 3168` Çeyrek):** `Trust < 45` (`1034` çeyrek) vs `Trust >= 45` (`2134` çeyrek) — Ortalama TÜFE **`%25.93` vs `%6.52`**, Ortalama CDS **`638.69` vs `260.74`**, Ortalama Büyüme **`%3.65` vs `%2.29`**, Ortalama NPL **`%5.82` vs `%6.15`**.
+- **300 Simülasyonda Tetiklenen Terminal Çöküşler:** `RESERVE_EXHAUSTION = 31`, `SOVEREIGN_DEFAULT = 22`, `BANKING_COLLAPSE = 4` | Toplam 2. Dönem Açılan: **`98/300`** | Toplam `0.0 (F)` Skor: **`59/300`**.
 
 ## 2. 15 Blokluk Özet Karne (`Blok 01` – `Blok 15`)
 
