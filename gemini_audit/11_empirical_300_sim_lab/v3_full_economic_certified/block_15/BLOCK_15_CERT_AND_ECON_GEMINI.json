@@ -1,0 +1,189 @@
+{
+  "block": "v3_block_15",
+  "totalSec": 137.7,
+  "whiplashQuarters": 160,
+  "alfa": {
+    "verdict": "PASS",
+    "gates": [
+      {
+        "gate": "A1_LIVE_INDEX_SHA256",
+        "pass": true,
+        "expected": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "actual": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "errors": []
+      },
+      {
+        "gate": "A2_REAL_CHROME_DOM_ARCHITECTURE",
+        "pass": true,
+        "errors": []
+      },
+      {
+        "gate": "A3_LIVE_SITE_GROUND_TRUTH_PARITY",
+        "pass": true,
+        "checkedNumericPoints": 242,
+        "maxNonCdsDiff": 0.05,
+        "errors": []
+      },
+      {
+        "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
+        "pass": true,
+        "checkedDeltas": 3200,
+        "errors": []
+      },
+      {
+        "gate": "A5_CEO_TRANSPARENCY_20_CARDS",
+        "pass": true,
+        "cards": 20,
+        "whiplashQuarters": 160
+      }
+    ]
+  },
+  "beta": {
+    "verdict": "BETA_CERTIFIED_PASS",
+    "passedCount": 5,
+    "totalCount": 5,
+    "tests": [
+      {
+        "testId": "B0_CLEAN_CONTROL",
+        "fault": "Yok (Temiz referans SIM-001 & SIM-002 + aktif runner)",
+        "expected": "PASS (rc=0)",
+        "actual": "PASS (rc=0)",
+        "caught": "A3=242 nokta (maxDiff=0.05), A4=456 delta",
+        "passed": true
+      },
+      {
+        "testId": "B1_NUMERIC_SCORE_SABOTAGE",
+        "fault": "SIM-001 Q16 inflation -1.5->-1.1 ve skor 22.2->23.0",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0 | SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15 | SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000",
+        "passed": true
+      },
+      {
+        "testId": "B2_1BYTE_INDEX_TAMPER",
+        "fault": "live_index.html geçici kopyasına 1 boşluk baytı eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b",
+        "passed": true
+      },
+      {
+        "testId": "B3_TERM2_LOCK_BYPASS",
+        "fault": "SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True",
+        "passed": true
+      },
+      {
+        "testId": "B4_STEPMACRO_BYPASS_INJECTION",
+        "fault": "Runner kopyasına sahte stepMacro(state, policy) eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks",
+        "passed": true
+      }
+    ]
+  },
+  "econRealism": {
+    "gatesPassed": 4,
+    "gatesTotal": 7,
+    "universityAuditReadiness": "NOT_READY_REQUIRES_MODEL_REFORMS",
+    "gates": [
+      {
+        "gate": "E1_GLOBAL_RESERVE_CURRENCY_REGIME",
+        "pass": false,
+        "evidence": "US RezAy Q0=9->Q1=0.5->Son=0.4 ay; Rezerv ihraccisi ucurum=6/6 (US(9->0.5->0.4 ay), DE(14.5->5.3->5.4 ay), GB(11.2->3.3->3.1 ay), JP(16.2->14.2->14.5 ay), IT(12.8->8.2->8.1 ay), FR(13->6.1->6 ay))",
+        "rootCause": "Rezerv para ihraccilari zikzak + otonom sok altinda da gelisen piyasa doviz ucurumu yasiyor."
+      },
+      {
+        "gate": "E2_MICRO_1000_AGENT_HANK_FEEDBACK",
+        "pass": false,
+        "evidence": "r(HH_Def, NPL)=0.0116 (R2=0.0001, beta=0.0117); r(HH_Stres, Buyume)=0.9296 (R2=0.8641, beta=0.1177)",
+        "rootCause": "1.000 ajan stresi zikzak oynakliginda makro buyumeye gercek HANK geri beslemesi vermiyor."
+      },
+      {
+        "gate": "E3_BANKING_SFC_BALANCE_SHEET",
+        "pass": true,
+        "evidence": "Zombi CAR=%25 tavan=0/20 (Yok)",
+        "rootCause": "Oynak zikzak politikasi altinda banka bilanco stresi denetlendi."
+      },
+      {
+        "gate": "E4_COUNTRY_STRUCTURAL_ANCHORS",
+        "pass": true,
+        "evidence": "NaN/Inf=0; G20 uc enflasyon/deflasyon tabani=0/9 (Yok)",
+        "rootCause": "50%<->0% zikzak faiz sokunda G20 ulkelerinin uc degerlere yapismasi olculdu."
+      },
+      {
+        "gate": "E5_ADVERSARIAL_WHIPLASH_STABILITY",
+        "pass": true,
+        "evidence": "NaN/Inf=0; Zikzak (50%<->0% + PE=ON + AutoShock=ON) ile Taylor'i gecen=0/20; Hold'u gecen=1/20",
+        "rootCause": "Rasyonel olmayan zikzak politikasinin karne ve sayisal kararlilik uzerindeki etkisi olculdu."
+      },
+      {
+        "gate": "E6_SCORECARD_INCENTIVE_COMPATIBILITY",
+        "pass": true,
+        "evidence": "Zikzak ile Taylor'i gecen=0/20 (Yok); Hold'u gecen=1/20; Term-2 acilan=0/20 (Yok)",
+        "rootCause": "Her ceyrek 50%<->0% zikzak yapan irrasyonel politikanin odullendirilip odullendirilmedigi test edildi."
+      },
+      {
+        "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL",
+        "pass": false,
+        "evidence": "r(Trust,Skor)=0.0 (R2=0.0), r(Cred,Skor)=0.0, r(MutfakEnf,TUFE)=1.0 (R2=1.0); |Trust-Cred| ort=5.0/max=5; rejim(N=160): rational=20, mixed=24, adaptive=116, transmissionBroken=116C",
+        "rootCause": "Zikzak politika altinda dahi mutfak enflasyonu TUFE ile r=1.0000 kopya kaliyor ve Trust-Credibility makasi aciliyor."
+      }
+    ],
+    "empiricalMetrics": {
+      "def_to_npl": {
+        "n": 20,
+        "r": 0.0116,
+        "r2": 0.0001,
+        "beta": 0.0117,
+        "alpha": 10.5643
+      },
+      "stress_to_growth": {
+        "n": 20,
+        "r": 0.9296,
+        "r2": 0.8641,
+        "beta": 0.1177,
+        "alpha": -3.6674
+      },
+      "mutfak_to_tufe": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 1.0,
+        "beta": 0.9229,
+        "alpha": 0.0435
+      },
+      "trust_to_score": {
+        "n": 20,
+        "r": 0.0,
+        "r2": 0.0,
+        "beta": 0.0,
+        "alpha": 18.295
+      },
+      "cred_to_score": {
+        "n": 20,
+        "r": 0.0,
+        "r2": 0.0,
+        "beta": 0.0,
+        "alpha": 18.295
+      },
+      "trust_cred_abs_gap_mean": 5.0,
+      "trust_cred_abs_gap_max": 5,
+      "nan_count": 0,
+      "beats_pure_taylor": [],
+      "beats_hold": [
+        "TR(46.8>22.2)"
+      ],
+      "term2_unlocked_list": [],
+      "regime_counts": {
+        "rational": 20,
+        "mixed": 24,
+        "adaptive": 116,
+        "other": 0
+      },
+      "transmission_broken_quarters": 116
+    }
+  }
+}
