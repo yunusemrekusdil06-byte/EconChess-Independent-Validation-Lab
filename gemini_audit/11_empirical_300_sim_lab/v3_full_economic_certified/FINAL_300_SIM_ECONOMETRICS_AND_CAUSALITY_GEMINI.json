@@ -10,53 +10,53 @@
   },
   "globalQuarterlyRegressions": {
     "hh_default_to_npl": {
-      "n": 0,
-      "r": null,
-      "r2": null,
-      "beta": null,
-      "alpha": null
+      "n": 3168,
+      "r": 0.6169,
+      "r2": 0.3806,
+      "beta": 0.1972,
+      "alpha": 3.9624
     },
     "hh_stress_to_gdp_growth": {
-      "n": 0,
-      "r": null,
-      "r2": null,
-      "beta": null,
-      "alpha": null
+      "n": 3168,
+      "r": -0.1662,
+      "r2": 0.0276,
+      "beta": -0.0283,
+      "alpha": 3.9527
     },
     "hh_mutfak_to_inflation": {
-      "n": 0,
-      "r": null,
-      "r2": null,
-      "beta": null,
-      "alpha": null
+      "n": 3168,
+      "r": 0.9999,
+      "r2": 0.9998,
+      "beta": 0.9248,
+      "alpha": 0.014
     },
     "policy_rate_to_inflation": {
-      "n": 0,
-      "r": null,
-      "r2": null,
-      "beta": null,
-      "alpha": null
+      "n": 3168,
+      "r": 0.0111,
+      "r2": 0.0001,
+      "beta": 0.0081,
+      "alpha": 12.718
     },
     "gov_spending_to_gdp_growth": {
-      "n": 0,
-      "r": null,
-      "r2": null,
-      "beta": null,
-      "alpha": null
+      "n": 3168,
+      "r": 0.6274,
+      "r2": 0.3937,
+      "beta": 0.1394,
+      "alpha": -1.6752
     },
     "trust_to_cds": {
-      "n": 0,
-      "r": null,
-      "r2": null,
-      "beta": null,
-      "alpha": null
+      "n": 3168,
+      "r": -0.6178,
+      "r2": 0.3816,
+      "beta": -6.0139,
+      "alpha": 736.8025
     },
     "trust_to_credibility": {
-      "n": 0,
-      "r": null,
-      "r2": null,
-      "beta": null,
-      "alpha": null
+      "n": 3168,
+      "r": 0.5019,
+      "r2": 0.2519,
+      "beta": 0.3573,
+      "alpha": 48.8885
     }
   },
   "simLevelScoreRegressions300": {
@@ -78,16 +78,16 @@
     "abs_trust_cred_gap_max": 93
   },
   "trust45DiscontinuityAllQuarters": {
-    "n_below_45": 0,
-    "n_above_or_eq_45": 0,
-    "avg_inflation_below45": null,
-    "avg_inflation_above45": null,
-    "avg_cds_below45": null,
-    "avg_cds_above45": null,
-    "avg_growth_below45": null,
-    "avg_growth_above45": null,
-    "avg_npl_below45": null,
-    "avg_npl_above45": null
+    "n_below_45": 1034,
+    "n_above_or_eq_45": 2134,
+    "avg_inflation_below45": 25.93,
+    "avg_inflation_above45": 6.52,
+    "avg_cds_below45": 638.69,
+    "avg_cds_above45": 260.74,
+    "avg_growth_below45": 3.65,
+    "avg_growth_above45": 2.29,
+    "avg_npl_below45": 5.82,
+    "avg_npl_above45": 6.15
   },
   "blockByBlockSummary": [
     {
