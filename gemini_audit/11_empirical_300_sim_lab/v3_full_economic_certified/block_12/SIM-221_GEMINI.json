@@ -10,7 +10,7 @@
     {
       "label": "LANDING_START",
       "selector": "#btn-landing-start",
-      "ts": "2026-12-30T11:56:47.882647+00:00"
+      "ts": "2026-12-30T11:57:54.113036+00:00"
     },
     {
       "label": "SELECT_PROFILE_TR",
@@ -28,7 +28,7 @@
     {
       "label": "LAUNCH_COCKPIT",
       "selector": "#btn-launch-cockpit",
-      "ts": "2026-12-30T11:56:48.437409+00:00"
+      "ts": "2026-12-30T11:57:54.676482+00:00"
     },
     {
       "label": "BRIEFING_ENTER_COCKPIT",
@@ -133,8 +133,8 @@
   "quarters": [
     {
       "quarter": "Q1",
-      "elapsedMs": 198.71,
-      "timestampUtc": "2026-12-30T11:56:49.387750+00:00",
+      "elapsedMs": 194.67,
+      "timestampUtc": "2026-12-30T11:57:55.623285+00:00",
       "preQuarterAction": {
         "phase": "PE_ON_HAWK_WORDS_DOVE_DEEDS",
         "turn": 0,
@@ -248,8 +248,8 @@
     },
     {
       "quarter": "Q2",
-      "elapsedMs": 194.12,
-      "timestampUtc": "2026-12-30T11:56:49.673480+00:00",
+      "elapsedMs": 184.36,
+      "timestampUtc": "2026-12-30T11:57:55.903522+00:00",
       "preQuarterAction": {
         "phase": "PE_ON_HAWK_WORDS_DOVE_DEEDS",
         "turn": 1,
@@ -363,8 +363,8 @@
     },
     {
       "quarter": "Q3",
-      "elapsedMs": 185.07,
-      "timestampUtc": "2026-12-30T11:56:49.950619+00:00",
+      "elapsedMs": 181.62,
+      "timestampUtc": "2026-12-30T11:57:56.174868+00:00",
       "preQuarterAction": {
         "phase": "PE_ON_HAWK_WORDS_DOVE_DEEDS",
         "turn": 2,
@@ -478,8 +478,8 @@
     },
     {
       "quarter": "Q4",
-      "elapsedMs": 184.27,
-      "timestampUtc": "2026-12-30T11:56:50.227538+00:00",
+      "elapsedMs": 199.11,
+      "timestampUtc": "2026-12-30T11:57:56.466352+00:00",
       "preQuarterAction": {
         "phase": "PE_ON_HAWK_WORDS_DOVE_DEEDS",
         "turn": 3,
@@ -593,8 +593,8 @@
     },
     {
       "quarter": "Q5",
-      "elapsedMs": 183.02,
-      "timestampUtc": "2026-12-30T11:56:50.501566+00:00",
+      "elapsedMs": 186.25,
+      "timestampUtc": "2026-12-30T11:57:56.748381+00:00",
       "preQuarterAction": {
         "phase": "PE_ON_HAWK_WORDS_DOVE_DEEDS",
         "turn": 4,
@@ -708,8 +708,8 @@
     },
     {
       "quarter": "Q6",
-      "elapsedMs": 178.96,
-      "timestampUtc": "2026-12-30T11:56:50.770337+00:00",
+      "elapsedMs": 180.78,
+      "timestampUtc": "2026-12-30T11:57:57.025391+00:00",
       "preQuarterAction": {
         "phase": "PE_ON_HAWK_WORDS_DOVE_DEEDS",
         "turn": 5,
@@ -823,8 +823,8 @@
     },
     {
       "quarter": "Q7",
-      "elapsedMs": 186.04,
-      "timestampUtc": "2026-12-30T11:56:51.047534+00:00",
+      "elapsedMs": 176.95,
+      "timestampUtc": "2026-12-30T11:57:57.293634+00:00",
       "preQuarterAction": {
         "phase": "PE_ON_HAWK_WORDS_DOVE_DEEDS",
         "turn": 6,
@@ -938,8 +938,8 @@
     },
     {
       "quarter": "Q8",
-      "elapsedMs": 180.63,
-      "timestampUtc": "2026-12-30T11:56:51.321851+00:00",
+      "elapsedMs": 175.48,
+      "timestampUtc": "2026-12-30T11:57:57.559337+00:00",
       "preQuarterAction": {
         "phase": "PE_ON_HAWK_WORDS_DOVE_DEEDS",
         "turn": 7,
@@ -1054,5 +1054,5 @@
   ],
   "blockId": "v3_block_12_expectations_pe_behavioral",
   "policyStrategy": "PE_ON_HAWKISH_WORDS_DOVISH_DEEDS_R_MINUS6_G34_TAX22",
-  "elapsedTotalSec": 5.01
+  "elapsedTotalSec": 5.51
 }
