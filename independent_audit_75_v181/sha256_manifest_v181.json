@@ -1,0 +1,142 @@
+{
+  "url": "https://econchess.com.tr/",
+  "version": "v1.8.1",
+  "files": {
+    "index.html": {
+      "sha256_pass1": "67a57be19546849c4a7116bc42fa1dfd14e8a66630a8d2d2e92a155ed6174047",
+      "sha256_pass2": "67a57be19546849c4a7116bc42fa1dfd14e8a66630a8d2d2e92a155ed6174047",
+      "bytes": 69249,
+      "match": true
+    },
+    "js/boot.js": {
+      "sha256_pass1": "89099b5fe24739d023adbc762dd49f28f88a2e913b57dcd1f1218a2f03648be6",
+      "sha256_pass2": "89099b5fe24739d023adbc762dd49f28f88a2e913b57dcd1f1218a2f03648be6",
+      "bytes": 520,
+      "match": true
+    },
+    "js/assets_logos.js": {
+      "sha256_pass1": "083d49d3545c12e12dfe146d2ccd8be85b7b749890c104850499b6127d2fe228",
+      "sha256_pass2": "083d49d3545c12e12dfe146d2ccd8be85b7b749890c104850499b6127d2fe228",
+      "bytes": 892152,
+      "match": true
+    },
+    "js/assets_agent_icons.js": {
+      "sha256_pass1": "3fcceadcf2df2a97c094c1bd6ae2d3de1199b0510ce7a351b574907b91149977",
+      "sha256_pass2": "3fcceadcf2df2a97c094c1bd6ae2d3de1199b0510ce7a351b574907b91149977",
+      "bytes": 77512,
+      "match": true
+    },
+    "js/visual_engine.js": {
+      "sha256_pass1": "70e217bc963b712c0ed05b9bd5462bc0d585f29db0a3efd0edd4f7f03d42a7d0",
+      "sha256_pass2": "70e217bc963b712c0ed05b9bd5462bc0d585f29db0a3efd0edd4f7f03d42a7d0",
+      "bytes": 16601,
+      "match": true
+    },
+    "js/math_engine.js": {
+      "sha256_pass1": "556459c2665ad8ab88da8cbc2edab95d58e42b14e2f4b603eeef882938960b60",
+      "sha256_pass2": "556459c2665ad8ab88da8cbc2edab95d58e42b14e2f4b603eeef882938960b60",
+      "bytes": 107662,
+      "match": true
+    },
+    "js/ai_auditor_engine.js": {
+      "sha256_pass1": "6e2200476c7d8d5bdcee1b8252654d66bbb2261a3d1968dcf0f1316cdf99ca1f",
+      "sha256_pass2": "6e2200476c7d8d5bdcee1b8252654d66bbb2261a3d1968dcf0f1316cdf99ca1f",
+      "bytes": 66419,
+      "match": true
+    },
+    "js/agents_engine.js": {
+      "sha256_pass1": "3a6a39b643ece60f9ae96db99d2189c319c4515f49bbeb03670bc5461689af9a",
+      "sha256_pass2": "3a6a39b643ece60f9ae96db99d2189c319c4515f49bbeb03670bc5461689af9a",
+      "bytes": 49768,
+      "match": true
+    },
+    "js/tooltip_katex_engine.js": {
+      "sha256_pass1": "fa3c7a11b5c957f11901e326374fe723164a8a91a283d8916f51b258898c8e8d",
+      "sha256_pass2": "fa3c7a11b5c957f11901e326374fe723164a8a91a283d8916f51b258898c8e8d",
+      "bytes": 40684,
+      "match": true
+    },
+    "js/setup_module.js": {
+      "sha256_pass1": "57c9893cf7c5c0e416fec338bfaa13578359f6625675a299edfaebc6e0621e13",
+      "sha256_pass2": "57c9893cf7c5c0e416fec338bfaa13578359f6625675a299edfaebc6e0621e13",
+      "bytes": 27917,
+      "match": true
+    },
+    "js/cockpit_module.js": {
+      "sha256_pass1": "405e58b507f6147a99ff5eb0634598a4c605e2a51ee8c1bff9ed6fc8710a67b3",
+      "sha256_pass2": "405e58b507f6147a99ff5eb0634598a4c605e2a51ee8c1bff9ed6fc8710a67b3",
+      "bytes": 109494,
+      "match": true
+    },
+    "js/terminal_shock_module.js": {
+      "sha256_pass1": "f7dd2c9149e7949ba534d887be591b256f050cf27dcc377850efe573562ba041",
+      "sha256_pass2": "f7dd2c9149e7949ba534d887be591b256f050cf27dcc377850efe573562ba041",
+      "bytes": 23693,
+      "match": true
+    },
+    "js/academy_drawer.js": {
+      "sha256_pass1": "080be1b75ef6e099c1d4018cf552c7f88186cbe449c9679b4afee93eb4ef050c",
+      "sha256_pass2": "080be1b75ef6e099c1d4018cf552c7f88186cbe449c9679b4afee93eb4ef050c",
+      "bytes": 102636,
+      "match": true
+    },
+    "js/ppk_press_module.js": {
+      "sha256_pass1": "5a4b37ab4ae6f04083a983a8a13ab206bc5b9f326f3b360142cca011ba4f2f56",
+      "sha256_pass2": "5a4b37ab4ae6f04083a983a8a13ab206bc5b9f326f3b360142cca011ba4f2f56",
+      "bytes": 25843,
+      "match": true
+    },
+    "js/final_report_module.js": {
+      "sha256_pass1": "c49f809cb4c71aaaf1f4b48a5f4b2a539b99f68abbc6b33e54b1b3c670027fdf",
+      "sha256_pass2": "c49f809cb4c71aaaf1f4b48a5f4b2a539b99f68abbc6b33e54b1b3c670027fdf",
+      "bytes": 58755,
+      "match": true
+    },
+    "js/export_engine.js": {
+      "sha256_pass1": "f4877b18b6e1be57fe83a900ac94a3a2ee46e10f7f8dc90147f2e2920f060b1c",
+      "sha256_pass2": "f4877b18b6e1be57fe83a900ac94a3a2ee46e10f7f8dc90147f2e2920f060b1c",
+      "bytes": 77716,
+      "match": true
+    },
+    "js/ai_chat_widget.js": {
+      "sha256_pass1": "ef29399d8598401ed94f2608675bb896d6b752ed4b8f42d040986e8abbe102b8",
+      "sha256_pass2": "ef29399d8598401ed94f2608675bb896d6b752ed4b8f42d040986e8abbe102b8",
+      "bytes": 122997,
+      "match": true
+    },
+    "js/briefing_module.js": {
+      "sha256_pass1": "4de9d2a2eb9b76176c9fd81d015fda79eb90758500039ab848fb6af07d774e32",
+      "sha256_pass2": "4de9d2a2eb9b76176c9fd81d015fda79eb90758500039ab848fb6af07d774e32",
+      "bytes": 31274,
+      "match": true
+    },
+    "js/macro_accounting_module.js": {
+      "sha256_pass1": "59b20b43f45381966e5bc37527e6d838b178c712c40993aa43b924b1e82d8a7d",
+      "sha256_pass2": "59b20b43f45381966e5bc37527e6d838b178c712c40993aa43b924b1e82d8a7d",
+      "bytes": 13660,
+      "match": true
+    },
+    "js/auth_module.js": {
+      "sha256_pass1": "ad31aed9cc9b47af03ce7d25db562d41e3c7cd17b21ffb6e43e45c6c34da9dea",
+      "sha256_pass2": "ad31aed9cc9b47af03ce7d25db562d41e3c7cd17b21ffb6e43e45c6c34da9dea",
+      "bytes": 31039,
+      "match": true
+    },
+    "js/projects_module.js": {
+      "sha256_pass1": "ddd6d0410c38cb7945276958d48b5f1eb76f7a53d50fb9837119c022b7d10cbf",
+      "sha256_pass2": "ddd6d0410c38cb7945276958d48b5f1eb76f7a53d50fb9837119c022b7d10cbf",
+      "bytes": 29677,
+      "match": true
+    },
+    "js/app.js": {
+      "sha256_pass1": "1850b5881528ac1d516ba478957d048671b3d024275d2f394243133475bd9893",
+      "sha256_pass2": "1850b5881528ac1d516ba478957d048671b3d024275d2f394243133475bd9893",
+      "bytes": 75725,
+      "match": true
+    }
+  },
+  "combined_sha256": "21821bdaecf133d2013c38818df6b2e400e8f174328ea9cd641a09872b98d277",
+  "total_files": 22,
+  "mismatches": 0,
+  "total_bytes": 2050993
+}
