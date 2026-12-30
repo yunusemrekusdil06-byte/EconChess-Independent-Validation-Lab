@@ -94,3 +94,15 @@
 | **MI-050** | **P1** | 2. Dönem Kilit Çelişkisi | `tip3` | `tip3` Q8'de `72.1 (B)` gibi yüksek performans notu almasına rağmen `trustIndex < 45` eşiği yüzünden 2. döneme kilitleniyor. |
 | **MI-011** *(Tekrar)* | **P1** | Terminal Çöküş Sonrası Devam | `JP, tip2` | Terminal çöküş tetiklenmesine rağmen simülasyon durmuyor ve Q8'e kadar oynamaya devam ediyor. |
 | **MI-024** *(Tekrar)* | **P0** | G20 Sabit Maliye Çıpası | `DE, GB, CN, IT, FR, CA` | Politika değişikliği yapılmadan G20 ülkeleri sabit Türkiye maliye çıpası yüzünden hiperenflasyona (`%31–%66`) patlıyor. |
+### V3 Başlangıcı Öncesi Eklenen İktisadi Gerçeklik Kök Sorunları (`MI-051` – `MI-052`)
+
+| Master ID | Öncelik | Kategori (`E1–E7`) | Etkilenen Ekonomiler | Kanıtlı Özet |
+| :--- | :---: | :--- | :--- | :--- |
+| **MI-051** | **P0** | `E1` Küresel Rezerv Para Statüsü | `US` (USD), `DE/FR/IT` (EUR), `JP` (JPY), `GB` (GBP) | Motor küresel rezerv para ihraççıları ile gelişmekte olan ülkeler arasında rejim ayrımı yapmıyor; ABD (`SIM-002`) Q1'de `0.5 ay` rezerve çökerek gelişmekte olan ülke gibi ödemeler dengesi/rezerv krizine sokuluyor. |
+| **MI-052** | **P0** | `E7` Davranışsal / Psikolojik / Sosyolojik İktisat & Rasyonel Olmayan Beklentiler | Tüm Profiller (1.000 Ajan Katmanı) | Sistemde rasyonel olmayan beklentiler/davranışlar, psikolojik panik/dolarizasyon ve sosyolojik güven erimesinin 1.000 mikro ajandan makroya ve karar verici puanına pür ampirik aktarımı eksik/kopuk (`MI-002`, `MI-035`, `MI-038` ile birleşik yapısal eksiklik). |
+
+---
+
+# DENETİM SIFIRLAMA ÇİZGİSİ #2 (30 Aralık 2026)
+
+> **Yine yapmış olduğum hatalar yüzünden Yunus Bey beni tekrardan başlattı.** Eski kayıtlar silinmeden korunmuş olup, tüm denetimler 4'lü kalkan (`@alfa-denetimi` + `@beta-denetimi` + `@iktisat-gerceklik-denetimi [E1–E7]` + `@hardwork-team`) ile **1. Faz / Blok 01'den itibaren sıfırdan** (`v3_full_economic_certified/`) yeniden başlatılacaktır.
