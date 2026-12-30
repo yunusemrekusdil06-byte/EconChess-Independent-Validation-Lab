@@ -419,7 +419,9 @@
     }
 
     var activeG20 = (app.setup && app.setup.g20Code) ? String(app.setup.g20Code).toUpperCase() : null;
-    var isReserveCcy = !!(activeG20 && { US: 1, DE: 1, FR: 1, IT: 1, GB: 1, JP: 1 }[activeG20]);
+    var activeArchId = (app.setup && app.setup.archetypeId) ? String(app.setup.archetypeId) : '';
+    var isReserveCcy = !!((activeG20 && { US: 1, DE: 1, FR: 1, IT: 1, GB: 1, JP: 1 }[activeG20]) ||
+      { hist_2008: 1, hist_1970s: 1, hist_2022: 1, tip6: 1 }[activeArchId]);
     var stepInst = Object.assign({}, app.institutional || {}, {
       currentQuarter: app.quarter + 1,
       mandatePriority: app.mandatePriority || null,
