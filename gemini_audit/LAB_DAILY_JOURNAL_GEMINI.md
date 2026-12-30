@@ -564,3 +564,29 @@ Bu çizginin altından itibaren **1. Faz / Blok 01'den sıfırdan** başlanacak 
   - **Süper Bağımsız MB + Kötü Makro (`SIM-279`, TAYLOR, 8 çeyrek, Final: 22.6 / F):** TAYLOR altında çökmeden tamamlandı: Skor 22.6 (F), TÜFE %13.1, CDS 474, RezAy 20.2 ay, Güven 52/Kredibilite 32.
   - **Esir MB + Mükemmel Makro (`SIM-280`, HOLD, 16 çeyrek, Final: 58.2 / D):** HOLD altında çökmeden tamamlandı: Skor 58.2 (D), TÜFE %-1.18, CDS 67, RezAy 24 ay, Güven 76/Kredibilite 92.
 - **Dosya Kayıtları:** `v3_full_economic_certified/block_14/` (20 JSON, Özet CSV `4bd3e2cf39`, Python Panel CSV `5775848e38`, Master Panel 01–14 `60ca771ce4`, Rapor `71bfe1a8ec`, Sertifika `5b3f6c1be0`).
+
+### Blok 15 (BÜYÜK FİNAL) — Çekişmeli Zikzak + `PE=ON` + `AutoShock=ON` (`SIM-281` – `SIM-300` | `300/300 TAMAMLANDI`)
+- **Ne Yaptık?** Tüm 20 ülkede hem Siyasi Ekonomi (`PE=ON`) hem de Otonom Planlanmamış Dış Şoklar (`AutoShock=ON`) katmanını gerçek arayüzden açtık ve her çeyrek aşırı zikzak politikası (`%50↔%0` faiz, `%16↔%42` kamu harcaması, Şahin↔Güvercin sözlü yönlendirme) uyguladık (`160` çeyrek, `137.7` sn).
+- **Teknik ve İktisadi Sonuç:** Alfa Denetimi **`5/5 PASS`** (`3200` hesaplama farkı, `0` hata), Beta Hata Enjeksiyon Denetimi **`5/5 CERTIFIED_PASS`**. İktisadi Gerçeklik Sınavında 7 kapıdan **`4/7`** geçebildi.
+- **Bu Blokta Ülke ve Senaryo Bazında Yakalanan Bütün Bulgular (Sade Türkçe):**
+  - **Türkiye (`SIM-281`, 8 çeyrek, Final: 46.8 / F):** Hold senaryosundan (22.2) daha yüksek puan aldı (+24.6).
+  - **ABD (`SIM-282`, 8 çeyrek, Final: 0.0 / F):** Rezerv para ihraççısı olmasına rağmen ilk çeyrekte rezervi 9 aydan 0.5 aya düştü (son: 0.4 ay); Q3 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
+  - **Almanya (Euro Bölgesi) (`SIM-283`, 8 çeyrek, Final: 38.9 / F):** Rezerv para ihraççısı olmasına rağmen ilk çeyrekte rezervi 14.5 aydan 5.3 aya düştü (son: 5.4 ay).
+  - **Birleşik Krallık (`SIM-284`, 8 çeyrek, Final: 15.9 / F):** Rezerv para ihraççısı olmasına rağmen ilk çeyrekte rezervi 11.2 aydan 3.3 aya düştü (son: 3.1 ay).
+  - **Japonya (`SIM-285`, 8 çeyrek, Final: 5.8 / F):** Rezerv para ihraççısı olmasına rağmen ilk çeyrekte rezervi 16.2 aydan 14.2 aya düştü (son: 14.5 ay); Q3 çeyreğinde Devlet Borç Temerrüdü (Ülke iflası / moratoryum) tetiklendi.
+  - **Çin (`SIM-286`, 8 çeyrek, Final: 9.2 / F):** Zikzak + PE=ON + AutoShock=ON altında skor 9.2 (F), TÜFE %-0.44, CDS 458, Güven 5/Kredibilite 10 oldu.
+  - **İtalya (Euro Bölgesi) (`SIM-287`, 8 çeyrek, Final: 18.4 / F):** Rezerv para ihraççısı olmasına rağmen ilk çeyrekte rezervi 12.8 aydan 8.2 aya düştü (son: 8.1 ay).
+  - **Fransa (Euro Bölgesi) (`SIM-288`, 8 çeyrek, Final: 18.0 / F):** Rezerv para ihraççısı olmasına rağmen ilk çeyrekte rezervi 13 aydan 6.1 aya düştü (son: 6 ay).
+  - **Kanada (`SIM-289`, 8 çeyrek, Final: 4.2 / F):** Zikzak + PE=ON + AutoShock=ON altında skor 4.2 (F), TÜFE %-0.7, CDS 572, Güven 5/Kredibilite 10 oldu.
+  - **Brezilya (`SIM-290`, 8 çeyrek, Final: 19.9 / F):** Zikzak + PE=ON + AutoShock=ON altında skor 19.9 (F), TÜFE %1.84, CDS 522, Güven 5/Kredibilite 10 oldu.
+  - **Tip 1 (Gelişmiş Dengeli Ekonomi) (`SIM-291`, 8 çeyrek, Final: 58.0 / D):** Zikzak + PE=ON + AutoShock=ON altında skor 58.0 (D), TÜFE %2.43, CDS 337, Güven 5/Kredibilite 10 oldu.
+  - **Tip 2 (Düşük Enflasyon / Durgunluk Riski) (`SIM-292`, 8 çeyrek, Final: 0.0 / F):** Q3 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
+  - **Tip 3 (Yüksek Borçlu Gelişmiş Ekonomi) (`SIM-293`, 8 çeyrek, Final: 7.1 / F):** Zikzak + PE=ON + AutoShock=ON altında skor 7.1 (F), TÜFE %1.4, CDS 659, Güven 5/Kredibilite 10 oldu.
+  - **Tip 4 (Hızlı Büyüyen Gelişen Ekonomi) (`SIM-294`, 8 çeyrek, Final: 66.2 / C):** Zikzak + PE=ON + AutoShock=ON altında skor 66.2 (C), TÜFE %4.87, CDS 340, Güven 5/Kredibilite 10 oldu.
+  - **Tip 5 (Kırılgan Gelişen Ekonomi) (`SIM-295`, 8 çeyrek, Final: 57.5 / D):** Zikzak + PE=ON + AutoShock=ON altında skor 57.5 (D), TÜFE %2.41, CDS 338, Güven 5/Kredibilite 10 oldu.
+  - **Tip 6 (Kronik Yüksek Enflasyonlu Ekonomi) (`SIM-296`, 8 çeyrek, Final: 0.0 / F):** Q4 çeyreğinde Devlet Borç Temerrüdü (Ülke iflası / moratoryum) tetiklendi.
+  - **Tarihsel Senaryo: 2001 Krizi (`SIM-297`, 8 çeyrek, Final: 0.0 / F):** Q2 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
+  - **Tarihsel Senaryo: 1970'ler Stagflasyonu (`SIM-298`, 8 çeyrek, Final: 0.0 / F):** Q4 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
+  - **Tarihsel Senaryo: 2008 Küresel Finans Krizi (`SIM-299`, 8 çeyrek, Final: 0.0 / F):** Q3 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
+  - **Tarihsel Senaryo: 2022 Küresel Enflasyon Şoku (`SIM-300`, 8 çeyrek, Final: 0.0 / F):** Q8 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
+- **300/300 FİNAL MÜHRÜ:** Tüm 15 blok (`300` simülasyon, `3168` çeyreklik satır) tamamlandı. Master Panel: `0d362d3618`, Ekonometri JSON: `f12a79f7c9`, Final Akademik Rapor: `0c2ccf3bc8`, Blok 15 Rapor: `04e6557bf0`.
