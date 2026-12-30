@@ -118,3 +118,6 @@
 ### [V3 4'LÜ KALKAN] Faz 1 / Blok 05 Durumu (`100/300` — Popülist Maliye Genişlemesi + Rezerv Yakma)
 - **`@alfa-denetimi`:** `5/5 PASS` (`200` popülist çeyrek) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `2/7` (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`).
 - Python Panel CSV (`200` satır): `a7f10e783b` | Birleşik Master Panel 01–05 (`100` sim, `1072` satır): `df90ac2685` | Rapor: `91ee378740`.
+### [V3 4'LÜ KALKAN] Faz 1 / Blok 06 Durumu (`120/300` — Kötü Politika → Ortodoks Kurtarma)
+- **`@alfa-denetimi`:** `5/5 PASS` (`80` kötü + `168` kurtarma çeyreği) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `4/7` (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`).
+- Python Panel CSV (`248` satır): `f68ad06427` | Birleşik Master Panel 01–06 (`120` sim, `1320` satır): `0b95b4d57d` | Rapor: `c2054738f1`.
