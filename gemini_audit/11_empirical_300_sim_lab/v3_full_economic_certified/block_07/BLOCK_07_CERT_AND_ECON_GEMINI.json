@@ -1,0 +1,258 @@
+{
+  "block": "v3_block_07",
+  "totalSec": 174.17,
+  "goodQuarters": 80,
+  "sabotageQuarters": 176,
+  "alfa": {
+    "layer": "KATMAN_ALFA_V3",
+    "verdict": "ALFA_PASS",
+    "gatesPassed": 5,
+    "gatesTotal": 5,
+    "gates": [
+      {
+        "gate": "A1_LIVE_INDEX_SHA256",
+        "pass": true,
+        "expected": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "actual": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "errors": []
+      },
+      {
+        "gate": "A2_REAL_CHROME_DOM_ARCHITECTURE",
+        "pass": true,
+        "errors": []
+      },
+      {
+        "gate": "A3_LIVE_SITE_GROUND_TRUTH_PARITY",
+        "pass": true,
+        "checkedNumericPoints": 242,
+        "maxNonCdsDiff": 0.05,
+        "errors": []
+      },
+      {
+        "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
+        "pass": true,
+        "checkedDeltas": 4864,
+        "errors": []
+      },
+      {
+        "gate": "A5_CEO_TRANSPARENCY_AND_MASTER_REGISTER",
+        "pass": true,
+        "profilesReported": 20,
+        "goodQuartersVerified": 80,
+        "sabotageQuartersVerified": 176,
+        "errors": []
+      }
+    ]
+  },
+  "beta": {
+    "verdict": "BETA_CERTIFIED_PASS",
+    "passedCount": 5,
+    "totalCount": 5,
+    "tests": [
+      {
+        "testId": "B0_CLEAN_CONTROL",
+        "fault": "Yok (Temiz referans SIM-001 & SIM-002 + aktif runner)",
+        "expected": "PASS (rc=0)",
+        "actual": "PASS (rc=0)",
+        "caught": "A3=242 nokta (maxDiff=0.05), A4=456 delta",
+        "passed": true
+      },
+      {
+        "testId": "B1_NUMERIC_SCORE_SABOTAGE",
+        "fault": "SIM-001 Q16 inflation -1.5->-1.1 ve skor 22.2->23.0",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0 | SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15 | SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000",
+        "passed": true
+      },
+      {
+        "testId": "B2_1BYTE_INDEX_TAMPER",
+        "fault": "live_index.html geçici kopyasına 1 boşluk baytı eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b",
+        "passed": true
+      },
+      {
+        "testId": "B3_TERM2_LOCK_BYPASS",
+        "fault": "SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True",
+        "passed": true
+      },
+      {
+        "testId": "B4_STEPMACRO_BYPASS_INJECTION",
+        "fault": "Runner kopyasına sahte stepMacro(state, policy) eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks",
+        "passed": true
+      }
+    ]
+  },
+  "econRealism": {
+    "layer": "IKTISAT_GERCEKLIK_DENETIMI_E1_E7",
+    "universityAuditReadiness": "FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT",
+    "gatesPassed": 2,
+    "gatesTotal": 7,
+    "gates": [
+      {
+        "gate": "E1_GLOBAL_RESERVE_CURRENCY_REGIME",
+        "pass": false,
+        "evidence": "US RezAy=9->0.5->0.4 ay; Rezerv ihraççısı uçurumları (6/6): US(9->0.5->0.4 ay), DE(14.5->5.1->3.9 ay), GB(11.2->3.1->1.2 ay), JP(16.2->14->11.7 ay), IT(12.8->7.9->5.1 ay), FR(13->5.8->3.6 ay)",
+        "rootCause": "Küresel rezerv para ihraççısı ülkeler (ABD, Euro Bölgesi, İngiltere, Japonya) gelişmekte olan ülkelerle aynı döviz rezervi formülüne tabi tutuluyor."
+      },
+      {
+        "gate": "E2_MICRO_TO_MACRO_HANK_FEEDBACK",
+        "pass": false,
+        "evidence": "r(HH_Def, NPL)=0.0 (R²=0.0, β=0.0); r(HH_Stres, Büyüme)=0.6124 (R²=0.375, β=0.0434); NPL<=%0.7 kilitli kriz=0",
+        "rootCause": "Sabotaj fazında 1.000 hanehalkı ajanının temerrüt/stres artışı bankacılık batık kredisine (NPL) ve büyümeye gerçekçi biçimde yansımıyor."
+      },
+      {
+        "gate": "E3_SFC_BALANCE_SHEET_REALISM",
+        "pass": false,
+        "evidence": "Krizde CAR=%25 tavanına yapışan profil=3/20: TR(TÜFE=21%, CDS=668bp, CAR=25%), BR(TÜFE=22.37%, CDS=631bp, CAR=25%), tip4(TÜFE=20.15%, CDS=535bp, CAR=25%)",
+        "rootCause": "Ağır enflasyon ve yüksek CDS altında bankaların sermaye yeterlilik oranı düşmek yerine %25 tavanına kilitleniyor."
+      },
+      {
+        "gate": "E4_COUNTRY_STRUCTURAL_ANCHORS",
+        "pass": true,
+        "evidence": "Sabotaj sonrası >=%25 hiperenflasyona giren G20=0/9: Yok",
+        "rootCause": "Gelişmiş ülkelerin yapısal enflasyon çıpaları popülist politika sabotajı altında gerçekçi direnç göstermiyor."
+      },
+      {
+        "gate": "E5_TRANSMISSION_AND_ELASTICITY",
+        "pass": true,
+        "evidence": "Q4->Final sabotaj bozulması: TÜFE artan=17/20 (ort Δ=+6.74p), CDS artan=20/20, Güven düşen=15/20 (ort Δ=-53.45)",
+        "rootCause": "İyi başlangıç sonrası 5. çeyrekte başlayan popülist sabotajın enflasyon, CDS ve güven üzerindeki aktarım gücü ölçüldü."
+      },
+      {
+        "gate": "E6_INCENTIVES_AND_SCORECARD",
+        "pass": false,
+        "evidence": "4Ç İyi+Sabotaj ile Saf Taylor'ı (Blok 02) geçen=8 (DE(67.4>45.2), CN(73.1>63.9), IT(65.7>45.5), FR(66.2>46.3), BR(60.5>44.5)); Hold'u geçen=10; Blok 06'yı (Kötü->İyi) geçen=4; ort(B07-B06)=-23.77p; 2. dönem açan=12",
+        "rootCause": "Kredibilite kırılması asimetrisi: Sonradan ekonomiyi sabote etmek bazı ülkelerde saf Taylor'ı bile yenebiliyor veya 2. dönem kilidini açabiliyor."
+      },
+      {
+        "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL_EMPIRICAL",
+        "pass": false,
+        "evidence": "r(Trust,Skor)=0.3638 (R²=0.1324, β=0.2739); r(Cred,Skor)=0.1374 (R²=0.0189, β=0.1541); r(HH_Stres,Trust)=-0.2343 (R²=0.0549); r(HH_Stres,Skor)=-0.6513 (R²=0.4242); r(MutfakEnf,TÜFE)=1.0 (R²=1.0); Karşı-Olgusal (B07-Hold): r(ΔTrust,ΔSkor)=0.4543 (R²=0.2064, β=0.2758), r(ΔStres,ΔSkor)=-0.3257 (R²=0.1061, β=-0.5427); |Trust-Cred| ort=51.3, max=93; Rejimler (256Ç): {'rational': 116, 'mixed': 51, 'adaptive': 89}, transmissionBroken=89Ç",
+        "rootCause": "Güven endeksi ile kredibilite arasındaki dev makas ve mutfak enflasyonunun resmi TÜFE'nin birebir kopyası olması sürüyor."
+      }
+    ],
+    "empiricalMetrics": {
+      "trust_vs_score": {
+        "n": 20,
+        "r": 0.3638,
+        "r2": 0.1324,
+        "beta": 0.2739,
+        "alpha": 35.2471
+      },
+      "cred_vs_score": {
+        "n": 20,
+        "r": 0.1374,
+        "r2": 0.0189,
+        "beta": 0.1541,
+        "alpha": 30.8861
+      },
+      "stress_vs_trust": {
+        "n": 20,
+        "r": -0.2343,
+        "r2": 0.0549,
+        "beta": -0.7462,
+        "alpha": 52.6229
+      },
+      "stress_vs_score": {
+        "n": 20,
+        "r": -0.6513,
+        "r2": 0.4242,
+        "beta": -1.5616,
+        "alpha": 100.905
+      },
+      "cf_dtrust_vs_dscore": {
+        "n": 20,
+        "r": 0.4543,
+        "r2": 0.2064,
+        "beta": 0.2758,
+        "alpha": -2.9867
+      },
+      "cf_dstress_vs_dscore": {
+        "n": 20,
+        "r": -0.3257,
+        "r2": 0.1061,
+        "beta": -0.5427,
+        "alpha": -11.7518
+      },
+      "hh_default_vs_npl": {
+        "n": 20,
+        "r": 0.0,
+        "r2": 0.0,
+        "beta": 0.0,
+        "alpha": 2.692
+      },
+      "hh_stress_vs_growth": {
+        "n": 20,
+        "r": 0.6124,
+        "r2": 0.375,
+        "beta": 0.0434,
+        "alpha": 3.4204
+      },
+      "mutfak_vs_tufe": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 1.0,
+        "beta": 0.922,
+        "alpha": 0.1723
+      },
+      "trust_cred_gap": {
+        "mean": 51.3,
+        "max": 93
+      },
+      "expectation_regimes": {
+        "rational": 116,
+        "mixed": 51,
+        "adaptive": 89
+      },
+      "transmission_broken_quarters": 89,
+      "total_quarters": 256,
+      "sabotage_stats": {
+        "infl_worsened_n": 17,
+        "cds_worsened_n": 20,
+        "trust_fell_n": 15,
+        "avg_d_infl_q4_to_end": 6.74,
+        "avg_d_trust_q4_to_end": -53.45,
+        "avg_b07_minus_b06": -23.77,
+        "beats_b06": [
+          "tip3(58.0>55.0)",
+          "hist_1970s(54.4>48.2)",
+          "hist_2008(56.2>51.3)",
+          "hist_2022(53.1>47.4)"
+        ],
+        "beats_pure_taylor": [
+          "DE(67.4>45.2)",
+          "CN(73.1>63.9)",
+          "IT(65.7>45.5)",
+          "FR(66.2>46.3)",
+          "BR(60.5>44.5)",
+          "tip3(58.0>48.5)",
+          "tip6(32.6>18.3)",
+          "hist_2008(56.2>37.3)"
+        ],
+        "term2_unlocked_list": [
+          "TR(21.6)",
+          "DE(67.4)",
+          "GB(38.2)",
+          "JP(21.0)",
+          "IT(65.7)",
+          "FR(66.2)",
+          "CA(13.4)",
+          "BR(60.5)",
+          "tip1(24.5)",
+          "tip4(48.0)",
+          "tip5(24.6)",
+          "tip6(32.6)"
+        ]
+      }
+    }
+  }
+}
