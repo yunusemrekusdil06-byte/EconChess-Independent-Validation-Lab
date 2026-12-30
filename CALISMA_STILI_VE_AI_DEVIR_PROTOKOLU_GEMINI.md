@@ -9,7 +9,7 @@
 - **Mühürlü Canlı Kaynak SHA-256 (`live_index.html`):** `d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256`
 - **GitHub Deposu:** `https://github.com/yunusemrekusdil06-byte/EconChess-Independent-Validation-Lab` (`main` dalı)
 - **Ana Misyon:** EconChess makro-mikro iktisat motorunu üniversite ve bağımsız denetim kuruluşu standartlarında **15 Blok × 20 Simülasyon = 300 Simülasyon (`SIM-001` – `SIM-300`)** boyunca 4'lü kalkan altında test etmek; her blokta pür ampirik ekonometrik regresyonlar çalıştırmak ve kullanıcının kendi Python ortamında bağımsız doğrulayabileceği **çeyreklik ham panel CSV veri setini (~3.500 satır)** biriktirmek.
-- **Mevcut İlerleme (`30 Aralık 2026` itibarıyla):** **140 / 300 tamamlandı** (`V3 Blok 01` – `V3 Blok 07`).
+- **Mevcut İlerleme (`30 Aralık 2026` itibarıyla):** **160 / 300 tamamlandı** (`V3 Blok 01` – `V3 Blok 08`).
 - **Sıradaki Adımlar:**
   1. **Geriye Dönük Panel & Regresyon Eşitlemesi (TAMAMLANDI):** `BLOCK_01_PANEL_QUARTERLY_GEMINI.csv` (256 satır), `BLOCK_02_PANEL_QUARTERLY_GEMINI.csv` (240 satır) ve birleşik `MASTER_PANEL_BLOCKS_01_TO_03_GEMINI.csv` (712 satır, 60 simülasyon) + tam OLS ($r, R^2, \beta, \alpha$) paketleri `main` dalına işlendi.
   2. **V3 Blok 04 (`SIM-061` – `SIM-080`, Aşırı Sıkılaştırma / Kemer Sıkma Şoku)** ile başlayarak **Blok 15'e kadar** tek tek devam etmek.
@@ -153,7 +153,7 @@ Her blok, kullanıcının kendi Python ortamında (`pandas`, `statsmodels`, `lin
 | **05** | `SIM-081` – `SIM-100` | Popülist Maliye Genişlemesi + Rezerv Yakma | **TAMAMLANDI** *(Panel CSV: 200 satır + OLS)* |
 | **06** | `SIM-101` – `SIM-120` | 8Ç Kötü Politika + 8Ç Ortodoks Kurtarma | **TAMAMLANDI** *(Panel CSV: 248 satır + OLS)* |
 | **07** | `SIM-121` – `SIM-140` | 4Ç İyi Politika + Sabotaj | **TAMAMLANDI** *(Panel CSV: 256 satır + Sade Türkçe Günlük)* |
-| **08** | `SIM-141` – `SIM-160` | Kademeli vs. Ani Şok (Yol Bağımlılığı) | **SIRADAKİ** |
+| **08** | `SIM-141` – `SIM-160` | Kademeli vs. Ani Şok (Yol Bağımlılığı) | **TAMAMLANDI** *(Panel CSV: 160 satır + Sade Türkçe Günlük)* |
 | **09** | `SIM-161` – `SIM-180` | Uç Gelir/Servet Dağılımı & 1.000 Ajan Ablasyonu (HANK) | Bekliyor |
 | **10** | `SIM-181` – `SIM-200` | Tek-Değişken Maliye Şokları (Kamu Harcaması / Vergi) | Bekliyor |
 | **11** | `SIM-201` – `SIM-220` | Makro-İhtiyati & Dış Ticaret Şokları | Bekliyor |
