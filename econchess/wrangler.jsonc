@@ -1,6 +1,8 @@
 {
-  "name": "econchess-v18",
+  "name": "econchess-independent-validation-lab",
   "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "."
   }
