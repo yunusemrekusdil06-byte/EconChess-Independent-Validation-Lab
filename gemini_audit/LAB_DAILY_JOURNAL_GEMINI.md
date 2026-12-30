@@ -82,3 +82,17 @@
   4. `SIM-004 (GB)` — Q0–Q16 tamamlandı | Q8: `64.5/C`, Q16: `28.2/F` (`EC7-700C-0153`) | GBP başlangıç kuru `1.00` kırpmalı; rezerv `$220→$221 Mr` iken yeterlilik `11.2→3.1 ay`; Q16 `%45.2` TÜFE, `1118bp` CDS, Kredibilite `87` vs Güven `5`, `CAR %25.0 / NIM %11.0`.
   5. `SIM-005 (JP)` — Q0–Q8 (`2. Dönem Kilitli: 39/F < 60`, `EC7-AD06-E3E9`) | Q5–Q7'de `Terminal Kriz (Egemen Borç Temerrüdü)` uyarısı çıkmasına rağmen oyun durmayıp Q8'e devam etti (`MI-011`); temerrüt altında `CAR %16.9→%19.3` yükseldi, `NPL %1.2→%0.6` düştü, `NIM %1.3→%5.9` fırladı.
 - **Sıradaki Parti:** `SIM-006` – `SIM-010` (`CN, IT, FR, CA, BR`) — kullanıcı `d` yazdığında devam edilecek.
+---
+
+### İyileştirme Fazı İçin Onaylanan Tasarım Notu (30 Aralık 2026) — Anlık Mod vs. Derin / AI Analiz Modu
+> **Durum:** Kullanıcı tarafından onaylandı; mevcut teşhis ve ampirik deney fazı tamamlanıp iyileştirme fazına geçildiğinde uygulanacaktır. Üretim koduna henüz dokunulmamıştır.
+
+- **Ayrım Garantisi:** Her iki modda da deterministik matematik ve iktisat motoru (`stepMacro` + 1.000 hanehalkı ajanı + Risk Pusulası) **%100 aynı sayıları** üretir; bilimsel tekrarlanabilirlik korunur.
+- **Anlık Mod (Hızlı Mod AÇIK):** Yalnızca deterministik motor ve standart özet şablonunu anında gösterir; **sıfır API kotası** harcar.
+- **Derin / AI Analiz Modu (Hızlı Mod KAPALI — Seçenek A):** Bekleme animasyonu sırasında Gökbörü AI'a yalnızca o çeyreğin doğrulanmış `önceki → yeni → Δ` telemetrisiyle canlı istek atılır (telemetride olmayan sayı üretmek yasak — sıfır halüsinasyon kuralı) ve şu **4 katma değer** üretilir:
+  1. **Çeyreklik Nedensellik Zinciri:** Enflasyon, kur, kredi ve hanehalkı hareketlerinin baskın aktarım kanallarını neden-sonuç akışıyla açıklar.
+  2. **Dinamik PPK Kurul İçi Muhalefet:** Tekrarlayan sabit şablon yerine o çeyreğin verisine özel 1 şahin + 1 güvercin üyenin kısa karşıt görüşünü üretir.
+  3. **Sokaktaki Ses & 2 Çeyrek İleri Erken Uyarı:** 1.000 ajanlık hanehalkı dağılımında en çok darbe alan kesimi öne çıkarır ve mevcut eğilim sürerse 2 çeyrek sonra kırılacak eşikleri uyarır.
+  4. **Kopya Vermeyen Stratejik İkilem Kartı:** Doğrudan faiz/politika reçetesi vermek yerine oyuncunun önündeki politika ödünleşimini (trade-off) netleştirir.
+- **Sessiz Fallback Kuralı (Hata Etiketi/Butonu KESİNLİKLE YASAK):** API kotası dolu (`HTTP 429`), zaman aşımı veya bağlantı sorunu yaşanırsa simülasyon içinde **hiçbir hata butonu, uyarı rozeti veya "AI kotası dolu / standart özet gösterildi" etiketi gösterilmez**. Normal matematik ve iktisat motoru sessizce devreye girip animasyonu yine gösterir ve standart özeti temiz biçimde sunar.
+- **Sonraki Faz Notu (Gökbörü AI Yükseltmesi):** Kullanıcının uygulama içinde o an ne gördüğünü ve ne yaptığını aktif biçimde okuyabilen daha üst seviye Gökbörü AI geliştirmesi, temel matematik/iktisat motoru hataları giderildikten sonra proje sahibi tarafından ayrıca ilerletilecektir.
