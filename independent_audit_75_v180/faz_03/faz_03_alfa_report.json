@@ -1,0 +1,207 @@
+{
+  "verdict": "ALFA PASS",
+  "gates": [
+    {
+      "gate": "A1",
+      "name": "Kaynak Bütünlüğü (SHA-256 Mühür)",
+      "status": "PASS",
+      "checked": 23,
+      "errors": []
+    },
+    {
+      "gate": "A2",
+      "name": "Mimari & Kestirme Yasağı (Zero-Shortcut)",
+      "status": "PASS",
+      "checked": 57,
+      "errors": []
+    },
+    {
+      "gate": "A3",
+      "name": "Canlı Referans & Yapısal Kural Eşitliği",
+      "status": "PASS",
+      "checked": 120,
+      "errors": []
+    },
+    {
+      "gate": "A4",
+      "name": "İç Matematik & Veri Tutarlılığı",
+      "status": "PASS",
+      "checked": 579,
+      "errors": []
+    },
+    {
+      "gate": "A5",
+      "name": "Şeffaf Kanıt & CEO Dökümü",
+      "status": "PASS",
+      "checked": 15,
+      "errors": [],
+      "evidence_rows": [
+        {
+          "scenario_id": "tip1",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 4,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip1",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 89.0,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip1",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 16,
+          "score": 92.0,
+          "grade": "A+",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip2",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 2,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "RESERVE_EXHAUSTION",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip2",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 6,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "BANKING_COLLAPSE",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip2",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 6,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "BANKING_COLLAPSE",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip3",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 3,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip3",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 81.8,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip3",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 16,
+          "score": 77.7,
+          "grade": "B",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip4",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 5,
+          "score": 0.9,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip4",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 86.9,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip4",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 16,
+          "score": 89.0,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip5",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 4,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip5",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 89.3,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip5",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 16,
+          "score": 93.4,
+          "grade": "A+",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        }
+      ]
+    }
+  ]
+}
