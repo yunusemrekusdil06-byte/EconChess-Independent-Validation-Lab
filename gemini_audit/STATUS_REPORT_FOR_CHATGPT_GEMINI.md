@@ -105,3 +105,7 @@
 ### [V3 4'LÜ KALKAN] Faz 1 / Blok 03 Durumu (`60/300` — Ani %0 Faiz Şoku)
 - **`@alfa-denetimi`:** `5/5 PASS` (`216` `%0` faiz çeyreği) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `0/7` (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`).
 - Python Panel CSV (`216` satır): `a281578789` | Rapor: `8a8d304072`.
+### [V3 PROTOKOL] Çalışma Stili, 4'lü Kalkan, Ekonometri ve Yapay Zeka Devir Rehberi Eklendi
+- **Ana Devir Dosyası (Repo Kökü):** `CALISMA_STILI_VE_AI_DEVIR_PROTOKOLU_GEMINI.md` (`cb08e31c83`)
+- **Klasör İçi Kopya (En Üstte):** `gemini_audit/00_CALISMA_STILI_VE_AI_DEVIR_PROTOKOLU_GEMINI.md` (`5405ac8175`)
+- **İçerik:** V3 Blok 03 çalışma stili, 4 zorunlu kalkan (`A1–A5`, `B0–B4`, `E1–E7`, Hardwork-Team), tam regresyon/ekonometri formülleri, 25 sütunlu Python panel CSV şeması, 15 blokluk yol haritası ve canlı GitHub dosya haritası.
