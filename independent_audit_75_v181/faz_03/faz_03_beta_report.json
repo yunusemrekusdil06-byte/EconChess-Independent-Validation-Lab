@@ -1,0 +1,54 @@
+{
+  "verdict": "BETA CERTIFIED_PASS",
+  "tests_passed": 5,
+  "tests_total": 5,
+  "tests": {
+    "B0_clean_control": {
+      "injected_fault": "None (clean real artifacts)",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "status": "PASS",
+      "captured_output_snippet": "{\n  \"verdict\": \"ALFA PASS\",\n  \"gates_passed\": 5,\n  \"gates_total\": 5,\n  \"gates\": {\n    \"A1\": {\n      \"status\": \"PASS\",\n      \"checked_files\": 22,\n      \"errors\": []\n    },\n    \"A2\": {\n      \"status\": \"PASS\",\n      \"dom_clicks\": 213,\n      \"dom_slider_events\": 1680,\n      \"app_errors\": 0,\n      \"error"
+    },
+    "B1_score_sabotage": {
+      "injected_fault": "Set totalScore=99.9 on hist_2008:chief_economist",
+      "expected_exit": "!= 0 (A4 FAIL)",
+      "actual_exit": 1,
+      "caught_exact_gate": true,
+      "status": "PASS",
+      "captured_error": [
+        "        \"SCORE_MATH_MISMATCH:hist_2008:chief_economist:raw=80.6:pen=22:tot=99.9:exp=58.6\""
+      ]
+    },
+    "B2_one_byte_tamper": {
+      "injected_fault": "Appended 1 space byte to /tmp copy of js/math_engine.js",
+      "expected_exit": "!= 0 (A1 FAIL)",
+      "actual_exit": 1,
+      "caught_exact_gate": true,
+      "status": "PASS",
+      "captured_error": [
+        "        \"SHA256_MISMATCH:js/math_engine.js:expected=556459c2665a:actual=41bf779189d1\""
+      ]
+    },
+    "B3_structural_violation": {
+      "injected_fault": "Set canRenewSecondMandate=True on a collapsed run",
+      "expected_exit": "!= 0 (A3 FAIL)",
+      "actual_exit": 1,
+      "caught_exact_gate": true,
+      "status": "PASS",
+      "captured_error": [
+        "        \"STRUCTURAL_BREACH_COLLAPSED_RENEW:hist_2001:saboteur\""
+      ]
+    },
+    "B4_shortcut_injection": {
+      "injected_fault": "Injected direct stepMacro() call into /tmp copy of cdp_runner.py",
+      "expected_exit": "!= 0 (A2 FAIL)",
+      "actual_exit": 1,
+      "caught_exact_gate": true,
+      "status": "PASS",
+      "captured_error": [
+        "        \"FORBIDDEN_BYPASS_CALL:\\\\bstepMacro\\\\s*\\\\(\""
+      ]
+    }
+  }
+}
