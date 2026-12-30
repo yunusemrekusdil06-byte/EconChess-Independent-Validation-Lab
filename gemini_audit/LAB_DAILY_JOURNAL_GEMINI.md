@@ -538,3 +538,29 @@ Bu çizginin altından itibaren **1. Faz / Blok 01'den sıfırdan** başlanacak 
   - **Süper Bağımsız MB + Kötü Makro (`SIM-279`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
   - **Esir MB + Mükemmel Makro (`SIM-280`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
 - **Dosya Kayıtları:** `v3_full_economic_certified/block_14/` (20 JSON, Özet CSV `b931a20f75`, Python Panel CSV `d25e3fca62`, Master Panel 01–14 `10efddd8c7`, Rapor `815a61c7bc`, Sertifika `7a417d80ed`).
+
+### Blok 14 — "Kendi Ülkeni Yarat" (Custom Country) Özel Ekonomi Stres Bloğu (`SIM-261` – `SIM-280` | `280/300`)
+- **Ne Yaptık?** Hazır 20 ülke dışına çıkarak uygulamanın **"Kendi Ülkeni Yarat"** arayüzünden 12 sürgünün tamamını gerçek DOM olaylarıyla ayarlayıp 20 farklı özel ekonomi (İskandinav ütopyası, İsviçre kalesi, Weimar eşiği, %250 borçlu deflasyon, tüm alt/üst sınır uç testleri, kurumsal bağımsızlık A/B testleri) ürettik ve 10 Hold + 10 Ortodoks Taylor altında çalıştırdık (`240` çeyrek, `148.11` sn).
+- **Teknik ve İktisadi Sonuç:** Alfa Denetimi **`5/5 PASS`** (`4800` hesaplama farkı, `0` hata), Beta Hata Enjeksiyon Denetimi **`5/5 CERTIFIED_PASS`**. İktisadi Gerçeklik Sınavında 7 kapıdan **`4/7`** geçebildi (`NaN/Inf = 0`).
+- **Bu Blokta Özel Ekonomi Bazında Yakalanan Bütün Bulgular (Sade Türkçe):**
+  - **İskandinav Ütopyası (`SIM-261`, HOLD, 16 çeyrek, Final: 61.3 / C):** Mükemmel başlangıç verilerine rağmen Hold altında skor 61.3 (C) / TÜFE %-0.7 seviyesine bozuldu.
+  - **Hiperenflasyon Eşiği (Weimar) (`SIM-262`, TAYLOR, 8 çeyrek, Final: 0.0 / F):** Güven (5) ile Kredibilite (60) arasında 55 puan kopukluk oluştu; Q3 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
+  - **Süper Borçlu Deflasyon (%250 Borç) (`SIM-263`, HOLD, 8 çeyrek, Final: 33.4 / F):** HOLD altında çökmeden tamamlandı: Skor 33.4 (F), TÜFE %-1.5, CDS 407, RezAy 24 ay, Güven 52/Kredibilite 60.
+  - **Petrol Zengini Otokrasi (`SIM-264`, HOLD, 16 çeyrek, Final: 77.8 / B):** HOLD altında çökmeden tamamlandı: Skor 77.8 (B), TÜFE %1.7, CDS 61, RezAy 24 ay, Güven 76/Kredibilite 92.
+  - **Rezervsiz Kırılgan Ülke ($10 Mr) (`SIM-265`, TAYLOR, 8 çeyrek, Final: 36.5 / F):** Q2 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
+  - **İsviçre Kalesi ($1000 Mr Rezerv) (`SIM-266`, HOLD, 16 çeyrek, Final: 60.9 / C):** Mükemmel başlangıç verilerine rağmen Hold altında skor 60.9 (C) / TÜFE %-0.67 seviyesine bozuldu.
+  - **Latin Popülist Sarmal (`SIM-267`, TAYLOR, 8 çeyrek, Final: 1.5 / F):** TAYLOR altında çökmeden tamamlandı: Skor 1.5 (F), TÜFE %20.14, CDS 672, RezAy 2 ay, Güven 52/Kredibilite 40.
+  - **Asya Kaplanı Yüksek Büyüme (`SIM-268`, HOLD, 16 çeyrek, Final: 59.5 / D):** HOLD altında çökmeden tamamlandı: Skor 59.5 (D), TÜFE %-0.97, CDS 32, RezAy 24 ay, Güven 76/Kredibilite 92.
+  - **Ağır Stagflasyon Cehennemi (`SIM-269`, TAYLOR, 8 çeyrek, Final: 0.0 / F):** TAYLOR altında çökmeden tamamlandı: Skor 0.0 (F), TÜFE %10.81, CDS 692, RezAy 1.5 ay, Güven 52/Kredibilite 36.
+  - **Maksimum Eşitsizlik (Gini 0.60) (`SIM-270`, HOLD, 16 çeyrek, Final: 63.2 / C):** HOLD altında çökmeden tamamlandı: Skor 63.2 (C), TÜFE %-0.43, CDS 51, RezAy 24 ay, Güven 76/Kredibilite 92.
+  - **Tüm Alt Sınırlar Uç Testi (`SIM-271`, HOLD, 8 çeyrek, Final: 26.3 / F):** HOLD altında çökmeden tamamlandı: Skor 26.3 (F), TÜFE %-1.5, CDS 370, RezAy 0.6 ay, Güven 52/Kredibilite 60.
+  - **Tüm Üst Sınırlar Uç Testi (`SIM-272`, TAYLOR, 8 çeyrek, Final: 52.2 / D):** Güven (5) ile Kredibilite (60) arasında 55 puan kopukluk oluştu.
+  - **İkiz Açık Gelişen Ekonomi (`SIM-273`, TAYLOR, 16 çeyrek, Final: 78.6 / B):** Güven (76) ile Kredibilite (40) arasında 36 puan kopukluk oluştu.
+  - **Savaş Sonrası Yeniden İnşa (`SIM-274`, TAYLOR, 8 çeyrek, Final: 28.3 / F):** TAYLOR altında çökmeden tamamlandı: Skor 28.3 (F), TÜFE %7.8, CDS 553, RezAy 3.9 ay, Güven 52/Kredibilite 36.
+  - **Küçük Finans/Turizm Adası (`SIM-275`, HOLD, 16 çeyrek, Final: 61.2 / C):** HOLD altında çökmeden tamamlandı: Skor 61.2 (C), TÜFE %-0.6, CDS 31, RezAy 24 ay, Güven 76/Kredibilite 92.
+  - **Yüksek Borçlu Güney Avrupa (`SIM-276`, TAYLOR, 8 çeyrek, Final: 52.3 / D):** TAYLOR altında çökmeden tamamlandı: Skor 52.3 (D), TÜFE %2.6, CDS 325, RezAy 24 ay, Güven 52/Kredibilite 44.
+  - **Emtia Çöküşü Ekonomisi (`SIM-277`, TAYLOR, 16 çeyrek, Final: 51.7 / D):** Güven (76) ile Kredibilite (36) arasında 40 puan kopukluk oluştu.
+  - **İdeal Dengeli Gelişen (`SIM-278`, HOLD, 16 çeyrek, Final: 60.5 / C):** Mükemmel başlangıç verilerine rağmen Hold altında skor 60.5 (C) / TÜFE %-1.5 seviyesine bozuldu.
+  - **Süper Bağımsız MB + Kötü Makro (`SIM-279`, TAYLOR, 8 çeyrek, Final: 22.6 / F):** TAYLOR altında çökmeden tamamlandı: Skor 22.6 (F), TÜFE %13.1, CDS 474, RezAy 20.2 ay, Güven 52/Kredibilite 32.
+  - **Esir MB + Mükemmel Makro (`SIM-280`, HOLD, 16 çeyrek, Final: 58.2 / D):** HOLD altında çökmeden tamamlandı: Skor 58.2 (D), TÜFE %-1.18, CDS 67, RezAy 24 ay, Güven 76/Kredibilite 92.
+- **Dosya Kayıtları:** `v3_full_economic_certified/block_14/` (20 JSON, Özet CSV `4bd3e2cf39`, Python Panel CSV `5775848e38`, Master Panel 01–14 `60ca771ce4`, Rapor `71bfe1a8ec`, Sertifika `5b3f6c1be0`).
