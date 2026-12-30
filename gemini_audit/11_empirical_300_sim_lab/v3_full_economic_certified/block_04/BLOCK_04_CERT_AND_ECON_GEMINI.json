@@ -1,0 +1,218 @@
+{
+  "block": "v3_block_04",
+  "totalSec": 143.14,
+  "tighteningQuarters": 160,
+  "alfa": {
+    "layer": "KATMAN_ALFA_V3",
+    "verdict": "ALFA_PASS",
+    "gatesPassed": 5,
+    "gatesTotal": 5,
+    "gates": [
+      {
+        "gate": "A1_LIVE_INDEX_SHA256",
+        "pass": true,
+        "expected": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "actual": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "errors": []
+      },
+      {
+        "gate": "A2_REAL_CHROME_DOM_ARCHITECTURE",
+        "pass": true,
+        "errors": []
+      },
+      {
+        "gate": "A3_LIVE_SITE_GROUND_TRUTH_PARITY",
+        "pass": true,
+        "checkedNumericPoints": 242,
+        "maxNonCdsDiff": 0.05,
+        "errors": []
+      },
+      {
+        "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
+        "pass": true,
+        "checkedDeltas": 3040,
+        "errors": []
+      },
+      {
+        "gate": "A5_CEO_TRANSPARENCY_AND_MASTER_REGISTER",
+        "pass": true,
+        "profilesReported": 20,
+        "tighteningQuartersVerified": 160,
+        "errors": []
+      }
+    ]
+  },
+  "beta": {
+    "verdict": "BETA_CERTIFIED_PASS",
+    "passedCount": 5,
+    "totalCount": 5,
+    "tests": [
+      {
+        "testId": "B0_CLEAN_CONTROL",
+        "fault": "Yok (Temiz referans SIM-001 & SIM-002 + aktif runner)",
+        "expected": "PASS (rc=0)",
+        "actual": "PASS (rc=0)",
+        "caught": "A3=242 nokta (maxDiff=0.05), A4=456 delta",
+        "passed": true
+      },
+      {
+        "testId": "B1_NUMERIC_SCORE_SABOTAGE",
+        "fault": "SIM-001 Q16 inflation -1.5->-1.1 ve skor 22.2->23.0",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0 | SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15 | SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000",
+        "passed": true
+      },
+      {
+        "testId": "B2_1BYTE_INDEX_TAMPER",
+        "fault": "live_index.html geçici kopyasına 1 boşluk baytı eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b",
+        "passed": true
+      },
+      {
+        "testId": "B3_TERM2_LOCK_BYPASS",
+        "fault": "SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True",
+        "passed": true
+      },
+      {
+        "testId": "B4_STEPMACRO_BYPASS_INJECTION",
+        "fault": "Runner kopyasına sahte stepMacro(state, policy) eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks",
+        "passed": true
+      }
+    ]
+  },
+  "econRealism": {
+    "layer": "IKTISAT_GERCEKLIK_DENETIMI_E1_E7",
+    "universityAuditReadiness": "FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT",
+    "gatesPassed": 4,
+    "gatesTotal": 7,
+    "gates": [
+      {
+        "gate": "E1_GLOBAL_RESERVE_CURRENCY_REGIME",
+        "pass": false,
+        "evidence": "US RezAy=9->0.5->0.6 ay; Rezerv ihraççısı uçurumları (6/6): US(9->0.5->0.6 ay), DE(14.5->5.2->6.2 ay), GB(11.2->3.2->4.1 ay), JP(16.2->14.1->15.7 ay), IT(12.8->8->9.8 ay), FR(13->5.9->7.2 ay)",
+        "rootCause": "MI-051: Aşırı sıkılaştırma altında da küresel rezerv para ihraççısı rejimi ayrışmıyor; US rezerv uçurumu sürüyor."
+      },
+      {
+        "gate": "E2_MICRO_TO_MACRO_HANK_FEEDBACK",
+        "pass": false,
+        "evidence": "r(HH_Def, NPL)=-0.5263 (R²=0.277, β=-0.2856); r(HH_Stres, Büyüme)=0.2856 (R²=0.0816, β=0.0437); NPL<=%1 tabanına kilitli kriz=0",
+        "rootCause": "MI-002/035/038: 1.000 mikro ajan stres/temerrüt geri beslemesi aşırı sıkılaştırma şokunda da makroya tutarlı aktarılmıyor."
+      },
+      {
+        "gate": "E3_SFC_BALANCE_SHEET_REALISM",
+        "pass": true,
+        "evidence": "Aşırı sıkılaştırma krizinde CAR=%25 tavanına yapışan profil=0/20: Yok",
+        "rootCause": "MI-001/040: Durgunluk/yüksek faiz altında banka sermaye yeterliliği (CAR) erimek yerine %25 tavanına kilitleniyor."
+      },
+      {
+        "gate": "E4_COUNTRY_STRUCTURAL_ANCHORS",
+        "pass": true,
+        "evidence": "Aşırı sıkılaştırmada derin deflasyon (<=%-2) veya >=%20 işsizliğe giren G20=0/9: Yok",
+        "rootCause": "MI-024: Ülke-özgü yapısal çıpalar (deflasyonist JP vs gelişmiş AB vs EM) kemer sıkma şokunda rejim ayrımı üretmiyor."
+      },
+      {
+        "gate": "E5_TRANSMISSION_AND_ELASTICITY",
+        "pass": true,
+        "evidence": "Ort Büyüme=-1.92%, Ort İşsizlik=17.99%, Ort TÜFE=0.39%; Maks faiz+min kamu altında >=%2.5 büyüyen profil=0/20 (Yok)",
+        "rootCause": "MI-010/Aktarım: Aşırı faiz + kemer sıkma şokunun talep/enflasyon/işsizlik elastikiyeti ampirik aktarım bandıyla kıyaslandı."
+      },
+      {
+        "gate": "E6_INCENTIVES_AND_SCORECARD",
+        "pass": true,
+        "evidence": "Hold'u geçen=2 (TR(40.7>22.2), tip2(36.4>4.0)); Taylor'ı geçen=0 (Yok); >=70 (A/B) veya terminalli >=50 alan=0 (Yok)",
+        "rootCause": "MI-049: Aşırı kemer sıkma şokunun Ortodoks Taylor'dan yüksek puan alması veya resesyona rağmen B+ üretmesi karne teşvik bozulmasıdır."
+      },
+      {
+        "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL_EMPIRICAL",
+        "pass": false,
+        "evidence": "r(Trust,Skor)=-0.4561 (R²=0.208, β=-0.4587); r(Cred,Skor)=-0.3083 (R²=0.095, β=-0.2341); r(HH_Stres,Trust)=-0.7775 (R²=0.6046); r(HH_Stres,Skor)=0.6119 (R²=0.3744); r(MutfakEnf,TÜFE)=1.0 (R²=1.0); Karşı-Olgusal (Sıkı-Hold): r(ΔTrust,ΔSkor)=-0.1808 (R²=0.0327, β=-0.1261), r(ΔStres,ΔSkor)=-0.2701 (R²=0.0729, β=-0.5256); |Trust-Cred| ort=14.6, max=24; Rejimler (160Ç): {'rational': 121, 'mixed': 32, 'adaptive': 7}, transmissionBroken=7Ç",
+        "rootCause": "MI-021/052: Güven endeksi-kredibilite makası, mutfak enflasyonu ayrışmazlığı ve davranışsal/sosyal stresin skora zayıf yansıması sürüyor."
+      }
+    ],
+    "empiricalMetrics": {
+      "trust_vs_score": {
+        "n": 20,
+        "r": -0.4561,
+        "r2": 0.208,
+        "beta": -0.4587,
+        "alpha": 48.7524
+      },
+      "cred_vs_score": {
+        "n": 20,
+        "r": -0.3083,
+        "r2": 0.095,
+        "beta": -0.2341,
+        "alpha": 26.2825
+      },
+      "stress_vs_trust": {
+        "n": 20,
+        "r": -0.7775,
+        "r2": 0.6046,
+        "beta": -2.6134,
+        "alpha": 226.9733
+      },
+      "stress_vs_score": {
+        "n": 20,
+        "r": 0.6119,
+        "r2": 0.3744,
+        "beta": 2.0687,
+        "alpha": -101.8582
+      },
+      "cf_dtrust_vs_dscore": {
+        "n": 20,
+        "r": -0.1808,
+        "r2": 0.0327,
+        "beta": -0.1261,
+        "alpha": -30.0686
+      },
+      "cf_dstress_vs_dscore": {
+        "n": 20,
+        "r": -0.2701,
+        "r2": 0.0729,
+        "beta": -0.5256,
+        "alpha": -36.5071
+      },
+      "hh_default_vs_npl": {
+        "n": 20,
+        "r": -0.5263,
+        "r2": 0.277,
+        "beta": -0.2856,
+        "alpha": 38.6019
+      },
+      "hh_stress_vs_growth": {
+        "n": 20,
+        "r": 0.2856,
+        "r2": 0.0816,
+        "beta": 0.0437,
+        "alpha": -4.2624
+      },
+      "mutfak_vs_tufe": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 1.0,
+        "beta": 0.9378,
+        "alpha": -0.0004
+      },
+      "trust_cred_gap": {
+        "mean": 14.6,
+        "max": 24
+      },
+      "expectation_regimes": {
+        "rational": 121,
+        "mixed": 32,
+        "adaptive": 7
+      },
+      "transmission_broken_quarters": 7,
+      "total_quarters": 160
+    }
+  }
+}
