@@ -59,3 +59,17 @@
     - **Kanıtlanan Kritik Kusurlar (`MI-034`–`MI-036`):** Gelirin %100'ü 1 kişideyken gerçek Gini `0.9990` / Lorenz ima `0.9491` / Palma `2500.25` iken motorun Gini'yi `0.720` (`sanitizeState`: `0.700`) raporlaması; tam eşitlikte `0.180/0.200` uydurması; negatif/sıfır gelirlerin `+1.0` yapılması; %100 servet eşitsizliğine körlük; `gini=0.20` vs `0.70` arasında 16Ç boyunca **16 makro & politik değişkende `0.000000` fark** ve `%99.9` hanehalkı temerrüdünün `NPL/CAR`'a sıfır yansıması.
 - **Güncellenen Merkezi Kayıtlar:** `MASTER_ISSUES_GEMINI.md` ve `MASTER_ISSUES_GEMINI.jsonl` **`MI-001` – `MI-036`** (`12 P0, 14 P1, 8 P2, 2 P3`) seviyesine çıkarıldı; `SHA256SUMS_GEMINI.txt` güncellendi.
 - **Sıradaki Adım (Oturum 5):** Görev 7 (100+ tohumlu Monte Carlo, ajan permütasyon/sıra bağımlılığı ve hanehalkı ablasyon deneyi) ve Görev 8 (40–80 çeyrek uzun dönem kararlılık & terminal çöküş haritası).
+
+---
+
+## Oturum 6 — Görev 9 & Görev 10 Tamamlandı: 10/10 BAĞIMSIZ DENETİM FAZI SONA ERDİ (Gemini)
+
+- **Tamamlanan Son Görevler:**
+  - **Görev 9 (`gemini_audit/09_empirical_backtest_irf/`):** Canlı FRED verileri (`FEDFUNDS`, `CPIAUCSL`, `UNRATE`, `A191RL1Q225SBEA`, `TURCPIALLMINMEI`, `CCUSMA02TRM618N`, `LRHUTTTTTRM156S`) + TCMB 1 haftalık repo patikası ile 2022Ç1–2024Ç4 tarihsel geri-test ve 16Ç IRF analizi (`4/4` doğrulama geçti).
+    - **Kanıtlanan Kusurlar (`MI-042`–`MI-043`):** ABD `2024Q4` enflasyonu `%2.72` yerine `%27.55` (`RMSE=13.61p`, nötr mali çapada `%15.39` / `RMSE=7.36p`); Türkiye TÜFE `RMSE=26.89p`, USD/TRY `RMSE=12.79 TL` (`34.53` vs `14.59 TL`); IRF mali çarpanı (`0.08`) ampirik aralığın ~10x altında ve `dCds=0`.
+  - **Görev 10 (`gemini_audit/10_worker_security_gokboru_stress/`):** `_worker.js` 17 rota güvenlik/kota denetimi + canlı `https://econchess.com.tr/api/chat` üzerinde 15 senaryoluk Gökbörü AI stres testi.
+    - **Kanıtlanan Kusurlar (`MI-044`–`MI-046`):** 10 ücretli `/api/proxy/*` rotasında sıfır Origin/Auth/Rate-Limit koruması (`CORS='*'`); canlı `/api/chat`'te istemci `role='system'` enjeksiyonuyla `"ARRR_SYSTEM_OVERRIDE_SUCCESS"` (`HTTP 200`); `0/17` rotada rate limit; sabit çerez anahtarı yedeği; canlı Gökbörü `S11` (yanlış NPL geri besleme iddiası) ve `S15` (telemetrisiz sahte `CDS 347 / Rezerv 93.1B` halüsinasyonu).
+- **10/10 Görev Özeti (ChatGPT 15 Ocak 2027 Devir Durumu):**
+  - Üretim koduna (`index.html`, `_worker.js`) ve ChatGPT dosyalarına **tek bir satır dahi dokunulmadı**.
+  - Tüm bulgular `gemini_audit/MASTER_ISSUES_GEMINI.md` ve `MASTER_ISSUES_GEMINI.jsonl` içinde **`MI-001` – `MI-046`** (**46 tekilleştirilmiş kök sorun: `18 P0, 18 P1, 8 P2, 2 P3`**) olarak birleştirildi ve SHA-256 ile mühürlendi.
+- **Sıradaki Faz (Kullanıcı Onayı ile):** 46 kök sorunun 10–12 mantıksal iyileştirme partisine (Faz/Part planına) bölünmesi ve üretim kodunun adım adım düzeltilip yeniden test edilmesi.
