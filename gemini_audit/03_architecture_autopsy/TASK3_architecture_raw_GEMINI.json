@@ -1,0 +1,1107 @@
+{
+  "meta": {
+    "task": "TASK3_ARCHITECTURE_AUTOPSY",
+    "author": "Gemini",
+    "sourceSha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+    "totalLines": 19350,
+    "totalBytes": 3160019
+  },
+  "scriptBlocks": [
+    {
+      "index": 0,
+      "startLine": 2941,
+      "endLine": 2957,
+      "lineCount": 17,
+      "bytes": 527,
+      "exports": [],
+      "headerComment": ""
+    },
+    {
+      "index": 1,
+      "startLine": 3772,
+      "endLine": 3792,
+      "lineCount": 21,
+      "bytes": 892154,
+      "exports": [
+        "EconChessLogos"
+      ],
+      "headerComment": "/* === assets_logos.js === */"
+    },
+    {
+      "index": 2,
+      "startLine": 3793,
+      "endLine": 3798,
+      "lineCount": 6,
+      "bytes": 77514,
+      "exports": [
+        "EconChessAgentIcons"
+      ],
+      "headerComment": "/* === assets_agent_icons.js === */"
+    },
+    {
+      "index": 3,
+      "startLine": 3799,
+      "endLine": 4272,
+      "lineCount": 474,
+      "bytes": 16603,
+      "exports": [
+        "EconChessVisual"
+      ],
+      "headerComment": "/* === visual_engine.js === */"
+    },
+    {
+      "index": 4,
+      "startLine": 4273,
+      "endLine": 5911,
+      "lineCount": 1639,
+      "bytes": 96505,
+      "exports": [
+        "EconChessMath"
+      ],
+      "headerComment": "/* === math_engine.js === */"
+    },
+    {
+      "index": 5,
+      "startLine": 5912,
+      "endLine": 7004,
+      "lineCount": 1093,
+      "bytes": 66421,
+      "exports": [
+        "EconChessAI"
+      ],
+      "headerComment": "/* === ai_auditor_engine.js === */"
+    },
+    {
+      "index": 6,
+      "startLine": 7005,
+      "endLine": 7735,
+      "lineCount": 731,
+      "bytes": 48992,
+      "exports": [
+        "EconChessAgents"
+      ],
+      "headerComment": "/* === agents_engine.js === */"
+    },
+    {
+      "index": 7,
+      "startLine": 7736,
+      "endLine": 8248,
+      "lineCount": 513,
+      "bytes": 40686,
+      "exports": [
+        "EconChessInfo"
+      ],
+      "headerComment": "/* === tooltip_katex_engine.js === */"
+    },
+    {
+      "index": 8,
+      "startLine": 8249,
+      "endLine": 8644,
+      "lineCount": 396,
+      "bytes": 27919,
+      "exports": [
+        "EconChessSetup"
+      ],
+      "headerComment": "/* === setup_module.js === */"
+    },
+    {
+      "index": 9,
+      "startLine": 8645,
+      "endLine": 10409,
+      "lineCount": 1765,
+      "bytes": 109495,
+      "exports": [
+        "EconChessCockpit"
+      ],
+      "headerComment": "/* === cockpit_module.js === */"
+    },
+    {
+      "index": 10,
+      "startLine": 10410,
+      "endLine": 10762,
+      "lineCount": 353,
+      "bytes": 23695,
+      "exports": [
+        "EconChessTerminal"
+      ],
+      "headerComment": "/* === terminal_shock_module.js === */"
+    },
+    {
+      "index": 11,
+      "startLine": 10763,
+      "endLine": 11630,
+      "lineCount": 868,
+      "bytes": 102638,
+      "exports": [
+        "EconChessAcademy"
+      ],
+      "headerComment": "/* === academy_drawer.js === */"
+    },
+    {
+      "index": 12,
+      "startLine": 11631,
+      "endLine": 12016,
+      "lineCount": 386,
+      "bytes": 25845,
+      "exports": [
+        "EconChessPpkPress"
+      ],
+      "headerComment": "/* === ppk_press_module.js === */"
+    },
+    {
+      "index": 13,
+      "startLine": 12017,
+      "endLine": 12905,
+      "lineCount": 889,
+      "bytes": 58757,
+      "exports": [
+        "EconChessReport"
+      ],
+      "headerComment": "/* === final_report_module.js === */"
+    },
+    {
+      "index": 14,
+      "startLine": 12906,
+      "endLine": 14324,
+      "lineCount": 1419,
+      "bytes": 77718,
+      "exports": [
+        "EconChessExport"
+      ],
+      "headerComment": "/* === export_engine.js === */"
+    },
+    {
+      "index": 15,
+      "startLine": 14325,
+      "endLine": 16344,
+      "lineCount": 2020,
+      "bytes": 122999,
+      "exports": [
+        "EconChessChatWidget"
+      ],
+      "headerComment": "/* === ai_chat_widget.js === */"
+    },
+    {
+      "index": 16,
+      "startLine": 16345,
+      "endLine": 16850,
+      "lineCount": 506,
+      "bytes": 31276,
+      "exports": [
+        "EconChessBriefing"
+      ],
+      "headerComment": "/* === briefing_module.js === */"
+    },
+    {
+      "index": 17,
+      "startLine": 16851,
+      "endLine": 17025,
+      "lineCount": 175,
+      "bytes": 13662,
+      "exports": [
+        "EconChessAccounting"
+      ],
+      "headerComment": "/* === macro_accounting_module.js === */"
+    },
+    {
+      "index": 18,
+      "startLine": 17026,
+      "endLine": 17733,
+      "lineCount": 708,
+      "bytes": 31041,
+      "exports": [
+        "EconChessAuth"
+      ],
+      "headerComment": "/* === auth_module.js === */"
+    },
+    {
+      "index": 19,
+      "startLine": 17734,
+      "endLine": 18380,
+      "lineCount": 647,
+      "bytes": 29679,
+      "exports": [
+        "EconChessProjects"
+      ],
+      "headerComment": "/* === projects_module.js === */"
+    },
+    {
+      "index": 20,
+      "startLine": 18381,
+      "endLine": 19348,
+      "lineCount": 968,
+      "bytes": 73479,
+      "exports": [
+        "EconChessApp"
+      ],
+      "headerComment": "/* === app.js === */"
+    }
+  ],
+  "assetBloat": {
+    "embeddedImageCount": 40,
+    "embeddedImageBytes": 2029972,
+    "pctOfIndexHtml": 64.24
+  },
+  "functionStats": {
+    "totalNamedFunctions": 319,
+    "sameBlockShadowingCount": 1,
+    "sameBlockShadows": [
+      {
+        "block": 4,
+        "name": "computeYieldCurve",
+        "occurrences": [
+          {
+            "line": 5712,
+            "indent": 2,
+            "params": "state, policy, institutional"
+          },
+          {
+            "line": 5808,
+            "indent": 2,
+            "params": "state, policy"
+          }
+        ]
+      }
+    ],
+    "crossBlockDuplicateNameCount": 7,
+    "crossBlockDuplicatesSample": {
+      "clamp": [
+        {
+          "block": 4,
+          "line": 4680
+        },
+        {
+          "block": 6,
+          "line": 7017
+        },
+        {
+          "block": 17,
+          "line": 16857
+        }
+      ],
+      "roundTo": [
+        {
+          "block": 4,
+          "line": 4684
+        },
+        {
+          "block": 6,
+          "line": 7021
+        }
+      ],
+      "clone": [
+        {
+          "block": 4,
+          "line": 4688
+        },
+        {
+          "block": 20,
+          "line": 18396
+        }
+      ],
+      "isHttpHosted": [
+        {
+          "block": 5,
+          "line": 6022
+        },
+        {
+          "block": 18,
+          "line": 17049
+        }
+      ],
+      "fmtPct": [
+        {
+          "block": 9,
+          "line": 8689
+        },
+        {
+          "block": 14,
+          "line": 13318
+        }
+      ],
+      "escapeHtml": [
+        {
+          "block": 13,
+          "line": 12050
+        },
+        {
+          "block": 15,
+          "line": 14351
+        }
+      ],
+      "escHtml": [
+        {
+          "block": 16,
+          "line": 16360
+        },
+        {
+          "block": 18,
+          "line": 17053
+        }
+      ]
+    },
+    "orphanFunctionCount": 1,
+    "orphanFunctions": [
+      {
+        "block": 15,
+        "line": 14455,
+        "name": "getActiveUiControls",
+        "params": "isEn",
+        "totalOccurrencesInHtml": 1
+      }
+    ]
+  },
+  "exportedUnusedSymbols": [
+    {
+      "module": "EconChessExport",
+      "symbol": "downloadCalibrationTemplate",
+      "dotCalls": 0,
+      "totalWordOccurrences": 3
+    }
+  ],
+  "sanitizedStateKeys": [
+    "budgetBalance",
+    "capitalFlow",
+    "car",
+    "cds",
+    "commercialLoanRate",
+    "credibility",
+    "currentAccount",
+    "debtGdp",
+    "depositRate",
+    "expectationRegime",
+    "fxRate",
+    "fxReserves",
+    "gdp",
+    "gdpGrowth",
+    "gini",
+    "inflation",
+    "lagRealRate1",
+    "lagRealRate2",
+    "lagTariff1",
+    "nim",
+    "npl",
+    "outputGap",
+    "pmi",
+    "policyRate",
+    "politicalFriction",
+    "prevInflationDelta",
+    "primaryBalance",
+    "reer",
+    "reserveMonths",
+    "structuralDividend",
+    "structuralMemory",
+    "terminalCollapse",
+    "termsOfTrade",
+    "tradeBalance",
+    "transmissionBroken",
+    "trustIndex",
+    "unemployment"
+  ],
+  "schemaDriftsVerified": [
+    {
+      "symbol": "potentialGdp",
+      "occurrenceCount": 1,
+      "sampleLines": [
+        18608
+      ],
+      "inSanitizeState": false,
+      "note": "Initialized in app.js (L18608), dropped by sanitizeState"
+    },
+    {
+      "symbol": "shockName",
+      "occurrenceCount": 13,
+      "sampleLines": [
+        5686,
+        5687,
+        5702,
+        6220,
+        6226,
+        6233,
+        6348,
+        8932,
+        11662,
+        12447,
+        13025,
+        18646
+      ],
+      "inSanitizeState": false,
+      "note": "Written to app.history by app.js (L18807), while analyzePostMortem reads row.shock.nameTr"
+    },
+    {
+      "symbol": "creditMultiplier",
+      "occurrenceCount": 2,
+      "sampleLines": [
+        5118,
+        5309
+      ],
+      "inSanitizeState": false,
+      "note": "Computed/exported in stepMacro but never consumed by creditImpulse or UI"
+    },
+    {
+      "symbol": "trustIndex",
+      "occurrenceCount": 19,
+      "sampleLines": [
+        4832,
+        4835,
+        4836,
+        5037,
+        5285,
+        5319,
+        5560,
+        6159,
+        7450,
+        7451,
+        7658,
+        9204
+      ],
+      "inSanitizeState": true,
+      "note": "Used in scorecard/UI alongside state.credibility causing dual-credibility drift"
+    },
+    {
+      "symbol": "ltvLimit",
+      "occurrenceCount": 37,
+      "sampleLines": [
+        4296,
+        4310,
+        4324,
+        4338,
+        4352,
+        4366,
+        4380,
+        4394,
+        4408,
+        4422,
+        4441,
+        4460
+      ],
+      "inSanitizeState": false,
+      "note": "Policy slider present in UI/state, zero mathematical effect in stepHouseholds"
+    },
+    {
+      "symbol": "institutional",
+      "occurrenceCount": 72,
+      "sampleLines": [
+        3804,
+        3900,
+        4297,
+        4311,
+        4325,
+        4339,
+        4353,
+        4367,
+        4381,
+        4395,
+        4409,
+        4423
+      ],
+      "inSanitizeState": false,
+      "note": "3rd parameter of computeLiveRiskCompass (L5736), completely unused in body"
+    }
+  ],
+  "unsafeNonZeroFallbacks": {
+    "totalCount": 100,
+    "hits": [
+      {
+        "line": 4825,
+        "expr": "s.cds || 150",
+        "fallback": "150",
+        "snippet": "commercialLoanRate: roundTo(clamp(s.commercialLoanRate !== undefined ? s.commercialLoanRate : (Number(s.depositRate || 8"
+      },
+      {
+        "line": 4826,
+        "expr": "s.policyRate || 5",
+        "fallback": "5",
+        "snippet": "lagRealRate1:   roundTo(clamp(s.lagRealRate1 !== undefined ? s.lagRealRate1 : (Number(s.policyRate || 5) - Number(s.infl"
+      },
+      {
+        "line": 4826,
+        "expr": "s.inflation || 5",
+        "fallback": "5",
+        "snippet": "lagRealRate1:   roundTo(clamp(s.lagRealRate1 !== undefined ? s.lagRealRate1 : (Number(s.policyRate || 5) - Number(s.infl"
+      },
+      {
+        "line": 4827,
+        "expr": "s.policyRate || 5",
+        "fallback": "5",
+        "snippet": "lagRealRate2:   roundTo(clamp(s.lagRealRate2 !== undefined ? s.lagRealRate2 : (Number(s.policyRate || 5) - Number(s.infl"
+      },
+      {
+        "line": 4827,
+        "expr": "s.inflation || 5",
+        "fallback": "5",
+        "snippet": "lagRealRate2:   roundTo(clamp(s.lagRealRate2 !== undefined ? s.lagRealRate2 : (Number(s.policyRate || 5) - Number(s.infl"
+      },
+      {
+        "line": 4876,
+        "expr": "policy.corridorUpper || 3.0",
+        "fallback": "3.0",
+        "snippet": "var upper = policy.policyRate + (policy.corridorUpper || 3.0);"
+      },
+      {
+        "line": 4877,
+        "expr": "policy.corridorLower || -3.0",
+        "fallback": "-3.0",
+        "snippet": "var lower = Math.max(0, policy.policyRate + (policy.corridorLower || -3.0));"
+      },
+      {
+        "line": 4878,
+        "expr": "policy.policyRate || policy.policyRate",
+        "fallback": "policy.policyRate",
+        "snippet": "if (lower > policy.policyRate || policy.policyRate > upper) {"
+      },
+      {
+        "line": 4924,
+        "expr": "state.car || 15",
+        "fallback": "15",
+        "snippet": "if (Number(state.car || 15) <= 7.2 && Number(state.npl || 0) >= 22.0) {"
+      },
+      {
+        "line": 5033,
+        "expr": "p.corridorUpper || 3.0",
+        "fallback": "3.0",
+        "snippet": "var corridorTightening = ((p.corridorUpper || 3.0) - 3.0) * 0.35 + ((p.corridorLower || -3.0) + 3.0) * 0.15;"
+      },
+      {
+        "line": 5033,
+        "expr": "p.corridorLower || -3.0",
+        "fallback": "-3.0",
+        "snippet": "var corridorTightening = ((p.corridorUpper || 3.0) - 3.0) * 0.35 + ((p.corridorLower || -3.0) + 3.0) * 0.15;"
+      },
+      {
+        "line": 5123,
+        "expr": "p.rediscountQuota || 50",
+        "fallback": "50",
+        "snippet": "var rediscountBoost = ((p.rediscountQuota || 50) - 50) / 250;"
+      },
+      {
+        "line": 5340,
+        "expr": "st.credibility || 70",
+        "fallback": "70",
+        "snippet": "var cred = clamp(st.credibility || 70, 10, 98);"
+      },
+      {
+        "line": 5551,
+        "expr": "initialState.cds || 200",
+        "fallback": "200",
+        "snippet": "var cdsImprovement = clamp((Number(initialState.cds || 200) - Number(finalState.cds || 200)) * 0.08, -15, 15);"
+      },
+      {
+        "line": 5551,
+        "expr": "finalState.cds || 200",
+        "fallback": "200",
+        "snippet": "var cdsImprovement = clamp((Number(initialState.cds || 200) - Number(finalState.cds || 200)) * 0.08, -15, 15);"
+      },
+      {
+        "line": 5560,
+        "expr": "finalState.credibility || 65",
+        "fallback": "65",
+        "snippet": "var finalTrust = clamp(finalState.trustIndex !== undefined ? finalState.trustIndex : (finalState.credibility || 65), 5, "
+      },
+      {
+        "line": 5714,
+        "expr": "state.inflation || 8.5",
+        "fallback": "8.5",
+        "snippet": "var pi = Number(state.inflation || 8.5);"
+      },
+      {
+        "line": 5715,
+        "expr": "state.cds || 180",
+        "fallback": "180",
+        "snippet": "var cdsPct = Number(state.cds || 180) / 100;"
+      },
+      {
+        "line": 5739,
+        "expr": "p.policyRate || s.policyRate",
+        "fallback": "s.policyRate",
+        "snippet": "var realRate = Number(p.policyRate || s.policyRate) - s.inflation;"
+      },
+      {
+        "line": 5740,
+        "expr": "p.policyRate || s.policyRate",
+        "fallback": "s.policyRate",
+        "snippet": "var dRate = Number(p.policyRate || s.policyRate) - s.policyRate;"
+      },
+      {
+        "line": 5741,
+        "expr": "p.govSpending || 26",
+        "fallback": "26",
+        "snippet": "var fiscStim = Number(p.govSpending || 26) - 26.0;"
+      },
+      {
+        "line": 5757,
+        "expr": "p0.policyRate || s.policyRate",
+        "fallback": "s.policyRate",
+        "snippet": "var dRate = Number(p1.policyRate || 0) - Number(p0.policyRate || s.policyRate);"
+      },
+      {
+        "line": 5758,
+        "expr": "p1.govSpending || 26",
+        "fallback": "26",
+        "snippet": "var dGov = Number(p1.govSpending || 26) - Number(p0.govSpending || 26);"
+      },
+      {
+        "line": 5758,
+        "expr": "p0.govSpending || 26",
+        "fallback": "26",
+        "snippet": "var dGov = Number(p1.govSpending || 26) - Number(p0.govSpending || 26);"
+      },
+      {
+        "line": 5788,
+        "expr": "state.cds || 200",
+        "fallback": "200",
+        "snippet": "var cds = Math.max(20, Number(state && state.cds || 200));"
+      },
+      {
+        "line": 5789,
+        "expr": "state.inflation || 10",
+        "fallback": "10",
+        "snippet": "var inf = Math.max(0, Number(state && state.inflation || 10));"
+      },
+      {
+        "line": 6159,
+        "expr": "state.credibility || 65",
+        "fallback": "65",
+        "snippet": "var trustVal = Math.round(state.trustIndex !== undefined ? state.trustIndex : (state.credibility || 65));"
+      },
+      {
+        "line": 7325,
+        "expr": "nextState.credibility || 65",
+        "fallback": "65",
+        "snippet": "var tr = getAgentTrust(a, nextState.credibility || 65);"
+      },
+      {
+        "line": 7424,
+        "expr": "state.fxRate || 1",
+        "fallback": "1",
+        "snippet": "var dFxPct = roundTo(((Number(state.fxRate || 1) - Number(s0.fxRate || 1)) / Math.max(0.5, Number(s0.fxRate || 1))) * 10"
+      },
+      {
+        "line": 7424,
+        "expr": "s0.fxRate || 1",
+        "fallback": "1",
+        "snippet": "var dFxPct = roundTo(((Number(state.fxRate || 1) - Number(s0.fxRate || 1)) / Math.max(0.5, Number(s0.fxRate || 1))) * 10"
+      },
+      {
+        "line": 7424,
+        "expr": "s0.fxRate || 1",
+        "fallback": "1",
+        "snippet": "var dFxPct = roundTo(((Number(state.fxRate || 1) - Number(s0.fxRate || 1)) / Math.max(0.5, Number(s0.fxRate || 1))) * 10"
+      },
+      {
+        "line": 7436,
+        "expr": "state.credibility || 65",
+        "fallback": "65",
+        "snippet": "var hhTrust = getAgentTrust(hh, state.credibility || 65);"
+      },
+      {
+        "line": 7450,
+        "expr": "state.credibility || 65",
+        "fallback": "65",
+        "snippet": "trust: Math.round(clamp((hhTrust * 0.45) + ((state.trustIndex !== undefined ? state.trustIndex : (state.credibility || 6"
+      },
+      {
+        "line": 7451,
+        "expr": "state.credibility || 65",
+        "fallback": "65",
+        "snippet": "expectationRegime: state.expectationRegime || ((state.trustIndex !== undefined ? state.trustIndex : (state.credibility |"
+      },
+      {
+        "line": 7451,
+        "expr": "state.credibility || 65",
+        "fallback": "65",
+        "snippet": "expectationRegime: state.expectationRegime || ((state.trustIndex !== undefined ? state.trustIndex : (state.credibility |"
+      },
+      {
+        "line": 7536,
+        "expr": "policy.rediscountQuota || 50",
+        "fallback": "50",
+        "snippet": "var expStress = clamp(45 - dFxPct * 2.2 + (state.reer - 95) * 0.9 - ((policy.rediscountQuota || 50) - 50) * 0.08 + Math."
+      },
+      {
+        "line": 7658,
+        "expr": "state.credibility || 65",
+        "fallback": "65",
+        "snippet": "var gTrust = Math.round(clamp(state.trustIndex !== undefined ? state.trustIndex : (state.credibility || 65), 5, 98));"
+      },
+      {
+        "line": 8573,
+        "expr": "s.credibility || 70",
+        "fallback": "70",
+        "snippet": "root.EconChessVisual.setMacroAtmosphere(s.cds, s.inflation, s.credibility || 70);"
+      },
+      {
+        "line": 9204,
+        "expr": "s.credibility || 65",
+        "fallback": "65",
+        "snippet": "var trIdx = Math.round(s.trustIndex !== undefined ? s.trustIndex : (s.credibility || 65));"
+      },
+      {
+        "line": 9226,
+        "expr": "state.inflation || 5",
+        "fallback": "5",
+        "snippet": "var q0Pi = (app.history && app.history[0] && app.history[0].state) ? Number(app.history[0].state.inflation || 5) : Numbe"
+      },
+      {
+        "line": 9226,
+        "expr": "st.inflation || 5",
+        "fallback": "5",
+        "snippet": "var q0Pi = (app.history && app.history[0] && app.history[0].state) ? Number(app.history[0].state.inflation || 5) : Numbe"
+      },
+      {
+        "line": 9237,
+        "expr": "st.policyRate || app.policy.policyRate",
+        "fallback": "app.policy.policyRate",
+        "snippet": "var prevRate = Number(st.policyRate || app.policy.policyRate || 0);"
+      },
+      {
+        "line": 9740,
+        "expr": "st.inflation || 10",
+        "fallback": "10",
+        "snippet": "var baseInf = (app.initialState && app.initialState.inflation) ? app.initialState.inflation : (st.inflation || 10);"
+      },
+      {
+        "line": 9741,
+        "expr": "st.unemployment || 8",
+        "fallback": "8",
+        "snippet": "var baseUn = (app.initialState && app.initialState.unemployment) ? app.initialState.unemployment : (st.unemployment || 8"
+      },
+      {
+        "line": 9743,
+        "expr": "st.unemployment || 8",
+        "fallback": "8",
+        "snippet": "var uMax = Math.max(baseUn + 6, (st.unemployment || 8) + 4, 14);"
+      },
+      {
+        "line": 9799,
+        "expr": "st.inflation || 5",
+        "fallback": "5",
+        "snippet": "var pi = Number((st.inflation || 5).toFixed(1));"
+      },
+      {
+        "line": 9864,
+        "expr": "state.credibility || 60",
+        "fallback": "60",
+        "snippet": "var credSeries = fullSeries.map(function (h) { return Math.round(h.state.credibility || 60); });"
+      },
+      {
+        "line": 9865,
+        "expr": "state.car || 16",
+        "fallback": "16",
+        "snippet": "var carSeries = fullSeries.map(function (h) { return Number((h.state.car || 16).toFixed(1)); });"
+      },
+      {
+        "line": 9866,
+        "expr": "state.npl || 2.5",
+        "fallback": "2.5",
+        "snippet": "var nplSeries = fullSeries.map(function (h) { return Number((h.state.npl || 2.5).toFixed(1)); });"
+      },
+      {
+        "line": 11683,
+        "expr": "fin.policyRate || 10",
+        "fallback": "10",
+        "snippet": "var loanRate = Number(fin.commercialLoanRate || (Number(fin.policyRate || 10) + 8)).toFixed(1);"
+      },
+      {
+        "line": 11868,
+        "expr": "fin.credibility || 65",
+        "fallback": "65",
+        "snippet": "var baseCred = Math.round(fin.credibility || 65);"
+      },
+      {
+        "line": 11869,
+        "expr": "fin.cds || 250",
+        "fallback": "250",
+        "snippet": "var baseCds = Math.round(fin.cds || 250);"
+      },
+      {
+        "line": 12240,
+        "expr": "fin.credibility || 70",
+        "fallback": "70",
+        "snippet": "var audit = scorecard.credibilityAudit || { compliancePct: 100, finalTrustIndex: Math.round(fin.trustIndex || fin.credib"
+      },
+      {
+        "line": 13025,
+        "expr": "state.credibility || 70",
+        "fallback": "70",
+        "snippet": "h.state.fxReserves, h.state.credibility || 70, (h.policy.tariffRate !== undefined ? h.policy.tariffRate : 6.0), (h.polic"
+      },
+      {
+        "line": 13090,
+        "expr": "s.credibility || 70",
+        "fallback": "70",
+        "snippet": "s.inflation, s.gdp, s.gdpGrowth, s.outputGap, s.unemployment, s.cds, s.debtGdp, s.budgetBalance, (s.tradeBalance !== und"
+      },
+      {
+        "line": 13221,
+        "expr": "init.credibility || 70",
+        "fallback": "70",
+        "snippet": "'MB Kredibilite Endeksi & ' + (init.credibility || 70) + ' & ' + (fin.credibility || 70) + ' & ' + ((fin.credibility || "
+      },
+      {
+        "line": 13221,
+        "expr": "fin.credibility || 70",
+        "fallback": "70",
+        "snippet": "'MB Kredibilite Endeksi & ' + (init.credibility || 70) + ' & ' + (fin.credibility || 70) + ' & ' + ((fin.credibility || "
+      },
+      {
+        "line": 13221,
+        "expr": "fin.credibility || 70",
+        "fallback": "70",
+        "snippet": "'MB Kredibilite Endeksi & ' + (init.credibility || 70) + ' & ' + (fin.credibility || 70) + ' & ' + ((fin.credibility || "
+      },
+      {
+        "line": 13221,
+        "expr": "init.credibility || 70",
+        "fallback": "70",
+        "snippet": "'MB Kredibilite Endeksi & ' + (init.credibility || 70) + ' & ' + (fin.credibility || 70) + ' & ' + ((fin.credibility || "
+      },
+      {
+        "line": 13606,
+        "expr": "fin.credibility || 70",
+        "fallback": "70",
+        "snippet": "var auditPdf = sc.credibilityAudit || { compliancePct: 100, finalTrustIndex: Math.round(fin.trustIndex || fin.credibilit"
+      },
+      {
+        "line": 13706,
+        "expr": "st.credibility || 65",
+        "fallback": "65",
+        "snippet": "clamp(st.credibility || 65)"
+      },
+      {
+        "line": 13860,
+        "expr": "init.credibility || 70",
+        "fallback": "70",
+        "snippet": "[isEn ? 'Central Bank Credibility' : 'Merkez Bankası Kredibilitesi', Math.round(init.credibility || 70) + '/100', Math.r"
+      },
+      {
+        "line": 13860,
+        "expr": "fin.credibility || 70",
+        "fallback": "70",
+        "snippet": "[isEn ? 'Central Bank Credibility' : 'Merkez Bankası Kredibilitesi', Math.round(init.credibility || 70) + '/100', Math.r"
+      },
+      {
+        "line": 13860,
+        "expr": "fin.credibility || 70",
+        "fallback": "70",
+        "snippet": "[isEn ? 'Central Bank Credibility' : 'Merkez Bankası Kredibilitesi', Math.round(init.credibility || 70) + '/100', Math.r"
+      },
+      {
+        "line": 13860,
+        "expr": "init.credibility || 70",
+        "fallback": "70",
+        "snippet": "[isEn ? 'Central Bank Credibility' : 'Merkez Bankası Kredibilitesi', Math.round(init.credibility || 70) + '/100', Math.r"
+      },
+      {
+        "line": 13860,
+        "expr": "fin.credibility || 70",
+        "fallback": "70",
+        "snippet": "[isEn ? 'Central Bank Credibility' : 'Merkez Bankası Kredibilitesi', Math.round(init.credibility || 70) + '/100', Math.r"
+      },
+      {
+        "line": 13860,
+        "expr": "init.credibility || 70",
+        "fallback": "70",
+        "snippet": "[isEn ? 'Central Bank Credibility' : 'Merkez Bankası Kredibilitesi', Math.round(init.credibility || 70) + '/100', Math.r"
+      },
+      {
+        "line": 13991,
+        "expr": "state.credibility || 70",
+        "fallback": "70",
+        "snippet": "Math.round(h.state.credibility || 70) + '/100'"
+      },
+      {
+        "line": 14005,
+        "expr": "state.credibility || 70",
+        "fallback": "70",
+        "snippet": "var dCred = Math.round((Number(cur.state.credibility || 70)) - (Number(prev.state.credibility || 70)));"
+      },
+      {
+        "line": 14005,
+        "expr": "state.credibility || 70",
+        "fallback": "70",
+        "snippet": "var dCred = Math.round((Number(cur.state.credibility || 70)) - (Number(prev.state.credibility || 70)));"
+      },
+      {
+        "line": 14017,
+        "expr": "state.credibility || 70",
+        "fallback": "70",
+        "snippet": "? ('Effect: CPI ' + fmtPct(prev.state.inflation) + ' -> ' + fmtPct(cur.state.inflation) + ' (' + (dInf >= 0 ? '+' : '') "
+      },
+      {
+        "line": 14018,
+        "expr": "state.credibility || 70",
+        "fallback": "70",
+        "snippet": ": ('Sonuç: Enflasyon ' + fmtPct(prev.state.inflation) + ' -> ' + fmtPct(cur.state.inflation) + ' (' + (dInf >= 0 ? '+' :"
+      },
+      {
+        "line": 14131,
+        "expr": "fin.policyRate || 10",
+        "fallback": "10",
+        "snippet": "{ k: isEn ? 'Commercial Loan Rate' : 'Ticari Kredi Faizi', v: fmtPct(fin.commercialLoanRate || ((fin.policyRate || 10) +"
+      },
+      {
+        "line": 14132,
+        "expr": "fin.credibility || 65",
+        "fallback": "65",
+        "snippet": "{ k: isEn ? 'Macro Trust Index' : 'Makro Politika Güveni', v: Math.round(fin.trustIndex !== undefined ? fin.trustIndex :"
+      },
+      {
+        "line": 14169,
+        "expr": "fin.credibility || 65",
+        "fallback": "65",
+        "snippet": "var agTrust = (ag.trust !== undefined) ? ag.trust : ((ag.policyTrust !== undefined) ? ag.policyTrust : (hhRef && hhRef.m"
+      },
+      {
+        "line": 14259,
+        "expr": "sBase.credibility || 65",
+        "fallback": "65",
+        "snippet": "{ lbl: isEn ? 'CB Credibility / Trust' : 'MB Kredibilite / Güven', b: Math.round(sBase.credibility || 65) + '/100', m: M"
+      },
+      {
+        "line": 14259,
+        "expr": "sQ8.credibility || 65",
+        "fallback": "65",
+        "snippet": "{ lbl: isEn ? 'CB Credibility / Trust' : 'MB Kredibilite / Güven', b: Math.round(sBase.credibility || 65) + '/100', m: M"
+      },
+      {
+        "line": 14259,
+        "expr": "sQ16.credibility || 65",
+        "fallback": "65",
+        "snippet": "{ lbl: isEn ? 'CB Credibility / Trust' : 'MB Kredibilite / Güven', b: Math.round(sBase.credibility || 65) + '/100', m: M"
+      },
+      {
+        "line": 14259,
+        "expr": "sQ16.credibility || 65",
+        "fallback": "65",
+        "snippet": "{ lbl: isEn ? 'CB Credibility / Trust' : 'MB Kredibilite / Güven', b: Math.round(sBase.credibility || 65) + '/100', m: M"
+      },
+      {
+        "line": 14259,
+        "expr": "sBase.credibility || 65",
+        "fallback": "65",
+        "snippet": "{ lbl: isEn ? 'CB Credibility / Trust' : 'MB Kredibilite / Güven', b: Math.round(sBase.credibility || 65) + '/100', m: M"
+      },
+      {
+        "line": 14586,
+        "expr": "pol.govSpending || 26",
+        "fallback": "26",
+        "snippet": "if (Number(pol.govSpending || 26) < 23.0) recDrags.push(isEn ? ('Tight fiscal spending (' + Number(pol.govSpending).toFi"
+      },
+      {
+        "line": 14590,
+        "expr": "pol.govSpending || 26",
+        "fallback": "26",
+        "snippet": "if (Number(pol.govSpending || 26) > 29.0) infDrags.push(isEn ? ('High fiscal spending (' + Number(pol.govSpending).toFix"
+      },
+      {
+        "line": 14618,
+        "expr": "basePol.taxWedge || 32",
+        "fallback": "32",
+        "snippet": "{ id: 'jobs_pkg', nameTr: 'İstihdam Paketi (Kamu +2p, Vergi Yükü -3p)', nameEn: 'Jobs Package (Gov Spend +2pp, Tax Wedge"
+      },
+      {
+        "line": 14620,
+        "expr": "basePol.tlReserveReq || 10",
+        "fallback": "10",
+        "snippet": "{ id: 'credit_ease', nameTr: 'Banka/Kredi Rahatlatma (Zorunlu Karşılık -3p, Konut Limiti +5p)', nameEn: 'Credit Relief ("
+      },
+      {
+        "line": 14620,
+        "expr": "basePol.ltvLimit || 70",
+        "fallback": "70",
+        "snippet": "{ id: 'credit_ease', nameTr: 'Banka/Kredi Rahatlatma (Zorunlu Karşılık -3p, Konut Limiti +5p)', nameEn: 'Credit Relief ("
+      },
+      {
+        "line": 14761,
+        "expr": "st.credibility || 50",
+        "fallback": "50",
+        "snippet": "credibility: Math.round(st.credibility || 50),"
+      },
+      {
+        "line": 14762,
+        "expr": "st.credibility || 65",
+        "fallback": "65",
+        "snippet": "trustIndex: Math.round(st.trustIndex !== undefined ? st.trustIndex : (st.credibility || 65)),"
+      },
+      {
+        "line": 14809,
+        "expr": "state.credibility || 50",
+        "fallback": "50",
+        "snippet": "credibility: Math.round(h.state.credibility || 50)"
+      },
+      {
+        "line": 14938,
+        "expr": "currentState.credibility || 65",
+        "fallback": "65",
+        "snippet": "app.currentState.credibility = Math.round(Math.max(10, Math.min(98, (app.currentState.credibility || 65) + delta)));"
+      },
+      {
+        "line": 16622,
+        "expr": "st.credibility || 50",
+        "fallback": "50",
+        "snippet": "var cred = Math.round(Number(st.credibility || 50));"
+      },
+      {
+        "line": 16864,
+        "expr": "pol.govSpending || 20",
+        "fallback": "20",
+        "snippet": "var gShare = clamp(18.5 + ((Number(pol.govSpending || 20) - 20) * 0.45), 12.0, 34.0);"
+      },
+      {
+        "line": 16867,
+        "expr": "st.policyRate || 10",
+        "fallback": "10",
+        "snippet": "var realLoan = Number(st.commercialLoanRate || (Number(st.policyRate || 10) + 8)) - Number(st.inflation || 5);"
+      },
+      {
+        "line": 16867,
+        "expr": "st.inflation || 5",
+        "fallback": "5",
+        "snippet": "var realLoan = Number(st.commercialLoanRate || (Number(st.policyRate || 10) + 8)) - Number(st.inflation || 5);"
+      },
+      {
+        "line": 16881,
+        "expr": "st.credibility || 65",
+        "fallback": "65",
+        "snippet": "var cred = clamp(Number(st.credibility || 65), 10, 98);"
+      },
+      {
+        "line": 16882,
+        "expr": "st.fxRate || prev.fxRate",
+        "fallback": "prev.fxRate",
+        "snippet": "var fxPct = prev && prev.fxRate > 0 ? Math.max(0, ((Number(st.fxRate || prev.fxRate) - prev.fxRate) / prev.fxRate) * 100"
+      },
+      {
+        "line": 16886,
+        "expr": "st.cds || 100",
+        "fallback": "100",
+        "snippet": "var rawFxCost = Math.max(0.2, fxPct * 0.34 + (Number(st.cds || 100) > 250 ? pi * 0.14 : pi * 0.08));"
+      },
+      {
+        "line": 16901,
+        "expr": "st.car || 16",
+        "fallback": "16",
+        "snippet": "car: Number(st.car || 16),"
+      },
+      {
+        "line": 16902,
+        "expr": "st.npl || 2.5",
+        "fallback": "2.5",
+        "snippet": "npl: Number(st.npl || 2.5),"
+      },
+      {
+        "line": 18471,
+        "expr": "st.cds || 180",
+        "fallback": "180",
+        "snippet": "Number(st.cds || 180),"
+      },
+      {
+        "line": 18472,
+        "expr": "st.inflation || 8.5",
+        "fallback": "8.5",
+        "snippet": "Number(st.inflation || 8.5),"
+      }
+    ]
+  }
+}
