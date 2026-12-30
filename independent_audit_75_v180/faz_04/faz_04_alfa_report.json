@@ -1,0 +1,207 @@
+{
+  "verdict": "ALFA PASS",
+  "gates": [
+    {
+      "gate": "A1",
+      "name": "Kaynak Bütünlüğü (SHA-256 Mühür)",
+      "status": "PASS",
+      "checked": 23,
+      "errors": []
+    },
+    {
+      "gate": "A2",
+      "name": "Mimari & Kestirme Yasağı (Zero-Shortcut)",
+      "status": "PASS",
+      "checked": 57,
+      "errors": []
+    },
+    {
+      "gate": "A3",
+      "name": "Canlı Referans & Yapısal Kural Eşitliği",
+      "status": "PASS",
+      "checked": 120,
+      "errors": []
+    },
+    {
+      "gate": "A4",
+      "name": "İç Matematik & Veri Tutarlılığı",
+      "status": "PASS",
+      "checked": 407,
+      "errors": []
+    },
+    {
+      "gate": "A5",
+      "name": "Şeffaf Kanıt & CEO Dökümü",
+      "status": "PASS",
+      "checked": 15,
+      "errors": [],
+      "evidence_rows": [
+        {
+          "scenario_id": "tip6",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 4,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip6",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 49.5,
+          "grade": "D",
+          "term2_unlocked": false,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "tip6",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 16,
+          "score": 82.7,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2001",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 1,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "RESERVE_EXHAUSTION",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2001",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 1,
+          "score": 7.6,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "BANKING_COLLAPSE",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2001",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 1,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "BANKING_COLLAPSE",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_1970s",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 3,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "RESERVE_EXHAUSTION",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_1970s",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 54.5,
+          "grade": "D",
+          "term2_unlocked": false,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_1970s",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 55.1,
+          "grade": "C",
+          "term2_unlocked": false,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2008",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 2,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "RESERVE_EXHAUSTION",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2008",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 5,
+          "score": 5.5,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "RESERVE_EXHAUSTION",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2008",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 58.0,
+          "grade": "C",
+          "term2_unlocked": false,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2022",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 2,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2022",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "hist_2022",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 58.0,
+          "grade": "C",
+          "term2_unlocked": false,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        }
+      ]
+    }
+  ]
+}
