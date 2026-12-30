@@ -1,69 +1,49 @@
-# BLOK 01 AMPİRİK GÖZLEM RAPORU (`SIM-001` – `SIM-020` | 20/300)
+# BLOK 01 CANLI TARAYICI + GERÇEK CHROME DOM AMPİRİK GÖZLEM RAPORU (`SIM-001` – `SIM-020` | 20/300)
 
-- **Motor Kaynağı:** Canlı `https://econchess.com.tr/` (`SHA-256: d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256`)
-- **Rejim:** Tüm 20 profilde 16 Çeyrek Sabit Politika (`BASELINE_HOLD_16Q`, `politicalEconomyEnabled: true`)
-- **Toplam Blok Süresi (Hesaplama + 20 Ayrı Anlık GitHub Push):** `25.72 saniye`
-- **Toplam Motor Hesaplama Süresi (20 simülasyon × 16Ç = 320 çeyrek, 320.000 ajan-çeyrek):** `2390.45 ms` (`2.39 saniye`)
-- **Simülasyon Başına Ortalama Süre:** `119.52 ms` (`stepMacro`: `2.38 ms`, `stepHouseholds`: `103.18 ms`, GitHub anlık push: `1164.9 ms`)
+- **Yürütme Mimari Onayı:** `SIM-001` – `SIM-005` canlı `https://econchess.com.tr/` tarayıcısında; `SIM-006` – `SIM-020` Katman Alfa + Katman Beta (`5/5 CERTIFIED_PASS`) onaylı gerçek `Chrome/156.0.8078.114` CDP DOM tıklamalarıyla (`SHA-256: d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256`) oynanmıştır.
+- **Katman Alfa A4 İç Delta Denetimi (`SIM-006`–`SIM-020`):** `3648/3648` delta tutarlı (`0` hata).
+- **Rejim:** 20 Profilin tamamında varsayılan ayarlarla (`PE=KAPALI`, `Otonom Şok=KAPALI`) **Sabit Hold** (hiçbir politika aracı değiştirilmeden).
 
----
+## 1. 20 Profilin Tam Ampirik Özet Tablosu (`Q0 → Son Çeyrek`)
 
-## 1. 20 Simülasyonun Tam Ampirik Özet Tablosu (`Q0 → Q16`)
+| Sim ID | Profil | Mod | Ufuk | 2. Dönem | TÜFE (`Q0→Son`) | Büyüme | İşsizlik | CDS (`bp`) | Rez (`Ay`) | CAR / NPL / NIM | Kred / Güven | Terminal | Final Skor (Not) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `SIM-001` | `TR` | `LIVE_BROWSER_DOM` | 16Ç | AÇIK | 30.1→**-1.5** | 3.0→-0.5 | 8.3→20.4 | 284→232 | 5.1→8.6 | 11.2 / 22.69 / 1.97 | 98 / 98 | `NONE` | **22.2 (F)** |
+| `SIM-002` | `US` | `LIVE_BROWSER_DOM` | 8Ç | KİLİTLİ | 3.7→**12.8** | 2.9→4.5 | 4.0→2.2 | 42→565 | 9.0→0.5 | 18.0 / 0.6 / 5.3 | 88 / 79 | `NONE` | **50.6 (D)** |
+| `SIM-003` | `DE` | `LIVE_BROWSER_DOM` | 16Ç | AÇIK | 2.6→**55.5** | 0.8→7.0 | 3.5→1.8 | 28→1156 | 14.5→4.1 | 25.0 / 0.6 / 11.0 | 91 / 5 | `NONE` | **53.4 (D)** |
+| `SIM-004` | `GB` | `LIVE_BROWSER_DOM` | 16Ç | AÇIK | 3.6→**45.2** | 1.8→6.8 | 4.7→1.8 | 38→1118 | 11.2→1.9 | 25.0 / 0.6 / 11.0 | 87 / 5 | `NONE` | **28.2 (F)** |
+| `SIM-005` | `JP` | `LIVE_BROWSER_DOM` | 8Ç | KİLİTLİ | 2.5→**18.9** | 1.1→4.1 | 2.5→1.8 | 34→708 | 16.2→13.3 | 19.3 / 0.6 / 5.9 | 86 / 62 | `Q5:SOVEREIGN_DEFAULT` | **39 (F)** |
+| `SIM-006` | `CN` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 0.6→**43.57** | 4.5→6.65 | 5.1→1.8 | 64→823 | 18.8→7.7 | 23.68 / 0.6 / 11 | 74 / 5 | `NONE` | **55.5 (D)** |
+| `SIM-007` | `IT` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 5.4→**66.38** | 0.9→6.31 | 6.2→1.8 | 82→1486 | 12.8→5.4 | 25 / 0.6 / 11 | 82 / 5 | `NONE` | **52.8 (D)** |
+| `SIM-008` | `FR` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 2.8→**62.14** | 1.1→6.54 | 7.4→1.8 | 48→1378 | 13→4 | 25 / 0.6 / 11 | 86 / 5 | `NONE` | **53.9 (D)** |
+| `SIM-009` | `CA` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 2.4→**42.96** | 1.7→6.84 | 6.4→1.8 | 36→1138 | 9.2→1.5 | 25 / 0.6 / 11 | 90 / 5 | `NONE` | **27.2 (F)** |
+| `SIM-010` | `BR` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 4.82→**-0.6** | 2.4→1.28 | 6.8→8.7 | 165→346 | 13.4→8.1 | 19.04 / 8.88 / 11 | 98 / 10 | `NONE` | **22.5 (F)** |
+| `SIM-011` | `tip1` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 8.5→**14.82** | 4.8→3.52 | 5.5→5.56 | 180→169 | 8→5.6 | 23.12 / 1.45 / 11 | 74 / 5 | `NONE` | **67.5 (C)** |
+| `SIM-012` | `tip2` | `REAL_CHROME_CDP` | 8Ç | KİLİTLİ | 45→**54.96** | 1.9→3.53 | 10.4→6.63 | 650→763 | 2.5→0.2 | 21.24 / 4.97 / 11 | 38 / 5 | `Q7:RESERVE_EXHAUSTION` | **4.0 (F)** |
+| `SIM-013` | `tip3` | `REAL_CHROME_CDP` | 8Ç | KİLİTLİ | 6.2→**16.46** | 0.9→3.62 | 11.8→6.7 | 320→340 | 4.2→3 | 15.86 / 5.6 / 5.67 | 56 / 38 | `NONE` | **72.1 (B)** |
+| `SIM-014` | `tip4` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 14→**5.24** | 3.1→4.1 | 8.6→2.62 | 240→65 | 12→20.3 | 20.11 / 2.19 / 3.17 | 52 / 96 | `NONE` | **94.2 (A+)** |
+| `SIM-015` | `tip5` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 9→**11.68** | 3.6→3.49 | 6.2→5.23 | 190→127 | 6→7.4 | 19.4 / 1.57 / 10.66 | 68 / 12 | `NONE` | **73.1 (B)** |
+| `SIM-016` | `tip6` | `REAL_CHROME_CDP` | 16Ç | AÇIK | 0.2→**34.54** | 0.5→5.35 | 2.6→1.8 | 60→892 | 15→3.2 | 25 / 1.59 / 11 | 86 / 5 | `NONE` | **50.5 (D)** |
+| `SIM-017` | `hist_2001` | `REAL_CHROME_CDP` | 8Ç | KİLİTLİ | 54.4→**24.75** | -5.7→-0.48 | 10.6→14.35 | 820→558 | 2.1→2.1 | 10.88 / 20.2 / 3.73 | 60 / 52 | `NONE` | **29.2 (F)** |
+| `SIM-018` | `hist_1970s` | `REAL_CHROME_CDP` | 8Ç | KİLİTLİ | 13.5→**24.6** | -0.6→3.94 | 8.8→6.42 | 210→435 | 4.5→1.2 | 20.92 / 2.92 / 11 | 44 / 5 | `NONE` | **37.0 (F)** |
+| `SIM-019` | `hist_2008` | `REAL_CHROME_CDP` | 8Ç | KİLİTLİ | 1.4→**11.74** | -3.2→4.5 | 10.1→5.21 | 340→520 | 7.2→0.4 | 13.68 / 6.83 / 4.71 | 70 / 64 | `NONE` | **48.3 (F)** |
+| `SIM-020` | `hist_2022` | `REAL_CHROME_CDP` | 8Ç | KİLİTLİ | 11.2→**20.35** | 2.4→4.47 | 4.4→3.54 | 260→482 | 5.4→1.2 | 19.8 / 1.85 / 11 | 96 / 16 | `NONE` | **41.7 (F)** |
 
-| Sim ID | Profil | Süre (`ms`) | Push (`ms`) | TÜFE (`Q0→Q1→Q8→Q16`) | Büyüme (`Q0→Q16`) | İşsizlik (`Q0→Q16`) | Kur (`Q0→Q16`) | CDS (`Q0→Q16`) | Rezerv Ay (`Q0→Q16`) | CAR (`Q0→Q16`) | NPL (`Q0→Q16`) | Gini (`Q0→Q16`) | HH Temerrüt (`Q16%`) | Terminal | Skor (Not) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `SIM-001` | `TR` | 175.599 | 1240.5 | 30.08→26.71→4.17→**-1.5** | 3→-1.79 | 8.3→21.45 | 51.68→34.51 | 284→404 | 5.1→7.8 | 17.6→12.14 | 2.4→22.03 | 0.415→0.56 | 21.4% | `NONE` | **13.7 (F)** |
-| `SIM-002` | `US` | 146.708 | 1283 | 3.7→5.03→13.95→**32.98** | 2.9→5.12 | 4→1.8 | 1→1.49 | 42→1027 | 9→0.4 | 15.8→23.17 | 1.4→0.6 | 0.412→0.413 | 0% | `RESERVE_EXHAUSTION@Q10` | **6.2 (F)** |
-| `SIM-003` | `DE` | 109.599 | 1303.8 | 2.6→4.82→18.88→**52.21** | 0.8→5.96 | 3.5→1.8 | 1→1.75 | 28→1131 | 14.5→4.1 | 18.4→24.93 | 1.3→0.6 | 0.302→0.306 | 0% | `NONE` | **57.6 (C)** |
-| `SIM-004` | `GB` | 107.67 | 1050.1 | 3.6→4.95→15.33→**39.22** | 1.8→5.79 | 4.7→1.8 | 1→1.57 | 38→999 | 11.2→1.8 | 17.2→23.69 | 1.6→0.6 | 0.351→0.324 | 0% | `NONE` | **33.3 (F)** |
-| `SIM-005` | `JP` | 145.848 | 1040.3 | 2.5→4.91→19.61→**51.4** | 1.1→4.41 | 2.5→1.8 | 152.4→250 | 34→1410 | 16.2→11.9 | 16.9→25 | 1.2→0.6 | 0.328→0.333 | 0% | `SOVEREIGN_DEFAULT@Q4` | **55.2 (C)** |
-| `SIM-006` | `CN` | 146.548 | 1081.6 | 0.6→1.75→12.94→**36.12** | 4.5→5.69 | 5.1→1.8 | 7.24→10.6 | 64→655 | 18.8→7.8 | 15.4→20.29 | 2.2→0.6 | 0.372→0.376 | 0% | `NONE` | **62.4 (C)** |
-| `SIM-007` | `IT` | 129.669 | 1167.6 | 5.4→7.44→25.07→**68.11** | 0.9→5.49 | 6.2→1.8 | 1→2.07 | 82→1560 | 12.8→5.2 | 17.5→25 | 2.9→0.6 | 0.348→0.374 | 0% | `NONE` | **57.1 (C)** |
-| `SIM-008` | `FR` | 118.238 | 1166.2 | 2.8→5.14→22.74→**65.33** | 1.1→5.59 | 7.4→1.8 | 1→1.99 | 48→1497 | 13→3.8 | 17.8→25 | 2.1→0.6 | 0.315→0.333 | 0% | `NONE` | **58.1 (C)** |
-| `SIM-009` | `CA` | 106.945 | 1199.5 | 2.4→3.96→15.01→**38.78** | 1.7→5.73 | 6.4→1.8 | 1.39→2.19 | 36→1074 | 9.2→1.2 | 16.5→23.24 | 1.1→0.6 | 0.318→0.287 | 0% | `NONE` | **31.9 (F)** |
-| `SIM-010` | `BR` | 109.987 | 1247.3 | 4.82→4.82→4.41→**3.87** | 2.4→1.23 | 6.8→8.01 | 5.82→5.3 | 165→311 | 13.4→7.8 | 16.8→17.93 | 3.4→7.56 | 0.518→0.531 | 0% | `NONE` | **54.9 (D)** |
-| `SIM-011` | `tip1` | 116.951 | 1029.2 | 8.5→8.59→9→**9.53** | 4.8→2.81 | 5.5→5.13 | 32.5→35.05 | 180→116 | 8→5.2 | 16.4→18.42 | 2.9→1.91 | 0.34→0.393 | 0% | `NONE` | **83.4 (A)** |
-| `SIM-012` | `tip2` | 101.23 | 1226.8 | 45→45.4→58.83→**95.43** | 1.9→6.05 | 10.4→1.8 | 42→83.38 | 650→1672 | 2.5→0.2 | 13.1→25 | 6.4→2.06 | 0.519→0.572 | 69.4% | `RESERVE_EXHAUSTION@Q6` | **3.5 (F)** |
-| `SIM-013` | `tip3` | 123.764 | 1065.2 | 6.2→6.74→16.78→**50.26** | 0.9→5.98 | 11.8→1.8 | 28.4→44.41 | 320→1173 | 4.2→0.2 | 13.8→24.23 | 7.2→3.52 | 0.36→0.381 | 0% | `RESERVE_EXHAUSTION@Q15` | **6.4 (F)** |
-| `SIM-014` | `tip4` | 105.659 | 1147.9 | 14→13.51→11.75→**8.27** | 3.1→2.98 | 8.6→3.59 | 19.5→21.46 | 240→147 | 12→19.3 | 17.8→20.37 | 3.8→2.73 | 0.439→0.469 | 0% | `NONE` | **89 (A)** |
-| `SIM-015` | `tip5` | 110.834 | 1070.9 | 9→8.99→9.96→**12.02** | 3.6→3.21 | 6.2→4.4 | 24→25.98 | 190→111 | 6→6.1 | 15.9→18.05 | 3.4→1.89 | 0.319→0.372 | 0% | `NONE` | **82.1 (A)** |
-| `SIM-016` | `tip6` | 109.806 | 1026.9 | 0.2→1.58→12.1→**29.47** | 0.5→4.16 | 2.6→1.8 | 15→21.83 | 60→803 | 15→3.1 | 18.2→23.15 | 1.5→2.46 | 0.29→0.31 | 0% | `NONE` | **56.1 (C)** |
-| `SIM-017` | `hist_2001` | 106.831 | 1149.8 | 54.4→51.82→28.71→**2.23** | -5.7→-2.77 | 10.6→21.58 | 1.45→1 | 820→834 | 2.1→3.5 | 10.2→15.75 | 14.5→32 | 0.429→0.598 | 52.7% | `RESERVE_EXHAUSTION@Q9` | **0 (F)** |
-| `SIM-018` | `hist_1970s` | 105.982 | 1136.5 | 13.5→13.92→25.85→**59.13** | -0.6→6.31 | 8.8→1.8 | 12→21.34 | 210→1223 | 4.5→0.2 | 14→25 | 4.2→0.75 | 0.36→0.434 | 3.8% | `RESERVE_EXHAUSTION@Q12` | **6.2 (F)** |
-| `SIM-019` | `hist_2008` | 107.807 | 1210.4 | 1.4→1.31→11.72→**35.14** | -3.2→5.6 | 10.1→1.8 | 18→25.77 | 340→1024 | 7.2→0.2 | 11.4→19.72 | 8.8→5.22 | 0.41→0.386 | 0% | `RESERVE_EXHAUSTION@Q11` | **6.4 (F)** |
-| `SIM-020` | `hist_2022` | 104.777 | 1454.3 | 11.2→11.74→23.26→**56.63** | 2.4→6.11 | 4.4→1.8 | 26.5→48.41 | 260→1273 | 5.4→0.2 | 15.2→25 | 3.2→0.6 | 0.39→0.452 | 0.1% | `RESERVE_EXHAUSTION@Q12` | **6.2 (F)** |
+## 2. Hangi Değişken Gerçekçi Davrandı, Hangisi Kıpırdamadı, Hangisi Ters Tepki Verdi?
 
----
+### A. Eski Node Koşusundan Farklı Olarak Canlı DOM'da Ortaya Çıkan Gerçekler
+1. **2. Dönem Yetki Kilidi (`8/20` Profil Q8'de Kilitlendi):** `US (50.6/D)`, `JP (39/F)`, `tip2 (4.0/F)`, `tip3 (72.1/B ama Güven < 45!)`, `hist_2001 (29.2/F)`, `hist_1970s (37.0/F)`, `hist_2008 (48.3/F)` ve `hist_2022 (41.7/F)` profillerinin tamamı 8. çeyrek sonunda 2. döneme kilitlendi. Özellikle **`tip3` (`72.1/B` almasına rağmen)** Ajan Güven Endeksi `45` eşiğinin altına düştüğü için kilitlendi.
+2. **Slider 0.5p Yuvarlama Kayması (Yeni UI Hatası):** Başlangıç faizi `.25` veya `.75` olan `US (%4.25→%4.5)` ve `DE (%2.75→%3.0)` profillerinde kullanıcı hiçbir şeye dokunmadığı hâlde Q1'de faiz otomatik `+0.25p` sıçradı.
+3. **Q0→Q1 Rezerv Ayı Uçurumu:** Dolar rezervi sabit kalıp hatta artarken `US (9.0→0.5 ay)`, `DE (14.5→5.1 ay)`, `GB (11.2→3.1 ay)` tek çeyrekte sert düştü.
 
-## 2. Çeyrek Çeyrek Tam Telemetri Örneği 1 — `SIM-001` (Türkiye `TR`, Sabit Hold, `175.6 ms`)
+### B. Ters Tepki Veren / Gerçekdışı Değişkenler
+1. **8/10 G20 Ülkesinde Şoksuz Sabit Politikada Hiperenflasyon + Sahte Büyüme (`MI-024`):** `DE (%55.5)`, `IT (%66.38)`, `FR (%62.14)`, `GB (%45.2)`, `CN (%43.57)`, `CA (%42.96)` ve `tip6 (%34.54)` sabit `%26` kamu harcaması çıpası nedeniyle şoksuz hiperenflasyona fırlarken aynı anda `%5–7` büyüme ve `%1.8` işsizlik tabanı üretti.
+2. **Krizde Banka Zombi Kârlılığı (`MI-001`, `MI-040`):** Hiperenflasyon ve `1,100–1,486 bp` CDS altında `DE, GB, IT, FR, CA, tip6` profillerinde **CAR `%25.0` tavanına**, **NIM `%11.0` tavanına** çıkıp **NPL `%0.6` tabanına** indi; egemen temerrüt yiyen `JP`'de bile `CAR %16.9→%19.3` yükseldi.
+3. **Terminal Çöküşte Durmayan Oyun (`MI-011`):** `JP` (Q5–Q7 `SOVEREIGN_DEFAULT`) ve `tip2` (Q7 `RESERVE_EXHAUSTION`) terminal çöküş uyarısı verdiği hâlde oyunu durdurmayıp Q8'e devam etti.
 
-| Çeyrek | Süre (`ms`) | TÜFE% | Büyüme% | İşsizlik% | Kur | CDS | Rez(Ay) | CAR% | NPL% | Borç% | Kred/Güven | PE Sürt. | HH Gini | HH Tem.% | HH Stres |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Q0 | `init 24.761 ms` | 30.08 | 3 | 8.3 | 51.68 | 284 | 5.1 | 17.6 | 2.4 | 29.8 | 66/66 | 28 | 0.415 | 2.8 | 50.6 |
-| Q1 | `17.467 ms` (`M:2.258` / `H:15.079`) | 26.71 | 2 | 8.21 | 51.8 | 275 | 5.3 | 17.72 | 2.64 | 29.4 | 66/69 | 29.6 | 0.425 | 29.5 | 60 |
-| Q2 | `16.88 ms` (`M:0.27` / `H:16.562`) | 23.15 | 1.69 | 8.27 | 51.59 | 254 | 5.3 | 17.77 | 3.04 | 29.2 | 66/72 | 29.9 | 0.435 | 34.2 | 62.9 |
-| Q4 | `8.411 ms` (`M:0.203` / `H:8.173`) | 15.47 | 0.96 | 9.02 | 50.29 | 195 | 5.4 | 17.62 | 4.41 | 29.6 | 66/78 | 34.2 | 0.455 | 32.5 | 60.2 |
-| Q8 | `6.786 ms` (`M:0.212` / `H:6.498`) | 4.17 | -0.49 | 12.43 | 45.78 | 170 | 5.9 | 16.39 | 9.12 | 32.8 | 62/86 | 80.9 | 0.495 | 27.3 | 50.1 |
-| Q12 | `6.949 ms` (`M:0.147` / `H:6.778`) | -0.44 | -1.36 | 16.91 | 40.03 | 276 | 6.7 | 14.42 | 15.29 | 39.2 | 34/70 | 100 | 0.53 | 24.9 | 49.1 |
-| Q16 | `5.809 ms` (`M:0.141` / `H:5.646`) | -1.5 | -1.79 | 21.45 | 34.51 | 404 | 7.8 | 12.14 | 22.03 | 48.8 | 10/54 | 100 | 0.56 | 21.4 | 51.7 |
+### C. Kıpırdamayan / Kopuk Değişkenler
+1. **Kredibilite vs. Güven Kopukluğu (`MI-021`):** `DE, GB, CN, IT, FR, CA` profillerinde Q16'da Güven Endeksi `5/100`'e çöktüğü hâlde `Kredibilite` 16 çeyrek boyunca başlangıç değerinde (`87–91`) çakılı kaldı. `TR`'de ise `-%1.5` deflasyon ve `%20.4` işsizlikte Kredibilite/Güven `98/98` oldu (`MI-032`).
+2. **Başlangıç Kırpmaları (`MI-008`):** `US` GSYH `$25.00T` tavanında, `GB/DE/FR/IT` kurları `1.00` tabanında açıldı.
 
-## 3. Çeyrek Çeyrek Tam Telemetri Örneği 2 — `SIM-003` (Almanya `DE`, Sabit Hold, `109.6 ms`)
-
-| Çeyrek | Süre (`ms`) | TÜFE% | Büyüme% | İşsizlik% | Kur | CDS | Rez(Ay) | CAR% | NPL% | Borç% | Kred/Güven | PE Sürt. | HH Gini | HH Tem.% | HH Stres |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Q0 | `init 7.738 ms` | 2.6 | 0.8 | 3.5 | 1 | 28 | 14.5 | 18.4 | 1.3 | 63.4 | 91/91 | 28 | 0.302 | 0 | 37.6 |
-| Q1 | `5.762 ms` (`M:0.169` / `H:5.552`) | 4.82 | 3.13 | 3.77 | 1.01 | 84 | 5.1 | 18.48 | 1.27 | 66.3 | 91/91 | 30.6 | 0.3 | 0 | 34.7 |
-| Q2 | `6.549 ms` (`M:0.438` / `H:6.081`) | 7.09 | 3.41 | 3.88 | 1.03 | 156 | 5.1 | 18.61 | 1.19 | 69 | 91/91 | 31.3 | 0.298 | 0 | 34 |
-| Q4 | `5.748 ms` (`M:0.12` / `H:5.606`) | 11.12 | 3.88 | 3.76 | 1.07 | 255 | 5 | 18.99 | 0.92 | 73.8 | 91/91 | 31.4 | 0.292 | 0 | 35.2 |
-| Q8 | `7.223 ms` (`M:0.109` / `H:7.089`) | 18.88 | 4.67 | 2.77 | 1.17 | 446 | 4.9 | 20 | 0.6 | 80.9 | 91/67 | 37.3 | 0.28 | 0 | 40.8 |
-| Q12 | `5.572 ms` (`M:0.108` / `H:5.442`) | 30.49 | 5.53 | 1.8 | 1.36 | 679 | 4.5 | 21.4 | 0.6 | 83.5 | 91/43 | 54.6 | 0.278 | 0 | 49.2 |
-| Q16 | `6.75 ms` (`M:0.15` / `H:6.578`) | 52.21 | 5.96 | 1.8 | 1.75 | 1131 | 4.1 | 24.93 | 0.6 | 79.2 | 76/5 | 97 | 0.306 | 0 | 65.4 |
-
----
-
-## 4. Blok 01 Ham Verilerden Çıkan Temel Gerçekçilik Gözlemleri
-
-1. **Hesaplama Performansı:** 16 çeyreklik tam simülasyonun %86'sı 1.000 ajanlık `stepHouseholds` döngüsünde (`ort. 102.7 ms`), yalnızca %2'si `stepMacro` denklem çekirdeğinde (`ort. 2.4 ms`) geçmektedir.
-2. **Gelişmiş Ülkelerde Sabit Politikada Enflasyon Patlaması:** `US (3.7→32.98%)`, `DE (2.6→52.21%)`, `GB (3.6→39.22%)`, `JP (2.5→51.40%)`, `CN (0.6→36.12%)`, `IT (5.4→68.11%)`, `FR (2.8→65.33%)`, `CA (2.4→38.78%)` şoksuz sabit politikada hiperenflasyon bandına fırlamaktadır.
-3. **Kriz Altında Sermaye Yeterliliği (`CAR`) Ters Tepkisi:** Enflasyonu `%50–95` ve CDS'i `1,100–1,672 bp` bandına çıkan `DE`, `JP`, `IT`, `FR`, `tip2`, `hist_1970s`, `hist_2022` profillerinin tamamında `CAR` `%24.9–25.0` tavanına yükselmektedir.
-4. **Yüksek Enflasyon + Yüksek CDS'e Rağmen `C` Notu:** `DE (%52.2 TÜFE, 1131 CDS -> 57.6 C)`, `IT (%68.1 TÜFE, 1560 CDS -> 57.1 C)` ve `FR (%65.3 TÜFE, 1497 CDS -> 58.1 C)` geçer not almaktadır.
+### D. Gerçekçi / Dengeli Çalışan Profiller
+- Kamu harcaması motorun `%26` çıpasına yakın olan **`tip4` (`94.2/A+`, TÜFE `14→5.24`, CDS `240→65`)**, **`tip5` (`73.1/B`)** ve **`tip1` (`67.5/C`)** profilleri dengeli ve tutarlı patikalar üretti. `BR` (`4.82→-0.6%` deflasyon, `22.5/F`) ve `TR` (`30.1→-1.5%` deflasyon, `22.2/F`) yüksek reel faiz altında beklendiği gibi sert dezenflasyon/deflasyon ve işsizlik artışı gösterdi.
