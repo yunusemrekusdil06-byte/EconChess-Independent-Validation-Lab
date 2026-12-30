@@ -1,0 +1,214 @@
+{
+  "totalSimulations": 300,
+  "totalQuarterlyObservations": 3168,
+  "term2UnlockedTotal": 98,
+  "zeroScoreTotal": 59,
+  "terminalCollapseCounts300": {
+    "SOVEREIGN_DEFAULT": 22,
+    "RESERVE_EXHAUSTION": 31,
+    "BANKING_COLLAPSE": 4
+  },
+  "globalQuarterlyRegressions": {
+    "hh_default_to_npl": {
+      "n": 0,
+      "r": null,
+      "r2": null,
+      "beta": null,
+      "alpha": null
+    },
+    "hh_stress_to_gdp_growth": {
+      "n": 0,
+      "r": null,
+      "r2": null,
+      "beta": null,
+      "alpha": null
+    },
+    "hh_mutfak_to_inflation": {
+      "n": 0,
+      "r": null,
+      "r2": null,
+      "beta": null,
+      "alpha": null
+    },
+    "policy_rate_to_inflation": {
+      "n": 0,
+      "r": null,
+      "r2": null,
+      "beta": null,
+      "alpha": null
+    },
+    "gov_spending_to_gdp_growth": {
+      "n": 0,
+      "r": null,
+      "r2": null,
+      "beta": null,
+      "alpha": null
+    },
+    "trust_to_cds": {
+      "n": 0,
+      "r": null,
+      "r2": null,
+      "beta": null,
+      "alpha": null
+    },
+    "trust_to_credibility": {
+      "n": 0,
+      "r": null,
+      "r2": null,
+      "beta": null,
+      "alpha": null
+    }
+  },
+  "simLevelScoreRegressions300": {
+    "trust_to_final_score": {
+      "n": 300,
+      "r": 0.0167,
+      "r2": 0.0003,
+      "beta": 0.0115,
+      "alpha": 36.4008
+    },
+    "credibility_to_final_score": {
+      "n": 300,
+      "r": 0.2056,
+      "r2": 0.0423,
+      "beta": 0.2108,
+      "alpha": 22.5637
+    },
+    "abs_trust_cred_gap_mean": 32.2,
+    "abs_trust_cred_gap_max": 93
+  },
+  "trust45DiscontinuityAllQuarters": {
+    "n_below_45": 0,
+    "n_above_or_eq_45": 0,
+    "avg_inflation_below45": null,
+    "avg_inflation_above45": null,
+    "avg_cds_below45": null,
+    "avg_cds_above45": null,
+    "avg_growth_below45": null,
+    "avg_growth_above45": null,
+    "avg_npl_below45": null,
+    "avg_npl_above45": null
+  },
+  "blockByBlockSummary": [
+    {
+      "block": "block_01",
+      "sims": 20,
+      "quarters": 256,
+      "avgScore": 46.15,
+      "term2Count": 12,
+      "terminalCount": 2
+    },
+    {
+      "block": "block_02",
+      "sims": 20,
+      "quarters": 240,
+      "avgScore": 55.74,
+      "term2Count": 10,
+      "terminalCount": 2
+    },
+    {
+      "block": "block_03",
+      "sims": 20,
+      "quarters": 216,
+      "avgScore": 46.05,
+      "term2Count": 8,
+      "terminalCount": 4
+    },
+    {
+      "block": "block_04",
+      "sims": 20,
+      "quarters": 160,
+      "avgScore": 8.71,
+      "term2Count": 0,
+      "terminalCount": 6
+    },
+    {
+      "block": "block_05",
+      "sims": 20,
+      "quarters": 200,
+      "avgScore": 41.09,
+      "term2Count": 5,
+      "terminalCount": 6
+    },
+    {
+      "block": "block_06",
+      "sims": 20,
+      "quarters": 248,
+      "avgScore": 65.71,
+      "term2Count": 11,
+      "terminalCount": 2
+    },
+    {
+      "block": "block_07",
+      "sims": 20,
+      "quarters": 256,
+      "avgScore": 41.95,
+      "term2Count": 12,
+      "terminalCount": 4
+    },
+    {
+      "block": "block_08",
+      "sims": 20,
+      "quarters": 160,
+      "avgScore": 12.72,
+      "term2Count": 0,
+      "terminalCount": 3
+    },
+    {
+      "block": "block_09",
+      "sims": 20,
+      "quarters": 200,
+      "avgScore": 35.48,
+      "term2Count": 5,
+      "terminalCount": 0
+    },
+    {
+      "block": "block_10",
+      "sims": 20,
+      "quarters": 232,
+      "avgScore": 43.39,
+      "term2Count": 10,
+      "terminalCount": 3
+    },
+    {
+      "block": "block_11",
+      "sims": 20,
+      "quarters": 224,
+      "avgScore": 43.81,
+      "term2Count": 8,
+      "terminalCount": 2
+    },
+    {
+      "block": "block_12",
+      "sims": 20,
+      "quarters": 216,
+      "avgScore": 49.66,
+      "term2Count": 7,
+      "terminalCount": 3
+    },
+    {
+      "block": "block_13",
+      "sims": 20,
+      "quarters": 160,
+      "avgScore": 1.06,
+      "term2Count": 0,
+      "terminalCount": 10
+    },
+    {
+      "block": "block_14",
+      "sims": 20,
+      "quarters": 240,
+      "avgScore": 44.3,
+      "term2Count": 10,
+      "terminalCount": 2
+    },
+    {
+      "block": "block_15",
+      "sims": 20,
+      "quarters": 160,
+      "avgScore": 18.29,
+      "term2Count": 0,
+      "terminalCount": 8
+    }
+  ]
+}
