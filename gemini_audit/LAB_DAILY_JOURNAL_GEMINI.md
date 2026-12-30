@@ -116,3 +116,8 @@
 - **Katman Alfa A1/A4 Denetimi:** SHA-256 doğrulandı; `4104/4104` iç delta tutarlı (`0` hata).
 - **Çıktılar:** `block_03/SIM-041_GEMINI.json`–`SIM-060_GEMINI.json`, `BLOCK_03_SUMMARY_GEMINI.csv` (`7362c5baa5`), `BLOCK_03_OBSERVATION_REPORT_GEMINI.md` (`aff6bb292b`).
 - **Özet:** `MI-010` falsy fallback sayısı: `20/20`; 2. dönem açılan: `8/20`; Terminal çöküşler: JP (Q5:SOVEREIGN_DEFAULT), IT (Q16:SOVEREIGN_DEFAULT), tip2 (Q3:RESERVE_EXHAUSTION), hist_2001 (Q2:RESERVE_EXHAUSTION). Sıradaki blok: **Blok 04 (`SIM-061` – `SIM-080`, Aşırı Sıkılaştırma / Kemer Sıkma Şoku)** — kullanıcı `d` yazdığında başlanacak.
+#### Blok 04 Tamamlandı (`SIM-061` – `SIM-080` | `20/20` — `80/300` GERÇEK CHROME DOM + AŞIRI SIKILAŞTIRMA ŞOKU)
+- **Yürütme:** Gerçek DOM kaydırıcılarıyla `policyRate=65`, `govSpending=14`, `corpTaxRate=40`, `taxWedge=55` ve `guidance=hawkish` `160` çeyrek boyunca uygulandı (`139.97 sn`).
+- **Katman Alfa A1/A4 Denetimi:** SHA-256 doğrulandı; `3040/3040` iç delta tutarlı (`0` hata).
+- **Çıktılar:** `block_04/SIM-061_GEMINI.json`–`SIM-080_GEMINI.json`, `BLOCK_04_SUMMARY_GEMINI.csv` (`8159f7eb37`), `BLOCK_04_OBSERVATION_REPORT_GEMINI.md` (`627d85bff0`).
+- **Özet:** 2. dönem açılan: `0/20`; Deflasyon: `17/20`; Derin daralma (`<=-3%`): `3/20`; Terminal çöküşler: JP (Q6:SOVEREIGN_DEFAULT), CN (Q8:BANKING_COLLAPSE), tip3 (Q7:BANKING_COLLAPSE), tip6 (Q6:SOVEREIGN_DEFAULT), hist_1970s (Q8:BANKING_COLLAPSE), hist_2008 (Q5:BANKING_COLLAPSE). Sıradaki blok: **Blok 05 (`SIM-081` – `SIM-100`, Popülist Maliye + Rezerv Yakma Saldırısı)** — kullanıcı `d` yazdığında başlanacak.
