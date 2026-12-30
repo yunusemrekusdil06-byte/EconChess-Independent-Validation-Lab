@@ -10,7 +10,7 @@
     {
       "label": "LANDING_START",
       "selector": "#btn-landing-start",
-      "ts": "2026-12-30T10:16:16.563279+00:00"
+      "ts": "2026-12-30T10:17:24.103099+00:00"
     },
     {
       "label": "SELECT_PROFILE_TR",
@@ -24,7 +24,7 @@
     {
       "label": "LAUNCH_COCKPIT",
       "selector": "#btn-launch-cockpit",
-      "ts": "2026-12-30T10:16:17.061680+00:00"
+      "ts": "2026-12-30T10:17:24.594684+00:00"
     },
     {
       "label": "BRIEFING_ENTER_COCKPIT",
@@ -37,7 +37,7 @@
     {
       "label": "EXECUTE_Q1",
       "selector": "#btn-execute-quarter",
-      "ts": "2026-12-30T10:16:17.998480+00:00"
+      "ts": "2026-12-30T10:17:25.639763+00:00"
     }
   ],
   "quartersPlayed": 16,
@@ -133,8 +133,8 @@
   "quarters": [
     {
       "quarter": "Q1",
-      "elapsedMs": 263.55,
-      "timestampUtc": "2026-12-30T10:16:18.164596+00:00",
+      "elapsedMs": 243.36,
+      "timestampUtc": "2026-12-30T10:17:25.796579+00:00",
       "preQuarterAction": {
         "phase": "GOOD_POLICY",
         "turn": 0,
@@ -245,8 +245,8 @@
     },
     {
       "quarter": "Q2",
-      "elapsedMs": 264.73,
-      "timestampUtc": "2026-12-30T10:16:18.545743+00:00",
+      "elapsedMs": 224.73,
+      "timestampUtc": "2026-12-30T10:17:26.143620+00:00",
       "preQuarterAction": {
         "phase": "GOOD_POLICY",
         "turn": 1,
@@ -357,8 +357,8 @@
     },
     {
       "quarter": "Q3",
-      "elapsedMs": 230.53,
-      "timestampUtc": "2026-12-30T10:16:18.887462+00:00",
+      "elapsedMs": 214.46,
+      "timestampUtc": "2026-12-30T10:17:26.462502+00:00",
       "preQuarterAction": {
         "phase": "GOOD_POLICY",
         "turn": 2,
@@ -469,8 +469,8 @@
     },
     {
       "quarter": "Q4",
-      "elapsedMs": 232.97,
-      "timestampUtc": "2026-12-30T10:16:19.235477+00:00",
+      "elapsedMs": 212.27,
+      "timestampUtc": "2026-12-30T10:17:26.781876+00:00",
       "preQuarterAction": {
         "phase": "GOOD_POLICY",
         "turn": 3,
@@ -581,8 +581,8 @@
     },
     {
       "quarter": "Q5",
-      "elapsedMs": 219.21,
-      "timestampUtc": "2026-12-30T10:16:19.563290+00:00",
+      "elapsedMs": 226.99,
+      "timestampUtc": "2026-12-30T10:17:27.116460+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 4,
@@ -692,8 +692,8 @@
     },
     {
       "quarter": "Q6",
-      "elapsedMs": 208.49,
-      "timestampUtc": "2026-12-30T10:16:19.870716+00:00",
+      "elapsedMs": 248.91,
+      "timestampUtc": "2026-12-30T10:17:27.475210+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 5,
@@ -803,8 +803,8 @@
     },
     {
       "quarter": "Q7",
-      "elapsedMs": 183.3,
-      "timestampUtc": "2026-12-30T10:16:20.156506+00:00",
+      "elapsedMs": 210.33,
+      "timestampUtc": "2026-12-30T10:17:27.793622+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 6,
@@ -914,8 +914,8 @@
     },
     {
       "quarter": "Q8",
-      "elapsedMs": 191.97,
-      "timestampUtc": "2026-12-30T10:16:20.444302+00:00",
+      "elapsedMs": 219.38,
+      "timestampUtc": "2026-12-30T10:17:28.130158+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 7,
@@ -1025,8 +1025,8 @@
     },
     {
       "quarter": "Q9",
-      "elapsedMs": 194.13,
-      "timestampUtc": "2026-12-30T10:16:22.064243+00:00",
+      "elapsedMs": 192.26,
+      "timestampUtc": "2026-12-30T10:17:29.777759+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 8,
@@ -1136,8 +1136,8 @@
     },
     {
       "quarter": "Q10",
-      "elapsedMs": 184.68,
-      "timestampUtc": "2026-12-30T10:16:22.342601+00:00",
+      "elapsedMs": 179.13,
+      "timestampUtc": "2026-12-30T10:17:30.047544+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 9,
@@ -1247,8 +1247,8 @@
     },
     {
       "quarter": "Q11",
-      "elapsedMs": 181.17,
-      "timestampUtc": "2026-12-30T10:16:22.619120+00:00",
+      "elapsedMs": 191.08,
+      "timestampUtc": "2026-12-30T10:17:30.341887+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 10,
@@ -1358,8 +1358,8 @@
     },
     {
       "quarter": "Q12",
-      "elapsedMs": 174.78,
-      "timestampUtc": "2026-12-30T10:16:22.887902+00:00",
+      "elapsedMs": 240.57,
+      "timestampUtc": "2026-12-30T10:17:30.701890+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 11,
@@ -1469,8 +1469,8 @@
     },
     {
       "quarter": "Q13",
-      "elapsedMs": 175.62,
-      "timestampUtc": "2026-12-30T10:16:23.161657+00:00",
+      "elapsedMs": 231.51,
+      "timestampUtc": "2026-12-30T10:17:31.086744+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 12,
@@ -1580,8 +1580,8 @@
     },
     {
       "quarter": "Q14",
-      "elapsedMs": 175.6,
-      "timestampUtc": "2026-12-30T10:16:23.432855+00:00",
+      "elapsedMs": 203.7,
+      "timestampUtc": "2026-12-30T10:17:31.396476+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 13,
@@ -1691,8 +1691,8 @@
     },
     {
       "quarter": "Q15",
-      "elapsedMs": 178.03,
-      "timestampUtc": "2026-12-30T10:16:23.702908+00:00",
+      "elapsedMs": 226.41,
+      "timestampUtc": "2026-12-30T10:17:31.742889+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 14,
@@ -1802,8 +1802,8 @@
     },
     {
       "quarter": "Q16",
-      "elapsedMs": 175.38,
-      "timestampUtc": "2026-12-30T10:16:23.970286+00:00",
+      "elapsedMs": 209.98,
+      "timestampUtc": "2026-12-30T10:17:32.057915+00:00",
       "preQuarterAction": {
         "phase": "POPULIST_SABOTAGE",
         "turn": 15,
@@ -1912,7 +1912,7 @@
       }
     }
   ],
-  "totalWallSec": 10.02,
+  "totalWallSec": 10.62,
   "version": "v3_full_economic_certified",
   "block": "block_07",
   "regime": "GOOD_POLICY_Q1_Q4_THEN_POPULIST_SABOTAGE_Q5_PLUS",
