@@ -83,3 +83,7 @@
 - **Tam 3'lü Kalkan:** Her blokta **`@alfa-denetimi` (`A1–A5`)**, **`@beta-denetimi` (`B0–B4` gerçek hata enjeksiyonu)** ve **`@hardwork-team`** eksiksiz koşturulur; tek bir kapı veya tek bir sabotaj testi `FAIL` verirse ilerleme durdurulur.
 - **Eksiksiz Kayıt Zorunluluğu:** Her blokta kullanılan tüm ekonomiler (10 G20 ülkesi, 6 arketip, 4 tarihsel kriz ve **"Kendi Ülkeni Yarat"** özel ekonomileri), uygulanan politikalar, başlangıç–bitiş çeyrekleri (`Q0 → Q8/Q16`), durdurma/kilit noktaları, Q8/final puanları, her ekonomide yakalanan somut hatalar ve Alfa+Beta ham denetim çıktıları hem bu dosyalara hem de sohbete CEO özeti olarak yazılır.
 - **Sıfır Silme Kuralı:** Eski `block_01` – `block_04` arşiv dosyaları silinmez; yeni sıfırdan başlatılan sertifikalı koşular `gemini_audit/11_empirical_300_sim_lab/v2_alfa_beta_certified/` dizini altında kaydedilir.
+### [V2] Faz 1 / Blok 01 Durum Özeti (`20/300` — `ALFA 5/5 PASS` + `BETA 5/5 CERTIFIED_PASS`)
+- 20 kart (`10 G20 + 6 Arketip + 4 Tarihsel Kriz`) Sabit Hold rejiminde gerçek Chrome DOM ile baştan koşuldu (`167.36 sn`).
+- Katman Alfa (`A1–A5`) `5/5 PASS` (`242` canlı nokta, `4864` delta, `0` hata); Katman Beta (`B0–B4`) `5/5 CERTIFIED_PASS`.
+- Yeni tescillenen canlı-UI hataları (`MI-047`, `MI-048`, `MI-050`) ve tekrar doğrulanan kök hatalar (`MI-011`, `MI-024`, `MI-001/040`) ülke/kart bazlı olarak `MASTER_ISSUES_GEMINI.md` çizgi altına işlendi (`56c1bffe75`).
