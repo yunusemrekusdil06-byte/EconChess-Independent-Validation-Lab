@@ -161,3 +161,11 @@ Bu çizginin altından itibaren **1. Faz / Blok 01'den sıfırdan** başlanacak 
 2. **`@beta-denetimi` (`B0–B4`):** 1 temiz kontrol + 4 gerçek `/tmp` sabotaj enjeksiyonu (her blokta bağımsız alt süreçte).
 3. **`@iktisat-gerceklik-denetimi` (`E1–E7`):** Küresel rezerv para (`E1`), 1.000 mikro→makro HANK geri besleme (`E2`), stok-akım/bilanço (`E3`), ülke-özgü yapısal çıpalar (`E4`), aktarım elastikiyeti (`E5`), teşvik/karne tutarlılığı (`E6`) ve **pür ampirik beklenti + güven endeksi + davranışsal/psikolojik/sosyolojik iktisat (`E7`)**.
 4. **`@hardwork-team`:** Tek bash komutu disiplini, sıfır israf, somut karar kartı ve kill-switch.
+### [V3 4'LÜ KALKAN] Faz 1 / Blok 01 Tamamlandı (`SIM-001` – `SIM-020` | Sabit Hold | `20/300`)
+- **Yürütme:** 20 kart (`10 G20 + 6 Arketip + 4 Tarihsel Kriz`), gerçek Chrome DOM (`162.51 sn`).
+- **Teknik Doğrulama:** `@alfa-denetimi` **`5/5 ALFA_PASS`** (`242` canlı nokta, `4864` delta, `0` hata) | `@beta-denetimi` **`5/5 BETA_CERTIFIED_PASS`** (4/4 sabotaj `rc=1` ile yakalandı).
+- **İktisadi Gerçeklik (`@iktisat-gerceklik-denetimi` `E1–E7`):** **`0/7` GEÇTİ (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`)**
+  - `E1` (Rezerv Para): `FAIL` — ABD `9.0→0.5 ay`, 6/6 rezerv para ihraççısında rezerv-ayı kırılması (`MI-051`).
+  - `E2` (1.000 Ajan → Makro): `FAIL` — `r(HH_Def, NPL)=0.5858` (`R²=0.3432`), `r(HH_Stres, Büyüme)=0.2546` (`R²=0.0648`); G20 hiperenflasyon krizlerinde NPL `%0.6` tabanına yapışık (`MI-002/035/038`).
+  - `E7` (Beklenti, Güven & Davranışsal İktisat Pür Ampirik): `r(Trust, Skor)=0.1696` (`R²=0.0288`, `β=0.1072`), `r(Cred, Skor)=-0.1577` (`R²=0.0249`), `r(HH_Stres, Trust)=-0.4419` (`R²=0.1953`), `r(HH_Stres, Skor)=-0.4171`, çift güven sapması `ort=0.0` / `max=0.0`, `transmissionBroken=92/256Ç`.
+- **Dosyalar:** `v3_full_economic_certified/block_01/` (20 JSON, CSV `04d661eb3d`, Rapor `824bb092ab`, Sertifika+İktisat `8cd4f0fc0c`).
