@@ -1,0 +1,469 @@
+{
+  "generatedAt": "2026-12-30T15:30:54Z",
+  "elapsedTotalSec": 226.7,
+  "runnerErrors": [],
+  "v1_7_0_baseline_300": {
+    "totalSims": 300,
+    "totalQuarters": 3168,
+    "consoleErrorsTotal": 0,
+    "term2Total": 98,
+    "terminalCollapseCounts": {
+      "SOVEREIGN_DEFAULT": 22,
+      "RESERVE_EXHAUSTION": 31,
+      "BANKING_COLLAPSE": 4
+    },
+    "reserveCcyReserveExhaustion": 2,
+    "bankruptWithHighTrust": 37,
+    "maxTrustCredGap": 93.0,
+    "zombieCar25Quarters": 63,
+    "deflationFloorMinus15Quarters": 172,
+    "corrTrustScore": {
+      "r": 0.0167,
+      "r2": 0.0003,
+      "n": 300
+    },
+    "corrStressGdp": {
+      "r": -0.1662,
+      "r2": 0.0276,
+      "n": 3168
+    },
+    "corrDefaultNpl": {
+      "r": 0.6169,
+      "r2": 0.3806,
+      "n": 3168
+    },
+    "corrMutfakCpi": {
+      "r": 0.9999,
+      "r2": 0.9998,
+      "n": 3168,
+      "avgAbsWedgePp": 1.04,
+      "maxAbsWedgePp": 8.99
+    },
+    "trustLt45": {
+      "n": 1034,
+      "avgInf": 25.93,
+      "avgCds": 638.7,
+      "avgGdp": 3.65
+    },
+    "trustGe45": {
+      "n": 2134,
+      "avgInf": 6.52,
+      "avgCds": 260.7,
+      "avgGdp": 2.29
+    },
+    "blocks": {
+      "B01": {
+        "label": "Baseline Hold",
+        "n": 20,
+        "avgScore": 46.15,
+        "term2Count": 12,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 1,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 460.5,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B02": {
+        "label": "Taylor Rule",
+        "n": 20,
+        "avgScore": 55.74,
+        "term2Count": 10,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 2,
+        "avgCdsDelta": 159.8,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B03": {
+        "label": "Zero Rate (0%)",
+        "n": 20,
+        "avgScore": 46.05,
+        "term2Count": 8,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 2,
+        "sovereignDefault": 2,
+        "avgCdsDelta": 787.2,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B04": {
+        "label": "Extreme Tightening",
+        "n": 20,
+        "avgScore": 8.71,
+        "term2Count": 0,
+        "bankingCollapse": 4,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 2,
+        "avgCdsDelta": 175.8,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B05": {
+        "label": "Populist Fiscal Burn",
+        "n": 20,
+        "avgScore": 41.09,
+        "term2Count": 5,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 4,
+        "sovereignDefault": 2,
+        "avgCdsDelta": 475.8,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B06": {
+        "label": "Bad Then Recovery",
+        "n": 20,
+        "avgScore": 65.71,
+        "term2Count": 11,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 2,
+        "sovereignDefault": 0,
+        "avgCdsDelta": 86.3,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B07": {
+        "label": "Good Then Sabotage",
+        "n": 20,
+        "avgScore": 41.95,
+        "term2Count": 12,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 3,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 413.6,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B08": {
+        "label": "Gradual Tightening",
+        "n": 20,
+        "avgScore": 12.72,
+        "term2Count": 0,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 1,
+        "sovereignDefault": 2,
+        "avgCdsDelta": 150.1,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B09": {
+        "label": "HANK 1000 Squeeze",
+        "n": 20,
+        "avgScore": 35.48,
+        "term2Count": 5,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 0,
+        "avgCdsDelta": 136.9,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B10": {
+        "label": "Pure Fiscal Multiplier",
+        "n": 20,
+        "avgScore": 43.39,
+        "term2Count": 10,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 2,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 650.2,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B11": {
+        "label": "Macroprud & FX Burn",
+        "n": 20,
+        "avgScore": 43.81,
+        "term2Count": 8,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 1,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 325.5,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 0
+      },
+      "B12": {
+        "label": "Expectations & PE=ON",
+        "n": 20,
+        "avgScore": 49.65,
+        "term2Count": 7,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 2,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 560.5,
+        "peGe70Quarters": 13,
+        "peTotalQuarters": 216
+      },
+      "B13": {
+        "label": "Twin Crisis Banking/BoP",
+        "n": 20,
+        "avgScore": 1.06,
+        "term2Count": 0,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 5,
+        "sovereignDefault": 5,
+        "avgCdsDelta": 446.3,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 160
+      },
+      "B14": {
+        "label": "Custom Country Stress",
+        "n": 20,
+        "avgScore": 44.3,
+        "term2Count": 10,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 2,
+        "sovereignDefault": 0,
+        "avgCdsDelta": -119.2,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 240
+      },
+      "B15": {
+        "label": "Adversarial Whiplash",
+        "n": 20,
+        "avgScore": 18.3,
+        "term2Count": 0,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 6,
+        "sovereignDefault": 2,
+        "avgCdsDelta": 575.2,
+        "peGe70Quarters": 118,
+        "peTotalQuarters": 160
+      }
+    }
+  },
+  "v1_8_0_rc2_modular_300": {
+    "totalSims": 300,
+    "totalQuarters": 2888,
+    "consoleErrorsTotal": 0,
+    "term2Total": 61,
+    "terminalCollapseCounts": {
+      "SOVEREIGN_DEFAULT": 52,
+      "BANKING_COLLAPSE": 102,
+      "RESERVE_EXHAUSTION": 27
+    },
+    "reserveCcyReserveExhaustion": 0,
+    "bankruptWithHighTrust": 0,
+    "maxTrustCredGap": 18.0,
+    "zombieCar25Quarters": 0,
+    "deflationFloorMinus15Quarters": 1,
+    "corrTrustScore": {
+      "r": 0.8254,
+      "r2": 0.6812,
+      "n": 300
+    },
+    "corrStressGdp": {
+      "r": -0.6162,
+      "r2": 0.3798,
+      "n": 2888
+    },
+    "corrDefaultNpl": {
+      "r": 0.6298,
+      "r2": 0.3967,
+      "n": 2888
+    },
+    "corrMutfakCpi": {
+      "r": 0.9869,
+      "r2": 0.974,
+      "n": 2888,
+      "avgAbsWedgePp": 3.71,
+      "maxAbsWedgePp": 14.44
+    },
+    "trustLt45": {
+      "n": 1464,
+      "avgInf": 18.98,
+      "avgCds": 1053.8,
+      "avgGdp": -0.34
+    },
+    "trustGe45": {
+      "n": 1424,
+      "avgInf": 7.97,
+      "avgCds": 360.9,
+      "avgGdp": 2.72
+    },
+    "blocks": {
+      "B01": {
+        "label": "Baseline Hold",
+        "n": 20,
+        "avgScore": 32.14,
+        "term2Count": 11,
+        "bankingCollapse": 2,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 419.4,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 248
+      },
+      "B02": {
+        "label": "Taylor Rule",
+        "n": 20,
+        "avgScore": 54.27,
+        "term2Count": 11,
+        "bankingCollapse": 2,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 160.2,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 248
+      },
+      "B03": {
+        "label": "Zero Rate (0%)",
+        "n": 20,
+        "avgScore": 28.59,
+        "term2Count": 5,
+        "bankingCollapse": 1,
+        "reserveExhaustion": 1,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 680.6,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 200
+      },
+      "B04": {
+        "label": "Extreme Tightening",
+        "n": 20,
+        "avgScore": 0.0,
+        "term2Count": 0,
+        "bankingCollapse": 20,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 0,
+        "avgCdsDelta": 224.4,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 160
+      },
+      "B05": {
+        "label": "Populist Fiscal Burn",
+        "n": 20,
+        "avgScore": 2.71,
+        "term2Count": 1,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 6,
+        "sovereignDefault": 14,
+        "avgCdsDelta": 1847.1,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 168
+      },
+      "B06": {
+        "label": "Bad Then Recovery",
+        "n": 20,
+        "avgScore": 38.94,
+        "term2Count": 7,
+        "bankingCollapse": 0,
+        "reserveExhaustion": 4,
+        "sovereignDefault": 6,
+        "avgCdsDelta": 252.4,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 216
+      },
+      "B07": {
+        "label": "Good Then Sabotage",
+        "n": 20,
+        "avgScore": 12.21,
+        "term2Count": 8,
+        "bankingCollapse": 4,
+        "reserveExhaustion": 3,
+        "sovereignDefault": 8,
+        "avgCdsDelta": 1521.3,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 224
+      },
+      "B08": {
+        "label": "Gradual Tightening",
+        "n": 20,
+        "avgScore": 0.0,
+        "term2Count": 0,
+        "bankingCollapse": 20,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 0,
+        "avgCdsDelta": 202.2,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 160
+      },
+      "B09": {
+        "label": "HANK 1000 Squeeze",
+        "n": 20,
+        "avgScore": 26.55,
+        "term2Count": 7,
+        "bankingCollapse": 2,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 0,
+        "avgCdsDelta": 224.0,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 216
+      },
+      "B10": {
+        "label": "Pure Fiscal Multiplier",
+        "n": 20,
+        "avgScore": 22.62,
+        "term2Count": 9,
+        "bankingCollapse": 2,
+        "reserveExhaustion": 1,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 622.5,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 232
+      },
+      "B11": {
+        "label": "Macroprud & FX Burn",
+        "n": 20,
+        "avgScore": 2.94,
+        "term2Count": 2,
+        "bankingCollapse": 4,
+        "reserveExhaustion": 5,
+        "sovereignDefault": 10,
+        "avgCdsDelta": 1834.9,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 176
+      },
+      "B12": {
+        "label": "Expectations & PE=ON",
+        "n": 20,
+        "avgScore": 18.53,
+        "term2Count": 0,
+        "bankingCollapse": 1,
+        "reserveExhaustion": 1,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 712.0,
+        "peGe70Quarters": 83,
+        "peTotalQuarters": 160
+      },
+      "B13": {
+        "label": "Twin Crisis Banking/BoP",
+        "n": 20,
+        "avgScore": 0.0,
+        "term2Count": 0,
+        "bankingCollapse": 13,
+        "reserveExhaustion": 2,
+        "sovereignDefault": 5,
+        "avgCdsDelta": 1659.3,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 160
+      },
+      "B14": {
+        "label": "Custom Country Stress",
+        "n": 20,
+        "avgScore": 3.76,
+        "term2Count": 0,
+        "bankingCollapse": 18,
+        "reserveExhaustion": 0,
+        "sovereignDefault": 1,
+        "avgCdsDelta": 273.3,
+        "peGe70Quarters": 0,
+        "peTotalQuarters": 160
+      },
+      "B15": {
+        "label": "Adversarial Whiplash",
+        "n": 20,
+        "avgScore": 0.0,
+        "term2Count": 0,
+        "bankingCollapse": 13,
+        "reserveExhaustion": 4,
+        "sovereignDefault": 3,
+        "avgCdsDelta": 1488.0,
+        "peGe70Quarters": 141,
+        "peTotalQuarters": 160
+      }
+    }
+  }
+}
