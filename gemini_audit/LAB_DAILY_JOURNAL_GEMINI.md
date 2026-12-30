@@ -169,3 +169,8 @@ Bu çizginin altından itibaren **1. Faz / Blok 01'den sıfırdan** başlanacak 
   - `E2` (1.000 Ajan → Makro): `FAIL` — `r(HH_Def, NPL)=0.5858` (`R²=0.3432`), `r(HH_Stres, Büyüme)=0.2546` (`R²=0.0648`); G20 hiperenflasyon krizlerinde NPL `%0.6` tabanına yapışık (`MI-002/035/038`).
   - `E7` (Beklenti, Güven & Davranışsal İktisat Pür Ampirik): `r(Trust, Skor)=0.1696` (`R²=0.0288`, `β=0.1072`), `r(Cred, Skor)=-0.1577` (`R²=0.0249`), `r(HH_Stres, Trust)=-0.4419` (`R²=0.1953`), `r(HH_Stres, Skor)=-0.4171`, çift güven sapması `ort=0.0` / `max=0.0`, `transmissionBroken=92/256Ç`.
 - **Dosyalar:** `v3_full_economic_certified/block_01/` (20 JSON, CSV `04d661eb3d`, Rapor `824bb092ab`, Sertifika+İktisat `8cd4f0fc0c`).
+### [V3 4'LÜ KALKAN] Faz 1 / Blok 02 Tamamlandı (`SIM-021` – `SIM-040` | Ortodoks Taylor Kuralı | `40/300`)
+- **Yürütme:** 20 kart, gerçek `#btn-apply-taylor-rate` DOM tıklaması (`240` tıklama, `182.21 sn`).
+- **Teknik Doğrulama:** `@alfa-denetimi` **`5/5 ALFA_PASS`** (`4560` delta, `0` hata) | `@beta-denetimi` **`5/5 BETA_CERTIFIED_PASS`**.
+- **İktisadi Gerçeklik (`E1–E7`):** **`2/7` GEÇTİ (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`)** — Karşı-olgusal (Taylor vs Hold): `r(ΔTrust, ΔSkor)=0.5141` (`R²=0.2643`, `β=0.2658`); Kesit `r(Trust, Skor)=0.5896` (`R²=0.3476`); `|Trust-Cred|` max sapma=`93`.
+- **Dosyalar:** `v3_full_economic_certified/block_02/` (20 JSON, CSV `a3208e9df3`, Rapor `71a4a9ddad`, Sertifika `ed2436ff75`).
