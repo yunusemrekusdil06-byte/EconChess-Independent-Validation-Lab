@@ -1,0 +1,65 @@
+{
+  "layer": "KATMAN_BETA_META_AUDITOR",
+  "verdict": "CERTIFIED_PASS",
+  "testsPassed": 5,
+  "testsTotal": 5,
+  "results": [
+    {
+      "testId": "B0_CLEAN_REAL_CHROME_CONTROL",
+      "expectedAlphaVerdict": "PASS",
+      "actualAlphaVerdict": "PASS",
+      "exitCode": 0,
+      "betaCheckPassed": true,
+      "checkedPoints": 242,
+      "maxNonCdsDiff": 0.05,
+      "checkedDeltas": 456
+    },
+    {
+      "testId": "B1_FAULT_INJECTION_NUMERIC_CORRUPTION",
+      "injectedFault": "SIM-001 Q16 inflation: -1.5 -> -1.1 AND finalReportScore: 22.2 -> 23.0",
+      "expectedAlphaVerdict": "FAIL",
+      "actualAlphaVerdict": "FAIL",
+      "exitCode": 1,
+      "caughtErrors": [
+        "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0",
+        "SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15",
+        "SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000"
+      ],
+      "betaCheckPassed": true
+    },
+    {
+      "testId": "B2_FAULT_INJECTION_1BYTE_INDEX_TAMPER",
+      "injectedFault": "Appended 1 single space byte to live_index.html",
+      "expectedAlphaVerdict": "FAIL",
+      "actualAlphaVerdict": "FAIL",
+      "exitCode": 1,
+      "caughtErrors": [
+        "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b"
+      ],
+      "betaCheckPassed": true
+    },
+    {
+      "testId": "B3_FAULT_INJECTION_OLD_NODE_BYPASS_TERM2_LOCK",
+      "injectedFault": "SIM-002 (US) set term2Unlocked=True, quartersPlayed=16 (simulating old broken Node runner)",
+      "expectedAlphaVerdict": "FAIL",
+      "actualAlphaVerdict": "FAIL",
+      "exitCode": 1,
+      "caughtErrors": [
+        "SIM-002: quartersPlayed mismatch — live=8, chrome=16",
+        "SIM-002: term2Unlocked mismatch — live=False, chrome=True"
+      ],
+      "betaCheckPassed": true
+    },
+    {
+      "testId": "B4_FAULT_INJECTION_DIRECT_STEPMACRO_BYPASS",
+      "injectedFault": "Injected direct stepMacro(state, policy) call into runner source",
+      "expectedAlphaVerdict": "FAIL",
+      "actualAlphaVerdict": "FAIL",
+      "exitCode": 1,
+      "caughtErrors": [
+        "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks"
+      ],
+      "betaCheckPassed": true
+    }
+  ]
+}
