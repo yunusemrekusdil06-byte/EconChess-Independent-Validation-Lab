@@ -96,3 +96,8 @@
   4. **Kopya Vermeyen Stratejik İkilem Kartı:** Doğrudan faiz/politika reçetesi vermek yerine oyuncunun önündeki politika ödünleşimini (trade-off) netleştirir.
 - **Sessiz Fallback Kuralı (Hata Etiketi/Butonu KESİNLİKLE YASAK):** API kotası dolu (`HTTP 429`), zaman aşımı veya bağlantı sorunu yaşanırsa simülasyon içinde **hiçbir hata butonu, uyarı rozeti veya "AI kotası dolu / standart özet gösterildi" etiketi gösterilmez**. Normal matematik ve iktisat motoru sessizce devreye girip animasyonu yine gösterir ve standart özeti temiz biçimde sunar.
 - **Sonraki Faz Notu (Gökbörü AI Yükseltmesi):** Kullanıcının uygulama içinde o an ne gördüğünü ve ne yaptığını aktif biçimde okuyabilen daha üst seviye Gökbörü AI geliştirmesi, temel matematik/iktisat motoru hataları giderildikten sonra proje sahibi tarafından ayrıca ilerletilecektir.
+#### Blok 01 Tamamlandı (`SIM-001` – `SIM-020` | `20/20` — `20/300` CANLI + GERÇEK CHROME DOM SERTİFİKALI)
+- **Doğrulama Mimarisi:** `gemini_audit/12_verification_layers_GEMINI/` altında kurulan Katman Alfa + Katman Beta (`5/5 CERTIFIED_PASS`, 4/4 gerçek hata enjeksiyonu yakalandı, canlı `SIM-001` & `SIM-002` ile `242/242` nokta eşit).
+- **Tamamlanan Çıktılar:** 20 adet bireysel `SIM-001_GEMINI.json`–`SIM-020_GEMINI.json`, `BLOCK_01_SUMMARY_GEMINI.csv` (`6dcfa33358`), `BLOCK_01_OBSERVATION_REPORT_GEMINI.md` (`8cdbd82bec`).
+- **Katman Alfa A4 İç Delta Denetimi:** `3648/3648` tutarlı (`0` hata).
+- **Özet:** `12/20` profil 16Ç tamamladı, `8/20` profil Q8'de 2. dönem kilidine takıldı (`US, JP, tip2, tip3, hist_2001, hist_1970s, hist_2008, hist_2022`). Sıradaki blok: **Blok 02 (`SIM-021` – `SIM-040`, Ortodoks Taylor Kuralı)** — kullanıcı `d` yazdığında başlanacak.
