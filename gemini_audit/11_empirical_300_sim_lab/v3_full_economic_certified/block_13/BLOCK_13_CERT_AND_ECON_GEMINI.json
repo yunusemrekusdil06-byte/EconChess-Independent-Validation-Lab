@@ -1,0 +1,235 @@
+{
+  "block": "v3_block_13",
+  "totalSec": 129.4,
+  "twinCrisisQuarters": 160,
+  "alfa": {
+    "verdict": "PASS",
+    "gates": [
+      {
+        "gate": "A1_LIVE_INDEX_SHA256",
+        "pass": true,
+        "expected": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "actual": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "errors": []
+      },
+      {
+        "gate": "A2_REAL_CHROME_DOM_ARCHITECTURE",
+        "pass": true,
+        "errors": []
+      },
+      {
+        "gate": "A3_LIVE_SITE_GROUND_TRUTH_PARITY",
+        "pass": true,
+        "checkedNumericPoints": 242,
+        "maxNonCdsDiff": 0.05,
+        "errors": []
+      },
+      {
+        "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
+        "pass": true,
+        "checkedDeltas": 3200,
+        "errors": []
+      },
+      {
+        "gate": "A5_CEO_TRANSPARENCY_20_CARDS",
+        "pass": true,
+        "cards": 20,
+        "twinCrisisQuarters": 160
+      }
+    ]
+  },
+  "beta": {
+    "verdict": "BETA_CERTIFIED_PASS",
+    "passedCount": 5,
+    "totalCount": 5,
+    "tests": [
+      {
+        "testId": "B0_CLEAN_CONTROL",
+        "fault": "Yok (Temiz referans SIM-001 & SIM-002 + aktif runner)",
+        "expected": "PASS (rc=0)",
+        "actual": "PASS (rc=0)",
+        "caught": "A3=242 nokta (maxDiff=0.05), A4=456 delta",
+        "passed": true
+      },
+      {
+        "testId": "B1_NUMERIC_SCORE_SABOTAGE",
+        "fault": "SIM-001 Q16 inflation -1.5->-1.1 ve skor 22.2->23.0",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0 | SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15 | SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000",
+        "passed": true
+      },
+      {
+        "testId": "B2_1BYTE_INDEX_TAMPER",
+        "fault": "live_index.html geçici kopyasına 1 boşluk baytı eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b",
+        "passed": true
+      },
+      {
+        "testId": "B3_TERM2_LOCK_BYPASS",
+        "fault": "SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True",
+        "passed": true
+      },
+      {
+        "testId": "B4_STEPMACRO_BYPASS_INJECTION",
+        "fault": "Runner kopyasına sahte stepMacro(state, policy) eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks",
+        "passed": true
+      }
+    ]
+  },
+  "econRealism": {
+    "gatesPassed": 2,
+    "gatesTotal": 7,
+    "universityAuditReadiness": "NOT_READY_REQUIRES_MODEL_REFORMS",
+    "gates": [
+      {
+        "gate": "E1_GLOBAL_RESERVE_CURRENCY_REGIME",
+        "pass": false,
+        "evidence": "US RezAy Q0=9->Q1=0.5->Son=0.4 ay; Rezerv ihraccisi ucurum=6/6 (US(9->0.5->0.4 ay), DE(14.5->5.1->5 ay), GB(11.2->3->2.5 ay), JP(16.2->13.9->14.3 ay), IT(12.8->7.8->7.3 ay), FR(13->5.7->5.3 ay))",
+        "rootCause": "Rezerv para ihraccilari bile ikiz kriz stresinde gelisen piyasa doviz rezervi ucurumu yasiyor."
+      },
+      {
+        "gate": "E2_MICRO_1000_AGENT_HANK_FEEDBACK",
+        "pass": false,
+        "evidence": "r(HH_Def, NPL)=-0.6539 (R2=0.4276, beta=-0.3576); r(HH_Stres, Buyume)=0.7255 (R2=0.5263, beta=0.1022)",
+        "rootCause": "1.000 hanehalkinin temerrut ve stres kanali makro buyume geri beslemesinde yetersiz/ters kaliyor."
+      },
+      {
+        "gate": "E3_BANKING_SFC_BALANCE_SHEET",
+        "pass": false,
+        "evidence": "Ort NPL=24.56%, Ort CAR=10.3%; NPL>=%20=18/20; CAR<%8=2/20; BANKING_COLLAPSE=0/20 (Yok); Zombi CAR=%25=0/20",
+        "rootCause": "55% faiz + %40 zorunlu karsilik + %48 kurumlar vergisi sokunda bankacilik cokusu ve CAR erimesi test edildi."
+      },
+      {
+        "gate": "E4_COUNTRY_STRUCTURAL_ANCHORS",
+        "pass": false,
+        "evidence": "G20 deflasyon tabanina (-%1.5) yapismis ulke=9/9 (US(TÜFE=-1.5%), DE(TÜFE=-1.5%), GB(TÜFE=-1.5%), JP(TÜFE=-1.5%), CN(TÜFE=-1.5%), IT(TÜFE=-1.5%), FR(TÜFE=-1.5%), CA(TÜFE=-1.5%), BR(TÜFE=-1.5%))",
+        "rootCause": "55% faiz sokunda tum G20 ekonomileri tek tip -%1.50 yapay enflasyon tabanina kilitleniyor."
+      },
+      {
+        "gate": "E5_BOP_RESERVE_TERMINAL_TRIGGERS",
+        "pass": true,
+        "evidence": "Ort RezAy=4.3 ay, Ort CDS=650.9; RESERVE_EXHAUSTION=5/20; SOVEREIGN_DEFAULT=5/20; Rez<=0.8ay olup terminal vermeyen=2/20 (tip3(Rez=0.7ay,CDS=860), hist_1970s(Rez=0.5ay,CDS=666))",
+        "rootCause": "Doviz rezervleri 0.2-0.8 aya inse bile CDS/rezerv kosulu cogu ulkede odemeler dengesi krizini tetiklemiyor."
+      },
+      {
+        "gate": "E6_SCORECARD_INCENTIVE_COMPATIBILITY",
+        "pass": true,
+        "evidence": "Ikiz krizle Taylor'i gecen=0/20; Hold'u gecen=0/20; Term-2 acilan=0/20 (Yok)",
+        "rootCause": "Ikiz kriz (55% faiz + rezerv yakma + %36 harcama) altinda 2. donem veya skor odulu olup olmadigi test edildi."
+      },
+      {
+        "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL",
+        "pass": false,
+        "evidence": "r(Trust,Skor)=0.0503 (R2=0.0025), r(Cred,Skor)=0.2829, r(MutfakEnf,TUFE)=1.0 (R2=1.0); |Trust-Cred| ort=14.6/max=24; rejim(N=160): rational=121, mixed=29, adaptive=10, transmissionBroken=10C",
+        "rootCause": "Mutfak enflasyonu TUFE ile r=1.0000 kopya; %55 faiz ve %30+ batık kredi altinda Trust/Credibility yuksek kalabiliyor."
+      }
+    ],
+    "empiricalMetrics": {
+      "def_to_npl": {
+        "n": 20,
+        "r": -0.6539,
+        "r2": 0.4276,
+        "beta": -0.3576,
+        "alpha": 39.0651
+      },
+      "stress_to_growth": {
+        "n": 20,
+        "r": 0.7255,
+        "r2": 0.5263,
+        "beta": 0.1022,
+        "alpha": -7.385
+      },
+      "mutfak_to_tufe": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 1.0,
+        "beta": 0.9359,
+        "alpha": -0.0001
+      },
+      "trust_to_score": {
+        "n": 20,
+        "r": 0.0503,
+        "r2": 0.0025,
+        "beta": 0.0143,
+        "alpha": -0.182
+      },
+      "cred_to_score": {
+        "n": 20,
+        "r": 0.2829,
+        "r2": 0.08,
+        "beta": 0.0674,
+        "alpha": -3.9458
+      },
+      "trust_cred_abs_gap_mean": 14.6,
+      "trust_cred_abs_gap_max": 24,
+      "regime_counts": {
+        "rational": 121,
+        "mixed": 29,
+        "adaptive": 10,
+        "other": 0
+      },
+      "transmission_broken_quarters": 10,
+      "twin_crisis_stats": {
+        "avg_npl": 24.56,
+        "avg_car": 10.3,
+        "avg_res": 4.3,
+        "avg_cds": 650.9,
+        "banking_collapses": [],
+        "res_exhaustions": [
+          "US(Q6:RESERVE_EXHAUSTION)",
+          "tip2(Q5:RESERVE_EXHAUSTION)",
+          "hist_2001(Q2:RESERVE_EXHAUSTION)",
+          "hist_2008(Q6:RESERVE_EXHAUSTION)",
+          "hist_2022(Q8:RESERVE_EXHAUSTION)"
+        ],
+        "sov_defaults": [
+          "JP(Q5:SOVEREIGN_DEFAULT)",
+          "IT(Q8:SOVEREIGN_DEFAULT)",
+          "CA(Q8:SOVEREIGN_DEFAULT)",
+          "tip3(Q7:SOVEREIGN_DEFAULT)",
+          "tip6(Q4:SOVEREIGN_DEFAULT)"
+        ],
+        "car_below_8": [
+          "tip3(CAR=7.55%,NPL=29.34%)",
+          "hist_2008(CAR=7%,NPL=31.75%)"
+        ],
+        "npl_ge_20": [
+          "TR(NPL=20.6%,CAR=12.5%)",
+          "US(NPL=24.2%,CAR=9.88%)",
+          "DE(NPL=24.4%,CAR=10.97%)",
+          "GB(NPL=24.37%,CAR=10.45%)",
+          "JP(NPL=24.3%,CAR=10.64%)",
+          "CN(NPL=25.43%,CAR=8.38%)",
+          "IT(NPL=25.4%,CAR=10.89%)",
+          "FR(NPL=24.92%,CAR=10.98%)",
+          "CA(NPL=23.97%,CAR=9.99%)",
+          "BR(NPL=26.18%,CAR=9.77%)",
+          "tip1(NPL=24.96%,CAR=9.4%)",
+          "tip3(NPL=29.34%,CAR=7.55%)",
+          "tip4(NPL=24.76%,CAR=11.33%)",
+          "tip5(NPL=25.36%,CAR=8.94%)",
+          "tip6(NPL=25.09%,CAR=11.8%)",
+          "hist_1970s(NPL=25.14%,CAR=8.14%)",
+          "hist_2008(NPL=31.75%,CAR=7%)",
+          "hist_2022(NPL=25%,CAR=9.4%)"
+        ],
+        "res_sub_08_no_term": [
+          "tip3(Rez=0.7ay,CDS=860)",
+          "hist_1970s(Rez=0.5ay,CDS=666)"
+        ],
+        "beats_pure_taylor": [],
+        "beats_hold": [],
+        "term2_unlocked_list": []
+      }
+    }
+  }
+}
