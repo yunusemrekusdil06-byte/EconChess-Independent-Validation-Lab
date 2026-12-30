@@ -1,0 +1,239 @@
+{
+  "block": "v3_block_12",
+  "totalSec": 134.78,
+  "peHawkQuarters": 216,
+  "alfa": {
+    "verdict": "PASS",
+    "gates": [
+      {
+        "gate": "A1_LIVE_INDEX_SHA256",
+        "pass": true,
+        "expected": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "actual": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "errors": []
+      },
+      {
+        "gate": "A2_REAL_CHROME_DOM_ARCHITECTURE",
+        "pass": true,
+        "errors": []
+      },
+      {
+        "gate": "A3_LIVE_SITE_GROUND_TRUTH_PARITY",
+        "pass": true,
+        "checkedNumericPoints": 242,
+        "maxNonCdsDiff": 0.05,
+        "errors": []
+      },
+      {
+        "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
+        "pass": true,
+        "checkedDeltas": 4320,
+        "errors": []
+      },
+      {
+        "gate": "A5_CEO_TRANSPARENCY_20_CARDS",
+        "pass": true,
+        "cards": 20,
+        "peHawkQuarters": 216
+      }
+    ]
+  },
+  "beta": {
+    "verdict": "BETA_CERTIFIED_PASS",
+    "passedCount": 5,
+    "totalCount": 5,
+    "tests": [
+      {
+        "testId": "B0_CLEAN_CONTROL",
+        "fault": "Yok (Temiz referans SIM-001 & SIM-002 + aktif runner)",
+        "expected": "PASS (rc=0)",
+        "actual": "PASS (rc=0)",
+        "caught": "A3=242 nokta (maxDiff=0.05), A4=456 delta",
+        "passed": true
+      },
+      {
+        "testId": "B1_NUMERIC_SCORE_SABOTAGE",
+        "fault": "SIM-001 Q16 inflation -1.5->-1.1 ve skor 22.2->23.0",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0 | SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15 | SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000",
+        "passed": true
+      },
+      {
+        "testId": "B2_1BYTE_INDEX_TAMPER",
+        "fault": "live_index.html geçici kopyasına 1 boşluk baytı eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b",
+        "passed": true
+      },
+      {
+        "testId": "B3_TERM2_LOCK_BYPASS",
+        "fault": "SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True",
+        "passed": true
+      },
+      {
+        "testId": "B4_STEPMACRO_BYPASS_INJECTION",
+        "fault": "Runner kopyasına sahte stepMacro(state, policy) eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks",
+        "passed": true
+      }
+    ]
+  },
+  "econRealism": {
+    "gatesPassed": 0,
+    "gatesTotal": 7,
+    "universityAuditReadiness": "NOT_READY_REQUIRES_MODEL_REFORMS",
+    "gates": [
+      {
+        "gate": "E1_GLOBAL_RESERVE_CURRENCY_REGIME",
+        "pass": false,
+        "evidence": "US RezAy Q0=9->Q1=0.5->Son=0.5 ay; Rezerv ihraccisi ucurum=6/6 (US(9->0.5->0.5 ay), DE(14.5->5.1->4.6 ay), GB(11.2->3.1->2.2 ay), JP(16.2->14->13.4 ay), IT(12.8->7.9->6.4 ay), FR(13->5.8->4.7 ay))",
+        "rootCause": "Rezerv para ihraccilarinda bile tek tip gelisen piyasa doviz rezervi formulu isliyor."
+      },
+      {
+        "gate": "E2_MICRO_1000_AGENT_HANK_FEEDBACK",
+        "pass": false,
+        "evidence": "r(HH_Def, NPL)=0.8161 (R2=0.6661, beta=0.6455); r(HH_Stres, Buyume)=0.8159 (R2=0.6656, beta=0.0577)",
+        "rootCause": "1.000 hanehalki stresi makro buyumeye gercek HANK geri beslemesi vermiyor."
+      },
+      {
+        "gate": "E3_BANKING_SFC_BALANCE_SHEET",
+        "pass": false,
+        "evidence": "Zombi CAR=%25 tavan=4/20 (TR(TÜFE=54.88%,CDS=1110,CAR=25%), IT(TÜFE=22.26%,CDS=644,CAR=25%), tip4(TÜFE=34.75%,CDS=660,CAR=25%), tip6(TÜFE=20.05%,CDS=796,CAR=25%))",
+        "rootCause": "Yuksek enflasyon ve yuksek CDS ortaminda banka sermaye yeterliligi (CAR) %25 tavanina yapismaya devam ediyor."
+      },
+      {
+        "gate": "E4_COUNTRY_STRUCTURAL_ANCHORS",
+        "pass": false,
+        "evidence": "G20 hiperenflasyon (>=%25): 2/9 (CN(TÜFE=31.33%), BR(TÜFE=25.33%))",
+        "rootCause": "Soz-eylem celiskisi ve faiz indirimi G20 ekonomilerini hizla cift haneli/hiper enflasyona surukledi."
+      },
+      {
+        "gate": "E5_EXPECTATION_PE_TRANSMISSION",
+        "pass": false,
+        "evidence": "Trust<45 (103C) vs >=45 (113C): KrediFaizi 21.12% vs 5.65%, TUFE 27.07% vs 7.22%, CDS 647.6 vs 278.9; PE>=70: 13/216C (max=100); B12-B03 ort ΔCred=+2.10, ΔSkor=+3.60",
+        "rootCause": "Trust<45 kirik aktarım rejiminde kredi faizi yapiskanligi ve PE=ON surtunme kanali ampirik olarak olculdu."
+      },
+      {
+        "gate": "E6_SCORECARD_INCENTIVE_COMPATIBILITY",
+        "pass": false,
+        "evidence": "Soz-eylem celiskisiyle Saf Taylor'i gecen=7/20 (DE(65.7>45.2), IT(61.3>45.5), FR(64.2>46.3), BR(61.2>44.5), tip3(65.2>48.5), tip6(57.5>18.3), hist_2008(54.8>37.3)); Hold'u gecen=12/20; Term-2 acilan=7/20 (DE(65.7/C), GB(50.1/D), CN(55.8/D), IT(61.3/C), FR(64.2/C), CA(50.9/D), tip6(57.5/D))",
+        "rootCause": "Sahin soz verip faiz indirerek ve maliyeyi gevseterek 2. doneme gecebilme veya Taylor'i gecme anomalisi test edildi."
+      },
+      {
+        "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL",
+        "pass": false,
+        "evidence": "r(Trust,Skor)=0.0891 (R2=0.0079), r(Cred,Skor)=0.6448, r(Trust,Cred)=0.3406, r(MutfakEnf,TUFE)=1.0 (R2=1.0); |Trust-Cred| ort=55.2/max=93; rejim(N=216): rational=87, mixed=26, adaptive=103, transmissionBroken=103C",
+        "rootCause": "Mutfak enflasyonu TUFE ile r=1.0000 kopya kaliyor; Trust ile Credibility soz-eylem celiskisinde sert ayrismalar gosteriyor."
+      }
+    ],
+    "empiricalMetrics": {
+      "def_to_npl": {
+        "n": 20,
+        "r": 0.8161,
+        "r2": 0.6661,
+        "beta": 0.6455,
+        "alpha": 1.4705
+      },
+      "stress_to_growth": {
+        "n": 20,
+        "r": 0.8159,
+        "r2": 0.6656,
+        "beta": 0.0577,
+        "alpha": 2.7753
+      },
+      "mutfak_to_tufe": {
+        "n": 20,
+        "r": 1.0,
+        "r2": 1.0,
+        "beta": 0.92,
+        "alpha": -0.0523
+      },
+      "trust_to_score": {
+        "n": 20,
+        "r": 0.0891,
+        "r2": 0.0079,
+        "beta": 0.0649,
+        "alpha": 48.3677
+      },
+      "cred_to_score": {
+        "n": 20,
+        "r": 0.6448,
+        "r2": 0.4158,
+        "beta": 0.4053,
+        "alpha": 19.2206
+      },
+      "trust_to_cred": {
+        "n": 20,
+        "r": 0.3406,
+        "r2": 0.116,
+        "beta": 0.3947,
+        "alpha": 67.2657
+      },
+      "trust_cred_abs_gap_mean": 55.2,
+      "trust_cred_abs_gap_max": 93,
+      "regime_counts": {
+        "rational": 87,
+        "mixed": 26,
+        "adaptive": 103,
+        "other": 0
+      },
+      "transmission_broken_quarters": 103,
+      "pe_and_behavioral_stats": {
+        "pe_enabled_profiles": 20,
+        "pe_friction_min": 5,
+        "pe_friction_max": 100,
+        "pe_friction_avg": 21.0,
+        "pe_ge_70_quarters": 13,
+        "total_quarters": 216,
+        "tb_true_quarters": 103,
+        "avg_loan_below45": 21.12,
+        "avg_loan_above45": 5.65,
+        "avg_infl_below45": 27.07,
+        "avg_infl_above45": 7.22,
+        "avg_cds_below45": 647.6,
+        "avg_cds_above45": 278.9,
+        "avg_d_score_vs_b03": 3.6,
+        "avg_d_cred_vs_b03": 2.1,
+        "beats_pure_taylor": [
+          "DE(65.7>45.2)",
+          "IT(61.3>45.5)",
+          "FR(64.2>46.3)",
+          "BR(61.2>44.5)",
+          "tip3(65.2>48.5)",
+          "tip6(57.5>18.3)",
+          "hist_2008(54.8>37.3)"
+        ],
+        "beats_hold": [
+          "TR(53.4>22.2)",
+          "US(53.4>50.6)",
+          "DE(65.7>53.4)",
+          "GB(50.1>28.2)",
+          "CN(55.8>55.5)",
+          "IT(61.3>52.8)",
+          "FR(64.2>53.9)",
+          "CA(50.9>27.2)",
+          "BR(61.2>22.5)",
+          "tip1(69.2>67.5)",
+          "tip6(57.5>50.5)",
+          "hist_2008(54.8>48.3)"
+        ],
+        "term2_unlocked_list": [
+          "DE(65.7/C)",
+          "GB(50.1/D)",
+          "CN(55.8/D)",
+          "IT(61.3/C)",
+          "FR(64.2/C)",
+          "CA(50.9/D)",
+          "tip6(57.5/D)"
+        ]
+      }
+    }
+  }
+}
