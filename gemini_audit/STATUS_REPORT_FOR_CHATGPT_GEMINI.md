@@ -26,3 +26,24 @@
 - **Görev 3:** 19.350 satırlık monolitik `index.html` mimari & yetim kod (dead code) otopsisi.
 - **Görev 4:** Tüm 20 G20 ülkesi başlangıç ve sınır tarama deneyi.
 - **Görev 5–10:** Politik ekonomi/PPK, aşırı Gini/dağılım stres testi, 100+ Monte Carlo & ablasyon, 40–80 çeyrek steady-state, TCMB/FRED tarihsel geri-test ve `_worker.js` + Gökbörü AI derin stres denetimi.
+
+## 30 Aralık 2026 (Oturum 3 — Görev 3 & Görev 4 Tamamlandı)
+
+### Görev 3 — Monolitik `index.html` Mimari & Yetim Kod Otopsisi (`03_architecture_autopsy/`)
+- `19.350` satır, `21` inline script bloğu ve `319` fonksiyon tarandı (`TASK3_architecture_audit_GEMINI.py`).
+- **Kanıtlanan Bulgular (`MI-025`, `MI-026`, `MI-028`, `MI-029`):**
+  1. `computeYieldCurve` gölgelemesinin canlı üretim `index.html` içinde de var olduğu doğrulandı (`L5712` ölü kod, `L5808` tarafından eziliyor).
+  2. Tüm dosyada **`100` adet güvensiz `|| <non-zero>` sıfır-fallback** kalıbı yakalandı (özellikle `L4924` `state.car || 15 <= 7.2` ifadesi `CAR=0` iflasında alarmı atlıyor).
+  3. Dosyanın **`%64.24`'ü (`2.03 MB`, 40 görsel)** gömülü base64; ayrıca 1 yetim fonksiyon (`getActiveUiControls`, `L14455`) ve 1 hiç çağrılmayan export (`downloadCalibrationTemplate`) tespit edildi.
+
+### Görev 4 — Tüm 20 Senaryo Profili (10 G20 + 6 Arketip + 4 Tarihsel Kriz) Taraması (`04_all_profiles_audit/`)
+- 20 profilin tamamında Q0 `sanitizeState` kırpması, Q1 şoksuz `hold` sıçraması ve 16 çeyrek `hold` dayanıklılığı test edildi (`TASK4_all_profiles_audit_GEMINI.cjs`).
+- **Kanıtlanan Kritik Bulgular (`MI-024`, `MI-027`):**
+  1. **10 G20 ülkesinin 8'i (`DE, FR, IT, JP, US, GB, CN, CA`) hiçbir şok ve politika değişikliği olmadan 16 çeyrekte `%31.7–%61.6` enflasyona, `605–1306 bp` CDS'e ve `%1.8` işsizlik / `%25` CAR tavanlarına patlıyor!** (Sebep: motorun sabit `~%26` maliye çıpası Avrupa/ABD/Japonya'nın `%33–45` yapısal kamu harcamasını devasa mali teşvik sanıyor.)
+  2. `hist_2001` (`+7.66p`) ve `hist_2008` (`+6.49p`) Q1'de şoksuz büyüme patlaması yapıyor.
+  3. `tip2` (`%82.35` TÜFE, `$3B` rezerv) ve `hist_2001` (`CAR=7, NPL=32`) sınırlarına vurduğu halde **20/20 profilde `stepMacro` `terminal: null` döndürdü**.
+- `MASTER_ISSUES_GEMINI.md` / `.jsonl` **`29` tekil ana soruna (`8 P0, 12 P1, 7 P2, 2 P3`)** güncellendi.
+
+### Sıradaki Hazır Görevler (Görev 5 – Görev 10)
+- **Görev 5:** Politik ekonomi katmanı (`politicalEconomy: true`), PPK basın toplantısı ve söz-eylem denetimi.
+- **Görev 6:** Uç-durum & aşırı gelir/servet dağılımı (gelirin tek kişiye verilmesi, aşırı Gini/Lorenz/Palma) stres laboratuvarı.
