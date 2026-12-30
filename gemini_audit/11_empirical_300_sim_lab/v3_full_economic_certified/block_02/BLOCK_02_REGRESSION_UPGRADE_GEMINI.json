@@ -1,0 +1,81 @@
+{
+  "block": "v3_block_02",
+  "a4VerifiedDeltas": 4560,
+  "panelRows": 240,
+  "empiricalRegressions": {
+    "trust_vs_score": {
+      "n": 20,
+      "r": 0.5896,
+      "r2": 0.3476,
+      "beta": 0.3019,
+      "alpha": 38.9462
+    },
+    "cred_vs_score": {
+      "n": 20,
+      "r": -0.1071,
+      "r2": 0.0115,
+      "beta": -0.0866,
+      "alpha": 61.4104
+    },
+    "stress_vs_trust": {
+      "n": 20,
+      "r": -0.0924,
+      "r2": 0.0085,
+      "beta": -0.318,
+      "alpha": 67.3207
+    },
+    "stress_vs_score": {
+      "n": 20,
+      "r": -0.3999,
+      "r2": 0.1599,
+      "beta": -0.7046,
+      "alpha": 81.6044
+    },
+    "hh_default_vs_npl": {
+      "n": 20,
+      "r": 0.9126,
+      "r2": 0.8328,
+      "beta": 0.3393,
+      "alpha": 2.6452
+    },
+    "hh_stress_vs_growth": {
+      "n": 20,
+      "r": -0.7902,
+      "r2": 0.6245,
+      "beta": -0.0709,
+      "alpha": 5.4149
+    },
+    "mutfak_vs_tufe": {
+      "n": 20,
+      "r": 1.0,
+      "r2": 1.0,
+      "beta": 0.9388,
+      "alpha": -0.0154
+    },
+    "trust_cred_gap": {
+      "mean": 35.7,
+      "max": 93
+    },
+    "expectation_regimes": {
+      "rational": 148,
+      "mixed": 48,
+      "adaptive": 44
+    },
+    "transmission_broken_quarters": 44,
+    "total_quarters": 240,
+    "cf_dtrust_vs_dscore": {
+      "n": 20,
+      "r": 0.5141,
+      "r2": 0.2643,
+      "beta": 0.2658,
+      "alpha": 2.4772
+    },
+    "cf_dstress_vs_dscore": {
+      "n": 20,
+      "r": 0.0716,
+      "r2": 0.0051,
+      "beta": 0.1272,
+      "alpha": 11.5034
+    }
+  }
+}
