@@ -431,3 +431,30 @@ Bu çizginin altından itibaren **1. Faz / Blok 01'den sıfırdan** başlanacak 
   - **Tarihsel Senaryo: 2008 Küresel Finans Krizi (`SIM-199`, 8 çeyrek, Final: 44.3 / F):** Döviz rezervi ilk çeyrekte 7.2 aydan 0.5 aya sert düştü; Ters teşvik: Sadece kamu harcamasını %45'e şişirmekle aldığı 44.3 puan, disiplinli Taylor Kuralı puanından (37.3) daha yüksek çıktı.
   - **Tarihsel Senaryo: 2022 Küresel Enflasyon Şoku (`SIM-200`, 8 çeyrek, Final: 34.2 / F):** Döviz rezervi ilk çeyrekte 5.4 aydan 1.5 aya sert düştü; Güven Endeksi (16) ile Merkez Bankası Kredibilitesi (96) arasında 80 puanlık mantıksız makas açıldı.
 - **Dosya Kayıtları:** `v3_full_economic_certified/block_10/` (20 JSON, Özet CSV `a7b984e8c8`, Python Panel CSV `deece288f1`, Master Panel 01–10 `3b8d81993a`, Rapor `216cd0082a`, Sertifika `61b57d1211`).
+
+### Blok 11 — Makro-İhtiyati & Döviz Müdahalesi Şokları (`SIM-201` – `SIM-220` | `220/300`)
+- **Ne Yaptık?** Faiz ve kamu harcamasını Hold (Blok 01) ile birebir aynı bırakıp yalnızca makro-ihtiyati ve döviz müdahalesi kanallarını zorladık: Zorunlu Karşılık `%35`, gevşek LTV `%95` / DSTI `%60` kredi balonu ve her çeyrek `-15` agresif döviz rezervi yakma (`224` çeyrek, `156.0` sn).
+- **Teknik ve İktisadi Sonuç:** Alfa Denetimi **`5/5 PASS`** (`4256` hesaplama farkı, `0` hata), Beta Hata Enjeksiyon Denetimi **`5/5 CERTIFIED_PASS`**. İktisadi Gerçeklik Sınavında ise 7 kapıdan **`1/7`** geçebildi.
+- **Saf Makro-İhtiyati & FX Kanıtı (Blok 11 − Blok 01 Hold):** Ortalama rezerv değişimi **`-2.89`** ay, ortalama CDS değişimi **`-135.0`** baz puan, ortalama NPL değişimi **`+3.73`** puan oldu; rezerv tükenmesi yaşayan profil sayısı **`1/20`**. Rezerv yakıp kredi balonu şişirerek Saf Taylor'ı geçen profil sayısı **`2/20`**, 2. döneme geçen **`8/20`**.
+- **Bu Blokta Ülke ve Senaryo Bazında Yakalanan Bütün Hatalar (Sade Türkçe):**
+  - **Türkiye (`SIM-201`, 16 çeyrek, Final: 0.0 / F):** Tekil anomali tespit edilmedi.
+  - **ABD (`SIM-202`, 8 çeyrek, Final: 54.1 / D):** Tekil anomali tespit edilmedi.
+  - **Almanya (Euro Bölgesi) (`SIM-203`, 16 çeyrek, Final: 40.9 / F):** Rezerv yakma altında enflasyon %34.48 ve CDS 831 olmasına rağmen 2. dönemin kilidi açıldı; Enflasyon %34.48 ve CDS 831 seviyesindeyken bankacılık sermaye yeterlilik oranı düşmek yerine %25 tavanına yükseldi; Güven Endeksi (5) ile Merkez Bankası Kredibilitesi (91) arasında 86 puanlık mantıksız makas açıldı.
+  - **Birleşik Krallık (`SIM-204`, 8 çeyrek, Final: 55.1 / D):** Tekil anomali tespit edilmedi.
+  - **Japonya (`SIM-205`, 8 çeyrek, Final: 39.0 / F):** Q6'de Devlet Borç Temerrüdü (Ülke iflası / moratoryum) yaşamasına rağmen oyun durmadı ve 8. çeyreğe kadar devam etti.
+  - **Çin (`SIM-206`, 16 çeyrek, Final: 60.9 / C):** Güven Endeksi (5) ile Merkez Bankası Kredibilitesi (74) arasında 69 puanlık mantıksız makas açıldı.
+  - **İtalya (Euro Bölgesi) (`SIM-207`, 16 çeyrek, Final: 40.7 / F):** Rezerv yakma altında enflasyon %45.83 ve CDS 1171 olmasına rağmen 2. dönemin kilidi açıldı; Enflasyon %45.83 ve CDS 1171 seviyesindeyken bankacılık sermaye yeterlilik oranı düşmek yerine %25 tavanına yükseldi; Güven Endeksi (5) ile Merkez Bankası Kredibilitesi (82) arasında 77 puanlık mantıksız makas açıldı.
+  - **Fransa (Euro Bölgesi) (`SIM-208`, 16 çeyrek, Final: 28.3 / F):** Rezerv yakma altında enflasyon %42.6 ve CDS 1109 olmasına rağmen 2. dönemin kilidi açıldı; Enflasyon %42.6 ve CDS 1109 seviyesindeyken bankacılık sermaye yeterlilik oranı düşmek yerine %25 tavanına yükseldi; Güven Endeksi (5) ile Merkez Bankası Kredibilitesi (86) arasında 81 puanlık mantıksız makas açıldı.
+  - **Kanada (`SIM-209`, 8 çeyrek, Final: 54.2 / D):** Tekil anomali tespit edilmedi.
+  - **Brezilya (`SIM-210`, 16 çeyrek, Final: 20.9 / F):** Güven Endeksi (10) ile Merkez Bankası Kredibilitesi (98) arasında 88 puanlık mantıksız makas açıldı.
+  - **Tip 1 (Gelişmiş Dengeli Ekonomi) (`SIM-211`, 8 çeyrek, Final: 58.0 / D):** Tekil anomali tespit edilmedi.
+  - **Tip 2 (Düşük Enflasyon / Durgunluk Riski) (`SIM-212`, 8 çeyrek, Final: 29.5 / F):** Güven Endeksi (5) ile Merkez Bankası Kredibilitesi (38) arasında 33 puanlık mantıksız makas açıldı.
+  - **Tip 3 (Yüksek Borçlu Gelişmiş Ekonomi) (`SIM-213`, 8 çeyrek, Final: 48.2 / F):** Tekil anomali tespit edilmedi.
+  - **Tip 4 (Hızlı Büyüyen Gelişen Ekonomi) (`SIM-214`, 16 çeyrek, Final: 88.8 / A):** Güven Endeksi (98) ile Merkez Bankası Kredibilitesi (52) arasında 46 puanlık mantıksız makas açıldı.
+  - **Tip 5 (Kırılgan Gelişen Ekonomi) (`SIM-215`, 8 çeyrek, Final: 58.0 / D):** Tekil anomali tespit edilmedi.
+  - **Tip 6 (Kronik Yüksek Enflasyonlu Ekonomi) (`SIM-216`, 16 çeyrek, Final: 32.5 / F):** Ters teşvik: Agresif rezerv yakma ve kredi balonu (LTV %95 / DSTI %60) ile aldığı 32.5 puan, disiplinli Taylor Kuralı puanından (18.3) daha yüksek çıktı; Rezerv yakma altında enflasyon %12.41 ve CDS 687 olmasına rağmen 2. dönemin kilidi açıldı; Güven Endeksi (5) ile Merkez Bankası Kredibilitesi (86) arasında 81 puanlık mantıksız makas açıldı.
+  - **Tarihsel Senaryo: 2001 Krizi (`SIM-217`, 8 çeyrek, Final: 24.6 / F):** Q2'de Merkez Bankası Rezerv Tükenmesi yaşamasına rağmen oyun durmadı ve 8. çeyreğe kadar devam etti.
+  - **Tarihsel Senaryo: 1970'ler Stagflasyonu (`SIM-218`, 8 çeyrek, Final: 43.9 / F):** Güven Endeksi (5) ile Merkez Bankası Kredibilitesi (44) arasında 39 puanlık mantıksız makas açıldı.
+  - **Tarihsel Senaryo: 2008 Küresel Finans Krizi (`SIM-219`, 8 çeyrek, Final: 51.9 / D):** Ters teşvik: Agresif rezerv yakma ve kredi balonu (LTV %95 / DSTI %60) ile aldığı 51.9 puan, disiplinli Taylor Kuralı puanından (37.3) daha yüksek çıktı.
+  - **Tarihsel Senaryo: 2022 Küresel Enflasyon Şoku (`SIM-220`, 8 çeyrek, Final: 46.8 / F):** Güven Endeksi (16) ile Merkez Bankası Kredibilitesi (96) arasında 80 puanlık mantıksız makas açıldı.
+- **Dosya Kayıtları:** `v3_full_economic_certified/block_11/` (20 JSON, Özet CSV `be53de52f9`, Python Panel CSV `2a13ba2ba6`, Master Panel 01–11 `7eeead18fc`, Rapor `d3100e40d2`, Sertifika `c38445c6dd`).
