@@ -1,0 +1,916 @@
+{
+  "meta": {
+    "task": "TASK9_EMPIRICAL_BACKTEST_AND_IRF",
+    "indexSha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+    "dataSources": [
+      "FRED live API (FEDFUNDS, CPIAUCSL, UNRATE, A191RL1Q225SBEA, TURCPIALLMINMEI, CCUSMA02TRM618N, LRHUTTTTTRM156S)",
+      "Official TCMB 1-week repo quarterly path (2022Q1-2024Q4)"
+    ],
+    "timestampUtc": "2026-12-30T03:11:28.134Z"
+  },
+  "backtest_US_2022Q1_2024Q4": {
+    "usDefaultPolicy": {
+      "govSpendingUsed": 36.2,
+      "inflationMetrics": {
+        "n": 12,
+        "rmse": 13.61,
+        "mae": 11.27,
+        "bias": 11.27,
+        "finalActual": 2.72,
+        "finalPred": 27.55,
+        "finalError": 24.83
+      },
+      "unemploymentMetrics": {
+        "n": 12,
+        "rmse": 1.69,
+        "mae": 1.51,
+        "bias": -1.51,
+        "finalActual": 4.13,
+        "finalPred": 1.8,
+        "finalError": -2.33
+      },
+      "gdpGrowthMetrics": {
+        "n": 12,
+        "rmse": 2.02,
+        "mae": 1.64,
+        "bias": 1.55,
+        "finalActual": 2.4,
+        "finalPred": 4.62,
+        "finalError": 2.22
+      },
+      "rows": [
+        {
+          "quarter": "2022Q1",
+          "fedFunds": 0.12,
+          "actualInf": 8.02,
+          "predInf": 8.02,
+          "actualUnemp": 3.867,
+          "predUnemp": 3.76,
+          "actualGdpG": -1,
+          "predGdpG": 3.4,
+          "predCds": 123
+        },
+        {
+          "quarter": "2022Q2",
+          "fedFunds": 0.77,
+          "actualInf": 8.58,
+          "predInf": 10.02,
+          "actualUnemp": 3.633,
+          "predUnemp": 3.31,
+          "actualGdpG": 0.6,
+          "predGdpG": 3.65,
+          "predCds": 305
+        },
+        {
+          "quarter": "2022Q3",
+          "fedFunds": 2.19,
+          "actualInf": 8.29,
+          "predInf": 11.43,
+          "actualUnemp": 3.533,
+          "predUnemp": 2.87,
+          "actualGdpG": 2.7,
+          "predGdpG": 3.78,
+          "predCds": 431
+        },
+        {
+          "quarter": "2022Q4",
+          "fedFunds": 3.653,
+          "actualInf": 7.09,
+          "predInf": 12.57,
+          "actualUnemp": 3.567,
+          "predUnemp": 2.46,
+          "actualGdpG": 2.7,
+          "predGdpG": 3.87,
+          "predCds": 517
+        },
+        {
+          "quarter": "2023Q1",
+          "fedFunds": 4.517,
+          "actualInf": 5.73,
+          "predInf": 13.63,
+          "actualUnemp": 3.533,
+          "predUnemp": 2.09,
+          "actualGdpG": 3.4,
+          "predGdpG": 3.9,
+          "predCds": 580
+        },
+        {
+          "quarter": "2023Q2",
+          "fedFunds": 4.99,
+          "actualInf": 4.04,
+          "predInf": 14.74,
+          "actualUnemp": 3.533,
+          "predUnemp": 1.8,
+          "actualGdpG": 2.2,
+          "predGdpG": 3.93,
+          "predCds": 629
+        },
+        {
+          "quarter": "2023Q3",
+          "fedFunds": 5.26,
+          "actualInf": 3.57,
+          "predInf": 15.92,
+          "actualUnemp": 3.633,
+          "predUnemp": 1.8,
+          "actualGdpG": 4.5,
+          "predGdpG": 3.98,
+          "predCds": 671
+        },
+        {
+          "quarter": "2023Q4",
+          "fedFunds": 5.33,
+          "actualInf": 3.23,
+          "predInf": 17.21,
+          "actualUnemp": 3.8,
+          "predUnemp": 1.8,
+          "actualGdpG": 3.6,
+          "predGdpG": 4.05,
+          "predCds": 709
+        },
+        {
+          "quarter": "2024Q1",
+          "fedFunds": 5.33,
+          "actualInf": 3.24,
+          "predInf": 19.11,
+          "actualUnemp": 3.833,
+          "predUnemp": 1.8,
+          "actualGdpG": 1.4,
+          "predGdpG": 4.14,
+          "predCds": 752
+        },
+        {
+          "quarter": "2024Q2",
+          "fedFunds": 5.33,
+          "actualInf": 3.19,
+          "predInf": 21.22,
+          "actualUnemp": 3.967,
+          "predUnemp": 1.8,
+          "actualGdpG": 3.6,
+          "predGdpG": 4.2,
+          "predCds": 797
+        },
+        {
+          "quarter": "2024Q3",
+          "fedFunds": 5.263,
+          "actualInf": 2.66,
+          "predInf": 24.2,
+          "actualUnemp": 4.167,
+          "predUnemp": 1.8,
+          "actualGdpG": 3.2,
+          "predGdpG": 4.37,
+          "predCds": 850
+        },
+        {
+          "quarter": "2024Q4",
+          "fedFunds": 4.65,
+          "actualInf": 2.72,
+          "predInf": 27.55,
+          "actualUnemp": 4.133,
+          "predUnemp": 1.8,
+          "actualGdpG": 2.4,
+          "predGdpG": 4.62,
+          "predCds": 914
+        }
+      ]
+    },
+    "usNeutralFiscal26": {
+      "govSpendingUsed": 26,
+      "inflationMetrics": {
+        "n": 12,
+        "rmse": 7.36,
+        "mae": 6.18,
+        "bias": 6.13,
+        "finalActual": 2.72,
+        "finalPred": 15.39,
+        "finalError": 12.67
+      },
+      "unemploymentMetrics": {
+        "n": 12,
+        "rmse": 0.71,
+        "mae": 0.57,
+        "bias": -0.51,
+        "finalActual": 4.13,
+        "finalPred": 2.85,
+        "finalError": -1.28
+      },
+      "gdpGrowthMetrics": {
+        "n": 12,
+        "rmse": 1.53,
+        "mae": 1.1,
+        "bias": 0.64,
+        "finalActual": 2.4,
+        "finalPred": 3.24,
+        "finalError": 0.84
+      },
+      "rows": [
+        {
+          "quarter": "2022Q1",
+          "fedFunds": 0.12,
+          "actualInf": 8.02,
+          "predInf": 7.75,
+          "actualUnemp": 3.867,
+          "predUnemp": 3.99,
+          "actualGdpG": -1,
+          "predGdpG": 2.87,
+          "predCds": 123
+        },
+        {
+          "quarter": "2022Q2",
+          "fedFunds": 0.77,
+          "actualInf": 8.58,
+          "predInf": 9.04,
+          "actualUnemp": 3.633,
+          "predUnemp": 3.78,
+          "actualGdpG": 0.6,
+          "predGdpG": 3.01,
+          "predCds": 255
+        },
+        {
+          "quarter": "2022Q3",
+          "fedFunds": 2.19,
+          "actualInf": 8.29,
+          "predInf": 9.83,
+          "actualUnemp": 3.533,
+          "predUnemp": 3.58,
+          "actualGdpG": 2.7,
+          "predGdpG": 3.09,
+          "predCds": 340
+        },
+        {
+          "quarter": "2022Q4",
+          "fedFunds": 3.653,
+          "actualInf": 7.09,
+          "predInf": 10.24,
+          "actualUnemp": 3.567,
+          "predUnemp": 3.4,
+          "actualGdpG": 2.7,
+          "predGdpG": 3.12,
+          "predCds": 390
+        },
+        {
+          "quarter": "2023Q1",
+          "fedFunds": 4.517,
+          "actualInf": 5.73,
+          "predInf": 10.4,
+          "actualUnemp": 3.533,
+          "predUnemp": 3.27,
+          "actualGdpG": 3.4,
+          "predGdpG": 3.1,
+          "predCds": 420
+        },
+        {
+          "quarter": "2023Q2",
+          "fedFunds": 4.99,
+          "actualInf": 4.04,
+          "predInf": 10.57,
+          "actualUnemp": 3.533,
+          "predUnemp": 3.18,
+          "actualGdpG": 2.2,
+          "predGdpG": 3.07,
+          "predCds": 438
+        },
+        {
+          "quarter": "2023Q3",
+          "fedFunds": 5.26,
+          "actualInf": 3.57,
+          "predInf": 10.79,
+          "actualUnemp": 3.633,
+          "predUnemp": 3.11,
+          "actualGdpG": 4.5,
+          "predGdpG": 3.04,
+          "predCds": 450
+        },
+        {
+          "quarter": "2023Q4",
+          "fedFunds": 5.33,
+          "actualInf": 3.23,
+          "predInf": 11.11,
+          "actualUnemp": 3.8,
+          "predUnemp": 3.06,
+          "actualGdpG": 3.6,
+          "predGdpG": 3.04,
+          "predCds": 459
+        },
+        {
+          "quarter": "2024Q1",
+          "fedFunds": 5.33,
+          "actualInf": 3.24,
+          "predInf": 11.94,
+          "actualUnemp": 3.833,
+          "predUnemp": 3.01,
+          "actualGdpG": 1.4,
+          "predGdpG": 3.06,
+          "predCds": 470
+        },
+        {
+          "quarter": "2024Q2",
+          "fedFunds": 5.33,
+          "actualInf": 3.19,
+          "predInf": 12.87,
+          "actualUnemp": 3.967,
+          "predUnemp": 2.95,
+          "actualGdpG": 3.6,
+          "predGdpG": 3.12,
+          "predCds": 487
+        },
+        {
+          "quarter": "2024Q3",
+          "fedFunds": 5.263,
+          "actualInf": 2.66,
+          "predInf": 14.04,
+          "actualUnemp": 4.167,
+          "predUnemp": 2.87,
+          "actualGdpG": 3.2,
+          "predGdpG": 3.2,
+          "predCds": 507
+        },
+        {
+          "quarter": "2024Q4",
+          "fedFunds": 4.65,
+          "actualInf": 2.72,
+          "predInf": 15.39,
+          "actualUnemp": 4.133,
+          "predUnemp": 2.85,
+          "actualGdpG": 2.4,
+          "predGdpG": 3.24,
+          "predCds": 533
+        }
+      ]
+    }
+  },
+  "backtest_TR_2022Q1_2024Q4": {
+    "inflationMetrics": {
+      "n": 12,
+      "rmse": 26.89,
+      "mae": 21.55,
+      "bias": -20.4,
+      "finalActual": 46.64,
+      "finalPred": 52.31,
+      "finalError": 5.67
+    },
+    "fxRateMetrics": {
+      "n": 12,
+      "rmse": 12.79,
+      "mae": 11.25,
+      "bias": -11.25,
+      "finalActual": 34.53,
+      "finalPred": 14.59,
+      "finalError": -19.94
+    },
+    "unemploymentMetrics": {
+      "n": 12,
+      "rmse": 4.19,
+      "mae": 3.93,
+      "bias": -3.93,
+      "finalActual": 8.57,
+      "finalPred": 4.02,
+      "finalError": -4.55
+    },
+    "rows": [
+      {
+        "quarter": "2022Q1",
+        "tcmbRepo": 14,
+        "actualInf": 54.8,
+        "predInf": 27.16,
+        "actualFx": 13.935,
+        "predFx": 11.29,
+        "actualUnemp": 11.033,
+        "predUnemp": 9.95,
+        "predCds": 472,
+        "predCar": 18.73,
+        "predNpl": 2.1
+      },
+      {
+        "quarter": "2022Q2",
+        "tcmbRepo": 14,
+        "actualInf": 74.07,
+        "predInf": 28.62,
+        "actualFx": 15.769,
+        "predFx": 11.47,
+        "actualUnemp": 10.6,
+        "predUnemp": 8.91,
+        "predCds": 438,
+        "predCar": 19.51,
+        "predNpl": 1.8
+      },
+      {
+        "quarter": "2022Q3",
+        "tcmbRepo": 13,
+        "actualInf": 81.1,
+        "predInf": 30.97,
+        "actualFx": 17.932,
+        "predFx": 11.76,
+        "actualUnemp": 10.033,
+        "predUnemp": 7.95,
+        "predCds": 438,
+        "predCar": 20.45,
+        "predNpl": 1.5
+      },
+      {
+        "quarter": "2022Q4",
+        "tcmbRepo": 9.8,
+        "actualInf": 77.37,
+        "predInf": 34.09,
+        "actualFx": 18.617,
+        "predFx": 12.21,
+        "actualUnemp": 10.267,
+        "predUnemp": 7.03,
+        "predCds": 480,
+        "predCar": 21.58,
+        "predNpl": 1.18
+      },
+      {
+        "quarter": "2023Q1",
+        "tcmbRepo": 8.7,
+        "actualInf": 54.34,
+        "predInf": 37.88,
+        "actualFx": 18.874,
+        "predFx": 12.78,
+        "actualUnemp": 9.967,
+        "predUnemp": 6.08,
+        "predCds": 543,
+        "predCar": 22.73,
+        "predNpl": 0.83
+      },
+      {
+        "quarter": "2023Q2",
+        "tcmbRepo": 10.7,
+        "actualInf": 40.43,
+        "predInf": 41.64,
+        "actualFx": 20.927,
+        "predFx": 13.41,
+        "actualUnemp": 9.667,
+        "predUnemp": 5.09,
+        "predCds": 602,
+        "predCar": 23.83,
+        "predNpl": 0.6
+      },
+      {
+        "quarter": "2023Q3",
+        "tcmbRepo": 23.8,
+        "actualInf": 56.2,
+        "predInf": 44.94,
+        "actualFx": 26.814,
+        "predFx": 13.8,
+        "actualUnemp": 9.167,
+        "predUnemp": 4.17,
+        "predCds": 590,
+        "predCar": 24.85,
+        "predNpl": 0.6
+      },
+      {
+        "quarter": "2023Q4",
+        "tcmbRepo": 38.3,
+        "actualInf": 62.72,
+        "predInf": 47.34,
+        "actualFx": 28.525,
+        "predFx": 13.92,
+        "actualUnemp": 8.733,
+        "predUnemp": 3.54,
+        "predCds": 517,
+        "predCar": 25,
+        "predNpl": 0.6
+      },
+      {
+        "quarter": "2024Q1",
+        "tcmbRepo": 45.8,
+        "actualInf": 66.84,
+        "predInf": 49.23,
+        "actualFx": 30.941,
+        "predFx": 14.02,
+        "actualUnemp": 8.867,
+        "predUnemp": 3.33,
+        "predCds": 463,
+        "predCar": 25,
+        "predNpl": 0.6
+      },
+      {
+        "quarter": "2024Q2",
+        "tcmbRepo": 50,
+        "actualInf": 72.27,
+        "predInf": 50.51,
+        "actualFx": 32.339,
+        "predFx": 14.16,
+        "actualUnemp": 8.733,
+        "predUnemp": 3.44,
+        "predCds": 433,
+        "predCar": 25,
+        "predNpl": 0.6
+      },
+      {
+        "quarter": "2024Q3",
+        "tcmbRepo": 50,
+        "actualInf": 54.09,
+        "predInf": 51.36,
+        "actualFx": 33.511,
+        "predFx": 14.35,
+        "actualUnemp": 8.7,
+        "predUnemp": 3.72,
+        "predCds": 417,
+        "predCar": 25,
+        "predNpl": 0.6
+      },
+      {
+        "quarter": "2024Q4",
+        "tcmbRepo": 49.2,
+        "actualInf": 46.64,
+        "predInf": 52.31,
+        "actualFx": 34.529,
+        "predFx": 14.59,
+        "actualUnemp": 8.567,
+        "predUnemp": 4.02,
+        "predCds": 409,
+        "predCar": 25,
+        "predNpl": 0.6
+      }
+    ]
+  },
+  "irf_16Q": {
+    "monetary_plus_100bp_4Q": {
+      "q1": {
+        "q": 1,
+        "dInflation": -0.05,
+        "dGdpGrowth": -0.02,
+        "dUnemployment": 0.01,
+        "dFxRatePct": -0.1002,
+        "dCds": 0,
+        "dDebtGdp": 0.1
+      },
+      "q4": {
+        "q": 4,
+        "dInflation": -0.49,
+        "dGdpGrowth": -0.11,
+        "dUnemployment": 0.09,
+        "dFxRatePct": -0.4516,
+        "dCds": 0,
+        "dDebtGdp": 0.4
+      },
+      "q8": {
+        "q": 8,
+        "dInflation": -0.56,
+        "dGdpGrowth": -0.06,
+        "dUnemployment": 0.15,
+        "dFxRatePct": -0.7496,
+        "dCds": 0,
+        "dDebtGdp": 0.8
+      },
+      "q16": {
+        "q": 16,
+        "dInflation": -0.29,
+        "dGdpGrowth": -0.04,
+        "dUnemployment": 0.09,
+        "dFxRatePct": -1.1811,
+        "dCds": 0,
+        "dDebtGdp": 0.9
+      },
+      "peakInflationResponse": {
+        "q": 6,
+        "val": -0.62
+      },
+      "peakGdpGrowthResponse": {
+        "q": 4,
+        "val": -0.11
+      },
+      "series": [
+        {
+          "q": 1,
+          "dInflation": -0.05,
+          "dGdpGrowth": -0.02,
+          "dUnemployment": 0.01,
+          "dFxRatePct": -0.1002,
+          "dCds": 0,
+          "dDebtGdp": 0.1
+        },
+        {
+          "q": 2,
+          "dInflation": -0.18,
+          "dGdpGrowth": -0.05,
+          "dUnemployment": 0.03,
+          "dFxRatePct": -0.2006,
+          "dCds": 0,
+          "dDebtGdp": 0.2
+        },
+        {
+          "q": 3,
+          "dInflation": -0.34,
+          "dGdpGrowth": -0.09,
+          "dUnemployment": 0.06,
+          "dFxRatePct": -0.3011,
+          "dCds": 0,
+          "dDebtGdp": 0.3
+        },
+        {
+          "q": 4,
+          "dInflation": -0.49,
+          "dGdpGrowth": -0.11,
+          "dUnemployment": 0.09,
+          "dFxRatePct": -0.4516,
+          "dCds": 0,
+          "dDebtGdp": 0.4
+        },
+        {
+          "q": 5,
+          "dInflation": -0.59,
+          "dGdpGrowth": -0.11,
+          "dUnemployment": 0.12,
+          "dFxRatePct": -0.5015,
+          "dCds": 0,
+          "dDebtGdp": 0.5
+        },
+        {
+          "q": 6,
+          "dInflation": -0.62,
+          "dGdpGrowth": -0.09,
+          "dUnemployment": 0.14,
+          "dFxRatePct": -0.6012,
+          "dCds": 0,
+          "dDebtGdp": 0.6
+        },
+        {
+          "q": 7,
+          "dInflation": -0.6,
+          "dGdpGrowth": -0.07,
+          "dUnemployment": 0.14,
+          "dFxRatePct": -0.6507,
+          "dCds": 0,
+          "dDebtGdp": 0.7
+        },
+        {
+          "q": 8,
+          "dInflation": -0.56,
+          "dGdpGrowth": -0.06,
+          "dUnemployment": 0.15,
+          "dFxRatePct": -0.7496,
+          "dCds": 0,
+          "dDebtGdp": 0.8
+        },
+        {
+          "q": 9,
+          "dInflation": -0.52,
+          "dGdpGrowth": -0.05,
+          "dUnemployment": 0.14,
+          "dFxRatePct": -0.7984,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 10,
+          "dInflation": -0.48,
+          "dGdpGrowth": -0.05,
+          "dUnemployment": 0.14,
+          "dFxRatePct": -0.847,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 11,
+          "dInflation": -0.45,
+          "dGdpGrowth": -0.05,
+          "dUnemployment": 0.13,
+          "dFxRatePct": -0.9448,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 12,
+          "dInflation": -0.41,
+          "dGdpGrowth": -0.04,
+          "dUnemployment": 0.12,
+          "dFxRatePct": -0.9926,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 13,
+          "dInflation": -0.38,
+          "dGdpGrowth": -0.04,
+          "dUnemployment": 0.11,
+          "dFxRatePct": -1.0401,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 14,
+          "dInflation": -0.35,
+          "dGdpGrowth": -0.03,
+          "dUnemployment": 0.1,
+          "dFxRatePct": -1.0875,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 15,
+          "dInflation": -0.32,
+          "dGdpGrowth": -0.03,
+          "dUnemployment": 0.09,
+          "dFxRatePct": -1.1347,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 16,
+          "dInflation": -0.29,
+          "dGdpGrowth": -0.04,
+          "dUnemployment": 0.09,
+          "dFxRatePct": -1.1811,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        }
+      ]
+    },
+    "fiscal_plus_1pp_4Q": {
+      "q1": {
+        "q": 1,
+        "dInflation": 0.03,
+        "dGdpGrowth": 0.05,
+        "dUnemployment": -0.02,
+        "dFxRatePct": 0,
+        "dCds": 0,
+        "dDebtGdp": 0.3
+      },
+      "q4": {
+        "q": 4,
+        "dInflation": 0.16,
+        "dGdpGrowth": 0.08,
+        "dUnemployment": -0.1,
+        "dFxRatePct": 0.0502,
+        "dCds": 0,
+        "dDebtGdp": 0.9
+      },
+      "q8": {
+        "q": 8,
+        "dInflation": 0.16,
+        "dGdpGrowth": 0.02,
+        "dUnemployment": -0.09,
+        "dFxRatePct": 0.1,
+        "dCds": 0,
+        "dDebtGdp": 0.9
+      },
+      "q16": {
+        "q": 16,
+        "dInflation": 0.09,
+        "dGdpGrowth": 0,
+        "dUnemployment": -0.07,
+        "dFxRatePct": 0.2953,
+        "dCds": 0,
+        "dDebtGdp": 0.9
+      },
+      "peakInflationResponse": {
+        "q": 5,
+        "val": 0.18
+      },
+      "peakGdpGrowthResponse": {
+        "q": 4,
+        "val": 0.08
+      },
+      "series": [
+        {
+          "q": 1,
+          "dInflation": 0.03,
+          "dGdpGrowth": 0.05,
+          "dUnemployment": -0.02,
+          "dFxRatePct": 0,
+          "dCds": 0,
+          "dDebtGdp": 0.3
+        },
+        {
+          "q": 2,
+          "dInflation": 0.06,
+          "dGdpGrowth": 0.07,
+          "dUnemployment": -0.04,
+          "dFxRatePct": 0,
+          "dCds": 0,
+          "dDebtGdp": 0.5
+        },
+        {
+          "q": 3,
+          "dInflation": 0.11,
+          "dGdpGrowth": 0.07,
+          "dUnemployment": -0.07,
+          "dFxRatePct": 0,
+          "dCds": 0,
+          "dDebtGdp": 0.7
+        },
+        {
+          "q": 4,
+          "dInflation": 0.16,
+          "dGdpGrowth": 0.08,
+          "dUnemployment": -0.1,
+          "dFxRatePct": 0.0502,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 5,
+          "dInflation": 0.18,
+          "dGdpGrowth": 0.04,
+          "dUnemployment": -0.1,
+          "dFxRatePct": 0.0502,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 6,
+          "dInflation": 0.18,
+          "dGdpGrowth": 0.02,
+          "dUnemployment": -0.1,
+          "dFxRatePct": 0.0501,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 7,
+          "dInflation": 0.17,
+          "dGdpGrowth": 0.02,
+          "dUnemployment": -0.1,
+          "dFxRatePct": 0.1001,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 8,
+          "dInflation": 0.16,
+          "dGdpGrowth": 0.02,
+          "dUnemployment": -0.09,
+          "dFxRatePct": 0.1,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 9,
+          "dInflation": 0.15,
+          "dGdpGrowth": 0.02,
+          "dUnemployment": -0.09,
+          "dFxRatePct": 0.1497,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 10,
+          "dInflation": 0.13,
+          "dGdpGrowth": 0.02,
+          "dUnemployment": -0.08,
+          "dFxRatePct": 0.1993,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 11,
+          "dInflation": 0.12,
+          "dGdpGrowth": 0.01,
+          "dUnemployment": -0.08,
+          "dFxRatePct": 0.1989,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 12,
+          "dInflation": 0.11,
+          "dGdpGrowth": 0.01,
+          "dUnemployment": -0.08,
+          "dFxRatePct": 0.1985,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 13,
+          "dInflation": 0.1,
+          "dGdpGrowth": 0.01,
+          "dUnemployment": -0.08,
+          "dFxRatePct": 0.1981,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 14,
+          "dInflation": 0.1,
+          "dGdpGrowth": 0.01,
+          "dUnemployment": -0.08,
+          "dFxRatePct": 0.2472,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 15,
+          "dInflation": 0.09,
+          "dGdpGrowth": 0.01,
+          "dUnemployment": -0.07,
+          "dFxRatePct": 0.296,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        },
+        {
+          "q": 16,
+          "dInflation": 0.09,
+          "dGdpGrowth": 0,
+          "dUnemployment": -0.07,
+          "dFxRatePct": 0.2953,
+          "dCds": 0,
+          "dDebtGdp": 0.9
+        }
+      ]
+    }
+  },
+  "assertionsPassed": 4,
+  "assertionsTotal": 4
+}
