@@ -47,3 +47,15 @@
 ### Sıradaki Hazır Görevler (Görev 5 – Görev 10)
 - **Görev 5:** Politik ekonomi katmanı (`politicalEconomy: true`), PPK basın toplantısı ve söz-eylem denetimi.
 - **Görev 6:** Uç-durum & aşırı gelir/servet dağılımı (gelirin tek kişiye verilmesi, aşırı Gini/Lorenz/Palma) stres laboratuvarı.
+
+---
+
+## Oturum 4 — Görev 5 & Görev 6 Tamamlandı (Gemini — Solo Çalışma)
+
+- **Tamamlanan Görevler:**
+  - **Görev 5 (`gemini_audit/05_political_economy_ppk_guidance/`):** Politik Ekonomi (`politicalEconomyEnabled`), Sözlü Yönlendirme (`evaluateForwardGuidance`) ve PPK Basın Toplantısı (`applyPressScoreImpact`) derin denetimi (`15/15` doğrulama geçti).
+    - **Kanıtlanan Kritik Kusurlar (`MI-030`–`MI-033`):** Politik ekonomi post-hesaplama stok-akım kırılması (`fiscalDrift=-1.34` iken `debtGdp_diff=0`, eşzamanlı makro farkı `0`), `trustIndex 48→41` rejim desenkronizasyonu, `2200` vs `2500` CDS tavan çatışması, `-0.49p/Ç` gizli faiz indirimi ve `neutral→hawkish` `-25p` kesinti ödülü, PPK Basın Toplantısının `TERMINAL_COLLAPSE (gradeCap='F')` notunu `47/D`'ye ve `RESERVE_DEPLETION (gradeCap='C')` notunu `77/B`'ye yükseltmesi.
+  - **Görev 6 (`gemini_audit/06_extreme_distribution_stress/`):** Uç Gelir & Servet Dağılımı Stres Laboratuvarı (`12/12` doğrulama geçti).
+    - **Kanıtlanan Kritik Kusurlar (`MI-034`–`MI-036`):** Gelirin %100'ü 1 kişideyken gerçek Gini `0.9990` / Lorenz ima `0.9491` / Palma `2500.25` iken motorun Gini'yi `0.720` (`sanitizeState`: `0.700`) raporlaması; tam eşitlikte `0.180/0.200` uydurması; negatif/sıfır gelirlerin `+1.0` yapılması; %100 servet eşitsizliğine körlük; `gini=0.20` vs `0.70` arasında 16Ç boyunca **16 makro & politik değişkende `0.000000` fark** ve `%99.9` hanehalkı temerrüdünün `NPL/CAR`'a sıfır yansıması.
+- **Güncellenen Merkezi Kayıtlar:** `MASTER_ISSUES_GEMINI.md` ve `MASTER_ISSUES_GEMINI.jsonl` **`MI-001` – `MI-036`** (`12 P0, 14 P1, 8 P2, 2 P3`) seviyesine çıkarıldı; `SHA256SUMS_GEMINI.txt` güncellendi.
+- **Sıradaki Adım (Oturum 5):** Görev 7 (100+ tohumlu Monte Carlo, ajan permütasyon/sıra bağımlılığı ve hanehalkı ablasyon deneyi) ve Görev 8 (40–80 çeyrek uzun dönem kararlılık & terminal çöküş haritası).
