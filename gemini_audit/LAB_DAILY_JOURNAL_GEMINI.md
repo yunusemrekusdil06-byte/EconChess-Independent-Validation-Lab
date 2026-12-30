@@ -512,3 +512,29 @@ Bu çizginin altından itibaren **1. Faz / Blok 01'den sıfırdan** başlanacak 
   - **Tarihsel Senaryo: 2008 Küresel Finans Krizi (`SIM-259`, 8 çeyrek, Final: 0.0 / F):** Batık kredi oranı (NPL) %31.75'e fırlamasına rağmen Bankacılık Çöküşü tetiklenmedi (CAR %7); Enflasyon -%1.50 yapay alt tabanına yapıştı; Final skoru 0.0 (F) olmasına rağmen halkın güveni 77/100 gibi gerçek dışı yüksek kaldı; Q6 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
   - **Tarihsel Senaryo: 2022 Küresel Enflasyon Şoku (`SIM-260`, 8 çeyrek, Final: 0.0 / F):** Batık kredi oranı (NPL) %25'e fırlamasına rağmen Bankacılık Çöküşü tetiklenmedi (CAR %9.4); Enflasyon -%1.50 yapay alt tabanına yapıştı; Final skoru 0.0 (F) olmasına rağmen halkın güveni 88/100 gibi gerçek dışı yüksek kaldı; Q8 çeyreğinde Merkez Bankası Rezerv Tükenmesi tetiklendi.
 - **Dosya Kayıtları:** `v3_full_economic_certified/block_13/` (20 JSON, Özet CSV `3cea6b8760`, Python Panel CSV `767ab0d01d`, Master Panel 01–13 `d96e25046b`, Rapor `a9f94eff2e`, Sertifika `ea6b384ad3`).
+
+### Blok 14 — "Kendi Ülkeni Yarat" (Custom Country) Özel Ekonomi Stres Bloğu (`SIM-261` – `SIM-280` | `280/300`)
+- **Ne Yaptık?** Hazır 20 ülke dışına çıkarak uygulamanın **"Kendi Ülkeni Yarat"** arayüzünden 12 sürgünün tamamını gerçek DOM olaylarıyla ayarlayıp 20 farklı özel ekonomi (İskandinav ütopyası, İsviçre kalesi, Weimar eşiği, %250 borçlu deflasyon, tüm alt/üst sınır uç testleri, kurumsal bağımsızlık A/B testleri) ürettik ve 10 Hold + 10 Ortodoks Taylor altında çalıştırdık (`160` çeyrek, `121.18` sn).
+- **Teknik ve İktisadi Sonuç:** Alfa Denetimi **`5/5 PASS`** (`3200` hesaplama farkı, `0` hata), Beta Hata Enjeksiyon Denetimi **`5/5 CERTIFIED_PASS`**. İktisadi Gerçeklik Sınavında 7 kapıdan **`3/7`** geçebildi (`NaN/Inf = 0`).
+- **Bu Blokta Özel Ekonomi Bazında Yakalanan Bütün Bulgular (Sade Türkçe):**
+  - **İskandinav Ütopyası (`SIM-261`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı; Mükemmel başlangıç verilerine rağmen Hold altında skor 14.9 (F) / TÜFE %24.98 seviyesine bozuldu.
+  - **Hiperenflasyon Eşiği (Weimar) (`SIM-262`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Süper Borçlu Deflasyon (%250 Borç) (`SIM-263`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Petrol Zengini Otokrasi (`SIM-264`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Rezervsiz Kırılgan Ülke ($10 Mr) (`SIM-265`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **İsviçre Kalesi ($1000 Mr Rezerv) (`SIM-266`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı; Mükemmel başlangıç verilerine rağmen Hold altında skor 14.9 (F) / TÜFE %24.98 seviyesine bozuldu.
+  - **Latin Popülist Sarmal (`SIM-267`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Asya Kaplanı Yüksek Büyüme (`SIM-268`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Ağır Stagflasyon Cehennemi (`SIM-269`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Maksimum Eşitsizlik (Gini 0.60) (`SIM-270`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Tüm Alt Sınırlar Uç Testi (`SIM-271`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Tüm Üst Sınırlar Uç Testi (`SIM-272`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **İkiz Açık Gelişen Ekonomi (`SIM-273`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Savaş Sonrası Yeniden İnşa (`SIM-274`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Küçük Finans/Turizm Adası (`SIM-275`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Yüksek Borçlu Güney Avrupa (`SIM-276`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Emtia Çöküşü Ekonomisi (`SIM-277`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **İdeal Dengeli Gelişen (`SIM-278`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı; Mükemmel başlangıç verilerine rağmen Hold altında skor 14.9 (F) / TÜFE %24.98 seviyesine bozuldu.
+  - **Süper Bağımsız MB + Kötü Makro (`SIM-279`, TAYLOR, 8 çeyrek, Final: 13.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+  - **Esir MB + Mükemmel Makro (`SIM-280`, HOLD, 8 çeyrek, Final: 14.9 / F):** Kurulum sürgülerinden en az biri Q0 başlangıç durumuna tam yansımadı.
+- **Dosya Kayıtları:** `v3_full_economic_certified/block_14/` (20 JSON, Özet CSV `b931a20f75`, Python Panel CSV `d25e3fca62`, Master Panel 01–14 `10efddd8c7`, Rapor `815a61c7bc`, Sertifika `7a417d80ed`).
