@@ -1,0 +1,1034 @@
+{
+  "meta": {
+    "task": "TASK4_ALL_PROFILES_AUDIT",
+    "author": "Gemini",
+    "sourceSha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+    "nodeVersion": "v18.20.4",
+    "totalProfilesAudited": 20
+  },
+  "summary": {
+    "profilesWithQ0Truncations": [
+      {
+        "id": "US",
+        "family": "G20",
+        "truncations": [
+          {
+            "key": "gdp",
+            "rawVal": 29400,
+            "sanitizedVal": 25000,
+            "delta": -4400,
+            "pctChange": -14.97
+          }
+        ]
+      },
+      {
+        "id": "DE",
+        "family": "G20",
+        "truncations": [
+          {
+            "key": "fxRate",
+            "rawVal": 0.95,
+            "sanitizedVal": 1,
+            "delta": 0.05,
+            "pctChange": 5.26
+          }
+        ]
+      },
+      {
+        "id": "GB",
+        "family": "G20",
+        "truncations": [
+          {
+            "key": "fxRate",
+            "rawVal": 0.79,
+            "sanitizedVal": 1,
+            "delta": 0.21,
+            "pctChange": 26.58
+          }
+        ]
+      },
+      {
+        "id": "IT",
+        "family": "G20",
+        "truncations": [
+          {
+            "key": "fxRate",
+            "rawVal": 0.95,
+            "sanitizedVal": 1,
+            "delta": 0.05,
+            "pctChange": 5.26
+          }
+        ]
+      },
+      {
+        "id": "FR",
+        "family": "G20",
+        "truncations": [
+          {
+            "key": "fxRate",
+            "rawVal": 0.95,
+            "sanitizedVal": 1,
+            "delta": 0.05,
+            "pctChange": 5.26
+          }
+        ]
+      }
+    ],
+    "totalQ0Truncations": 5,
+    "totalDroppedInitFields": 0,
+    "profilesHittingAutoTerminalIn16QHold": [],
+    "anyNaNFound": false
+  },
+  "profiles": [
+    {
+      "family": "G20",
+      "id": "TR",
+      "name": "Türkiye",
+      "initialPolicyRate": 36,
+      "initialInflation": 30.08,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": -3.53,
+        "dGrowth": -0.4,
+        "dUnemp": -0.1,
+        "dFxPct": -0.12,
+        "dCds": -28,
+        "dCar": 0.12,
+        "dNpl": 0.21,
+        "dDebt": -0.4,
+        "dReserves": 1.1,
+        "dCredibility": 4
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": -1.5,
+          "gdp": 1310.3,
+          "gdpGrowth": -1.43,
+          "unemployment": 23.53,
+          "fxRate": 34.59,
+          "fxReserves": 226.3,
+          "debtGdp": 50.6,
+          "cds": 297,
+          "car": 11.09,
+          "npl": 23.25,
+          "credibility": 98,
+          "gini": 0.565
+        },
+        "clampedVarsHit": [
+          "inflation=-1.5",
+          "outputGap=-11"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "US",
+      "name": "ABD (Fed)",
+      "initialPolicyRate": 4.25,
+      "initialInflation": 3.7,
+      "truncations": [
+        {
+          "key": "gdp",
+          "rawVal": 29400,
+          "sanitizedVal": 25000,
+          "delta": -4400,
+          "pctChange": -14.97
+        }
+      ],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": 1.18,
+        "dGrowth": 0.96,
+        "dUnemp": -0.19,
+        "dFxPct": 1,
+        "dCds": 42,
+        "dCar": 0.13,
+        "dNpl": -0.16,
+        "dDebt": 1.3,
+        "dReserves": 0,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 31.7,
+          "gdp": 25000,
+          "gdpGrowth": 5.83,
+          "unemployment": 1.8,
+          "fxRate": 1.47,
+          "fxReserves": 199.1,
+          "debtGdp": 126.1,
+          "cds": 935,
+          "car": 22.82,
+          "npl": 0.6,
+          "credibility": 88,
+          "gini": 0.414
+        },
+        "clampedVarsHit": [
+          "gdp=25000",
+          "npl=0.6",
+          "unemployment=1.8",
+          "nim=11"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "DE",
+      "name": "Almanya (Euro Bölgesi)",
+      "initialPolicyRate": 2.75,
+      "initialInflation": 2.6,
+      "truncations": [
+        {
+          "key": "fxRate",
+          "rawVal": 0.95,
+          "sanitizedVal": 1,
+          "delta": 0.05,
+          "pctChange": 5.26
+        }
+      ],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": 2.02,
+        "dGrowth": 3.36,
+        "dUnemp": 0.25,
+        "dFxPct": 0,
+        "dCds": 9,
+        "dCar": 0.08,
+        "dNpl": -0.11,
+        "dDebt": 2.6,
+        "dReserves": 4.1,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 48.1,
+          "gdp": 5851.9,
+          "gdpGrowth": 6.98,
+          "unemployment": 1.8,
+          "fxRate": 1.66,
+          "fxReserves": 478.5,
+          "debtGdp": 76.9,
+          "cds": 939,
+          "car": 24.33,
+          "npl": 0.6,
+          "credibility": 91,
+          "gini": 0.304
+        },
+        "clampedVarsHit": [
+          "fxRate=1",
+          "npl=0.6",
+          "unemployment=1.8",
+          "outputGap=9",
+          "nim=11"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "GB",
+      "name": "Birleşik Krallık (BoE)",
+      "initialPolicyRate": 4,
+      "initialInflation": 3.6,
+      "truncations": [
+        {
+          "key": "fxRate",
+          "rawVal": 0.79,
+          "sanitizedVal": 1,
+          "delta": 0.21,
+          "pctChange": 26.58
+        }
+      ],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": 1.22,
+        "dGrowth": 2.47,
+        "dUnemp": -0.25,
+        "dFxPct": 0,
+        "dCds": 16,
+        "dCar": 0.12,
+        "dNpl": -0.2,
+        "dDebt": 2.3,
+        "dReserves": 0.5,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 37.65,
+          "gdp": 4422.7,
+          "gdpGrowth": 6.76,
+          "unemployment": 1.8,
+          "fxRate": 1.54,
+          "fxReserves": 173.4,
+          "debtGdp": 106.8,
+          "cds": 899,
+          "car": 23.34,
+          "npl": 0.6,
+          "credibility": 87,
+          "gini": 0.324
+        },
+        "clampedVarsHit": [
+          "fxRate=1",
+          "npl=0.6",
+          "unemployment=1.8",
+          "nim=11"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "JP",
+      "name": "Japonya (BoJ)",
+      "initialPolicyRate": 1.5,
+      "initialInflation": 2.5,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": 2.23,
+        "dGrowth": 1.53,
+        "dUnemp": -0.03,
+        "dFxPct": 2.11,
+        "dCds": 107,
+        "dCar": 0.11,
+        "dNpl": -0.05,
+        "dDebt": 1.3,
+        "dReserves": 2.7,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 47.73,
+          "gdp": 4939,
+          "gdpGrowth": 5.52,
+          "unemployment": 1.8,
+          "fxRate": 250,
+          "fxReserves": 1142.7,
+          "debtGdp": 203.1,
+          "cds": 1240,
+          "car": 25,
+          "npl": 0.6,
+          "credibility": 86,
+          "gini": 0.331
+        },
+        "clampedVarsHit": [
+          "unemployment=1.8",
+          "npl=0.6",
+          "outputGap=9",
+          "nim=11",
+          "fxRate=250",
+          "car=25"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "CN",
+      "name": "Çin (PBoC)",
+      "initialPolicyRate": 3,
+      "initialInflation": 0.6,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": 1.05,
+        "dGrowth": -0.99,
+        "dUnemp": -0.26,
+        "dFxPct": 0.69,
+        "dCds": 26,
+        "dCar": 0.11,
+        "dNpl": -0.08,
+        "dDebt": 1.5,
+        "dReserves": 3,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 35.65,
+          "gdp": 22433.9,
+          "gdpGrowth": 6.11,
+          "unemployment": 1.8,
+          "fxRate": 10.63,
+          "fxReserves": 3413.6,
+          "debtGdp": 82.5,
+          "cds": 605,
+          "car": 19.91,
+          "npl": 0.6,
+          "credibility": 74,
+          "gini": 0.379
+        },
+        "clampedVarsHit": [
+          "unemployment=1.8",
+          "npl=0.6"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "IT",
+      "name": "İtalya (Euro Bölgesi)",
+      "initialPolicyRate": 2.75,
+      "initialInflation": 5.4,
+      "truncations": [
+        {
+          "key": "fxRate",
+          "rawVal": 0.95,
+          "sanitizedVal": 1,
+          "delta": 0.05,
+          "pctChange": 5.26
+        }
+      ],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": 2.04,
+        "dGrowth": 2.8,
+        "dUnemp": -0.36,
+        "dFxPct": 1,
+        "dCds": 25,
+        "dCar": 0.14,
+        "dNpl": -0.18,
+        "dDebt": 1.4,
+        "dReserves": 1.3,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 61.58,
+          "gdp": 2896,
+          "gdpGrowth": 6.31,
+          "unemployment": 1.8,
+          "fxRate": 2.01,
+          "fxReserves": 308.6,
+          "debtGdp": 110.6,
+          "cds": 1306,
+          "car": 25,
+          "npl": 0.6,
+          "credibility": 82,
+          "gini": 0.367
+        },
+        "clampedVarsHit": [
+          "npl=0.6",
+          "unemployment=1.8",
+          "outputGap=9",
+          "nim=11",
+          "car=25"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "FR",
+      "name": "Fransa (Euro Bölgesi)",
+      "initialPolicyRate": 2.75,
+      "initialInflation": 2.8,
+      "truncations": [
+        {
+          "key": "fxRate",
+          "rawVal": 0.95,
+          "sanitizedVal": 1,
+          "delta": 0.05,
+          "pctChange": 5.26
+        }
+      ],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": 2.24,
+        "dGrowth": 2.79,
+        "dUnemp": -0.42,
+        "dFxPct": 1,
+        "dCds": 31,
+        "dCar": 0.14,
+        "dNpl": -0.21,
+        "dDebt": 2,
+        "dReserves": 1.1,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 54.99,
+          "gdp": 3888.7,
+          "gdpGrowth": 6.52,
+          "unemployment": 1.8,
+          "fxRate": 1.86,
+          "fxReserves": 308.7,
+          "debtGdp": 103.2,
+          "cds": 1162,
+          "car": 25,
+          "npl": 0.6,
+          "credibility": 86,
+          "gini": 0.318
+        },
+        "clampedVarsHit": [
+          "npl=0.6",
+          "unemployment=1.8",
+          "outputGap=9",
+          "nim=11",
+          "car=25"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "CA",
+      "name": "Kanada (BoC)",
+      "initialPolicyRate": 2.75,
+      "initialInflation": 2.4,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": 1.42,
+        "dGrowth": 2.25,
+        "dUnemp": -0.4,
+        "dFxPct": 0.72,
+        "dCds": 16,
+        "dCar": 0.12,
+        "dNpl": -0.21,
+        "dDebt": 2.2,
+        "dReserves": 1.2,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 35.57,
+          "gdp": 2733.4,
+          "gdpGrowth": 6.41,
+          "unemployment": 1.8,
+          "fxRate": 2.17,
+          "fxReserves": 87,
+          "debtGdp": 117.5,
+          "cds": 925,
+          "car": 22.49,
+          "npl": 0.6,
+          "credibility": 90,
+          "gini": 0.286
+        },
+        "clampedVarsHit": [
+          "npl=0.6",
+          "unemployment=1.8",
+          "nim=11"
+        ]
+      }
+    },
+    {
+      "family": "G20",
+      "id": "BR",
+      "name": "Brezilya (BCB)",
+      "initialPolicyRate": 13.75,
+      "initialInflation": 4.82,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 13,
+      "q1HoldJump": {
+        "dInflation": -0.17,
+        "dGrowth": 0.46,
+        "dUnemp": 0.08,
+        "dFxPct": -1.03,
+        "dCds": -21,
+        "dCar": 0.06,
+        "dNpl": 0.18,
+        "dDebt": 2.8,
+        "dReserves": 1.4,
+        "dCredibility": 4
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 0.12,
+          "gdp": 2481.8,
+          "gdpGrowth": 1.39,
+          "unemployment": 8.9,
+          "fxRate": 5.09,
+          "fxReserves": 402,
+          "debtGdp": 148.7,
+          "cds": 244,
+          "car": 16.99,
+          "npl": 8.58,
+          "credibility": 98,
+          "gini": 0.532
+        },
+        "clampedVarsHit": []
+      }
+    },
+    {
+      "family": "ARCHETYPE",
+      "id": "tip1",
+      "name": "Gelişmekte Olan Sanayi Ekonomisi",
+      "initialPolicyRate": 7,
+      "initialInflation": 8.5,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": 0.2,
+        "dGrowth": -1.19,
+        "dUnemp": -0.12,
+        "dFxPct": -0.31,
+        "dCds": -46,
+        "dCar": 0.16,
+        "dNpl": -0.13,
+        "dDebt": -0.9,
+        "dReserves": 1.7,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 8.9,
+          "gdp": 1253,
+          "gdpGrowth": 3.23,
+          "unemployment": 5.73,
+          "fxRate": 34.52,
+          "fxReserves": 143.5,
+          "debtGdp": 28.8,
+          "cds": 50,
+          "car": 18.12,
+          "npl": 1.55,
+          "credibility": 74,
+          "gini": 0.396
+        },
+        "clampedVarsHit": []
+      }
+    },
+    {
+      "family": "ARCHETYPE",
+      "id": "tip2",
+      "name": "Yüksek Enflasyon Ekonomisi",
+      "initialPolicyRate": 38,
+      "initialInflation": 45,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": 0.45,
+        "dGrowth": 1.84,
+        "dUnemp": -0.97,
+        "dFxPct": 0.69,
+        "dCds": -56,
+        "dCar": 0.8,
+        "dNpl": -0.3,
+        "dDebt": -1.1,
+        "dReserves": -4.1,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 82.35,
+          "gdp": 750.5,
+          "gdpGrowth": 5.8,
+          "unemployment": 2.57,
+          "fxRate": 76.6,
+          "fxReserves": 3,
+          "debtGdp": 51.3,
+          "cds": 1305,
+          "car": 25,
+          "npl": 2.75,
+          "credibility": 38,
+          "gini": 0.572
+        },
+        "clampedVarsHit": [
+          "nim=11",
+          "fxReserves=3",
+          "car=25"
+        ]
+      }
+    },
+    {
+      "family": "ARCHETYPE",
+      "id": "tip3",
+      "name": "Borç Krizi Adayı Ekonomi",
+      "initialPolicyRate": 5.5,
+      "initialInflation": 6.2,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": 0.62,
+        "dGrowth": 2.04,
+        "dUnemp": -0.92,
+        "dFxPct": -0.21,
+        "dCds": -33,
+        "dCar": 0.23,
+        "dNpl": -0.23,
+        "dDebt": 1,
+        "dReserves": -0.7,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 45.9,
+          "gdp": 962,
+          "gdpGrowth": 6.08,
+          "unemployment": 2.16,
+          "fxRate": 42.72,
+          "fxReserves": 14.8,
+          "debtGdp": 95.2,
+          "cds": 950,
+          "car": 24.07,
+          "npl": 3.21,
+          "credibility": 56,
+          "gini": 0.377
+        },
+        "clampedVarsHit": [
+          "nim=11"
+        ]
+      }
+    },
+    {
+      "family": "ARCHETYPE",
+      "id": "tip4",
+      "name": "Rantiyer Ekonomi",
+      "initialPolicyRate": 12,
+      "initialInflation": 14,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": -0.45,
+        "dGrowth": 0.66,
+        "dUnemp": -0.93,
+        "dFxPct": 0.1,
+        "dCds": -54,
+        "dCar": 0.22,
+        "dNpl": -0.21,
+        "dDebt": 0.9,
+        "dReserves": 3.7,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 6.21,
+          "gdp": 617.3,
+          "gdpGrowth": 3.03,
+          "unemployment": 4.5,
+          "fxRate": 20.89,
+          "fxReserves": 248.6,
+          "debtGdp": 46,
+          "cds": 96,
+          "car": 19.94,
+          "npl": 2.87,
+          "credibility": 52,
+          "gini": 0.472
+        },
+        "clampedVarsHit": []
+      }
+    },
+    {
+      "family": "ARCHETYPE",
+      "id": "tip5",
+      "name": "Geçiş Ekonomisi",
+      "initialPolicyRate": 8,
+      "initialInflation": 9,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": 0.01,
+        "dGrowth": 0.04,
+        "dUnemp": -0.25,
+        "dFxPct": -0.37,
+        "dCds": -48,
+        "dCar": 0.17,
+        "dNpl": -0.16,
+        "dDebt": -0.2,
+        "dReserves": 0.1,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 9.99,
+          "gdp": 550.6,
+          "gdpGrowth": 3.48,
+          "unemployment": 5.18,
+          "fxRate": 25.37,
+          "fxReserves": 81.6,
+          "debtGdp": 47.9,
+          "cds": 53,
+          "car": 17.8,
+          "npl": 1.56,
+          "credibility": 68,
+          "gini": 0.376
+        },
+        "clampedVarsHit": []
+      }
+    },
+    {
+      "family": "ARCHETYPE",
+      "id": "tip6",
+      "name": "Deflasyonist Ekonomi",
+      "initialPolicyRate": 0.25,
+      "initialInflation": 0.2,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": 1.18,
+        "dGrowth": 1.88,
+        "dUnemp": 0.2,
+        "dFxPct": 1.4,
+        "dCds": 76,
+        "dCar": 0.05,
+        "dNpl": 0.13,
+        "dDebt": 0.3,
+        "dReserves": 2.6,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 27.47,
+          "gdp": 4837.1,
+          "gdpGrowth": 4.88,
+          "unemployment": 1.8,
+          "fxRate": 21.24,
+          "fxReserves": 312.1,
+          "debtGdp": 169.5,
+          "cds": 684,
+          "car": 22.75,
+          "npl": 1.62,
+          "credibility": 86,
+          "gini": 0.31
+        },
+        "clampedVarsHit": [
+          "unemployment=1.8"
+        ]
+      }
+    },
+    {
+      "family": "HISTORICAL",
+      "id": "hist_2001",
+      "name": "2001 Bankacılık ve Kur Krizi",
+      "initialPolicyRate": 58,
+      "initialInflation": 54.4,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": -2.67,
+        "dGrowth": 7.66,
+        "dUnemp": -0.25,
+        "dFxPct": 0,
+        "dCds": -57,
+        "dCar": 0.67,
+        "dNpl": 0.05,
+        "dDebt": 0.3,
+        "dReserves": -3.8,
+        "dCredibility": 4
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": -0.85,
+          "gdp": 234.8,
+          "gdpGrowth": -2.47,
+          "unemployment": 24.21,
+          "fxRate": 1,
+          "fxReserves": 43,
+          "debtGdp": 167.6,
+          "cds": 605,
+          "car": 7,
+          "npl": 32,
+          "credibility": 92,
+          "gini": 0.604
+        },
+        "clampedVarsHit": [
+          "outputGap=-11",
+          "fxRate=1",
+          "car=7",
+          "npl=32"
+        ]
+      }
+    },
+    {
+      "family": "HISTORICAL",
+      "id": "hist_1970s",
+      "name": "1970'ler Petrol ve Stagflasyon Şoku",
+      "initialPolicyRate": 9.5,
+      "initialInflation": 13.5,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": 0.51,
+        "dGrowth": 3.86,
+        "dUnemp": -0.36,
+        "dFxPct": 0.42,
+        "dCds": -26,
+        "dCar": 0.38,
+        "dNpl": -0.15,
+        "dDebt": -0.4,
+        "dReserves": -0.5,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 51.97,
+          "gdp": 3079.5,
+          "gdpGrowth": 6.12,
+          "unemployment": 2.56,
+          "fxRate": 20.21,
+          "fxReserves": 28.5,
+          "debtGdp": 25.5,
+          "cds": 985,
+          "car": 25,
+          "npl": 0.6,
+          "credibility": 44,
+          "gini": 0.43
+        },
+        "clampedVarsHit": [
+          "nim=11",
+          "car=25",
+          "npl=0.6"
+        ]
+      }
+    },
+    {
+      "family": "HISTORICAL",
+      "id": "hist_2008",
+      "name": "2008 Küresel Finansal Kriz",
+      "initialPolicyRate": 1.25,
+      "initialInflation": 1.4,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": -0.06,
+        "dGrowth": 6.49,
+        "dUnemp": -0.66,
+        "dFxPct": -0.83,
+        "dCds": -57,
+        "dCar": 0.19,
+        "dNpl": -0.21,
+        "dDebt": 2.3,
+        "dReserves": -0.5,
+        "dCredibility": 0
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 34.51,
+          "gdp": 17480.5,
+          "gdpGrowth": 6.35,
+          "unemployment": 1.8,
+          "fxRate": 25.64,
+          "fxReserves": 99.6,
+          "debtGdp": 93.3,
+          "cds": 952,
+          "car": 19.71,
+          "npl": 4.28,
+          "credibility": 70,
+          "gini": 0.388
+        },
+        "clampedVarsHit": [
+          "unemployment=1.8",
+          "nim=11"
+        ]
+      }
+    },
+    {
+      "family": "HISTORICAL",
+      "id": "hist_2022",
+      "name": "2022 Küresel Enflasyon ve Sıkılaşma",
+      "initialPolicyRate": 5.5,
+      "initialInflation": 11.2,
+      "truncations": [],
+      "droppedKeys": [],
+      "imputedCount": 14,
+      "q1HoldJump": {
+        "dInflation": 0.54,
+        "dGrowth": 1.73,
+        "dUnemp": -0.18,
+        "dFxPct": 0.49,
+        "dCds": -29,
+        "dCar": 0.23,
+        "dNpl": -0.18,
+        "dDebt": -0.6,
+        "dReserves": -0.6,
+        "dCredibility": 4
+      },
+      "hold16Q": {
+        "terminalAt": null,
+        "terminalReason": null,
+        "nanFound": false,
+        "finalStateSummary": {
+          "inflation": 42.13,
+          "gdp": 3869.9,
+          "gdpGrowth": 6.31,
+          "unemployment": 1.8,
+          "fxRate": 42.58,
+          "fxReserves": 44.1,
+          "debtGdp": 72.2,
+          "cds": 909,
+          "car": 25,
+          "npl": 0.6,
+          "credibility": 98,
+          "gini": 0.438
+        },
+        "clampedVarsHit": [
+          "nim=11",
+          "car=25",
+          "npl=0.6",
+          "unemployment=1.8"
+        ]
+      }
+    }
+  ]
+}
