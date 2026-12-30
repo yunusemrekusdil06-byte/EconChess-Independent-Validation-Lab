@@ -1,0 +1,1699 @@
+/* === math_engine.js === */
+/**
+ * EconChess Platform v7.0 — 18-Equation Econometric Core + Historical Cases + IRF + Fan Chart + Forward Guidance + Seeded Classroom Engine
+ * Strictly Zero Emojis. Pure Deterministic JS.
+ */
+(function (root) {
+  'use strict';
+
+
+  // 10 G20 Economies — Calibrated Nov–Dec 2026 Baselines (Uniform Standard: Gross Official International Reserves, USD)
+  var G20_COUNTRIES = [
+    {
+      code: 'TR', iso3: 'TUR', currency: 'TRY', fredRate: 'IRSTCI01TRM156N', fredUnemp: 'LRHUTTTTTRM156S',
+      nameTr: 'Türkiye', nameEn: 'Turkey',
+      sourceTr: 'TCMB 10 Ara 2026 (%36,0) | Enflasyon Kas 2026 (%30,08) | Brüt Resmi Rezerv $140,2 Mr (4 Ara 2026)',
+      sourceEn: 'CBRT Dec 10, 2026 (36.0%) | Inflation Nov 2026 (30.08%) | Gross Official Reserves $140.2B (Dec 4, 2026)',
+      state: {
+        inflation: 30.08, gdp: 1320.0, gdpGrowth: 3.0, outputGap: 0.4, policyRate: 36.0,
+        debtGdp: 29.8, gini: 0.415, cds: 284, unemployment: 8.3, budgetBalance: -4.2,
+        primaryBalance: -1.4, fxRate: 51.68, reer: 94.2, fxReserves: 140.2, reserveMonths: 5.1,
+        depositRate: 43.3, commercialLoanRate: 47.9, currentAccount: -1.9, nim: 4.6, npl: 2.4, car: 17.6, pmi: 48.6, capitalFlow: 1.2, credibility: 66
+      },
+      policy: { policyRate: 36.0, ltvLimit: 65, taxWedge: 34, tlReserveReq: 18, govSpending: 25.5, dstiLimit: 40, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 3.0, corridorLower: -1.5, rediscountQuota: 90, tariffRate: 8.5, exportSubsidy: 3.0, guidance: 'hawkish' },
+      institutional: { cbIndependence: 64, fiscalCredibility: 62, ruleOfLaw: 58 }
+    },
+    {
+      code: 'US', iso3: 'USA', currency: 'USD', fredRate: 'FEDFUNDS', fredUnemp: 'UNRATE',
+      nameTr: 'ABD (Fed)', nameEn: 'United States (Fed)',
+      sourceTr: 'Fed 9 Ara 2026 (%4,25 üst bant) | Enflasyon Kas 2026 (%3,7) | ABD Hazine Brüt Resmi Rezerv $246,8 Mr',
+      sourceEn: 'Fed Dec 9, 2026 (4.25% upper) | Inflation Nov 2026 (3.7%) | U.S. Treasury Official Reserve Assets $246.8B',
+      state: {
+        inflation: 3.7, gdp: 29400.0, gdpGrowth: 2.9, outputGap: 0.5, policyRate: 4.25,
+        debtGdp: 122.4, gini: 0.412, cds: 42, unemployment: 4.0, budgetBalance: -6.2,
+        primaryBalance: -3.1, fxRate: 1.0, reer: 112.0, fxReserves: 246.8, reserveMonths: 9.0,
+        depositRate: 4.1, commercialLoanRate: 6.9, currentAccount: -3.3, nim: 3.2, npl: 1.4, car: 15.8, pmi: 51.2, capitalFlow: 4.5, credibility: 88
+      },
+      policy: { policyRate: 4.25, ltvLimit: 80, taxWedge: 29, tlReserveReq: 4, govSpending: 35.5, dstiLimit: 43, corpTaxRate: 21, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.25, rediscountQuota: 120, tariffRate: 5.5, exportSubsidy: 1.5, guidance: 'neutral' },
+      institutional: { cbIndependence: 92, fiscalCredibility: 78, ruleOfLaw: 89 }
+    },
+    {
+      code: 'DE', iso3: 'DEU', currency: 'EUR', fredRate: 'ECBDFR', fredUnemp: 'LRHUTTTTDEM156S',
+      nameTr: 'Almanya (Euro Bölgesi)', nameEn: 'Germany (Euro Area)',
+      sourceTr: 'AMB Ara 2026 (%2,75) | Enflasyon Kas 2026 (%2,6) | Bundesbank Brüt Resmi Rezerv $475,0 Mr (€453,1 Mr)',
+      sourceEn: 'ECB Dec 2026 (2.75%) | Inflation Nov 2026 (2.6%) | Bundesbank Gross Official Reserves $475.0B (€453.1B)',
+      state: {
+        inflation: 2.6, gdp: 4680.0, gdpGrowth: 0.8, outputGap: -0.6, policyRate: 2.75,
+        debtGdp: 63.4, gini: 0.302, cds: 28, unemployment: 3.5, budgetBalance: -2.4,
+        primaryBalance: -1.1, fxRate: 0.95, reer: 101.0, fxReserves: 475.0, reserveMonths: 14.5,
+        depositRate: 2.6, commercialLoanRate: 4.8, currentAccount: 6.1, nim: 1.9, npl: 1.3, car: 18.4, pmi: 46.8, capitalFlow: 1.8, credibility: 91
+      },
+      policy: { policyRate: 2.75, ltvLimit: 80, taxWedge: 42, tlReserveReq: 3, govSpending: 44.0, dstiLimit: 40, corpTaxRate: 30, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 80, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
+      institutional: { cbIndependence: 94, fiscalCredibility: 88, ruleOfLaw: 93 }
+    },
+    {
+      code: 'GB', iso3: 'GBR', currency: 'GBP', fredRate: 'IRSTCI01GBM156N', fredUnemp: 'LRHUTTTTGBM156S',
+      nameTr: 'Birleşik Krallık (BoE)', nameEn: 'United Kingdom (BoE)',
+      sourceTr: 'BoE 17 Ara 2026 (%4,00) | Enflasyon Kas 2026 (%3,6) | BoE Brüt Resmi Rezerv $220,0 Mr',
+      sourceEn: 'BoE Dec 17, 2026 (4.00%) | Inflation Nov 2026 (3.6%) | BoE Gross Official Reserves $220.0B',
+      state: {
+        inflation: 3.6, gdp: 3580.0, gdpGrowth: 1.8, outputGap: -0.2, policyRate: 4.0,
+        debtGdp: 94.3, gini: 0.351, cds: 38, unemployment: 4.7, budgetBalance: -4.3,
+        primaryBalance: -1.8, fxRate: 0.79, reer: 103.5, fxReserves: 220.0, reserveMonths: 11.2,
+        depositRate: 3.6, commercialLoanRate: 5.9, currentAccount: -2.4, nim: 2.5, npl: 1.6, car: 17.2, pmi: 51.5, capitalFlow: 2.1, credibility: 87
+      },
+      policy: { policyRate: 4.0, ltvLimit: 80, taxWedge: 31, tlReserveReq: 4, govSpending: 42.5, dstiLimit: 42, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 90, tariffRate: 4.0, exportSubsidy: 1.5, guidance: 'neutral' },
+      institutional: { cbIndependence: 90, fiscalCredibility: 80, ruleOfLaw: 91 }
+    },
+    {
+      code: 'JP', iso3: 'JPN', currency: 'JPY', fredRate: 'IRSTCI01JPM156N', fredUnemp: 'LRHUTTTTJPM156S',
+      nameTr: 'Japonya (BoJ)', nameEn: 'Japan (BoJ)',
+      sourceTr: 'BoJ 18 Ara 2026 (%1,50) | Enflasyon Kas 2026 (%2,5) | Brüt Resmi Rezerv $1,17 Trilyon (Kas 2026)',
+      sourceEn: 'BoJ Dec 18, 2026 (1.50%) | Inflation Nov 2026 (2.5%) | Gross Official Reserves $1.17T (Nov 2026)',
+      state: {
+        inflation: 2.5, gdp: 4180.0, gdpGrowth: 1.1, outputGap: -0.1, policyRate: 1.5,
+        debtGdp: 248.0, gini: 0.328, cds: 34, unemployment: 2.5, budgetBalance: -4.1,
+        primaryBalance: -2.8, fxRate: 152.4, reer: 74.5, fxReserves: 1168.0, reserveMonths: 16.2,
+        depositRate: 1.2, commercialLoanRate: 2.8, currentAccount: 3.8, nim: 1.3, npl: 1.2, car: 16.9, pmi: 50.1, capitalFlow: 0.5, credibility: 86
+      },
+      policy: { policyRate: 1.5, ltvLimit: 85, taxWedge: 32, tlReserveReq: 3, govSpending: 40.5, dstiLimit: 45, corpTaxRate: 23, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.25, rediscountQuota: 140, tariffRate: 4.5, exportSubsidy: 2.5, guidance: 'neutral' },
+      institutional: { cbIndependence: 88, fiscalCredibility: 74, ruleOfLaw: 92 }
+    },
+    {
+      code: 'CN', iso3: 'CHN', currency: 'CNY', fredRate: 'INTDSRCNM193N', fredUnemp: '',
+      nameTr: 'Çin (PBoC)', nameEn: 'China (PBoC)',
+      sourceTr: 'PBoC 21 Ara 2026 (%3,00 1Y LPR) | Enflasyon Kas 2026 (%0,6) | Brüt Resmi Rezerv $3,38 Trilyon (Kas 2026)',
+      sourceEn: 'PBoC Dec 21, 2026 (3.00% 1Y LPR) | Inflation Nov 2026 (0.6%) | Gross Official Reserves $3.38T (Nov 2026)',
+      state: {
+        inflation: 0.6, gdp: 18700.0, gdpGrowth: 4.5, outputGap: -0.4, policyRate: 3.0,
+        debtGdp: 88.5, gini: 0.372, cds: 64, unemployment: 5.1, budgetBalance: -6.8,
+        primaryBalance: -5.4, fxRate: 7.24, reer: 91.8, fxReserves: 3384.0, reserveMonths: 18.8,
+        depositRate: 1.8, commercialLoanRate: 3.8, currentAccount: 1.9, nim: 1.8, npl: 2.2, car: 15.4, pmi: 50.3, capitalFlow: -0.8, credibility: 74
+      },
+      policy: { policyRate: 3.0, ltvLimit: 80, taxWedge: 26, tlReserveReq: 7.5, govSpending: 33.0, dstiLimit: 48, corpTaxRate: 25, fxIntervention: 1.0, corridorUpper: 1.0, corridorLower: -0.5, rediscountQuota: 220, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish' },
+      institutional: { cbIndependence: 55, fiscalCredibility: 72, ruleOfLaw: 56 }
+    },
+    {
+      code: 'IT', iso3: 'ITA', currency: 'EUR', fredRate: 'ECBDFR', fredUnemp: 'LRHUTTTTITM156S',
+      nameTr: 'İtalya (Euro Bölgesi)', nameEn: 'Italy (Euro Area)',
+      sourceTr: 'AMB Ara 2026 (%2,75) | Enflasyon Kas 2026 (%5,4) | Brüt Resmi Rezerv $369,0 Mr (€351,0 Mr)',
+      sourceEn: 'ECB Dec 2026 (2.75%) | Inflation Nov 2026 (5.4%) | Gross Official Reserves $369.0B (€351.0B)',
+      state: {
+        inflation: 5.4, gdp: 2350.0, gdpGrowth: 0.9, outputGap: -0.3, policyRate: 2.75,
+        debtGdp: 137.2, gini: 0.348, cds: 82, unemployment: 6.2, budgetBalance: -3.7,
+        primaryBalance: 0.2, fxRate: 0.95, reer: 99.4, fxReserves: 369.0, reserveMonths: 12.8,
+        depositRate: 2.6, commercialLoanRate: 5.1, currentAccount: 1.1, nim: 2.4, npl: 2.9, car: 17.5, pmi: 48.2, capitalFlow: 0.4, credibility: 82
+      },
+      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 44, tlReserveReq: 3, govSpending: 44.5, dstiLimit: 38, corpTaxRate: 24, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 70, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
+      institutional: { cbIndependence: 90, fiscalCredibility: 68, ruleOfLaw: 76 }
+    },
+    {
+      code: 'FR', iso3: 'FRA', currency: 'EUR', fredRate: 'ECBDFR', fredUnemp: 'LRHUTTTTFRM156S',
+      nameTr: 'Fransa (Euro Bölgesi)', nameEn: 'France (Euro Area)',
+      sourceTr: 'AMB Ara 2026 (%2,75) | Enflasyon Kas 2026 (%2,8) | Brüt Resmi Rezerv $364,0 Mr (€347,0 Mr)',
+      sourceEn: 'ECB Dec 2026 (2.75%) | Inflation Nov 2026 (2.8%) | Gross Official Reserves $364.0B (€347.0B)',
+      state: {
+        inflation: 2.8, gdp: 3140.0, gdpGrowth: 1.1, outputGap: -0.2, policyRate: 2.75,
+        debtGdp: 113.4, gini: 0.315, cds: 48, unemployment: 7.4, budgetBalance: -5.4,
+        primaryBalance: -3.2, fxRate: 0.95, reer: 100.2, fxReserves: 364.0, reserveMonths: 13.0,
+        depositRate: 2.6, commercialLoanRate: 4.9, currentAccount: -0.4, nim: 2.1, npl: 2.1, car: 17.8, pmi: 47.9, capitalFlow: 1.1, credibility: 86
+      },
+      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 46, tlReserveReq: 3, govSpending: 45.0, dstiLimit: 36, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 75, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
+      institutional: { cbIndependence: 91, fiscalCredibility: 72, ruleOfLaw: 86 }
+    },
+    {
+      code: 'CA', iso3: 'CAN', currency: 'CAD', fredRate: 'IRSTCI01CAM156N', fredUnemp: 'LRHUTTTTCAM156S',
+      nameTr: 'Kanada (BoC)', nameEn: 'Canada (BoC)',
+      sourceTr: 'BoC 9 Ara 2026 (%2,75) | Enflasyon Kas 2026 (%2,4) | Brüt Resmi Rezerv $123,5 Mr (30 Kas 2026)',
+      sourceEn: 'BoC Dec 9, 2026 (2.75%) | Inflation Nov 2026 (2.4%) | Gross Official Reserves $123.5B (Nov 30, 2026)',
+      state: {
+        inflation: 2.4, gdp: 2240.0, gdpGrowth: 1.7, outputGap: -0.4, policyRate: 2.75,
+        debtGdp: 106.5, gini: 0.318, cds: 36, unemployment: 6.4, budgetBalance: -1.8,
+        primaryBalance: 0.4, fxRate: 1.39, reer: 96.5, fxReserves: 123.5, reserveMonths: 9.2,
+        depositRate: 2.6, commercialLoanRate: 5.1, currentAccount: -0.8, nim: 2.6, npl: 1.1, car: 16.5, pmi: 50.8, capitalFlow: 1.5, credibility: 90
+      },
+      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 31, tlReserveReq: 4, govSpending: 41.0, dstiLimit: 40, corpTaxRate: 26, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 70, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
+      institutional: { cbIndependence: 92, fiscalCredibility: 84, ruleOfLaw: 92 }
+    },
+    {
+      code: 'BR', iso3: 'BRA', currency: 'BRL', fredRate: 'IRSTCI01BRM156N', fredUnemp: '',
+      nameTr: 'Brezilya (BCB)', nameEn: 'Brazil (BCB)',
+      sourceTr: 'BCB Ara 2026 (%13,75 Selic) | Enflasyon Kas 2026 (%4,82) | Brüt Resmi Rezerv $359,8 Mr (Kas 2026)',
+      sourceEn: 'BCB Dec 2026 (13.75% Selic) | Inflation Nov 2026 (4.82%) | Gross Official Reserves $359.8B (Nov 2026)',
+      state: {
+        inflation: 4.82, gdp: 2290.0, gdpGrowth: 2.4, outputGap: 0.6, policyRate: 13.75,
+        debtGdp: 88.2, gini: 0.518, cds: 165, unemployment: 6.8, budgetBalance: -7.1,
+        primaryBalance: -0.6, fxRate: 5.82, reer: 87.0, fxReserves: 359.8, reserveMonths: 13.4,
+        depositRate: 13.5, commercialLoanRate: 19.6, currentAccount: -1.8, nim: 5.2, npl: 3.4, car: 16.8, pmi: 51.6, capitalFlow: 1.0, credibility: 74
+      },
+      policy: { policyRate: 13.75, ltvLimit: 70, taxWedge: 33, tlReserveReq: 15, govSpending: 38.0, dstiLimit: 42, corpTaxRate: 34, fxIntervention: 0.0, corridorUpper: 1.5, corridorLower: -1.5, rediscountQuota: 80, tariffRate: 12.0, exportSubsidy: 2.5, guidance: 'hawkish' },
+      institutional: { cbIndependence: 78, fiscalCredibility: 58, ruleOfLaw: 64 }
+    }
+  ];
+
+  var ARCHETYPES = [
+    {
+      id: 'tip1', code: 'Tip 1', isHistorical: false,
+      nameTr: 'Gelişmekte Olan Sanayi Ekonomisi', nameEn: 'Emerging Industrial Economy',
+      regionTr: 'Asya Tipi Sanayi Modeli', regionEn: 'Asian Industrial Model',
+      iconKey: 'factory',
+      state: {
+        inflation: 8.5, gdp: 1100.0, gdpGrowth: 4.8, outputGap: 1.5, policyRate: 7.0,
+        debtGdp: 42.0, gini: 0.34, cds: 180, unemployment: 5.5, budgetBalance: -2.1,
+        primaryBalance: -0.4, fxRate: 32.5, reer: 96.4, fxReserves: 115.0, reserveMonths: 8.0,
+        depositRate: 9.2, currentAccount: 1.8, nim: 3.8, npl: 2.9, car: 16.4, pmi: 52.4, capitalFlow: 1.4,
+        credibility: 74
+      },
+      policy: {
+        policyRate: 7.0, ltvLimit: 75, taxWedge: 31, tlReserveReq: 12,
+        govSpending: 24.0, dstiLimit: 45, corpTaxRate: 22, fxIntervention: 0.0,
+        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 50, guidance: 'neutral'
+      },
+      institutional: { cbIndependence: 72, fiscalCredibility: 76, ruleOfLaw: 68 }
+    },
+    {
+      id: 'tip2', code: 'Tip 2', isHistorical: false,
+      nameTr: 'Yüksek Enflasyon Ekonomisi', nameEn: 'High-Inflation Economy',
+      regionTr: 'Latin Amerika Tipi Model', regionEn: 'Latin American Model',
+      iconKey: 'inflation',
+      state: {
+        inflation: 45.0, gdp: 640.0, gdpGrowth: 1.9, outputGap: 2.2, policyRate: 38.0,
+        debtGdp: 78.0, gini: 0.52, cds: 650, unemployment: 10.4, budgetBalance: -5.8,
+        primaryBalance: -1.9, fxRate: 42.0, reer: 81.5, fxReserves: 38.0, reserveMonths: 2.5,
+        depositRate: 41.5, currentAccount: -3.4, nim: 5.9, npl: 6.4, car: 13.1, pmi: 47.2, capitalFlow: -2.8,
+        credibility: 38
+      },
+      policy: {
+        policyRate: 38.0, ltvLimit: 65, taxWedge: 36, tlReserveReq: 20,
+        govSpending: 31.0, dstiLimit: 40, corpTaxRate: 26, fxIntervention: -1.5,
+        corridorUpper: 4.5, corridorLower: -4.5, rediscountQuota: 40, guidance: 'neutral'
+      },
+      institutional: { cbIndependence: 34, fiscalCredibility: 30, ruleOfLaw: 42 }
+    },
+    {
+      id: 'tip3', code: 'Tip 3', isHistorical: false,
+      nameTr: 'Borç Krizi Adayı Ekonomi', nameEn: 'Debt-Crisis Candidate Economy',
+      regionTr: 'Akdeniz Tipi Borç Modeli', regionEn: 'Mediterranean Debt Model',
+      iconKey: 'debt',
+      state: {
+        inflation: 6.2, gdp: 820.0, gdpGrowth: 0.9, outputGap: -1.4, policyRate: 5.5,
+        debtGdp: 115.0, gini: 0.36, cds: 320, unemployment: 11.8, budgetBalance: -4.9,
+        primaryBalance: -1.2, fxRate: 28.4, reer: 92.0, fxReserves: 62.0, reserveMonths: 4.2,
+        depositRate: 6.4, currentAccount: -2.8, nim: 3.1, npl: 7.2, car: 13.8, pmi: 48.1, capitalFlow: -1.1,
+        credibility: 56
+      },
+      policy: {
+        policyRate: 5.5, ltvLimit: 70, taxWedge: 38, tlReserveReq: 10,
+        govSpending: 34.0, dstiLimit: 42, corpTaxRate: 25, fxIntervention: 0.0,
+        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 60, guidance: 'neutral'
+      },
+      institutional: { cbIndependence: 64, fiscalCredibility: 41, ruleOfLaw: 62 }
+    },
+    {
+      id: 'tip4', code: 'Tip 4', isHistorical: false,
+      nameTr: 'Rantiyer Ekonomi', nameEn: 'Resource-Dependent Rentier Economy',
+      regionTr: 'Kaynak Bağımlısı Model', regionEn: 'Commodity & Reserve Model',
+      iconKey: 'vault',
+      state: {
+        inflation: 14.0, gdp: 540.0, gdpGrowth: 3.1, outputGap: 0.8, policyRate: 12.0,
+        debtGdp: 30.0, gini: 0.44, cds: 240, unemployment: 8.6, budgetBalance: 1.4,
+        primaryBalance: 2.2, fxRate: 19.5, reer: 104.2, fxReserves: 185.0, reserveMonths: 12.0,
+        depositRate: 13.5, currentAccount: 5.2, nim: 4.4, npl: 3.8, car: 17.8, pmi: 50.8, capitalFlow: 0.9,
+        credibility: 52
+      },
+      policy: {
+        policyRate: 12.0, ltvLimit: 75, taxWedge: 22, tlReserveReq: 14,
+        govSpending: 28.0, dstiLimit: 48, corpTaxRate: 18, fxIntervention: 1.0,
+        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 30, guidance: 'neutral'
+      },
+      institutional: { cbIndependence: 45, fiscalCredibility: 58, ruleOfLaw: 48 }
+    },
+    {
+      id: 'tip5', code: 'Tip 5', isHistorical: false,
+      nameTr: 'Geçiş Ekonomisi', nameEn: 'Transition Economy',
+      regionTr: 'Doğu Avrupa Geçiş Modeli', regionEn: 'Eastern European Transition',
+      iconKey: 'transition',
+      state: {
+        inflation: 9.0, gdp: 480.0, gdpGrowth: 3.6, outputGap: 0.9, policyRate: 8.0,
+        debtGdp: 52.0, gini: 0.32, cds: 190, unemployment: 6.2, budgetBalance: -3.1,
+        primaryBalance: -1.1, fxRate: 24.0, reer: 98.5, fxReserves: 84.0, reserveMonths: 6.0,
+        depositRate: 8.8, currentAccount: -1.9, nim: 3.6, npl: 3.4, car: 15.9, pmi: 51.3, capitalFlow: 0.6,
+        credibility: 68
+      },
+      policy: {
+        policyRate: 8.0, ltvLimit: 75, taxWedge: 33, tlReserveReq: 11,
+        govSpending: 27.0, dstiLimit: 45, corpTaxRate: 20, fxIntervention: 0.0,
+        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 70, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral'
+      },
+      institutional: { cbIndependence: 68, fiscalCredibility: 65, ruleOfLaw: 66 }
+    },
+    {
+      id: 'tip6', code: 'Tip 6', isHistorical: false,
+      nameTr: 'Deflasyonist Ekonomi', nameEn: 'Deflationary Economy',
+      regionTr: 'Likidite Tuzağı / Durgunluk', regionEn: 'Liquidity Trap / Stagnation',
+      iconKey: 'deflation',
+      state: {
+        inflation: 0.2, gdp: 4200.0, gdpGrowth: 0.5, outputGap: -0.8, policyRate: 0.25,
+        debtGdp: 210.0, gini: 0.29, cds: 60, unemployment: 2.6, budgetBalance: -3.6,
+        primaryBalance: -2.1, fxRate: 15.0, reer: 91.2, fxReserves: 310.0, reserveMonths: 15.0,
+        depositRate: 0.4, currentAccount: 3.1, nim: 1.4, npl: 1.5, car: 18.2, pmi: 49.4, capitalFlow: 0.4,
+        credibility: 86
+      },
+      policy: {
+        policyRate: 0.25, ltvLimit: 85, taxWedge: 29, tlReserveReq: 4,
+        govSpending: 30.0, dstiLimit: 50, corpTaxRate: 23, fxIntervention: 0.0,
+        corridorUpper: 1.0, corridorLower: -0.25, rediscountQuota: 120, tariffRate: 5.5, exportSubsidy: 1.5, guidance: 'neutral'
+      },
+      institutional: { cbIndependence: 88, fiscalCredibility: 82, ruleOfLaw: 91 }
+    }
+  ];
+
+  // 4 Historical Crisis Case Presets ("Ekonomik Zaman Makinesi")
+  var HISTORICAL_CASES = [
+    {
+      id: 'hist_2001', code: 'Vaka 1', isHistorical: true, yearTag: '1994 / 2001',
+      nameTr: '2001 Bankacılık ve Kur Krizi', nameEn: '2001 Banking & FX Crisis',
+      regionTr: 'Gelişen Piyasa İkiz Kriz Kalibrasyonu', regionEn: 'Emerging Market Twin-Crisis Calibration',
+      iconKey: 'debt',
+      state: {
+        inflation: 54.4, gdp: 240.0, gdpGrowth: -5.7, outputGap: -4.2, policyRate: 58.0,
+        debtGdp: 74.0, gini: 0.43, cds: 820, unemployment: 10.6, budgetBalance: -11.2,
+        primaryBalance: 2.1, fxRate: 1.45, reer: 76.0, fxReserves: 22.0, reserveMonths: 2.1,
+        depositRate: 59.5, currentAccount: -3.8, nim: 2.4, npl: 14.5, car: 10.2, pmi: 41.5, capitalFlow: -5.2,
+        credibility: 28
+      },
+      policy: {
+        policyRate: 58.0, ltvLimit: 55, taxWedge: 35, tlReserveReq: 18,
+        govSpending: 29.0, dstiLimit: 35, corpTaxRate: 25, fxIntervention: -2.0,
+        corridorUpper: 5.0, corridorLower: -3.0, rediscountQuota: 30, guidance: 'hawkish'
+      },
+      institutional: { cbIndependence: 32, fiscalCredibility: 28, ruleOfLaw: 46 }
+    },
+    {
+      id: 'hist_1970s', code: 'Vaka 2', isHistorical: true, yearTag: '1973–1979',
+      nameTr: '1970\'ler Petrol ve Stagflasyon Şoku', nameEn: '1970s Oil & Stagflation Shock',
+      regionTr: 'Arz Şoku + Çıpasız Beklentiler', regionEn: 'Supply Shock + Unanchored Expectations',
+      iconKey: 'inflation',
+      state: {
+        inflation: 13.5, gdp: 2600.0, gdpGrowth: -0.6, outputGap: -2.1, policyRate: 9.5,
+        debtGdp: 38.0, gini: 0.36, cds: 210, unemployment: 8.8, budgetBalance: -4.1,
+        primaryBalance: -1.8, fxRate: 12.0, reer: 89.0, fxReserves: 75.0, reserveMonths: 4.5,
+        depositRate: 10.2, currentAccount: -2.4, nim: 3.3, npl: 4.2, car: 14.0, pmi: 45.8, capitalFlow: -1.4,
+        credibility: 44
+      },
+      policy: {
+        policyRate: 9.5, ltvLimit: 70, taxWedge: 32, tlReserveReq: 14,
+        govSpending: 27.5, dstiLimit: 44, corpTaxRate: 28, fxIntervention: 0.0,
+        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 40, guidance: 'neutral'
+      },
+      institutional: { cbIndependence: 48, fiscalCredibility: 50, ruleOfLaw: 76 }
+    },
+    {
+      id: 'hist_2008', code: 'Vaka 3', isHistorical: true, yearTag: '2008–2009',
+      nameTr: '2008 Küresel Finansal Kriz', nameEn: '2008 Global Financial Crisis',
+      regionTr: 'Bilanço Daralması ve Kredi Donması', regionEn: 'Balance-Sheet Recession & Credit Freeze',
+      iconKey: 'deflation',
+      state: {
+        inflation: 1.4, gdp: 14500.0, gdpGrowth: -3.2, outputGap: -4.8, policyRate: 1.25,
+        debtGdp: 84.0, gini: 0.41, cds: 340, unemployment: 10.1, budgetBalance: -8.9,
+        primaryBalance: -6.2, fxRate: 18.0, reer: 94.0, fxReserves: 140.0, reserveMonths: 7.2,
+        depositRate: 1.8, currentAccount: -3.1, nim: 2.1, npl: 8.8, car: 11.4, pmi: 39.2, capitalFlow: -3.5,
+        credibility: 70
+      },
+      policy: {
+        policyRate: 1.25, ltvLimit: 60, taxWedge: 28, tlReserveReq: 6,
+        govSpending: 35.0, dstiLimit: 38, corpTaxRate: 24, fxIntervention: 0.0,
+        corridorUpper: 1.5, corridorLower: -1.0, rediscountQuota: 180, guidance: 'dovish'
+      },
+      institutional: { cbIndependence: 82, fiscalCredibility: 68, ruleOfLaw: 84 }
+    },
+    {
+      id: 'hist_2022', code: 'Vaka 4', isHistorical: true, yearTag: '2022–2024',
+      nameTr: '2022 Küresel Enflasyon ve Sıkılaşma', nameEn: '2022 Global Inflation & Tightening',
+      regionTr: 'Pandemi Sonrası Aşırı Isınma', regionEn: 'Post-Pandemic Overheating Cycle',
+      iconKey: 'transition',
+      state: {
+        inflation: 11.2, gdp: 3200.0, gdpGrowth: 2.4, outputGap: 1.9, policyRate: 5.5,
+        debtGdp: 96.0, gini: 0.39, cds: 260, unemployment: 4.4, budgetBalance: -5.4,
+        primaryBalance: -2.8, fxRate: 26.5, reer: 93.5, fxReserves: 95.0, reserveMonths: 5.4,
+        depositRate: 6.8, currentAccount: -2.2, nim: 3.5, npl: 3.2, car: 15.2, pmi: 51.0, capitalFlow: 0.5,
+        credibility: 64
+      },
+      policy: {
+        policyRate: 5.5, ltvLimit: 72, taxWedge: 31, tlReserveReq: 12,
+        govSpending: 30.0, dstiLimit: 44, corpTaxRate: 23, fxIntervention: 0.0,
+        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 60, guidance: 'hawkish'
+      },
+      institutional: { cbIndependence: 74, fiscalCredibility: 58, ruleOfLaw: 75 }
+    }
+  ];
+
+  var POLICY_PRESETS = {
+    orthodox: {
+      id: 'orthodox', labelTr: 'Ortodoks Dezenflasyon', labelEn: 'Orthodox Disinflation',
+      apply: function (state) {
+        return {
+          policyRate: clamp(Math.round((state.inflation + 4.5) * 2) / 2, 1.5, 65.0),
+          ltvLimit: 55, taxWedge: 32, tlReserveReq: 22, govSpending: 22.0,
+          dstiLimit: 32, corpTaxRate: 24, fxIntervention: 1.0,
+          corridorUpper: 4.5, corridorLower: -2.0, rediscountQuota: 40, guidance: 'hawkish'
+        };
+      }
+    },
+    heterodox: {
+      id: 'heterodox', labelTr: 'Heterodoks Büyüme', labelEn: 'Heterodox Growth',
+      apply: function (state) {
+        return {
+          policyRate: clamp(Math.round((state.inflation * 0.68) * 2) / 2, 0.5, 48.0),
+          ltvLimit: 88, taxWedge: 26, tlReserveReq: 6, govSpending: 34.0,
+          dstiLimit: 58, corpTaxRate: 18, fxIntervention: -3.0,
+          corridorUpper: 1.5, corridorLower: -3.5, rediscountQuota: 220, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish'
+        };
+      }
+    },
+    fiscal: {
+      id: 'fiscal', labelTr: 'Mali Disiplin ve Reform', labelEn: 'Fiscal Discipline & Reform',
+      apply: function (state) {
+        return {
+          policyRate: clamp(Math.round((state.inflation + 1.5) * 2) / 2, 1.0, 58.0),
+          ltvLimit: 70, taxWedge: 28, tlReserveReq: 14, govSpending: 24.5,
+          dstiLimit: 42, corpTaxRate: 22, fxIntervention: 1.5,
+          corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 110, guidance: 'neutral'
+        };
+      }
+    }
+  };
+
+  var CHOLESKY_VARS = ['inflation', 'gini', 'debtGdp', 'reserveMonths', 'cds', 'policyRate', 'outputGap'];
+  var CORR_MATRIX_7X7 = [
+    [ 1.00,  0.54,  0.22, -0.52,  0.78,  0.86,  0.24],
+    [ 0.54,  1.00,  0.12, -0.35,  0.58,  0.42, -0.15],
+    [ 0.22,  0.12,  1.00, -0.20,  0.56,  0.15, -0.32],
+    [-0.52, -0.35, -0.20,  1.00, -0.68, -0.44,  0.18],
+    [ 0.78,  0.58,  0.56, -0.68,  1.00,  0.64, -0.38],
+    [ 0.86,  0.42,  0.15, -0.44,  0.64,  1.00,  0.12],
+    [ 0.24, -0.15, -0.32,  0.18, -0.38,  0.12,  1.00]
+  ];
+  var PRIOR_7D = {
+    inflation:     { mean: 12.0, std: 14.0, min: 0.1,  max: 95.0 },
+    gini:          { mean: 0.38, std: 0.08, min: 0.22, max: 0.68 },
+    debtGdp:       { mean: 68.0, std: 42.0, min: 10.0, max: 230.0 },
+    reserveMonths: { mean: 7.0,  std: 4.0,  min: 0.8,  max: 22.0 },
+    cds:           { mean: 260,  std: 185,  min: 30,   max: 1800 },
+    policyRate:    { mean: 11.0, std: 12.5, min: 0.25, max: 65.0 },
+    outputGap:     { mean: 0.4,  std: 1.8,  min: -6.0, max: 6.0 }
+  };
+
+  function clamp(val, lo, hi) {
+    if (typeof val !== 'number' || !isFinite(val)) return lo;
+    return val < lo ? lo : (val > hi ? hi : val);
+  }
+  function roundTo(val, dec) {
+    var p = Math.pow(10, dec || 2);
+    return Math.round(val * p) / p;
+  }
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  // Deterministic Seeded PRNG (Mulberry32) for Classroom / Homework Mode
+  function hashString(str) {
+    var h = 2166136261 >>> 0;
+    var s = String(str || 'ECONCHESS');
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function createSeededRNG(seedStr) {
+    var a = hashString(seedStr) || 1337;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function computeVerificationHash(studentName, classCode, history, score) {
+    var payload = [
+      String(studentName || 'ANON').trim().toUpperCase(),
+      String(classCode || 'FREE').trim().toUpperCase(),
+      history ? history.length : 0,
+      score ? score.totalScore : 0,
+      history && history.length ? history[history.length - 1].state.inflation : 0,
+      history && history.length ? history[history.length - 1].state.cds : 0
+    ].join('|');
+    var h1 = hashString(payload).toString(16).toUpperCase().padStart(8, '0');
+    var h2 = hashString(payload + '|EC7').toString(16).toUpperCase().padStart(8, '0');
+    return 'EC7-' + h1.slice(0, 4) + '-' + h2.slice(0, 4);
+  }
+
+  function choleskyDecompose(matrix) {
+    var n = matrix.length, L = [];
+    for (var i = 0; i < n; i++) L.push(new Array(n).fill(0));
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c <= r; c++) {
+        var sum = 0;
+        for (var k = 0; k < c; k++) sum += L[r][k] * L[c][k];
+        if (r === c) L[r][c] = Math.sqrt(Math.max(matrix[r][r] - sum, 1e-8));
+        else L[r][c] = (matrix[r][c] - sum) / (L[c][c] || 1e-8);
+      }
+    }
+    return L;
+  }
+  var CHOLESKY_L = choleskyDecompose(CORR_MATRIX_7X7);
+
+  function imputeMissingVariables(observed) {
+    var result = {}, zObs = {}, obsIdx = [];
+    for (var i = 0; i < CHOLESKY_VARS.length; i++) {
+      var k = CHOLESKY_VARS[i];
+      if (observed[k] !== undefined && observed[k] !== null && isFinite(Number(observed[k]))) {
+        result[k] = clamp(Number(observed[k]), PRIOR_7D[k].min, PRIOR_7D[k].max);
+        zObs[i] = (result[k] - PRIOR_7D[k].mean) / PRIOR_7D[k].std;
+        obsIdx.push(i);
+      }
+    }
+    var imputed = [];
+    for (var m = 0; m < CHOLESKY_VARS.length; m++) {
+      var key = CHOLESKY_VARS[m];
+      if (result[key] !== undefined) continue;
+      var num = 0, den = 0;
+      for (var j = 0; j < obsIdx.length; j++) {
+        var oi = obsIdx[j], corr = CORR_MATRIX_7X7[m][oi];
+        num += corr * zObs[oi]; den += Math.abs(corr);
+      }
+      var zEst = den > 0.05 ? (num / (den + 0.3)) : 0;
+      result[key] = roundTo(clamp(PRIOR_7D[key].mean + zEst * PRIOR_7D[key].std, PRIOR_7D[key].min, PRIOR_7D[key].max), key === 'gini' ? 3 : 1);
+      imputed.push(key);
+    }
+    return { values: result, imputedFields: imputed, choleskyNorm: roundTo(CHOLESKY_L[6][6], 4) };
+  }
+
+  function generateProceduralCountry(seedStr) {
+    var rng = seedStr ? createSeededRNG(seedStr) : Math.random;
+    var z = [];
+    for (var i = 0; i < 7; i++) {
+      var u1 = Math.max(1e-6, rng()), u2 = rng();
+      z.push(Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2));
+    }
+    var base = clone(ARCHETYPES[0]);
+    for (var r = 0; r < 7; r++) {
+      var dot = 0;
+      for (var c = 0; c <= r; c++) dot += CHOLESKY_L[r][c] * z[c];
+      var k = CHOLESKY_VARS[r];
+      var val = PRIOR_7D[k].mean + dot * (PRIOR_7D[k].std * 0.65);
+      base.state[k] = roundTo(clamp(val, PRIOR_7D[k].min, PRIOR_7D[k].max), k === 'gini' ? 3 : 1);
+    }
+    base.state.cds = Math.round(base.state.cds);
+    base.state.fxReserves = roundTo(base.state.reserveMonths * 14.5, 1);
+    base.state.gdpGrowth = roundTo(clamp(2.6 + base.state.outputGap * 0.65, -4.0, 7.5), 1);
+    base.state.unemployment = roundTo(clamp(7.2 - base.state.outputGap * 0.9 + (base.state.gini - 0.35) * 14, 2.5, 22.0), 1);
+    base.state.budgetBalance = roundTo(clamp(-2.0 - Math.max(0, base.state.debtGdp - 60) * 0.04, -10.5, 3.0), 1);
+    base.state.credibility = Math.round(clamp(82 - base.state.inflation * 0.65 - base.state.cds * 0.03, 25, 88));
+    base.policy.policyRate = base.state.policyRate;
+    return base;
+  }
+
+  function computeInitialHealthRadar(state) {
+    return {
+      price:    roundTo(100 - Math.min(100, 1.2 * Math.max(0, state.inflation)), 1),
+      equality: roundTo(100 * (1 - state.gini), 1),
+      debt:     roundTo(100 - Math.min(100, 0.7 * state.debtGdp), 1),
+      reserves: roundTo(Math.min(100, 8 * state.reserveMonths), 1),
+      cds:      roundTo(100 - Math.min(100, state.cds / 10), 1),
+      output:   roundTo(clamp(50 + 10 * state.outputGap, 0, 100), 1)
+    };
+  }
+
+  function sanitizeState(s) {
+    return {
+      inflation:      roundTo(clamp(s.inflation, -4.0, 140.0), 2),
+      gdp:            roundTo(clamp(s.gdp, 80.0, 25000.0), 1),
+      gdpGrowth:      roundTo(clamp(s.gdpGrowth, -14.0, 13.0), 2),
+      outputGap:      roundTo(clamp(s.outputGap, -11.0, 9.5), 2),
+      policyRate:     roundTo(clamp(s.policyRate, 0.0, 75.0), 2),
+      debtGdp:        roundTo(clamp(s.debtGdp, 5.0, 280.0), 1),
+      gini:           roundTo(clamp(s.gini, 0.20, 0.70), 3),
+      cds:            Math.round(clamp(s.cds, 20, 2500)),
+      unemployment:   roundTo(clamp(s.unemployment, 1.5, 36.0), 2),
+      budgetBalance:  roundTo(clamp(s.budgetBalance, -18.0, 12.0), 2),
+      primaryBalance: roundTo(clamp(s.primaryBalance !== undefined ? s.primaryBalance : s.budgetBalance + 1.5, -14.0, 12.0), 2),
+      fxRate:         roundTo(clamp(s.fxRate, 1.0, 250.0), 2),
+      reer:           roundTo(clamp(s.reer !== undefined ? s.reer : 95.0, 45.0, 155.0), 1),
+      fxReserves:     roundTo(clamp(s.fxReserves, 2.0, 5000.0), 1),
+      reserveMonths:  roundTo(clamp(s.reserveMonths, 0.2, 24.0), 1),
+      depositRate:    roundTo(clamp(s.depositRate, 0.0, 80.0), 2),
+      currentAccount: roundTo(clamp(s.currentAccount, -16.0, 16.0), 2),
+      nim:            roundTo(clamp(s.nim, 0.4, 12.0), 2),
+      npl:            roundTo(clamp(s.npl, 0.5, 35.0), 2),
+      car:            roundTo(clamp(s.car, 6.0, 28.0), 2),
+      pmi:            roundTo(clamp(s.pmi, 28.0, 68.0), 1),
+      capitalFlow:    roundTo(clamp(s.capitalFlow, -15.0, 15.0), 2),
+      credibility:    Math.round(clamp(s.credibility !== undefined ? s.credibility : 70, 10, 98)),
+      commercialLoanRate: roundTo(clamp(s.commercialLoanRate !== undefined ? s.commercialLoanRate : (Number(s.depositRate || 8) + 3.2 + Number(s.cds || 150) / 220), 0.5, 95.0), 2),
+      lagRealRate1:   roundTo(clamp(s.lagRealRate1 !== undefined ? s.lagRealRate1 : (Number(s.policyRate || 5) - Number(s.inflation || 5)), -45.0, 45.0), 2),
+      lagRealRate2:   roundTo(clamp(s.lagRealRate2 !== undefined ? s.lagRealRate2 : (Number(s.policyRate || 5) - Number(s.inflation || 5)), -45.0, 45.0), 2),
+      tradeBalance:   roundTo(clamp(s.tradeBalance !== undefined ? s.tradeBalance : (Number(s.currentAccount || 0) * 0.85), -15.0, 15.0), 2),
+      termsOfTrade:   roundTo(clamp(s.termsOfTrade !== undefined ? s.termsOfTrade : 100.0, 75.0, 130.0), 1),
+      lagTariff1:     roundTo(clamp(s.lagTariff1 !== undefined ? s.lagTariff1 : 6.0, 0.0, 35.0), 2),
+      politicalFriction: (typeof s.politicalFriction === 'number' && isFinite(s.politicalFriction)) ? clamp(s.politicalFriction, 0, 100) : 28,
+      trustIndex:     Math.round(clamp(s.trustIndex !== undefined ? s.trustIndex : (s.credibility !== undefined ? s.credibility : 68), 5, 98)),
+      expectationRegime: (s.expectationRegime === 'rational' || s.expectationRegime === 'mixed' || s.expectationRegime === 'adaptive')
+        ? s.expectationRegime
+        : ((s.trustIndex !== undefined ? s.trustIndex : (s.credibility !== undefined ? s.credibility : 68)) >= 68 ? 'rational'
+          : ((s.trustIndex !== undefined ? s.trustIndex : (s.credibility !== undefined ? s.credibility : 68)) >= 45 ? 'mixed' : 'adaptive')),
+      structuralMemory: roundTo(clamp(s.structuralMemory !== undefined ? s.structuralMemory : 0, 0, 2.5), 2),
+      structuralDividend: roundTo(clamp(s.structuralDividend !== undefined ? s.structuralDividend : 0, 0, 2.5), 2),
+      transmissionBroken: !!s.transmissionBroken,
+      prevInflationDelta: s.prevInflationDelta !== undefined && isFinite(Number(s.prevInflationDelta)) ? roundTo(Number(s.prevInflationDelta), 2) : 0,
+      terminalCollapse: s.terminalCollapse || null
+    };
+  }
+
+  // Generate 3 smooth historical pre-quarters (Q-3, Q-2, Q-1) leading into Q0 so charts are rich from turn 0
+  function generatePreHistory(initialState) {
+    var s0 = sanitizeState(initialState);
+    var offsets = [-3, -2, -1];
+    return offsets.map(function (qNum, idx) {
+      var factor = (3 - idx); // 3, 2, 1
+      var wave = idx === 0 ? -0.35 : (idx === 1 ? 0.22 : -0.12);
+      var infPrev = roundTo(clamp(s0.inflation * (1 - 0.04 * factor) + wave * 0.8, -2, 130), 2);
+      var grPrev = roundTo(clamp(s0.gdpGrowth + wave * 0.55 - 0.1 * factor, -12, 11), 2);
+      var uPrev = roundTo(clamp(s0.unemployment - wave * 0.25 + 0.08 * factor, 1.8, 34), 2);
+      var cdsPrev = Math.round(clamp(s0.cds * (1 - 0.03 * factor) + wave * 12, 25, 2200));
+      var prPrev = roundTo(clamp(s0.policyRate * (1 - 0.03 * factor), 0.25, 70), 2);
+      var fxPrev = roundTo(clamp(s0.fxRate * (1 - 0.025 * factor), 1.0, 240), 2);
+      var st = clone(s0);
+      st.inflation = infPrev; st.gdpGrowth = grPrev; st.unemployment = uPrev;
+      st.cds = cdsPrev; st.policyRate = prPrev; st.fxRate = fxPrev;
+      st.budgetBalance = roundTo(clamp(s0.budgetBalance + 0.15 * factor, -16, 10), 2);
+      st.debtGdp = roundTo(clamp(s0.debtGdp - 0.6 * factor, 6, 260), 1);
+      var taylorPrev = roundTo(clamp(2.0 + infPrev + 0.5 * (infPrev - (infPrev < 2 ? 2 : 5)) + 0.5 * st.outputGap, 0.25, 70), 2);
+      return {
+        quarter: qNum,
+        label: qNum + '. Ç',
+        isPreHistory: true,
+        state: sanitizeState(st),
+        equations: { taylorRate: taylorPrev, realRate: roundTo(prPrev - infPrev, 2), taylorGap: roundTo(prPrev - taylorPrev, 2) }
+      };
+    });
+  }
+
+  function checkPolicyGuards(state, policy) {
+    var alerts = [];
+    var upper = policy.policyRate + (policy.corridorUpper || 3.0);
+    var lower = Math.max(0, policy.policyRate + (policy.corridorLower || -3.0));
+    if (lower > policy.policyRate || policy.policyRate > upper) {
+      alerts.push('KORİDOR İHLALİ: i_borrowing <= i_t <= i_lending kuralı korundu.');
+    }
+    if (policy.tlReserveReq <= 5 && policy.ltvLimit >= 85) {
+      alerts.push('LİKİDİTE PATLAMASI RİSKİ: Düşük Zorunlu Karşılık + Yüksek LTV banka NPL riskini artırır.');
+    }
+    if (state.debtGdp > 60 && policy.govSpending > 32 && policy.taxWedge < 25) {
+      alerts.push('MALİ BASKI UYARISI: d_t > %60 Maastricht eşiği üzerinde yüksek kamu harcaması borç sürdürülebilirliği riski yaratıyor.');
+    }
+    return alerts;
+  }
+
+  // v1.8.0-rc (E1 + E3): Reserve-Currency-Aware Terminal Collapse & Basel III Banking Collapse Evaluator
+  function evaluateTerminalCollapse(state, initialState, inst) {
+    if (!state) return null;
+    var isReserveCcy = !!(inst && inst.isReserveCurrency);
+    var initDebt = initialState && isFinite(Number(initialState.debtGdp)) ? Number(initialState.debtGdp) : 60;
+    if (!isReserveCcy && Number(state.reserveMonths || 0) < 0.8 && Number(state.cds || 0) >= 700) {
+      return {
+        code: 'RESERVE_EXHAUSTION',
+        titleTr: 'Ödemeler Dengesi ve Rezerv Çöküşü',
+        titleEn: 'Balance of Payments & Reserve Exhaustion',
+        reasonTr: 'Brüt rezervler 0.8 ayın altına (' + Number(state.reserveMonths).toFixed(1) + ' ay) inerken CDS ' + Math.round(state.cds) + ' bp ile dış finansman kanalı kapandı.',
+        reasonEn: 'Gross reserves fell below 0.8 months (' + Number(state.reserveMonths).toFixed(1) + ' mo) with CDS at ' + Math.round(state.cds) + ' bp, halting external financing.'
+      };
+    }
+    // v1.6.7 (EC-BUG-203): Sovereign default requires market-stress confirmation (CDS >= 650 bp) alongside high debt
+    var currDebt = Number(state.debtGdp || 0);
+    var currCds = Number(state.cds || 0);
+    if ((currDebt >= 200 && initDebt < 170 && currCds >= 650) || (currDebt >= 245 && currCds >= 500) || currCds >= 1600) {
+      return {
+        code: 'SOVEREIGN_DEFAULT',
+        titleTr: 'Egemen Borç Temerrüdü',
+        titleEn: 'Sovereign Debt Default Spiral',
+        reasonTr: 'Kamu Borcu/GSYH %' + Number(state.debtGdp).toFixed(1) + ' veya CDS ' + Math.round(state.cds) + ' bp ile borç çevrilebilirlik eşiği aşıldı.',
+        reasonEn: 'Debt/GDP (' + Number(state.debtGdp).toFixed(1) + '%) or sovereign CDS (' + Math.round(state.cds) + ' bp) breached solvency limits.'
+      };
+    }
+    if (Number(state.inflation || 0) >= 95.0) {
+      return {
+        code: 'HYPERINFLATION_COLLAPSE',
+        titleTr: 'Hiperenflasyonist Para Çöküşü',
+        titleEn: 'Hyperinflationary Monetary Breakdown',
+        reasonTr: 'Yıllık enflasyon %' + Number(state.inflation).toFixed(1) + ' ile yerli paranın hesap birimi işlevini kaybettiği eşiği aştı.',
+        reasonEn: 'Annual inflation reached ' + Number(state.inflation).toFixed(1) + '%, breaking monetary unit-of-account stability.'
+      };
+    }
+    if ((Number(state.car || 15) < 8.0 && Number(state.npl || 0) >= 15.0) || Number(state.npl || 0) >= 24.0) {
+      return {
+        code: 'BANKING_COLLAPSE',
+        titleTr: 'Sistemik Bankacılık Çöküşü',
+        titleEn: 'Systemic Banking Insolvency',
+        reasonTr: 'Sermaye yeterliliği %' + Number(state.car).toFixed(1) + ' ve takipteki krediler %' + Number(state.npl).toFixed(1) + ' ile kredi sistemi kilitlendi.',
+        reasonEn: 'Bank CAR (' + Number(state.car).toFixed(1) + '%) and NPL ratio (' + Number(state.npl).toFixed(1) + '%) triggered systemic insolvency.'
+      };
+    }
+    return null;
+  }
+
+  // Forward Guidance & Kydland-Prescott Time-Inconsistency Credibility Evaluator
+  function evaluateForwardGuidance(prevGuidance, prevRate, currPolicy, currCredibility, stateCtx) {
+    var cred = clamp(currCredibility !== undefined ? currCredibility : 70, 10, 98);
+    var rateDelta = currPolicy.policyRate - (prevRate !== undefined ? prevRate : currPolicy.policyRate);
+    var guidance = currPolicy.guidance || 'neutral';
+    var breach = false;
+    var credDelta = 0;
+    var cdsPenalty = 0;
+    var expShift = 0;
+    var noteTr = 'Sözlü yönlendirme veri odaklı ve tutarlı.';
+    var noteEn = 'Forward guidance remained data-dependent and consistent.';
+
+    var hasStateCtx = !!(stateCtx && isFinite(Number(stateCtx.inflation)));
+    var prevInf = hasStateCtx ? Number(stateCtx.inflation) : null;
+    var currRealExPost = hasStateCtx ? (Number(currPolicy.policyRate) - prevInf) : null;
+    var inflationRising = hasStateCtx && Number(stateCtx.prevInflationDelta || 0) > 0.3;
+    var minSafeReal = (prevInf !== null && prevInf > 10.0) ? 3.5 : 2.0;
+    var isCalibratedDisinflationCut = hasStateCtx &&
+      !inflationRising &&
+      currRealExPost >= minSafeReal &&
+      !(rateDelta <= -5.0 && currRealExPost < 4.5);
+
+    if (prevGuidance === 'hawkish' && rateDelta <= -0.5) {
+      if (isCalibratedDisinflationCut) {
+        breach = false;
+        credDelta = 0;
+        cdsPenalty = 0;
+        expShift = -0.15 * (cred / 100);
+        noteTr = 'ÖLÇÜLÜ NORMALLEŞME: Enflasyon düşerken pozitif reel faiz çıpası (+' + currRealExPost.toFixed(1) + 'p) korundu; Kydland-Prescott ihlali oluşmadı.';
+        noteEn = 'CALIBRATED NORMALIZATION: Positive real-rate anchor (+' + currRealExPost.toFixed(1) + 'pp) preserved during disinflation; no Kydland-Prescott breach.';
+      } else {
+        breach = true;
+        credDelta = -14;
+        cdsPenalty = 75;
+        expShift = 1.35;
+        noteTr = 'ZAMAN TUTARSIZLIĞI (Kydland-Prescott): Şahin sözlü yönlendirmeye rağmen reel faiz çıpasını aşındıran erken faiz indirimi yapıldı; kredibilite -14 puan düştü, CDS +75 bp sıçradı.';
+        noteEn = 'TIME INCONSISTENCY (Kydland-Prescott): Premature rate cut eroded the real-rate anchor despite Hawkish guidance; credibility dropped -14 pts, CDS jumped +75 bp.';
+      }
+    } else if (prevGuidance === 'dovish' && rateDelta >= 1.5) {
+      breach = true;
+      credDelta = -11;
+      cdsPenalty = 42;
+      expShift = 0.6;
+      noteTr = 'İLETİŞİM ŞOKU: Güvercin yönlendirme sonrası sert faiz artışı piyasa güvenini sarstı (-11 puan kredibilite).';
+      noteEn = 'COMMUNICATION SHOCK: Abrupt hike after Dovish guidance rattled markets (-11 pts credibility).';
+    } else if (prevGuidance === 'hawkish' && rateDelta >= 0) {
+      if (hasStateCtx && currRealExPost < -2.0) {
+        breach = true;
+        credDelta = -8;
+        cdsPenalty = 45;
+        expShift = 0.95;
+        noteTr = 'SÖZ-EYLEM ÇELİŞKİSİ: Şahin söyleme rağmen derin negatif reel faiz (' + currRealExPost.toFixed(1) + 'p) sürdürüldü; kredibilite -8 puan düştü.';
+        noteEn = 'WORD-DEED CONTRADICTION: Deeply negative real rate (' + currRealExPost.toFixed(1) + 'pp) persisted under Hawkish rhetoric; credibility -8 pts.';
+      } else {
+        credDelta = 4;
+        expShift = -0.65 * (cred / 100);
+        noteTr = 'KREDİBİLİTE KAZANIMI: Şahin sözlü yönlendirme ile uyumlu politika enflasyon beklentilerini çıpaladı (+4 puan).';
+        noteEn = 'CREDIBILITY GAIN: Policy matched Hawkish guidance, anchoring inflation expectations (+4 pts).';
+      }
+    } else if (guidance === 'hawkish') {
+      expShift = -0.45 * (cred / 100);
+      noteTr = 'Şahin sözlü yönlendirme beklentiler kanalını aşağı çekiyor.';
+      noteEn = 'Hawkish forward guidance is anchoring inflation expectations downward.';
+    } else if (guidance === 'dovish') {
+      expShift = 0.42 * (1.15 - cred / 100);
+      noteTr = 'Güvercin sözlü yönlendirme kredi iştahını desteklerken beklentileri hafif yukarı itiyor.';
+      noteEn = 'Dovish forward guidance supports credit appetite while nudging expectations upward.';
+    }
+
+    return {
+      breach: breach,
+      nextCredibility: Math.round(clamp(cred + credDelta, 10, 98)),
+      credDelta: credDelta,
+      cdsPenalty: cdsPenalty,
+      expShift: roundTo(expShift, 2),
+      noteTr: noteTr,
+      noteEn: noteEn
+    };
+  }
+
+  // Policy Transmission Lag Estimator (1Q / 2Q / 4Q channels)
+  function computeTransmissionLags(prevPolicy, currPolicy) {
+    var dRate = currPolicy.policyRate - (prevPolicy ? prevPolicy.policyRate : currPolicy.policyRate);
+    var dSpend = currPolicy.govSpending - (prevPolicy ? prevPolicy.govSpending : currPolicy.govSpending);
+    var dLtv = currPolicy.ltvLimit - (prevPolicy ? prevPolicy.ltvLimit : currPolicy.ltvLimit);
+    return {
+      q1FxCds: roundTo(-dRate * 0.42 + dSpend * 0.18, 2),
+      q2CreditGap: roundTo(-dRate * 0.24 + dSpend * 0.28 + dLtv * 0.03, 2),
+      q4CoreCpi: roundTo(-dRate * 0.31 + dSpend * 0.16 + dLtv * 0.015, 2)
+    };
+  }
+
+  /**
+   * Deterministic Quarterly Macroeconomic Transition (Eq. 7-13 + Credibility/Forward Guidance)
+   */
+  function stepMacro(prevState, policy, institutional, shockEffect, householdSummary, prevGuidance) {
+    var s = sanitizeState(prevState);
+    var p = policy;
+    var inst = institutional || { cbIndependence: 65, fiscalCredibility: 65, ruleOfLaw: 65 };
+    var sh = shockEffect || { inflationShock: 0, growthShock: 0, fxShockPct: 0, cdsShock: 0, reserveShock: 0, budgetShock: 0 };
+
+    var fg = evaluateForwardGuidance(prevGuidance || 'neutral', s.policyRate, p, s.credibility, s);
+    var cbCred = clamp((inst.cbIndependence * 0.55 + fg.nextCredibility * 0.45) / 100, 0.12, 0.98);
+    var fiscCred = clamp(inst.fiscalCredibility / 100, 0.15, 0.98);
+    var lawCred = clamp(inst.ruleOfLaw / 100, 0.15, 0.98);
+
+    var corridorTightening = ((p.corridorUpper || 3.0) - 3.0) * 0.35 + ((p.corridorLower || -3.0) + 3.0) * 0.15;
+    var effectiveRate = clamp(p.policyRate + corridorTightening, 0.0, 75.0);
+
+    // v1.1.0: Agent Trust Index, Expectation Regimes & 2nd-Mandate Strategic Priority
+    var prevTrust = clamp(s.trustIndex !== undefined ? s.trustIndex : s.credibility, 5, 98);
+    var curQuarter = (inst && typeof inst.currentQuarter === 'number') ? inst.currentQuarter : 1;
+    var mandatePriority = (inst && inst.mandatePriority) ? String(inst.mandatePriority) : null;
+
+    // Eq. (11) Taylor Rule, Expectation Regimes (Rational vs. Mixed vs. Adaptive) & Real Rate
+    var piTarget = s.inflation < 2.0 ? 2.0 : 5.0;
+    var prevRegime = prevTrust >= 68 ? 'rational' : (prevTrust >= 45 ? 'mixed' : 'adaptive');
+    var adaptiveWeight;
+    if (prevRegime === 'rational') {
+      adaptiveWeight = clamp(0.86 - 0.14 * ((prevTrust - 68) / 30), 0.70, 0.86);
+    } else if (prevRegime === 'mixed') {
+      adaptiveWeight = clamp(0.92 - 0.06 * ((prevTrust - 45) / 23), 0.86, 0.92);
+    } else {
+      adaptiveWeight = clamp(0.955 + 0.03 * ((45 - prevTrust) / 40), 0.955, 0.985);
+    }
+    var expectedInflation = clamp(adaptiveWeight * s.inflation + (1 - adaptiveWeight) * piTarget + fg.expShift, -3.0, 130.0);
+    var realRate = effectiveRate - expectedInflation;
+    var rStar = 2.0;
+    var taylorRate = clamp(rStar + s.inflation + 0.5 * (s.inflation - piTarget) + 0.5 * s.outputGap, 0.25, 70.0);
+    var taylorGap = effectiveRate - taylorRate;
+
+    // Asymmetric Trust Hysteresis + 2nd Mandate Strategic Priority Compliance
+    var trustDelta = 0;
+    var mandateBreach = false;
+    var mandateNoteTr = '';
+    var mandateNoteEn = '';
+    if (fg.breach) {
+      trustDelta -= 14;
+    } else if (realRate < -3.0 && s.inflation > 10.0) {
+      trustDelta -= 6;
+    } else if (realRate >= 0 && !fg.breach) {
+      trustDelta += 3;
+    }
+    if (mandatePriority && curQuarter >= 9) {
+      if (mandatePriority === 'price_stability') {
+        var initG = (inst && isFinite(Number(inst.initialGovSpending))) ? Number(inst.initialGovSpending) : 27.0;
+        var gBreachFloor = Math.max(29.5, initG + 2.5);
+        if (p.govSpending > gBreachFloor || (realRate < -1.0 && s.inflation > 6.0) || (p.guidance === 'dovish' && (s.inflation > 8.0 || p.govSpending > gBreachFloor - 1.5))) {
+          mandateBreach = true;
+          trustDelta -= 14;
+          mandateNoteTr = 'HEDEF SAPMASI (Seçim Ekonomisi Riski): 2. Dönem için Fiyat İstikrarı ilan edilmesine rağmen genişlemeci/enflasyonist politika uygulandı (-14 güven).';
+          mandateNoteEn = 'MANDATE BREACH (Election-Cycle Risk): Price Stability was declared for Term 2, yet expansionary/inflationary levers were used (-14 trust).';
+        } else if (realRate >= 0.5 && p.govSpending <= gBreachFloor - 1.5) {
+          trustDelta += 2;
+        }
+      } else if (mandatePriority === 'growth_jobs') {
+        if (realRate > 8.5 && p.govSpending < 22.0 && s.unemployment > 8.5 && s.inflation < 12.0) {
+          mandateBreach = true;
+          trustDelta -= 10;
+          mandateNoteTr = 'HEDEF SAPMASI: 2. Dönem İstihdam ve Büyüme önceliğine rağmen aşırı sıkılaşma uygulandı (-10 güven).';
+          mandateNoteEn = 'MANDATE BREACH: Overkill austerity applied despite declaring Employment & Growth priority for Term 2 (-10 trust).';
+        } else if (p.taxWedge <= 32 && p.govSpending >= 24.5) {
+          trustDelta += 2;
+        }
+      } else if (mandatePriority === 'balanced_welfare') {
+        if (p.taxWedge > 40 || (p.govSpending < 20.0 && s.unemployment > 9.5) || (realRate < -3.0 && s.inflation > 12.0)) {
+          mandateBreach = true;
+          trustDelta -= 10;
+          mandateNoteTr = 'HEDEF SAPMASI: Dengeli Sosyal Refah hedefine aykırı yüksek vergi yükü veya enflasyonist dengesizlik (-10 güven).';
+          mandateNoteEn = 'MANDATE BREACH: Excessive tax burden or inflationary imbalance contradicted Balanced Social Welfare mandate (-10 trust).';
+        } else if (p.taxWedge <= 34 && realRate >= 0) {
+          trustDelta += 2;
+        }
+      }
+    }
+    // Cap positive recovery at +4/quarter (asymmetric hysteresis: fast loss, slow rebuild)
+    if (trustDelta > 4) trustDelta = 4;
+    var nextTrustIndex = Math.round(clamp(prevTrust + trustDelta, 5, 98));
+    // v1.8.0-rc (E7): Prevent unrealistic 93-pt Trust vs. Credibility chasm (max 18-pt spread)
+    if (fg.nextCredibility - nextTrustIndex > 18) {
+      fg.nextCredibility = Math.round(clamp(nextTrustIndex + 18, 10, 98));
+    } else if (nextTrustIndex - fg.nextCredibility > 18) {
+      nextTrustIndex = Math.round(clamp(fg.nextCredibility + 18, 5, 98));
+    }
+    var nextExpectationRegime = nextTrustIndex >= 68 ? 'rational' : (nextTrustIndex >= 45 ? 'mixed' : 'adaptive');
+    var transmissionBroken = nextTrustIndex < 45;
+
+    // 2nd Mandate Structural Dividend (Q1-Q8 disciplined seeds bear fruit in Q9-Q16)
+    var nextStructuralMemory = s.structuralMemory || 0;
+    if (realRate >= 0 && !fg.breach && !mandateBreach && nextTrustIndex >= 58) {
+      nextStructuralMemory = roundTo(clamp(nextStructuralMemory + 0.25, 0, 2.0), 2);
+    } else if (fg.breach || mandateBreach || realRate < -3.0) {
+      nextStructuralMemory = roundTo(clamp(nextStructuralMemory - 0.35, 0, 2.0), 2);
+    }
+    var structuralDividend = (curQuarter >= 9) ? roundTo(nextStructuralMemory * (nextTrustIndex / 100), 2) : 0;
+
+    // Eq. (12) Credit Multiplier
+    var cRatio = 0.18, eRes = 0.03;
+    var rrrDec = clamp(p.tlReserveReq / 100.0, 0.01, 0.40);
+    var creditMultiplier = roundTo((1 + cRatio) / (cRatio + rrrDec + eRes), 2);
+
+    var ltvFactor = (p.ltvLimit - 70) / 25;
+    var dstiFactor = (p.dstiLimit - 42) / 20;
+    var rrDrag = (p.tlReserveReq - 12) / 15;
+    var rediscountBoost = ((p.rediscountQuota || 50) - 50) / 250;
+    var creditImpulse = 0.52 * ltvFactor + 0.42 * dstiFactor - 0.48 * rrDrag + 0.35 * rediscountBoost;
+    if (transmissionBroken && creditImpulse > 0) creditImpulse *= 0.45; // Broken transmission weakens credit easing
+
+    // Neutral fiscal anchor calibrated at 25.5% GDP (Turkey & EM realistic neutral baseline)
+    var fiscalImpulse = (p.govSpending - 25.5) * 0.085;
+    var corpTaxDrag = (p.corpTaxRate - 22.0) * 0.065;
+    var taxWedgeDrag = (p.taxWedge - 30.0) * 0.045;
+    var hhStressDrag = (householdSummary && isFinite(Number(householdSummary.avgStress)))
+      ? -Math.max(0, (Number(householdSummary.avgStress) - 38.0) / 55.0) * 2.4 : 0;
+    var hhMod = householdSummary ? clamp((householdSummary.avgConsumptionIdx - 1.0) * 2.2 + hhStressDrag, -3.2, 1.4) : 0;
+
+    // 2-Quarter Monetary Transmission Lag Pipeline (Friedman Lags: 15% in t, 50% in t+1, 35% in t+2)
+    var laggedRealRate = 0.15 * realRate + 0.50 * s.lagRealRate1 + 0.35 * s.lagRealRate2;
+
+    // Foreign Trade Policy Levers (Tariff Rate & Export Subsidy with Retaliation Lag)
+    var tariffRate = (p.tariffRate !== undefined && isFinite(Number(p.tariffRate))) ? clamp(Number(p.tariffRate), 0.0, 35.0) : 6.0;
+    var exportSubsidy = (p.exportSubsidy !== undefined && isFinite(Number(p.exportSubsidy))) ? clamp(Number(p.exportSubsidy), 0.0, 15.0) : 2.0;
+    var dTariff = tariffRate - 6.0;
+    var dSub = exportSubsidy - 2.0;
+    var retaliationDrag = Math.max(0, (s.lagTariff1 || tariffRate) - 12.0) * 0.14;
+    var tradePolicyImpulse = 0.14 * dTariff - retaliationDrag * 0.85 + 0.18 * dSub;
+
+    // Eq. (7) IS Curve (v1.8.0-rc: broken trust < 45 imposes realistic investment/credit-crunch drag)
+    var trustCrisisDrag = transmissionBroken ? -((45 - nextTrustIndex) * 0.075) : 0;
+    var nextOutputGap = clamp(0.58 * s.outputGap - 0.12 * (laggedRealRate - rStar) + fiscalImpulse + 0.46 * creditImpulse - corpTaxDrag + hhMod + trustCrisisDrag + tradePolicyImpulse * 0.24 - retaliationDrag * 0.16 + structuralDividend * 0.22 + (sh.growthShock || 0), -11.0, 9.0);
+    var potentialGrowth = 2.3 + 1.3 * lawCred - 0.012 * Math.max(0, s.debtGdp - 80) + structuralDividend * 0.38;
+    var nextGdpGrowth = clamp(potentialGrowth + 0.62 * (nextOutputGap - 0.35 * s.outputGap) + trustCrisisDrag * 0.55 - 0.28 * taxWedgeDrag + (sh.growthShock || 0) * 0.55, -12.0, 11.0);
+    var nextGdp = s.gdp * (1 + (nextGdpGrowth / 100) / 4);
+
+    // Eq. (10) UIP & Sovereign CDS (v1.6.4 calibrated: acute reserve stress, recession/deflation premium & realistic floor)
+    var debtPressure = Math.max(0, s.debtGdp - 60) * 1.65;
+    var deficitPressure = Math.max(0, -s.budgetBalance - 3.0) * 16.0;
+    var reserveBuffer = Math.max(0, 6.0 - s.reserveMonths) * 20.0 + Math.max(0, 3.0 - s.reserveMonths) * 65.0;
+    var recessionRiskPen = Math.max(0, s.unemployment - 10.0) * 14.0 + Math.max(0, -s.outputGap - 3.0) * 12.0 + Math.max(0, 1.0 - s.inflation) * 18.0;
+    var credRelief = (cbCred + fiscCred) * 52.0 + structuralDividend * 14.0;
+    var mandateCdsPen = mandateBreach ? 38 : 0;
+    var minCdsFloor = clamp(Math.round(92 - (cbCred + fiscCred + lawCred) * 20 - structuralDividend * 8), 25, 95);
+    // v1.8.0-rc (E5 + E1): Burning FX reserves raises CDS risk premium instead of lowering it
+    var isReserveCcyStep = !!(inst && inst.isReserveCurrency);
+    var fxBurnAmt = p.fxIntervention < 0 ? Math.abs(p.fxIntervention) : 0;
+    var fxBurnCdsPen = fxBurnAmt > 0 ? (fxBurnAmt * 22.0 * (1 + Math.max(0, 6.0 - s.reserveMonths) * 0.30) + (realRate < 0 ? fxBurnAmt * 10.0 : 0)) : 0;
+    var effReserveBuffer = isReserveCcyStep ? (reserveBuffer * 0.15) : reserveBuffer;
+    var targetCds = clamp(95 + debtPressure + deficitPressure + effReserveBuffer + recessionRiskPen + Math.max(0, s.inflation - 6) * 5.8 - credRelief + (sh.cdsShock || 0) + fg.cdsPenalty + mandateCdsPen + fxBurnCdsPen, minCdsFloor, 2200);
+    var nextCds = 0.65 * s.cds + 0.35 * targetCds + (sh.cdsShock || 0) * 0.45 + fg.cdsPenalty * 0.5 + mandateCdsPen * 0.5 + fxBurnCdsPen * 0.70;
+    if (realRate < -4.0) nextCds += Math.abs(realRate + 4.0) * 6.5;
+    if (taylorGap > 2.0 && taylorGap <= 14.0 && s.unemployment < 11.5) {
+      nextCds -= Math.min(20, (Math.min(taylorGap, 10.0) - 2.0) * 2.4);
+    }
+    nextCds = clamp(nextCds, minCdsFloor, 2200);
+
+    var fxIntUipCoef = (p.fxIntervention < 0 && realRate < 0) ? 0.10 : 0.30;
+    var uipDep = ((s.inflation - 2.5) / 4.0) * 0.52 - ((effectiveRate - 4.0) / 4.0) * 0.40 + ((nextCds - s.cds) / 100.0) * 1.7 + p.fxIntervention * fxIntUipCoef + (sh.fxShockPct || 0);
+    uipDep = clamp(uipDep, -8.5, 26.0);
+    var nextFxRate = s.fxRate * (1 + uipDep / 100.0);
+    var nextReer = clamp(s.reer * (1 + ((s.inflation - 2.5) / 400.0) - (uipDep / 100.0)), 48.0, 150.0);
+
+    var capitalFlow = clamp(0.16 * realRate - (nextCds - 200) / 290 + 1.6 * lawCred + structuralDividend * 0.35 - (sh.cdsShock || 0) / 95, -12.0, 12.0);
+    var nextFxReserves = clamp(s.fxReserves + p.fxIntervention + capitalFlow * 0.8 + s.currentAccount * 0.42 + (sh.reserveShock || 0), 3.0, 5000.0);
+    var monthlyImports = Math.max(4.0, (s.gdp * 0.24) / 12.0);
+    var nextReserveMonths = clamp(nextFxReserves / monthlyImports, 0.2, 24.0);
+
+    // Eq. (9) Dynamic Phillips Curve
+    var fxPassThrough = Math.max(-1.8, uipDep) * (0.26 + 0.14 * (1 - cbCred));
+    var demandPull = 0.32 * nextOutputGap;
+    var tariffCostPush = Math.max(0, dTariff) * 0.11 - Math.max(0, -dTariff) * 0.05;
+    var costPush = 0.045 * (p.taxWedge - 30) + 0.035 * (p.corpTaxRate - 22) + tariffCostPush;
+    var monetaryBrake = -0.14 * clamp(laggedRealRate - rStar, -6, 12) * (0.6 + 0.45 * cbCred);
+    var rawNextInf = expectedInflation + demandPull + fxPassThrough + costPush + monetaryBrake - structuralDividend * 0.25 + (sh.inflationShock || 0);
+    if (rawNextInf < s.inflation && !(sh.inflationShock < -2.0)) {
+      var drop = s.inflation - rawNextInf;
+      if (s.inflation >= 12.0) {
+        if (drop > 3.2) rawNextInf = s.inflation - (3.2 + (drop - 3.2) * 0.40);
+      } else if (s.inflation >= 5.0) {
+        rawNextInf = s.inflation - drop * 0.58;
+      } else if (s.inflation >= 2.0) {
+        rawNextInf = s.inflation - drop * 0.38;
+      } else {
+        rawNextInf = s.inflation - drop * 0.22;
+      }
+    }
+    var deflationFloor = clamp(-1.2 - (1 - cbCred) * 3.2 - Math.max(0, -nextOutputGap - 2.5) * 0.42, -6.5, -1.0);
+    var nextInflation = clamp(rawNextInf, deflationFloor, 130.0);
+
+    // v1.1.0 Calibrated Okun's Law + NAIRU Labor Market Clearing + SME Credit Hiring Channel
+    var nairu = clamp(6.0 + 0.08 * (p.taxWedge - 30) + 0.05 * (p.corpTaxRate - 22), 3.5, 11.5);
+    var okunDelta = -0.42 * (nextGdpGrowth - potentialGrowth);
+    var laborPull = (nextGdpGrowth > 1.2) ? (-0.16 * (s.unemployment - nairu)) : (-0.05 * (s.unemployment - nairu));
+    var creditJobsBoost = (creditImpulse > 0 && nextGdpGrowth > 1.0) ? (-0.18 * creditImpulse) : 0;
+    var structuralJobs = -0.18 * structuralDividend;
+    var nextUnemployment = clamp(s.unemployment + okunDelta + laborPull + creditJobsBoost + structuralJobs, 1.8, 35.0);
+
+    // Eq. (13) Fiscal & Debt Dynamics
+    var tariffRevGdp = Math.min(18.0, tariffRate) * 0.09 - Math.max(0, tariffRate - 18.0) * 0.04;
+    var exportSubsidyCostGdp = exportSubsidy * 0.11;
+    // v1.6.7 (EC-BUG-206): Laffer-curve revenue concavity above extreme tax thresholds (>42% wedge, >32% corp)
+    var lafferWedgeDrag = Math.pow(Math.max(0, p.taxWedge - 42.0), 1.35) * 0.16;
+    var lafferCorpDrag = Math.pow(Math.max(0, p.corpTaxRate - 32.0), 1.35) * 0.18;
+    var taxRevGdp = 14.5 + 0.22 * p.taxWedge + 0.19 * p.corpTaxRate - lafferWedgeDrag - lafferCorpDrag + 0.15 * nextOutputGap + tariffRevGdp - 0.54;
+    var nextPrimaryBalance = clamp(taxRevGdp - p.govSpending - exportSubsidyCostGdp + 0.22 + (sh.budgetShock || 0), -14.0, 10.0);
+    var interestBillGdp = (s.debtGdp * Math.max(1.0, (effectiveRate * 0.45 + nextCds / 100.0))) / 100.0 * 0.22;
+    var nextBudgetBalance = clamp(nextPrimaryBalance - interestBillGdp, -18.0, 10.0);
+
+    var rDec = (effectiveRate * 0.45 + nextCds / 100.0 - nextInflation * 0.65) / 400.0;
+    var gDec = nextGdpGrowth / 400.0;
+    var nextDebtGdp = clamp(((1 + rDec) / (1 + gDec)) * s.debtGdp - nextPrimaryBalance / 4.0 + Math.max(0, uipDep) * 0.06, 6.0, 265.0);
+
+    var nextTradeBalance = clamp(0.66 * s.tradeBalance + 0.34 * (s.tradeBalance + uipDep * 0.10 - 0.20 * nextOutputGap + tradePolicyImpulse + rediscountBoost * 0.7), -15.0, 15.0);
+    var nextTermsOfTrade = clamp(s.termsOfTrade + (dTariff * 0.18 - retaliationDrag * 1.4 - uipDep * 0.12 + dSub * 0.10), 78.0, 128.0);
+    var nextCA = clamp(0.68 * s.currentAccount + 0.32 * (s.currentAccount + uipDep * 0.11 - 0.22 * nextOutputGap - 0.12 * creditImpulse + tradePolicyImpulse * 0.9 + rediscountBoost * 0.8), -14.0, 14.0);
+
+    var nextDepositRate = clamp(effectiveRate * 0.94 + p.tlReserveReq * 0.08 + nextCds / 450.0, 0.1, 75.0);
+    var trustRiskWedge = transmissionBroken ? (45 - nextTrustIndex) * 0.22 : 0;
+    var loanRate = nextDepositRate + 2.6 + nextCds / 220.0 + p.tlReserveReq * 0.06 + trustRiskWedge;
+    // Broken Credit Transmission: when trust < 45 and CB cuts rates, commercial loan rates remain sticky
+    if (transmissionBroken && p.policyRate < s.policyRate && s.commercialLoanRate) {
+      loanRate = Math.max(loanRate, s.commercialLoanRate - 0.35);
+    }
+    var nextNim = clamp(loanRate - nextDepositRate - p.tlReserveReq * 0.04 - Math.max(0, s.npl - 4.0) * 0.14, 0.6, 11.0);
+    var crisisNplPush = (nextCds > 550 ? (nextCds - 550) / 420.0 : 0) + (loanRate > 28 ? (loanRate - 28) * 0.03 : 0);
+    var nplDrift = 0.18 * (nextUnemployment - s.unemployment) + 0.045 * Math.max(0, realRate - 4.0) + 0.025 * Math.max(0, p.dstiLimit - 45) + crisisNplPush - 0.07 * Math.max(0, nextGdpGrowth - 2.0);
+    var nextNpl = clamp(s.npl + nplDrift, 0.6, 32.0);
+    var effectiveCarNim = (nextCds > 450 || nextNpl > 10.0) ? Math.min(nextNim, 4.2) : Math.min(nextNim, 6.2);
+    var nplStockProvisionDrag = Math.max(0, nextNpl - 6.0) * 0.18;
+    var nextCar = clamp(s.car + (effectiveCarNim - 2.6) * 0.10 - Math.max(0, nextNpl - s.npl) * 0.48 - nplStockProvisionDrag, 4.5, 22.0);
+    var nextPmi = clamp(50.0 + nextOutputGap * 1.4 - 0.11 * (p.corpTaxRate - 22) + 0.45 * creditImpulse, 30.0, 66.0);
+
+    // FAZ 5 (v1.0): Optional Political Economy & Feasibility Layer (active only when toggled ON)
+    var peEnabled = !!(inst && inst.politicalEconomyEnabled);
+    var prevFriction = clamp(typeof s.politicalFriction === 'number' ? s.politicalFriction : 28, 0, 100);
+    var nextPoliticalFriction = prevFriction;
+    var politicalFrictionEvent = null;
+    if (peEnabled) {
+      var frictionDelta =
+        Math.max(0, nextInflation - 8.0) * 0.42 +
+        Math.max(0, nextUnemployment - s.unemployment) * 9.0 +
+        Math.max(0, nextUnemployment - 8.5) * 1.1 +
+        Math.max(0, 1.5 - nextGdpGrowth) * 4.2 +
+        Math.max(0, p.taxWedge - 34) * 0.30 +
+        Math.max(0, 50 - nextTrustIndex) * 0.45 +
+        (fg.breach ? 9.0 : 0) +
+        Math.max(0, nextCds - 420) * 0.015 -
+        Math.max(0, s.inflation - nextInflation) * 1.5 -
+        Math.max(0, nextGdpGrowth - 2.5) * 1.6 - 1.2;
+      nextPoliticalFriction = clamp(roundTo(prevFriction + frictionDelta, 1), 5, 100);
+      if (nextPoliticalFriction >= 70) {
+        var severity = (nextPoliticalFriction - 70) / 30;
+        var fiscalDrift = roundTo(0.8 + severity * 1.1, 2);
+        var credDrag = Math.round(3 + severity * 4);
+        var cdsDrag = Math.round(12 + severity * 18);
+        nextPrimaryBalance = clamp(nextPrimaryBalance - fiscalDrift, -14.0, 10.0);
+        nextBudgetBalance = clamp(nextBudgetBalance - fiscalDrift, -18.0, 10.0);
+        fg.nextCredibility = clamp((fg.nextCredibility || s.credibility) - credDrag, 10, 98);
+        nextTrustIndex = Math.round(clamp(nextTrustIndex - credDrag, 5, 98));
+        nextCds = clamp(nextCds + cdsDrag, 20, 2200);
+        politicalFrictionEvent = {
+          index: nextPoliticalFriction,
+          fiscalDrift: fiscalDrift,
+          credDrag: credDrag,
+          cdsDrag: cdsDrag
+        };
+      }
+    }
+
+    var nextState = sanitizeState({
+      inflation: nextInflation, gdp: nextGdp, gdpGrowth: nextGdpGrowth, outputGap: nextOutputGap,
+      policyRate: p.policyRate, debtGdp: nextDebtGdp, gini: s.gini, cds: nextCds,
+      unemployment: nextUnemployment, budgetBalance: nextBudgetBalance, primaryBalance: nextPrimaryBalance,
+      fxRate: nextFxRate, reer: nextReer, fxReserves: nextFxReserves, reserveMonths: nextReserveMonths,
+      depositRate: nextDepositRate, currentAccount: nextCA, nim: nextNim, npl: nextNpl, car: nextCar,
+      pmi: nextPmi, capitalFlow: capitalFlow, credibility: fg.nextCredibility,
+      commercialLoanRate: roundTo(loanRate, 2),
+      lagRealRate1: roundTo(realRate, 2),
+      lagRealRate2: roundTo(s.lagRealRate1, 2),
+      tradeBalance: nextTradeBalance,
+      termsOfTrade: nextTermsOfTrade,
+      lagTariff1: tariffRate,
+      politicalFriction: nextPoliticalFriction,
+      trustIndex: nextTrustIndex,
+      expectationRegime: nextExpectationRegime,
+      structuralMemory: nextStructuralMemory,
+      structuralDividend: structuralDividend,
+      transmissionBroken: transmissionBroken
+    });
+    nextState.prevInflationDelta = roundTo(nextInflation - s.inflation, 2);
+    var terminalCollapse = evaluateTerminalCollapse(nextState, inst && inst.initialState ? inst.initialState : null, inst);
+    if (terminalCollapse) {
+      nextState.trustIndex = Math.min(nextState.trustIndex, 22);
+      nextState.credibility = Math.min(nextState.credibility, 25);
+      nextState.expectationRegime = 'adaptive';
+      nextState.transmissionBroken = true;
+    }
+    nextState.terminalCollapse = terminalCollapse;
+
+    return {
+      nextState: nextState,
+      guards: checkPolicyGuards(nextState, p),
+      guidanceResult: fg,
+      politicalFrictionEvent: politicalFrictionEvent,
+      terminalCollapse: terminalCollapse,
+      equations: {
+        realRate: roundTo(realRate, 2),
+        realRateExPost: roundTo(effectiveRate - s.inflation, 2),
+        realRateExAnte: roundTo(realRate, 2),
+        expectedInflation: roundTo(expectedInflation, 2),
+        taylorRate: roundTo(taylorRate, 2),
+        taylorGap: roundTo(taylorGap, 2),
+        taylorPrincipleMet: (Math.abs(nextInflation - s.inflation) >= 0.1) ? (((p.policyRate - s.policyRate) / (nextInflation - s.inflation)) > 1.0) : null,
+        creditMultiplier: creditMultiplier,
+        creditImpulse: roundTo(creditImpulse, 2),
+        fiscalImpulse: roundTo(fiscalImpulse, 2),
+        uipDepreciation: roundTo(uipDep, 2),
+        loanRate: roundTo(loanRate, 2),
+        tariffCostPush: roundTo(tariffCostPush, 2),
+        tradePolicyImpulse: roundTo(tradePolicyImpulse, 2),
+        retaliationDrag: roundTo(retaliationDrag, 2),
+        tradeBalance: roundTo(nextTradeBalance, 2),
+        termsOfTrade: roundTo(nextTermsOfTrade, 1),
+        trustIndex: nextTrustIndex,
+        trustDelta: trustDelta,
+        expectationRegime: nextExpectationRegime,
+        adaptiveWeight: roundTo(adaptiveWeight, 3),
+        transmissionBroken: transmissionBroken,
+        policyLoanSpread: roundTo(loanRate - p.policyRate, 2),
+        structuralDividend: structuralDividend,
+        mandateBreach: mandateBreach,
+        mandateNoteTr: mandateNoteTr,
+        mandateNoteEn: mandateNoteEn
+      }
+    };
+  }
+
+  function predictGhostStep(currentState, candidatePolicy, institutional) {
+    return stepMacro(currentState, candidatePolicy, institutional, null, null, candidatePolicy.guidance).nextState;
+  }
+
+  // TCMB-style Fan Chart Projection (4 quarters ahead with uncertainty bands widening when credibility is low)
+  function computeFanProjection(currentState, candidatePolicy, institutional) {
+    var st = sanitizeState(currentState);
+    var cred = clamp(st.credibility || 70, 10, 98);
+    var uncScale = 0.65 + ((100 - cred) / 100) * 1.45 + Math.max(0, (st.cds - 250) / 600);
+    var central = [], upper68 = [], lower68 = [], upper90 = [], lower90 = [];
+    for (var h = 1; h <= 4; h++) {
+      var step = stepMacro(st, candidatePolicy, institutional, null, null, candidatePolicy.guidance);
+      st = step.nextState;
+      var spread = Math.sqrt(h) * uncScale * 0.85;
+      central.push({ q: h, inflation: st.inflation, gdpGrowth: st.gdpGrowth, cds: st.cds, unemployment: st.unemployment });
+      upper68.push(roundTo(st.inflation + spread, 2));
+      lower68.push(roundTo(Math.max(-3, st.inflation - spread), 2));
+      upper90.push(roundTo(st.inflation + spread * 1.75, 2));
+      lower90.push(roundTo(Math.max(-3, st.inflation - spread * 1.75), 2));
+    }
+    return { central: central, upper68: upper68, lower68: lower68, upper90: upper90, lower90: lower90, uncertaintyIndex: roundTo(uncScale, 2) };
+  }
+
+  // Econometric Impulse Response Function (IRF) Engine (8 quarters ceteris paribus)
+  function computeIRF(baseState, basePolicy, institutional, shockType, horizon) {
+    var H = horizon || 8;
+    var stBase = sanitizeState(baseState);
+    var stShock = sanitizeState(baseState);
+    var polBase = clone(basePolicy);
+    var polShock = clone(basePolicy);
+    var extShockQ1 = null;
+
+    if (shockType === 'rate_200') {
+      polShock.policyRate = clamp(polShock.policyRate + 2.0, 0.25, 70);
+    } else if (shockType === 'fiscal_2') {
+      polShock.govSpending = clamp(polShock.govSpending + 2.0, 14, 48);
+    } else if (shockType === 'cds_150') {
+      extShockQ1 = { cdsShock: 150, fxShockPct: 2.2, inflationShock: 0.4 };
+    }
+
+    var labels = [], dInflation = [], dGdpGrowth = [], dUnemployment = [], dCds = [];
+    for (var t = 1; t <= H; t++) {
+      var rBase = stepMacro(stBase, polBase, institutional, null, null, polBase.guidance);
+      var activePol = (t <= 4) ? polShock : polBase;
+      var rShock = stepMacro(stShock, activePol, institutional, t === 1 ? extShockQ1 : null, null, activePol.guidance);
+      stBase = rBase.nextState;
+      stShock = rShock.nextState;
+      labels.push('t+' + t);
+      dInflation.push(roundTo(stShock.inflation - stBase.inflation, 2));
+      dGdpGrowth.push(roundTo(stShock.gdpGrowth - stBase.gdpGrowth, 2));
+      dUnemployment.push(roundTo(stShock.unemployment - stBase.unemployment, 2));
+      dCds.push(Math.round(stShock.cds - stBase.cds));
+    }
+    return { shockType: shockType, labels: labels, dInflation: dInflation, dGdpGrowth: dGdpGrowth, dUnemployment: dUnemployment, dCds: dCds };
+  }
+
+  // Crisis Post-Mortem Timeline Diagnostic Engine
+  function analyzePostMortem(history, initialState) {
+    var events = [];
+    if (!history || !history.length) return events;
+    for (var i = 0; i < history.length; i++) {
+      var row = history[i];
+      var st = row.state;
+      var eq = row.equations || {};
+      var qLabel = row.quarter === 0 ? 'Başlangıç' : (row.quarter + '. Çeyrek');
+
+      if (row.guidanceBreach) {
+        events.push({
+          quarter: row.quarter, qLabel: qLabel, severity: 'critical',
+          titleTr: 'Kydland-Prescott Kredibilite Kırılması', titleEn: 'Kydland-Prescott Credibility Breach',
+          descTr: 'Sözlü yönlendirme ile çelişen faiz kararı beklentileri bozdu (Kredibilite: ' + st.credibility + '/100).',
+          descEn: 'Rate action contradicted forward guidance, unanchoring expectations (Credibility: ' + st.credibility + '/100).'
+        });
+      } else if (eq.taylorGap !== undefined && eq.taylorGap < -4.0 && st.inflation > 12) {
+        var exPostR = roundTo(Number(st.policyRate) - Number(st.inflation), 1);
+        var isNegReal = exPostR < 0;
+        events.push({
+          quarter: row.quarter, qLabel: qLabel, severity: 'high',
+          titleTr: isNegReal ? 'Negatif Reel Faiz ve Taylor Sapması' : 'Taylor Kuralı Altında Politika Duruşu',
+          titleEn: isNegReal ? 'Negative Real Rate & Taylor Gap' : 'Policy Below Taylor Rule Benchmark',
+          descTr: isNegReal
+            ? 'Basit reel faiz %' + exPostR.toFixed(1) + ' ile negatif bölgede; politika faizi Taylor kuralı önerisinin ' + Math.abs(eq.taylorGap).toFixed(1) + ' puan altında.'
+            : 'Basit reel faiz +%' + exPostR.toFixed(1) + ' ile pozitif bölgede, ancak politika faizi Taylor kuralı önerisinin ' + Math.abs(eq.taylorGap).toFixed(1) + ' puan altında kaldı.',
+          descEn: isNegReal
+            ? 'Simple ex-post real rate is negative (' + exPostR.toFixed(1) + '%) and policy rate sits ' + Math.abs(eq.taylorGap).toFixed(1) + ' pp below the Taylor Rule.'
+            : 'Simple ex-post real rate is positive (+' + exPostR.toFixed(1) + '%), though the policy rate remains ' + Math.abs(eq.taylorGap).toFixed(1) + ' pp below the Taylor Rule benchmark.'
+        });
+      } else if (st.debtGdp > 90 && st.budgetBalance < -5.5) {
+        events.push({
+          quarter: row.quarter, qLabel: qLabel, severity: 'high',
+          titleTr: 'Sargent-Wallace Mali Baskı', titleEn: 'Sargent-Wallace Fiscal Dominance',
+          descTr: 'Borç/GSYH %' + st.debtGdp.toFixed(1) + ' ve bütçe açığı %' + st.budgetBalance.toFixed(1) + ' ile borç kartopu riski oluştu.',
+          descEn: 'Debt/GDP (' + st.debtGdp.toFixed(1) + '%) & deficit (' + st.budgetBalance.toFixed(1) + '%) triggered debt snowball risk.'
+        });
+      } else if (st.npl > 8.5) {
+        events.push({
+          quarter: row.quarter, qLabel: qLabel, severity: 'critical',
+          titleTr: 'Minsky Bankacılık Stresi', titleEn: 'Minsky Banking Stress',
+          descTr: 'Takipteki krediler (NPL) %' + st.npl.toFixed(1) + ' düzeyine ulaşarak sermaye yeterliliğini zorladı.',
+          descEn: 'Non-performing loans hit ' + st.npl.toFixed(1) + '%, pressuring bank capital adequacy.'
+        });
+      } else if (row.shock && row.shock.nameTr) {
+        events.push({
+          quarter: row.quarter, qLabel: qLabel, severity: 'medium',
+          titleTr: 'Dışsal Şok: ' + row.shock.nameTr, titleEn: 'External Shock: ' + (row.shock.nameEn || row.shock.nameTr),
+          descTr: 'CDS ' + st.cds + ' bp, Enflasyon %' + st.inflation.toFixed(1) + ' seviyesine taşındı.',
+          descEn: 'Moved CDS to ' + st.cds + ' bp and CPI to ' + st.inflation.toFixed(1) + '%.'
+        });
+      } else if (i > 0 && st.inflation < history[i - 1].state.inflation - 1.2 && st.gdpGrowth > 0.5) {
+        events.push({
+          quarter: row.quarter, qLabel: qLabel, severity: 'positive',
+          titleTr: 'Yumuşak İniş ve Dezenflasyon', titleEn: 'Soft Landing & Disinflation',
+          descTr: 'Büyüme pozitif (%' + st.gdpGrowth.toFixed(1) + ') kalırken enflasyon %' + st.inflation.toFixed(1) + ' seviyesine geriledi.',
+          descEn: 'Inflation cooled to ' + st.inflation.toFixed(1) + '% while maintaining positive growth (' + st.gdpGrowth.toFixed(1) + '%).'
+        });
+      }
+    }
+    return events.slice(0, 6);
+  }
+
+  function simulateMonomorphismBot(initialState, institutional, quarters, shockHistory) {
+    var st = sanitizeState(initialState);
+    var path = [clone(st)];
+    for (var q = 1; q <= quarters; q++) {
+      var rigidPolicy = {
+        policyRate: clamp(roundTo(st.inflation + 4.0, 2), 1.5, 62.0),
+        ltvLimit: 55, taxWedge: 34, tlReserveReq: 20, govSpending: 21.5,
+        dstiLimit: 32, corpTaxRate: 25, fxIntervention: 0.5,
+        corridorUpper: 4.0, corridorLower: -2.0, rediscountQuota: 30, guidance: 'hawkish'
+      };
+      var sh = (shockHistory && shockHistory[q - 1]) ? shockHistory[q - 1] : null;
+      var res = stepMacro(st, rigidPolicy, institutional, sh, null, 'hawkish');
+      res.nextState.gini = roundTo(clamp(res.nextState.gini + 0.0045, 0.22, 0.70), 3);
+      st = res.nextState;
+      path.push(clone(st));
+    }
+    return { finalState: st, path: path };
+  }
+
+  function auditScenario(state) {
+    var warnings = [];
+    if (state.inflation > 25 && state.cds < 200) {
+      warnings.push({
+        tr: 'Yüksek enflasyon (%' + state.inflation.toFixed(1) + ') ile aşırı düşük CDS primi (' + Math.round(state.cds) + ' bp) arasında Cholesky tutarsızlığı tespit edildi.',
+        en: 'Cholesky inconsistency detected between high inflation (' + state.inflation.toFixed(1) + '%) and ultra-low CDS (' + Math.round(state.cds) + ' bp).'
+      });
+    }
+    if (state.inflation > 20 && state.policyRate < state.inflation * 0.45) {
+      warnings.push({
+        tr: 'Politika faizi enflasyonun çok altında; başlangıçta UIP kur şoku ve sıcak para çıkışı beklenir.',
+        en: 'Policy rate is deeply negative in real terms; severe UIP FX shock and capital outflow expected.'
+      });
+    }
+    if (state.budgetBalance < -6.0 && state.cds < 180) {
+      warnings.push({
+        tr: 'Geniş bütçe açığı (%' + state.budgetBalance.toFixed(1) + ') için CDS primi piyasa dengesinin altında.',
+        en: 'CDS spread is below equilibrium given the wide fiscal deficit (' + state.budgetBalance.toFixed(1) + '%).'
+      });
+    }
+    return { consistent: warnings.length === 0, warnings: warnings };
+  }
+
+  function autoCalibrateScenario(state) {
+    var s = clone(state);
+    var impliedCds = Math.round(clamp(90 + Math.max(0, s.inflation - 4) * 9.5 + Math.max(0, -s.budgetBalance - 2) * 26, 55, 1100));
+    if (s.inflation > 25 && s.cds < 200) s.cds = impliedCds;
+    if (s.budgetBalance < -6.0 && s.cds < 180) s.cds = Math.max(s.cds, impliedCds);
+    if (s.inflation > 20 && s.policyRate < s.inflation * 0.55) s.policyRate = roundTo(clamp(s.inflation * 0.85, 1.0, 58.0), 1);
+    return sanitizeState(s);
+  }
+
+  function computeScorecard(history, initialState, finalState) {
+    var piStar = initialState.inflation < 2.0 ? 2.0 : 5.0;
+    var rows = (history && history.length) ? history : [{ state: finalState, policy: null }];
+    var T = Math.max(1, rows.length);
+    var sumPiDev = 0, sumPi = 0, sumG = 0, sumU = 0;
+    var maxPiSpike = 0, minTrustPath = 98;
+    var breachCount = 0, mandateBreaches = 0, compliantQuarters = 0;
+
+    for (var i = 0; i < rows.length; i++) {
+      var st = rows[i].state || finalState;
+      var eq = rows[i].equations || {};
+      var qInf = Number(st.inflation || 0);
+      var qTrust = Number(st.trustIndex !== undefined ? st.trustIndex : (st.credibility || 65));
+      sumPiDev += Math.abs(qInf - piStar);
+      sumPi += qInf;
+      sumG += Number(st.gdpGrowth || 0);
+      sumU += Number(st.unemployment || 0);
+      if (qInf - Number(initialState.inflation || 0) > maxPiSpike) maxPiSpike = qInf - Number(initialState.inflation || 0);
+      if (qTrust < minTrustPath) minTrustPath = qTrust;
+      var hadGuidanceBreach = !!rows[i].guidanceBreach || (Number(rows[i].guidanceDelta || 0) < 0);
+      var hadMandateBreach = !!(eq && eq.mandateBreach) || !!rows[i].mandateBreach;
+      if (hadGuidanceBreach) breachCount += 1;
+      if (hadMandateBreach) mandateBreaches += 1;
+      if (!hadGuidanceBreach && !hadMandateBreach) compliantQuarters += 1;
+    }
+
+    var avgG = sumG / T;
+    var avgU = sumU / T;
+    // Price Stability (30%): rewards both final proximity to target AND disinflation progress from high-inflation starts
+    var initDist = Math.max(1.0, Math.abs(Number(initialState.inflation || 0) - piStar));
+    var finDist = Math.abs(Number(finalState.inflation || 0) - piStar);
+    var progressRatio = clamp((initDist - finDist) / initDist, -0.5, 1.0);
+    var sPiFinal = clamp(100 - finDist * 3.8, 0, 100);
+    var sPiPath = clamp(100 - (1.15 / T) * sumPiDev, 0, 100);
+    var sPi = clamp(sPiPath * 0.56 + sPiFinal * 0.34 + clamp(50 + progressRatio * 50, 0, 100) * 0.10, 0, 100);
+    if (Number(finalState.inflation) < 0) sPi = Math.min(sPi, 55);
+
+    // Growth & Employment (25%)
+    var uDelta = Number(finalState.unemployment || 0) - Number(initialState.unemployment || 0);
+    var sY = clamp(62 + 8.5 * avgG - 2.4 * Math.max(0, avgU - 5.5) - 3.0 * Math.max(0, uDelta) + 2.5 * Math.max(0, -uDelta), 0, 100);
+
+    // Fiscal & External Discipline (15%) — v1.6.4 includes reserve adequacy
+    var minReserveMonths = Number(finalState.reserveMonths !== undefined ? finalState.reserveMonths : 6.0);
+    for (var ri = 0; ri < rows.length; ri++) {
+      var rSt = rows[ri] && rows[ri].state;
+      if (rSt && isFinite(Number(rSt.reserveMonths))) {
+        minReserveMonths = Math.min(minReserveMonths, Number(rSt.reserveMonths));
+      }
+    }
+    var finResMo = Number(finalState.reserveMonths !== undefined ? finalState.reserveMonths : 6.0);
+    var reserveSubPen = finResMo < 3.5 ? Math.min(35, (3.5 - finResMo) * 14) : 0;
+    var maastrichtPen = finalState.debtGdp > 60 ? Math.min(25, (finalState.debtGdp - 60) * 0.35) : 0;
+    var cdsImprovement = clamp((Number(initialState.cds || 200) - Number(finalState.cds || 200)) * 0.08, -15, 15);
+    var sD = clamp(92 - 1.1 * Math.max(0, finalState.debtGdp - initialState.debtGdp) - maastrichtPen - reserveSubPen + cdsImprovement, 0, 100);
+
+    // Income Equity & Financial Resilience (15%): normalized to starting Gini so high-Gini baselines can earn A/A+
+    var giniDelta = Number(finalState.gini || 0) - Number(initialState.gini || 0);
+    var nplCrisisRatio = clamp((Number(finalState.npl || 0) - 3.0) / 14.0, 0, 1);
+    var sG = clamp(86 - 210 * giniDelta - 35 * Math.max(0, Number(finalState.gini || 0.35) - 0.44) - 28 * nplCrisisRatio, 8, 100);
+
+    // Policy Credibility & Agent Trust (15%)
+    var finalTrust = clamp(finalState.trustIndex !== undefined ? finalState.trustIndex : (finalState.credibility || 65), 5, 98);
+    var compliancePct = Math.round((compliantQuarters / T) * 100);
+    var sC = clamp(finalTrust * 0.68 + compliancePct * 0.32 - (breachCount + mandateBreaches) * 4, 5, 100);
+
+    var rawTotal = roundTo(sPi * 0.27 + sY * 0.23 + sD * 0.13 + sG * 0.13 + sC * 0.24, 1);
+
+    // v1.6.4 (EC-BUG-009): Non-linear Goodhart & Crisis Guard Penalties
+    var penalties = [];
+    var totalPenalty = 0;
+    var scoreCap = 100;
+    var gradeCap = null;
+    function applyPenalty(code, points, capScore, capGrade, titleTr, titleEn, reasonTr, reasonEn) {
+      totalPenalty += Math.abs(points);
+      if (capScore < scoreCap) {
+        scoreCap = capScore;
+        gradeCap = capGrade;
+      }
+      penalties.push({
+        code: code,
+        points: -Math.abs(points),
+        gradeCap: capGrade,
+        titleTr: titleTr,
+        titleEn: titleEn,
+        reasonTr: reasonTr,
+        reasonEn: reasonEn
+      });
+    }
+
+    if (finResMo < 2.0 || minReserveMonths < 1.8) {
+      applyPenalty(
+        'RESERVE_DEPLETION', 22, 58, 'C',
+        'Rezerv Eritme / Goodhart İhlali', 'Reserve Depletion / Goodhart Breach',
+        'Brüt döviz rezervleri kritik 2.0 ay eşiğinin altına (' + finResMo.toFixed(1) + ' ay) eritildi; yapay kur savunması nedeniyle skor tavanı C (58) ile sınırlandı.',
+        'Gross FX reserves were drained below the critical 2.0-month floor (' + finResMo.toFixed(1) + ' mo); score capped at C (58) against Goodhart reserve-burn.'
+      );
+    } else if (finResMo < 3.0) {
+      applyPenalty(
+        'LOW_RESERVES', 10, 74, 'B',
+        'Yetersiz Döviz Rezervi Tamponu', 'Inadequate FX Reserve Buffer',
+        'Döviz rezervleri 3.0 ay güvenli tamponunun altına (' + finResMo.toFixed(1) + ' ay) geriledi.',
+        'FX reserves fell below the 3.0-month adequacy buffer (' + finResMo.toFixed(1) + ' mo).'
+      );
+    }
+
+    var debtJump = Number(finalState.debtGdp || 0) - Number(initialState.debtGdp || 0);
+    if (debtJump > 25.0 || (Number(finalState.debtGdp || 0) > 160 && debtJump > 12.0)) {
+      applyPenalty(
+        'DEBT_SURGE', 14, 68, 'C',
+        'Kamu Borcu Patlaması', 'Public Debt Surge',
+        'Kamu Borcu/GSYH oranı +' + debtJump.toFixed(1) + ' puan artarak %' + Number(finalState.debtGdp).toFixed(1) + ' seviyesine fırladı.',
+        'Public Debt/GDP surged by +' + debtJump.toFixed(1) + ' pp to ' + Number(finalState.debtGdp).toFixed(1) + '%.'
+      );
+    }
+
+    if (Number(finalState.inflation || 0) < -0.2) {
+      applyPenalty(
+        'DEFLATION_TRAP', 8, 74, 'B',
+        'Deflasyon Tuzağı', 'Deflation Trap',
+        'Aşırı sıkılaşma enflasyonu negatif bölgeye (%' + Number(finalState.inflation).toFixed(1) + ') itti.',
+        'Over-tightening pushed inflation into negative territory (' + Number(finalState.inflation).toFixed(1) + '%).'
+      );
+    }
+
+    if (Number(finalState.unemployment || 0) >= 16.0) {
+      applyPenalty(
+        'MASS_UNEMPLOYMENT', 10, 68, 'C',
+        'Kitlesel İşsizlik Krizi', 'Mass Unemployment Crisis',
+        'İşsizlik oranı %' + Number(finalState.unemployment).toFixed(1) + ' ile toplumsal dayanıklılık eşiğini aştı.',
+        'Unemployment reached ' + Number(finalState.unemployment).toFixed(1) + '%, breaching social resilience limits.'
+      );
+    }
+
+    // v1.6.7 (EC-BUG-205): Chronic growth/employment stagnation guardrail prevents passive policies from earning an 'A'
+    if (sY < 45 && Number(finalState.unemployment || 0) >= 10.5) {
+      applyPenalty(
+        'STAGNATION_TRAP', 8, 76, 'B',
+        'Büyüme ve İstihdam Durgunluğu', 'Growth & Employment Stagnation',
+        'Büyüme ve istihdam ekseni kritik eşiğin altında (' + Math.round(sY) + '/100) ve işsizlik %' + Number(finalState.unemployment).toFixed(1) + ' düzeyinde kaldığı için skor tavanı B (76) ile sınırlandı.',
+        'Growth and employment remained below threshold (' + Math.round(sY) + '/100) with unemployment at ' + Number(finalState.unemployment).toFixed(1) + '%; score capped at B (76).'
+      );
+    }
+
+    if (finalTrust < 45) {
+      applyPenalty(
+        'TRUST_COLLAPSE', 16, 60, 'C',
+        'Güven Çöküşü ve Kırık Aktarım', 'Trust Collapse & Broken Transmission',
+        'Dönem sonu Güven Endeksi 45 kritik eşiğinin altına (' + Math.round(finalTrust) + '/100) geriledi; skor tavanı C (60) ile sınırlandı.',
+        'Terminal Trust Index fell below the 45 broken-transmission floor (' + Math.round(finalTrust) + '/100); score capped at C (60).'
+      );
+    }
+
+    if (maxPiSpike >= 14.0 || (minTrustPath < 35 && finalTrust >= 45)) {
+      applyPenalty(
+        'WHIPLASH_SABOTAGE', 12, 68, 'C',
+        'Dönem İçi İstikrarsızlık ve Zikzak Cezası', 'Mid-Term Instability & Whiplash Penalty',
+        'Dönem içinde sert enflasyon sıçraması (+' + maxPiSpike.toFixed(1) + ' puan) veya güven çöküşü (min ' + Math.round(minTrustPath) + ') yaşandı; dönem sonu toparlama erken tahribatı tam silemez.',
+        'Severe mid-term inflation spike (+' + maxPiSpike.toFixed(1) + ' pp) or trust collapse (min ' + Math.round(minTrustPath) + ') incurred a path-stability penalty.'
+      );
+    }
+
+    if (finalState.terminalCollapse) {
+      applyPenalty(
+        'TERMINAL_COLLAPSE', 25, 39, 'F',
+        finalState.terminalCollapse.titleTr || 'Terminal Kriz Çöküşü',
+        finalState.terminalCollapse.titleEn || 'Terminal Crisis Collapse',
+        finalState.terminalCollapse.reasonTr || 'Makroekonomik ödeme gücü eşiği aşıldı.',
+        finalState.terminalCollapse.reasonEn || 'Macroeconomic solvency threshold was breached.'
+      );
+    }
+
+    var total = roundTo(clamp(rawTotal - totalPenalty, 0, scoreCap), 1);
+
+    var grade = 'F';
+    if (total >= 90) grade = 'A+';
+    else if (total >= 80) grade = 'A';
+    else if (total >= 70) grade = 'B';
+    else if (total >= 55) grade = 'C';
+    else if (total >= 40) grade = 'D';
+
+    return {
+      priceStability: Math.round(sPi),
+      growthJobs: Math.round(sY),
+      fiscalDiscipline: Math.round(sD),
+      incomeEquity: Math.round(sG),
+      policyCredibility: Math.round(sC),
+      rawScore: rawTotal,
+      totalPenalty: totalPenalty,
+      totalScore: total,
+      letterGrade: grade,
+      gradeCap: gradeCap,
+      penalties: penalties,
+      credibilityAudit: {
+        totalQuarters: T,
+        compliantQuarters: compliantQuarters,
+        guidanceBreaches: breachCount,
+        mandateBreaches: mandateBreaches,
+        compliancePct: compliancePct,
+        finalTrustIndex: Math.round(finalTrust),
+        expectationRegime: finalState.expectationRegime || (finalTrust >= 68 ? 'rational' : (finalTrust >= 45 ? 'mixed' : 'adaptive'))
+      }
+    };
+  }
+
+  function computeInflationDecomposition(history, preHistory) {
+    var pre = Array.isArray(preHistory) ? preHistory.map(function (p) { return { quarter: p.label || (p.quarter + '. Ç'), state: p.state || p, shockName: null }; }) : [];
+    var cur = Array.isArray(history) ? history.map(function (h) { return { quarter: h.quarter === 0 ? 'Başlangıç' : (h.quarter + '. Çeyrek'), state: h.state, shockName: h.shockName || null }; }) : [];
+    var rows = pre.concat(cur);
+    var labels = [];
+    var inertia = [];
+    var demand = [];
+    var fxErpt = [];
+    var costShock = [];
+    for (var i = 0; i < rows.length; i++) {
+      var st = rows[i].state;
+      var prev = i > 0 ? rows[i - 1].state : st;
+      labels.push(String(rows[i].quarter));
+      var total = Number(st.inflation || 0);
+      var dFxPct = prev.fxRate > 0 ? ((st.fxRate - prev.fxRate) / prev.fxRate) * 100 : 0;
+      var erptPart = roundTo(Math.max(-2.5, Math.min(total * 0.55, dFxPct * 0.28)), 2);
+      var demandPart = roundTo(Math.max(-3.0, Math.min(total * 0.40, (st.outputGap || 0) * 0.42)), 2);
+      var shockPart = rows[i].shockName ? roundTo(Math.max(0.5, total * 0.16), 2) : 0;
+      var inertiaPart = roundTo(Math.max(0, total - erptPart - demandPart - shockPart), 2);
+      inertia.push(inertiaPart);
+      demand.push(demandPart);
+      fxErpt.push(erptPart);
+      costShock.push(shockPart);
+    }
+    return { labels: labels, inertia: inertia, demand: demand, fxErpt: fxErpt, costShock: costShock };
+  }
+
+  function computeYieldCurve(state, policy, institutional) {
+    var i0 = Number((policy && policy.policyRate != null ? policy.policyRate : state.policyRate) || 7);
+    var pi = Number(state.inflation || 8.5);
+    var cdsPct = Number(state.cds || 180) / 100;
+    var cred = Number.isFinite(Number(state.credibility)) ? Number(state.credibility) : 72;
+    var gap = Number(state.outputGap || 0);
+    var realStance = i0 - pi;
+    var credTerm = (75 - cred) * 0.035;
+    var y3m = roundTo(Math.max(0.2, i0 + 0.15), 2);
+    var y1y = roundTo(Math.max(0.3, i0 + 0.35 - realStance * 0.12 + cdsPct * 0.18), 2);
+    var y2y = roundTo(Math.max(0.4, i0 + 0.55 - realStance * 0.24 + cdsPct * 0.34 + credTerm * 0.5), 2);
+    var y5y = roundTo(Math.max(0.5, i0 + 0.85 - realStance * 0.38 + cdsPct * 0.56 + credTerm * 0.9 - gap * 0.08), 2);
+    var y10y = roundTo(Math.max(0.6, i0 + 1.15 - realStance * 0.48 + cdsPct * 0.78 + credTerm * 1.25 - gap * 0.12), 2);
+    var spread10_2 = roundTo(y10y - y2y, 2);
+    return {
+      tenors: ['3A', '1Y', '2Y', '5Y', '10Y'],
+      yields: [y3m, y1y, y2y, y5y, y10y],
+      spread10_2: spread10_2,
+      inverted: spread10_2 < 0
+    };
+  }
+
+
+  // Pre-Decision Live Risk Compass (3 instant gauges as sliders move)
+  function computeLiveRiskCompass(currentState, candidatePolicy, institutional) {
+    var s = sanitizeState(currentState);
+    var p = candidatePolicy || {};
+    var realRate = Number(p.policyRate || s.policyRate) - s.inflation;
+    var dRate = Number(p.policyRate || s.policyRate) - s.policyRate;
+    var fiscStim = Number(p.govSpending || 26) - 26.0;
+    var inflationPressure = Math.round(clamp(48 + (s.inflation > 10 ? 18 : 0) - realRate * 2.4 + fiscStim * 1.9 - dRate * 1.4, 5, 98));
+    var recessionRisk = Math.round(clamp(32 + Math.max(0, realRate - 2.0) * 3.2 + Math.max(0, dRate) * 2.5 - fiscStim * 1.5 + Math.max(0, s.unemployment - 7.0) * 2.4, 5, 98));
+    var financialStability = Math.round(clamp(76 - Math.max(0, s.cds - 150) * 0.06 - Math.max(0, s.npl - 3.0) * 3.8 - Math.abs(dRate) * 1.6 + (realRate >= 0 ? 6 : -10), 8, 98));
+    return {
+      inflationPressure: inflationPressure,
+      recessionRisk: recessionRisk,
+      financialStability: financialStability
+    };
+  }
+
+  // Devil's Advocate: MPC Dissenting Member Opinion (2-sentence sharp counter-argument before execution)
+  function generateDissentOpinion(prevPolicy, candidatePolicy, state, isEn) {
+    var s = sanitizeState(state);
+    var p0 = prevPolicy || {};
+    var p1 = candidatePolicy || {};
+    var dRate = Number(p1.policyRate || 0) - Number(p0.policyRate || s.policyRate);
+    var dGov = Number(p1.govSpending || 26) - Number(p0.govSpending || 26);
+    var realRate = Number(p1.policyRate || 0) - s.inflation;
+
+    if (dRate >= 3.0) {
+      return isEn
+        ? 'MPC Dissenting Member: Hiking the policy rate by +' + dRate.toFixed(1) + 'pp in a single quarter will cool FX pressure immediately, but given the 2-quarter transmission lag it risks pushing commercial loan rates to ~' + (s.commercialLoanRate + dRate * 0.95).toFixed(1) + '% and triggering SME NPL stress. A calibrated +' + (dRate * 0.5).toFixed(1) + 'pp step paired with higher reserve requirements would protect jobs.'
+        : 'PPK Muhalif Üye Şerhi: Politika faizini tek çeyrekte +' + dRate.toFixed(1) + ' puan artırmak kur baskısını hemen sınırlasa da, 2 çeyreklik aktarım gecikmesiyle ticari kredi faizini %' + (s.commercialLoanRate + dRate * 0.95).toFixed(1) + ' bandına taşıyıp KOBİ takipteki kredilerini (NPL) sıçratabilir. +' + (dRate * 0.5).toFixed(1) + ' puanlık kademeli artış ve zorunlu karşılık desteği istihdamı daha iyi korur.';
+    }
+    if (dRate <= -2.5 && s.inflation > 8.0) {
+      return isEn
+        ? 'MPC Dissenting Member: Cutting rates by ' + dRate.toFixed(1) + 'pp while headline CPI sits at ' + s.inflation.toFixed(1) + '% signals premature easing and risks unanchoring inflation expectations. Holding rates steady for one more quarter would preserve credibility (' + s.credibility + '/100) and prevent renewed FX pass-through.'
+        : 'PPK Muhalif Üye Şerhi: Enflasyon %' + s.inflation.toFixed(1) + ' seviyesindeyken faizi ' + dRate.toFixed(1) + ' puan indirmek erken gevşeme sinyali verip enflasyon beklentilerini bozabilir. Faizi bir çeyrek daha sabit tutmak kredibiliteyi (' + s.credibility + '/100) ve kur istikrarını korur.';
+    }
+    if (dGov >= 2.5 && s.inflation > 6.0) {
+      return isEn
+        ? 'MPC Dissenting Member: Expanding government spending by +' + dGov.toFixed(1) + '% of GDP works directly against monetary tightening and widens the sovereign CDS spread (' + s.cds + 'bp). Fiscal discipline should complement rate policy rather than fuel aggregate demand.'
+        : 'PPK Muhalif Üye Şerhi: Kamu harcamalarını GSYH\'nin %' + dGov.toFixed(1) + '\'i kadar artırmak para politikasının sıkılaştırıcı etkisini zayıflatır ve CDS risk primini (' + s.cds + 'bp) yukarı iter. Mali disiplin talep baskısını dizginlemek için eşgüdümlü yürütülmelidir.';
+    }
+    if (realRate < -3.0) {
+      return isEn
+        ? 'MPC Dissenting Member: Maintaining a deeply negative real policy rate (' + realRate.toFixed(1) + '%) penalizes TL depositors and accelerates currency substitution. Bringing real rates closer to positive territory is essential to anchor inflation.'
+        : 'PPK Muhalif Üye Şerhi: Reel politika faizinin %' + realRate.toFixed(1) + ' ile derin negatif bölgede kalması tasarruf sahibini dövize yönlendirir. Enflasyon ataletini kırmak için reel faizin pozitif bölgeye taşınması şarttır.';
+    }
+    return isEn
+      ? 'MPC Dissenting Member: Current stance appears balanced on paper, yet watch the 2-quarter lag on inflation (' + s.inflation.toFixed(1) + '%) and commercial credit costs (' + s.commercialLoanRate.toFixed(1) + '%). Small proactive adjustments in reserve requirements or fiscal balance could improve the growth-inflation trade-off.'
+      : 'PPK Muhalif Üye Şerhi: Mevcut duruş kağıt üzerinde dengeli görünse de enflasyondaki (%' + s.inflation.toFixed(1) + ') 2 çeyreklik aktarım gecikmesine ve ticari kredi maliyetine (%' + s.commercialLoanRate.toFixed(1) + ') dikkat edin. Zorunlu karşılık veya mali dengede küçük proaktif ayarlamalar büyüme-enflasyon ödünleşimini iyileştirebilir.';
+  }
+
+  function estimateFxReserves(state) {
+    var gdp = Math.max(120, Number(state && state.gdp || 1000));
+    var cds = Math.max(20, Number(state && state.cds || 200));
+    var inf = Math.max(0, Number(state && state.inflation || 10));
+    var bb = Number(state && state.budgetBalance || -3);
+    var ratio = clamp(0.18 - (cds - 150) * 0.00011 - Math.max(0, inf - 10) * 0.0012 + bb * 0.004, 0.035, 0.28);
+    return roundTo(clamp(gdp * ratio, 18, 3500), 1);
+  }
+
+
+  function formatReserves(valBillions, isEn) {
+    var v = Number(valBillions || 0);
+    var sign = v < 0 ? '-' : '';
+    var a = Math.abs(v);
+    if (a >= 1000) {
+      return sign + '$' + (a / 1000).toFixed(2) + (isEn ? ' Trillion' : ' Trilyon');
+    }
+    var numStr = a >= 100 ? String(Math.round(a)) : a.toFixed(1);
+    return sign + '$' + numStr + (isEn ? 'B' : ' Mr');
+  }
+
+
+  function computeYieldCurve(state, policy) {
+    var st = state || {};
+    var pol = policy || {};
+    var iShort = Number(pol.policyRate !== undefined ? pol.policyRate : (st.policyRate !== undefined ? st.policyRate : 10));
+    if (!isFinite(iShort)) iShort = 10;
+    var piNow = Number(st.inflation !== undefined ? st.inflation : 5);
+    var piExp = Number(st.expectedInflation !== undefined ? st.expectedInflation : piNow);
+    var cred = clamp(Number(st.credibility !== undefined ? st.credibility : 65), 5, 100);
+    var credRatio = cred / 100;
+    var cds = Math.max(10, Number(st.cds !== undefined ? st.cds : 100));
+    var debt = Math.max(0, Number(st.debtGdp !== undefined ? st.debtGdp : 40));
+    var og = Number(st.outputGap !== undefined ? st.outputGap : 0);
+    var gdpG = Number(st.gdpGrowth !== undefined ? st.gdpGrowth : 2.0);
+
+    var piTarget = piNow > 12 ? 5.0 : 2.0;
+    var piLR = credRatio * (0.62 * piTarget + 0.38 * piExp) + (1 - credRatio) * (0.20 * piTarget + 0.80 * Math.max(piExp, piNow));
+    var rStar = clamp(1.5 + 0.22 * gdpG + 0.14 * og, -0.5, 4.5);
+    var iLR = Math.max(0.25, rStar + piLR);
+
+    // Term & Sovereign/Fiscal Risk Premium at 10Y horizon
+    var tp10 = clamp(0.85 + (cds / 100) * 0.42 + Math.max(0, debt - 60) * 0.025 + (1 - credRatio) * 1.60, 0.35, 11.5);
+
+    var specs = [
+      { key: '3M', labelTr: '3 Ay', labelEn: '3M', w: 0.94, tpScale: 0.04 },
+      { key: '1Y', labelTr: '1 Yıl', labelEn: '1Y', w: 0.72, tpScale: 0.18 },
+      { key: '2Y', labelTr: '2 Yıl', labelEn: '2Y', w: 0.48, tpScale: 0.36 },
+      { key: '5Y', labelTr: '5 Yıl', labelEn: '5Y', w: 0.22, tpScale: 0.72 },
+      { key: '10Y', labelTr: '10 Yıl', labelEn: '10Y', w: 0.08, tpScale: 1.00 }
+    ];
+    var points = specs.map(function (sp) {
+      var val = sp.w * iShort + (1 - sp.w) * iLR + sp.tpScale * tp10;
+      return {
+        key: sp.key,
+        labelTr: sp.labelTr,
+        labelEn: sp.labelEn,
+        yield: roundTo(clamp(val, 0.05, 120.0), 2)
+      };
+    });
+    var y3m = points[0].yield;
+    var y2y = points[2].yield;
+    var y10y = points[4].yield;
+    var spread10_2Bp = Math.round((y10y - y2y) * 100);
+    var spread10_3mBp = Math.round((y10y - y3m) * 100);
+    var regime = spread10_2Bp < -25 ? 'inverted' : (spread10_2Bp <= 40 ? 'flat' : 'normal');
+    return {
+      points: points,
+      y3m: y3m,
+      y2y: y2y,
+      y10y: y10y,
+      spread10_2Bp: spread10_2Bp,
+      spread10_3mBp: spread10_3mBp,
+      iLR: roundTo(iLR, 2),
+      tp10: roundTo(tp10, 2),
+      regime: regime
+    };
+  }
+
+  var api = {
+    G20_COUNTRIES: G20_COUNTRIES,
+    computeLiveRiskCompass: computeLiveRiskCompass,
+    generateDissentOpinion: generateDissentOpinion,
+    computeInflationDecomposition: computeInflationDecomposition,
+    computeYieldCurve: computeYieldCurve,
+    ARCHETYPES: ARCHETYPES,
+    HISTORICAL_CASES: HISTORICAL_CASES,
+    POLICY_PRESETS: POLICY_PRESETS,
+    CHOLESKY_VARS: CHOLESKY_VARS,
+    CORR_MATRIX_7X7: CORR_MATRIX_7X7,
+    CHOLESKY_L: CHOLESKY_L,
+    clamp: clamp,
+    roundTo: roundTo,
+    clone: clone,
+    hashString: hashString,
+    createSeededRNG: createSeededRNG,
+    computeVerificationHash: computeVerificationHash,
+    choleskyDecompose: choleskyDecompose,
+    imputeMissingVariables: imputeMissingVariables,
+    generateProceduralCountry: generateProceduralCountry,
+    computeInitialHealthRadar: computeInitialHealthRadar,
+    sanitizeState: sanitizeState,
+    generatePreHistory: generatePreHistory,
+    checkPolicyGuards: checkPolicyGuards,
+    evaluateForwardGuidance: evaluateForwardGuidance,
+    evaluateTerminalCollapse: evaluateTerminalCollapse,
+    computeTransmissionLags: computeTransmissionLags,
+    stepMacro: stepMacro,
+    predictGhostStep: predictGhostStep,
+    computeFanProjection: computeFanProjection,
+    computeIRF: computeIRF,
+    analyzePostMortem: analyzePostMortem,
+    simulateMonomorphismBot: simulateMonomorphismBot,
+    auditScenario: auditScenario,
+    autoCalibrateScenario: autoCalibrateScenario,
+    estimateFxReserves: estimateFxReserves,
+    formatReserves: formatReserves,
+    computeScorecard: computeScorecard,
+    computeYieldCurve: computeYieldCurve
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.EconChessMath = api;
+})(typeof window !== 'undefined' ? window : globalThis);
