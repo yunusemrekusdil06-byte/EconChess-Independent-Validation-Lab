@@ -1,0 +1,697 @@
+{
+  "meta": {
+    "task": "TASK8_LONG_HORIZON_STEADY_STATE_AND_TERMINAL_MAP",
+    "indexSha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+    "timestampUtc": "2026-12-30T02:37:42.040Z"
+  },
+  "partA_longHorizon80Q": {
+    "hold": {
+      "TR": {
+        "code": "TR",
+        "mode": "hold",
+        "q0": {
+          "inf": 30.08,
+          "growth": 3,
+          "unemp": 8.3,
+          "debt": 29.8,
+          "cds": 284,
+          "car": 17.6,
+          "npl": 2.4,
+          "resMo": 5.1,
+          "gdp": 1320
+        },
+        "q40": {
+          "inf": -1.5,
+          "growth": -3.2,
+          "unemp": 33.36,
+          "debt": 246,
+          "cds": 890,
+          "car": 7.43,
+          "npl": 32,
+          "resMo": 15.5,
+          "gdp": 1179.7
+        },
+        "q80": {
+          "inf": -1.5,
+          "growth": -3.64,
+          "unemp": 35,
+          "debt": 265,
+          "cds": 1122,
+          "car": 16.73,
+          "npl": 32,
+          "resMo": 24,
+          "gdp": 819
+        },
+        "firstTerminal": {
+          "quarter": 25,
+          "code": "BANKING_COLLAPSE"
+        },
+        "quartersAtHardClamp": 0
+      },
+      "US": {
+        "code": "US",
+        "mode": "hold",
+        "q0": {
+          "inf": 3.7,
+          "growth": 2.9,
+          "unemp": 4,
+          "debt": 122.4,
+          "cds": 42,
+          "car": 15.8,
+          "npl": 1.4,
+          "resMo": 9,
+          "gdp": 25000
+        },
+        "q40": {
+          "inf": 130,
+          "growth": 6.07,
+          "unemp": 1.8,
+          "debt": 13,
+          "cds": 2200,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 0.2,
+          "gdp": 25000
+        },
+        "q80": {
+          "inf": 130,
+          "growth": 6.07,
+          "unemp": 1.8,
+          "debt": 6,
+          "cds": 2200,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 0.2,
+          "gdp": 25000
+        },
+        "firstTerminal": {
+          "quarter": 20,
+          "code": "RESERVE_EXHAUSTION"
+        },
+        "quartersAtHardClamp": 59
+      },
+      "DE": {
+        "code": "DE",
+        "mode": "hold",
+        "q0": {
+          "inf": 2.6,
+          "growth": 0.8,
+          "unemp": 3.5,
+          "debt": 63.4,
+          "cds": 28,
+          "car": 18.4,
+          "npl": 1.3,
+          "resMo": 14.5,
+          "gdp": 4680
+        },
+        "q40": {
+          "inf": 130,
+          "growth": 6.07,
+          "unemp": 1.8,
+          "debt": 7,
+          "cds": 2200,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 2.3,
+          "gdp": 7470
+        },
+        "q80": {
+          "inf": 130,
+          "growth": 6.07,
+          "unemp": 1.8,
+          "debt": 6,
+          "cds": 2200,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 0.2,
+          "gdp": 13646.6
+        },
+        "firstTerminal": {
+          "quarter": 31,
+          "code": "SOVEREIGN_DEFAULT"
+        },
+        "quartersAtHardClamp": 58
+      },
+      "JP": {
+        "code": "JP",
+        "mode": "hold",
+        "q0": {
+          "inf": 2.5,
+          "growth": 1.1,
+          "unemp": 2.5,
+          "debt": 248,
+          "cds": 34,
+          "car": 16.9,
+          "npl": 1.2,
+          "resMo": 16.2,
+          "gdp": 4180
+        },
+        "q40": {
+          "inf": 130,
+          "growth": 6.07,
+          "unemp": 1.8,
+          "debt": 12,
+          "cds": 2200,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 7.5,
+          "gdp": 6297.5
+        },
+        "q80": {
+          "inf": 130,
+          "growth": 6.07,
+          "unemp": 1.8,
+          "debt": 6,
+          "cds": 2200,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 2,
+          "gdp": 11504.4
+        },
+        "firstTerminal": {
+          "quarter": 26,
+          "code": "SOVEREIGN_DEFAULT"
+        },
+        "quartersAtHardClamp": 62
+      },
+      "CN": {
+        "code": "CN",
+        "mode": "hold",
+        "q0": {
+          "inf": 0.6,
+          "growth": 4.5,
+          "unemp": 5.1,
+          "debt": 88.5,
+          "cds": 64,
+          "car": 15.4,
+          "npl": 2.2,
+          "resMo": 18.8,
+          "gdp": 18700
+        },
+        "q40": {
+          "inf": 123.73,
+          "growth": 6.07,
+          "unemp": 1.8,
+          "debt": 15.1,
+          "cds": 2200,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 6.5,
+          "gdp": 25000
+        },
+        "q80": {
+          "inf": 130,
+          "growth": 6.07,
+          "unemp": 1.8,
+          "debt": 6,
+          "cds": 2200,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 5.4,
+          "gdp": 25000
+        },
+        "firstTerminal": {
+          "quarter": 36,
+          "code": "SOVEREIGN_DEFAULT"
+        },
+        "quartersAtHardClamp": 51
+      },
+      "BR": {
+        "code": "BR",
+        "mode": "hold",
+        "q0": {
+          "inf": 4.82,
+          "growth": 2.4,
+          "unemp": 6.8,
+          "debt": 88.2,
+          "cds": 165,
+          "car": 16.8,
+          "npl": 3.4,
+          "resMo": 13.4,
+          "gdp": 2290
+        },
+        "q40": {
+          "inf": -1.5,
+          "growth": -0.15,
+          "unemp": 15.42,
+          "debt": 193.2,
+          "cds": 415,
+          "car": 11.96,
+          "npl": 21.47,
+          "resMo": 8.6,
+          "gdp": 2480
+        },
+        "q80": {
+          "inf": -1.5,
+          "growth": -1.08,
+          "unemp": 17.38,
+          "debt": 265,
+          "cds": 645,
+          "car": 8.24,
+          "npl": 32,
+          "resMo": 12.1,
+          "gdp": 2255.3
+        },
+        "firstTerminal": {
+          "quarter": 48,
+          "code": "SOVEREIGN_DEFAULT"
+        },
+        "quartersAtHardClamp": 0
+      }
+    },
+    "taylor_orthodox": {
+      "TR": {
+        "code": "TR",
+        "mode": "taylor_orthodox",
+        "q0": {
+          "inf": 30.08,
+          "growth": 3,
+          "unemp": 8.3,
+          "debt": 29.8,
+          "cds": 284,
+          "car": 17.6,
+          "npl": 2.4,
+          "resMo": 5.1,
+          "gdp": 1320
+        },
+        "q40": {
+          "inf": 4.93,
+          "growth": 2.37,
+          "unemp": 6.4,
+          "debt": 20.3,
+          "cds": 106,
+          "car": 21.05,
+          "npl": 3.63,
+          "resMo": 4.6,
+          "gdp": 1641.3
+        },
+        "q80": {
+          "inf": 4.93,
+          "growth": 2.37,
+          "unemp": 6.4,
+          "debt": 8.3,
+          "cds": 136,
+          "car": 25,
+          "npl": 2.43,
+          "resMo": 3.1,
+          "gdp": 2079.7
+        },
+        "firstTerminal": null,
+        "quartersAtHardClamp": 5
+      },
+      "US": {
+        "code": "US",
+        "mode": "taylor_orthodox",
+        "q0": {
+          "inf": 3.7,
+          "growth": 2.9,
+          "unemp": 4,
+          "debt": 122.4,
+          "cds": 42,
+          "car": 15.8,
+          "npl": 1.4,
+          "resMo": 9,
+          "gdp": 25000
+        },
+        "q40": {
+          "inf": 4.96,
+          "growth": 1.49,
+          "unemp": 6.36,
+          "debt": 155,
+          "cds": 514,
+          "car": 25,
+          "npl": 1.81,
+          "resMo": 0.4,
+          "gdp": 25000
+        },
+        "q80": {
+          "inf": 5.02,
+          "growth": 0.45,
+          "unemp": 6.95,
+          "debt": 243.9,
+          "cds": 684,
+          "car": 25,
+          "npl": 1.92,
+          "resMo": 0.2,
+          "gdp": 25000
+        },
+        "firstTerminal": {
+          "quarter": 76,
+          "code": "SOVEREIGN_DEFAULT"
+        },
+        "quartersAtHardClamp": 47
+      },
+      "DE": {
+        "code": "DE",
+        "mode": "taylor_orthodox",
+        "q0": {
+          "inf": 2.6,
+          "growth": 0.8,
+          "unemp": 3.5,
+          "debt": 63.4,
+          "cds": 28,
+          "car": 18.4,
+          "npl": 1.3,
+          "resMo": 14.5,
+          "gdp": 4680
+        },
+        "q40": {
+          "inf": 3.06,
+          "growth": 2.33,
+          "unemp": 6.47,
+          "debt": 51.1,
+          "cds": 95,
+          "car": 22.06,
+          "npl": 0.96,
+          "resMo": 5.1,
+          "gdp": 5903.5
+        },
+        "q80": {
+          "inf": 3.06,
+          "growth": 2.33,
+          "unemp": 6.47,
+          "debt": 39.1,
+          "cds": 101,
+          "car": 25,
+          "npl": 0.6,
+          "resMo": 4.8,
+          "gdp": 7446.3
+        },
+        "firstTerminal": null,
+        "quartersAtHardClamp": 10
+      },
+      "JP": {
+        "code": "JP",
+        "mode": "taylor_orthodox",
+        "q0": {
+          "inf": 2.5,
+          "growth": 1.1,
+          "unemp": 2.5,
+          "debt": 248,
+          "cds": 34,
+          "car": 16.9,
+          "npl": 1.2,
+          "resMo": 16.2,
+          "gdp": 4180
+        },
+        "q40": {
+          "inf": 3.11,
+          "growth": 0.11,
+          "unemp": 7.12,
+          "debt": 265,
+          "cds": 419,
+          "car": 25,
+          "npl": 2.14,
+          "resMo": 14.5,
+          "gdp": 4231.2
+        },
+        "q80": {
+          "inf": 3.11,
+          "growth": 0.11,
+          "unemp": 7.64,
+          "debt": 265,
+          "cds": 419,
+          "car": 25,
+          "npl": 2.16,
+          "resMo": 14.8,
+          "gdp": 4275.2
+        },
+        "firstTerminal": null,
+        "quartersAtHardClamp": 47
+      },
+      "CN": {
+        "code": "CN",
+        "mode": "taylor_orthodox",
+        "q0": {
+          "inf": 0.6,
+          "growth": 4.5,
+          "unemp": 5.1,
+          "debt": 88.5,
+          "cds": 64,
+          "car": 15.4,
+          "npl": 2.2,
+          "resMo": 18.8,
+          "gdp": 18700
+        },
+        "q40": {
+          "inf": 1.82,
+          "growth": 2.38,
+          "unemp": 6.33,
+          "debt": 76.3,
+          "cds": 109,
+          "car": 19.75,
+          "npl": 1.4,
+          "resMo": 7.3,
+          "gdp": 23642.2
+        },
+        "q80": {
+          "inf": 1.82,
+          "growth": 2.38,
+          "unemp": 6.33,
+          "debt": 63.3,
+          "cds": 88,
+          "car": 23.59,
+          "npl": 0.6,
+          "resMo": 6.9,
+          "gdp": 25000
+        },
+        "firstTerminal": null,
+        "quartersAtHardClamp": 0
+      },
+      "BR": {
+        "code": "BR",
+        "mode": "taylor_orthodox",
+        "q0": {
+          "inf": 4.82,
+          "growth": 2.4,
+          "unemp": 6.8,
+          "debt": 88.2,
+          "cds": 165,
+          "car": 16.8,
+          "npl": 3.4,
+          "resMo": 13.4,
+          "gdp": 2290
+        },
+        "q40": {
+          "inf": 4.9,
+          "growth": 2.38,
+          "unemp": 6.39,
+          "debt": 72.5,
+          "cds": 103,
+          "car": 21.21,
+          "npl": 2.26,
+          "resMo": 6.1,
+          "gdp": 2891.3
+        },
+        "q80": {
+          "inf": 4.92,
+          "growth": 2.38,
+          "unemp": 6.39,
+          "debt": 56.5,
+          "cds": 113,
+          "car": 25,
+          "npl": 1.06,
+          "resMo": 4.3,
+          "gdp": 3664.4
+        },
+        "firstTerminal": null,
+        "quartersAtHardClamp": 3
+      }
+    },
+    "summary": {
+      "profilesTested": 6,
+      "holdTerminals80Q": [
+        {
+          "code": "BANKING_COLLAPSE",
+          "quarter": 25
+        },
+        {
+          "code": "RESERVE_EXHAUSTION",
+          "quarter": 20
+        },
+        {
+          "code": "SOVEREIGN_DEFAULT",
+          "quarter": 31
+        },
+        {
+          "code": "SOVEREIGN_DEFAULT",
+          "quarter": 26
+        },
+        {
+          "code": "SOVEREIGN_DEFAULT",
+          "quarter": 36
+        },
+        {
+          "code": "SOVEREIGN_DEFAULT",
+          "quarter": 48
+        }
+      ],
+      "taylorTerminals80Q": [
+        {
+          "code": "SOVEREIGN_DEFAULT",
+          "quarter": 76
+        }
+      ],
+      "carAtCeiling25UnderTaylorCount": 5
+    }
+  },
+  "partB_terminalUnitBoundaryMap": {
+    "carZeroBypass": {
+      "input": {
+        "car": 0,
+        "npl": 30,
+        "inflation": 10,
+        "cds": 200,
+        "reserveMonths": 5,
+        "debtGdp": 50
+      },
+      "result": null
+    },
+    "carPositiveTrigger": {
+      "input": {
+        "car": 7.2,
+        "npl": 22,
+        "inflation": 10,
+        "cds": 200,
+        "reserveMonths": 5,
+        "debtGdp": 50
+      },
+      "result": "BANKING_COLLAPSE"
+    },
+    "reserveZeroMonthsLowCdsBypass": {
+      "input": {
+        "reserveMonths": 0.2,
+        "cds": 699,
+        "inflation": 10,
+        "debtGdp": 50,
+        "car": 15,
+        "npl": 3
+      },
+      "result": null
+    },
+    "debt280Cds499Bypass": {
+      "input": {
+        "debtGdp": 280,
+        "cds": 499,
+        "reserveMonths": 5,
+        "inflation": 5,
+        "car": 15,
+        "npl": 2
+      },
+      "initDebt": 255,
+      "result": null
+    },
+    "initDebt170Loophole": {
+      "input": {
+        "debtGdp": 244,
+        "cds": 1599,
+        "reserveMonths": 5,
+        "inflation": 50,
+        "car": 15,
+        "npl": 2
+      },
+      "initDebt": 170,
+      "result": null
+    },
+    "simultaneousAll4Masking": {
+      "input": {
+        "reserveMonths": 0.2,
+        "cds": 2000,
+        "debtGdp": 260,
+        "inflation": 130,
+        "car": 6.5,
+        "npl": 32
+      },
+      "result": "RESERVE_EXHAUSTION"
+    }
+  },
+  "partC_dynamicReachabilityOf4TerminalCodes": {
+    "scenarios": {
+      "hyperinflation_populist": {
+        "firstTerminal": {
+          "quarter": 8,
+          "code": "SOVEREIGN_DEFAULT"
+        },
+        "allCodesHitAcross40Q": [
+          "SOVEREIGN_DEFAULT"
+        ],
+        "extrema40Q": {
+          "minCar": 17.6,
+          "maxCar": 25,
+          "maxNpl": 14.39,
+          "maxInf": 130,
+          "maxCds": 2200,
+          "minResMo": 5.1,
+          "maxDebt": 39.3
+        },
+        "q40": {
+          "inf": 130,
+          "car": 25,
+          "npl": 14.39,
+          "cds": 2200,
+          "resMo": 9.7,
+          "debt": 28.5,
+          "unemp": 1.8,
+          "gdpGrowth": 6.25
+        }
+      },
+      "extreme_austerity_bank_crush": {
+        "firstTerminal": null,
+        "allCodesHitAcross40Q": [],
+        "extrema40Q": {
+          "minCar": 7.88,
+          "maxCar": 25,
+          "maxNpl": 32,
+          "maxInf": 30.08,
+          "maxCds": 620,
+          "minResMo": 5.1,
+          "maxDebt": 29.8
+        },
+        "q40": {
+          "inf": 0.14,
+          "car": 25,
+          "npl": 32,
+          "cds": 620,
+          "resMo": 24,
+          "debt": 6,
+          "unemp": 35,
+          "gdpGrowth": -2.25
+        }
+      },
+      "reserve_burn_attack": {
+        "firstTerminal": {
+          "quarter": 8,
+          "code": "SOVEREIGN_DEFAULT"
+        },
+        "allCodesHitAcross40Q": [
+          "SOVEREIGN_DEFAULT"
+        ],
+        "extrema40Q": {
+          "minCar": 17.6,
+          "maxCar": 25,
+          "maxNpl": 9.72,
+          "maxInf": 130,
+          "maxCds": 2200,
+          "minResMo": 5.1,
+          "maxDebt": 40.4
+        },
+        "q40": {
+          "inf": 130,
+          "car": 25,
+          "npl": 9.72,
+          "cds": 2200,
+          "resMo": 18.7,
+          "debt": 30.4,
+          "unemp": 1.8,
+          "gdpGrowth": 6.19
+        }
+      }
+    },
+    "observedTerminalCodes": [
+      "SOVEREIGN_DEFAULT"
+    ],
+    "bankingCollapseDynamicallyReached": false
+  },
+  "assertionsPassed": 7,
+  "assertionsTotal": 7
+}
