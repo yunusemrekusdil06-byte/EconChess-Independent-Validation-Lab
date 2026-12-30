@@ -101,3 +101,8 @@
 - **Tamamlanan Çıktılar:** 20 adet bireysel `SIM-001_GEMINI.json`–`SIM-020_GEMINI.json`, `BLOCK_01_SUMMARY_GEMINI.csv` (`6dcfa33358`), `BLOCK_01_OBSERVATION_REPORT_GEMINI.md` (`8cdbd82bec`).
 - **Katman Alfa A4 İç Delta Denetimi:** `3648/3648` tutarlı (`0` hata).
 - **Özet:** `12/20` profil 16Ç tamamladı, `8/20` profil Q8'de 2. dönem kilidine takıldı (`US, JP, tip2, tip3, hist_2001, hist_1970s, hist_2008, hist_2022`). Sıradaki blok: **Blok 02 (`SIM-021` – `SIM-040`, Ortodoks Taylor Kuralı)** — kullanıcı `d` yazdığında başlanacak.
+#### Blok 02 Tamamlandı (`SIM-021` – `SIM-040` | `20/20` — `40/300` GERÇEK CHROME DOM + TAYLOR BUTONU)
+- **Yürütme:** Her çeyrekte sitenin kendi `#btn-apply-taylor-rate` butonuna tıklanarak (`0` tıklama) 20 profilin tamamı oynandı ve anında GitHub'a pushlandı (`181.5 sn`).
+- **Katman Alfa A1/A4 Denetimi:** SHA-256 doğrulandı; `4864/4864` iç delta tutarlı (`0` hata).
+- **Çıktılar:** `block_02/SIM-021_GEMINI.json`–`SIM-040_GEMINI.json`, `BLOCK_02_SUMMARY_GEMINI.csv` (`649582a801`), `BLOCK_02_OBSERVATION_REPORT_GEMINI.md` (`ec8aece16b`).
+- **Özet:** `12/20` profil 2. dönemi açtı; A/A+ alanlar: tip4 (94.2/A+); Terminal çöküşler: JP (Q5:SOVEREIGN_DEFAULT), tip2 (Q7:RESERVE_EXHAUSTION). Sıradaki blok: **Blok 03 (`SIM-041` – `SIM-060`, Ani %0 Politika Faizi Şoku)** — kullanıcı `d` yazdığında başlanacak.
