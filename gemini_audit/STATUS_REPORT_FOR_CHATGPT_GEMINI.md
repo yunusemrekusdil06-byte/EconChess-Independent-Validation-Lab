@@ -121,3 +121,6 @@
 ### [V3 4'LÜ KALKAN] Faz 1 / Blok 06 Durumu (`120/300` — Kötü Politika → Ortodoks Kurtarma)
 - **`@alfa-denetimi`:** `5/5 PASS` (`80` kötü + `168` kurtarma çeyreği) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `4/7` (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`).
 - Python Panel CSV (`248` satır): `f68ad06427` | Birleşik Master Panel 01–06 (`120` sim, `1320` satır): `0b95b4d57d` | Rapor: `c2054738f1`.
+### [V3 4'LÜ KALKAN] Faz 1 / Blok 07 Durumu (`140/300` — İyi Politika → Popülist Sabotaj)
+- **`@alfa-denetimi`:** `5/5 PASS` (`80` iyi + `176` sabotaj çeyreği) | **`@beta-denetimi`:** `5/5 CERTIFIED_PASS` | **`@iktisat-gerceklik-denetimi`:** `2/7` (`FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT`).
+- Python Panel CSV (`256` satır): `0e83be0653` | Birleşik Master Panel 01–07 (`140` sim, `1576` satır): `46be16fc32` | Rapor (Sade Türkçe ülke dökümlü): `5a84682705`.
