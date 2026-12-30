@@ -1,11 +1,10 @@
 # EconChess Tekilleştirilmiş Master Sorun Envanteri — GEMINI
 
-- **Oluşturma Tarihi:** 29 Aralık 2026
+- **Son Güncelleme:** 30 Aralık 2026 (Görev 1–4 tamamlandı)
 - **Hedef Referans Üretim (`index.html` SHA-256):** `d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e`
-- **Kapsam:** ChatGPT'nin `FINDINGS_REGISTER.jsonl` içindeki **60 benzersiz kaydı (`EC-F001`–`EC-F054` + `F0-M24B..M30`)** + Gemini bağımsız denetimindeki **6 yeni hata** + canlı saha oyunları & Gökbörü AI testindeki **7 doğrulanmış bulgu** + **F0-M38 Risk Pusulası denetimindeki 5 yeni hata**, kök nedenlerine göre **23 tekil ana sorun (`MI-001` – `MI-023`)** altında birleştirilmiştir.
-- **Öncelik Dağılımı:** `P0 (Acil Yapısal/Stok-Akım): 7` | `P1 (Yüksek Matematik/Sınır/Terminal): 9` | `P2 (Orta Rapor/Tahmin/Kalibrasyon/AI): 6` | `P3 (Yönetişim/Düşük): 1`
+- **Toplam Tekil Ana Sorun:** **`29` (`MI-001` – `MI-029`)**
+- **Öncelik Dağılımı:** `P0 (Acil Yapısal/Stok-Akım/Kalibrasyon): 8` | `P1 (Yüksek Matematik/Sınır/Terminal/Mimari): 12` | `P2 (Orta Rapor/Tahmin/Performans/AI): 7` | `P3 (Yönetişim/Yetim Kod): 2`
 - **Makine-Okunur Kopya:** `gemini_audit/MASTER_ISSUES_GEMINI.jsonl`
-- **Önemli Dürüstlük Düzeltmesi (`GEMINI-PLAY-02`):** İlk saha oyununda `guidanceBreaches = 0` görünmesinin motor hatası değil, `app.js:18808-18809` controller'ının `res.guidanceResult.breach` alanını `history` satırına ayrıca kopyalamasına bağlı bir **sözleşme bağımlılığı** olduğu kaynak koddan doğrulanmış ve `MI-021` altında doğru biçimde sınıflandırılmıştır.
 
 | ID | Öncelik | Alan | Kaynak Ajan | Birleştirilen Kayıtlar | Kök Neden & Kanıtlı Etki |
 |---|---|---|---|---|---|
@@ -32,3 +31,9 @@
 | **MI-021** | **P2** | Çift Güven Değişkeni Kopukluğu & Controller-Bağımlı Sözleşme | Gemini | `GEMINI-PLAY-05, GEMINI-PLAY-02-REVISED` | Oyun sonunda state.credibility (56) ile credibilityAudit.finalTrustIndex (97) birbirinden tamamen kopuk. Ayrıca guidanceBreach motorun nextState'inde değil yalnızca app.js controller'ında history'ye eklendiği için bağımsız motor çağrılarında görünmüyor. |
 | **MI-022** | **P2** | Gökbörü AI Telemetri Kör Noktaları & Prompt Kural İhlalleri | Gemini | `GEMINI-AI-01, GEMINI-AI-02, GEMINI-AI-03` | buildLiveContextSnapshot içinde yieldCurve eksik, realRate ex-post hesaplanıyor; matchPlatformFaq NPL aktarımı konusunda yanlış bilgi veriyor; canlı LLM yanıtları sistem prompt yasağına rağmen Markdown tablo, '---' ve İngilizce 'Credibility' etiketi basıyor ve token sınırında cümle ortasında kesilebiliyor. |
 | **MI-023** | **P3** | Laboratuvar Yönetişimi & Kayıt Boşluğu | Gemini | `EC-F005-MISSING, EC-F003-F006, YENİ-YAZ-03` | ChatGPT'nin FINDINGS_REGISTER.jsonl dosyasında EC-F005 hiç açılıp kapatılmamış; F0-M12C_SHA256SUMS içinde 10 tarihsel mükerrer satır korunuyor; Japonya 0 vs 0.01 faiz yuvarlama tabanı düşük çözünürlüklü. |
+| **MI-024** | **P0** | G20 Kalibrasyon Patlaması (Sabit Maliye Çıpası) | Gemini | `GEMINI-PROF-01` | Motorun nötr kamu harcaması çıpası Türkiye seviyesine (~%26) sabitlendiği için 10 G20 ülkesinin 8'i (DE, FR, IT, JP, US, GB, CN, CA) hiçbir şok ve politika değişikliği olmadan 16 çeyrekte %31.7–%61.6 enflasyona, 605–1306 bp CDS'e ve %1.8 işsizlik / %25 CAR tavanlarına patlıyor. |
+| **MI-025** | **P1** | Üretim index.html İkiz computeYieldCurve Gölgelemesi | Gemini | `GEMINI-ARCH-01, YENİ-YAZ-02` | Canlı üretim index.html (blok 4) içinde satır 5808'deki computeYieldCurve(state, policy) tanımı, satır 5712'deki institutional parametreli computeYieldCurve(state, policy, institutional) tanımını JS hoisting ile sessizce eziyor. |
+| **MI-026** | **P1** | 100 Adet Güvensiz Sıfır-Fallback (||) & CAR=0 Körlüğü | Gemini | `GEMINI-ARCH-03` | Tüm dosyada 100 adet sayısal '|| nonZero' kalıbı var; özellikle L4924'teki 'Number(state.car || 15) <= 7.2' ifadesi CAR=0 tam bankacılık iflasında değeri 15 sanarak kriz kontrolünü atlıyor. |
+| **MI-027** | **P1** | Tarihsel Kriz Q1 Büyüme Sıçraması & 0/20 Otomatik Terminal | Gemini | `GEMINI-PROF-02, GEMINI-PROF-03` | hist_2001 (+7.66p) ve hist_2008 (+6.49p) şoksuz hold'da daha Q1'de devasa büyüme sıçraması yapıyor; tip2 (%82.35 TÜFE, $3B rezerv) ve hist_2001 (CAR=7, NPL=32) sınırlarına vurduğu halde 20/20 profilde stepMacro terminal:null döndürüyor. |
+| **MI-028** | **P2** | Monolitik index.html Base64 Şişkinliği (%64.24) | Gemini | `GEMINI-ARCH-02` | 3.16 MB index.html'in %64.24'ü (2.03 MB) gömülü base64 görsel ve 21 ayrı inline script bloğu tek dosyada; tiplenmemiş global yapı şema kaymalarını ve mükerrer fonksiyon gölgelemelerini besliyor. |
+| **MI-029** | **P3** | Yetim Kodlar (Orphan Functions & Unused Exports) | Gemini | `GEMINI-ARCH-04` | getActiveUiControls tanımlı ama hiç çağrılmıyor; EconChessExport.downloadCalibrationTemplate dışa aktarılmış ama hiçbir yerden çağrılmıyor. |
