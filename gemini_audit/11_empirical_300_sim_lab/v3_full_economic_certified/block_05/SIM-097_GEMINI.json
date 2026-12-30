@@ -1,0 +1,1223 @@
+{
+  "simId": "SIM-097",
+  "profile": "hist_2001",
+  "executionMode": "REAL_CHROME_CDP_DOM_CLICKS",
+  "chromeBrowser": "Chrome/156.0.8078.114",
+  "chromeV8": "15.6.75.63",
+  "indexSha256": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+  "domClickCount": 14,
+  "domClicksSample": [
+    {
+      "label": "LANDING_START",
+      "selector": "#btn-landing-start",
+      "ts": "2026-12-30T09:12:17.016308+00:00"
+    },
+    {
+      "label": "SELECT_PROFILE_hist_2001",
+      "matched": {
+        "matchedBy": "dataset",
+        "dataset": {
+          "archetype": "hist_2001"
+        }
+      }
+    },
+    {
+      "label": "LAUNCH_COCKPIT",
+      "selector": "#btn-launch-cockpit",
+      "ts": "2026-12-30T09:12:17.424866+00:00"
+    },
+    {
+      "label": "BRIEFING_ENTER_COCKPIT",
+      "selector": "#btn-briefing-enter-cockpit"
+    },
+    {
+      "label": "ENABLE_INSTANT_MODE",
+      "selector": "#toggle-instant-mode"
+    },
+    {
+      "label": "EXECUTE_Q1",
+      "selector": "#btn-execute-quarter",
+      "ts": "2026-12-30T09:12:18.235523+00:00"
+    }
+  ],
+  "quartersPlayed": 8,
+  "term2Unlocked": false,
+  "q8MidtermScore": null,
+  "finalReportScore": 0.5,
+  "finalReportHead": "",
+  "q0": {
+    "turn": 0,
+    "maxTurns": 8,
+    "termNumber": 1,
+    "currentPage": "cockpit",
+    "politicalEconomyEnabled": false,
+    "policy": {
+      "policyRate": 58,
+      "govSpending": 29,
+      "ltvLimit": 55,
+      "dstiLimit": 35,
+      "taxWedge": 35,
+      "corpTaxRate": 25,
+      "tlReserveReq": 18,
+      "fxIntervention": -2,
+      "guidance": "hawkish"
+    },
+    "macro": {
+      "inflation": 54.4,
+      "gdp": 240,
+      "gdpGrowth": -5.7,
+      "outputGap": -4.2,
+      "unemployment": 10.6,
+      "commercialLoanRate": 66.43,
+      "fxRate": 1.45,
+      "cds": 820,
+      "fxReserves": 22,
+      "reserveMonths": 2.1,
+      "car": 10.2,
+      "npl": 14.5,
+      "nim": 2.4,
+      "debtGdp": 74,
+      "budgetBalance": -11.2,
+      "primaryBalance": 2.1,
+      "credibility": 28,
+      "trustIndex": 28,
+      "expectationRegime": "adaptive",
+      "transmissionBroken": false,
+      "terminalCollapse": null
+    },
+    "household": {
+      "gini": 0.429,
+      "hhGini": 0.429,
+      "palmaRatio": 2.17,
+      "defaultRate": 5.8,
+      "fragileCount": 732,
+      "avgDsti": 61.9,
+      "avgStress": 62,
+      "avgMutfakEnflasyonu": 60.4
+    },
+    "riskCompass": {
+      "inflationPressure": 63,
+      "recessionRisk": 41,
+      "financialStability": 8
+    },
+    "scorecard": {
+      "priceStability": 86,
+      "growthJobs": 89,
+      "fiscalDiscipline": 0,
+      "incomeEquity": 100,
+      "policyCredibility": 76,
+      "rawScore": 74.4,
+      "totalPenalty": 0,
+      "totalScore": 74.4,
+      "letterGrade": "B",
+      "gradeCap": null,
+      "penalties": [],
+      "credibilityAudit": {
+        "totalQuarters": 1,
+        "compliantQuarters": 1,
+        "guidanceBreaches": 0,
+        "mandateBreaches": 0,
+        "compliancePct": 100,
+        "finalTrustIndex": 65,
+        "expectationRegime": "mixed"
+      }
+    },
+    "reportVisible": false,
+    "term2ButtonVisible": false,
+    "execButtonDisabled": false,
+    "execButtonText": "1. ÇEYREĞİ HESAPLA",
+    "reportScoreMatch": "74.4",
+    "reportGrade": null,
+    "reportTextHead": ""
+  },
+  "quarters": [
+    {
+      "quarter": "Q1",
+      "elapsedMs": 198.47,
+      "timestampUtc": "2026-12-30T09:12:18.393819+00:00",
+      "preQuarterAction": {
+        "rateUsed": true,
+        "govUsed": true,
+        "taxUsed": true,
+        "fxUsed": true,
+        "targets": {
+          "rate": 5,
+          "gov": 45,
+          "tax": 10,
+          "fx": -12
+        },
+        "before": {
+          "policyRate": 58,
+          "govSpending": 29,
+          "taxWedge": 35,
+          "fxIntervention": -2
+        },
+        "after": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        }
+      },
+      "policyApplied": {
+        "policyRate": 5,
+        "govSpending": 45,
+        "ltvLimit": 55,
+        "dstiLimit": 35,
+        "taxWedge": 10,
+        "corpTaxRate": 25,
+        "tlReserveReq": 18,
+        "fxIntervention": -12,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 54.4,
+        "gdp": 240,
+        "gdpGrowth": -5.7,
+        "outputGap": -4.2,
+        "unemployment": 10.6,
+        "commercialLoanRate": 66.43,
+        "fxRate": 1.45,
+        "cds": 820,
+        "fxReserves": 22,
+        "reserveMonths": 2.1,
+        "car": 10.2,
+        "npl": 14.5,
+        "nim": 2.4,
+        "debtGdp": 74,
+        "budgetBalance": -11.2,
+        "primaryBalance": 2.1,
+        "credibility": 28,
+        "trustIndex": 28,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": false,
+        "terminalCollapse": null
+      },
+      "macroAfter": {
+        "inflation": 56.73,
+        "gdp": 242.2,
+        "gdpGrowth": 3.73,
+        "outputGap": -0.54,
+        "unemployment": 9.28,
+        "commercialLoanRate": 66.08,
+        "fxRate": 1.57,
+        "cds": 1118,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 11.35,
+        "npl": 14.14,
+        "nim": 11,
+        "debtGdp": 73.1,
+        "budgetBalance": -16.24,
+        "primaryBalance": -14,
+        "credibility": 14,
+        "trustIndex": 14,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1118 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1118 bp, halting external financing."
+        }
+      },
+      "macroDelta": {
+        "inflation": 2.33,
+        "gdp": 2.2,
+        "gdpGrowth": 9.43,
+        "outputGap": 3.66,
+        "unemployment": -1.32,
+        "commercialLoanRate": -0.35,
+        "fxRate": 0.12,
+        "cds": 298,
+        "fxReserves": -19,
+        "reserveMonths": -1.5,
+        "car": 1.15,
+        "npl": -0.36,
+        "nim": 8.6,
+        "debtGdp": -0.9,
+        "budgetBalance": -5.04,
+        "primaryBalance": -16.1,
+        "credibility": -14,
+        "trustIndex": -14,
+        "expectationRegime": null,
+        "transmissionBroken": 1,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.43,
+        "hhGini": 0.43,
+        "palmaRatio": 2.2,
+        "defaultRate": 0,
+        "fragileCount": 0,
+        "avgDsti": 24.7,
+        "avgStress": 71,
+        "avgMutfakEnflasyonu": 61.7
+      },
+      "riskCompass": {
+        "inflationPressure": 98,
+        "recessionRisk": 9,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q2",
+      "elapsedMs": 191.35,
+      "timestampUtc": "2026-12-30T09:12:18.676878+00:00",
+      "preQuarterAction": {
+        "rateUsed": true,
+        "govUsed": true,
+        "taxUsed": true,
+        "fxUsed": true,
+        "targets": {
+          "rate": 5,
+          "gov": 45,
+          "tax": 10,
+          "fx": -12
+        },
+        "before": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        },
+        "after": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        }
+      },
+      "policyApplied": {
+        "policyRate": 5,
+        "govSpending": 45,
+        "ltvLimit": 55,
+        "dstiLimit": 35,
+        "taxWedge": 10,
+        "corpTaxRate": 25,
+        "tlReserveReq": 18,
+        "fxIntervention": -12,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 56.73,
+        "gdp": 242.2,
+        "gdpGrowth": 3.73,
+        "outputGap": -0.54,
+        "unemployment": 9.28,
+        "commercialLoanRate": 66.08,
+        "fxRate": 1.57,
+        "cds": 1118,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 11.35,
+        "npl": 14.14,
+        "nim": 11,
+        "debtGdp": 73.1,
+        "budgetBalance": -16.24,
+        "primaryBalance": -14,
+        "credibility": 14,
+        "trustIndex": 14,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1118 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1118 bp, halting external financing."
+        }
+      },
+      "macroAfter": {
+        "inflation": 59.05,
+        "gdp": 245.7,
+        "gdpGrowth": 5.71,
+        "outputGap": 3.93,
+        "unemployment": 7.34,
+        "commercialLoanRate": 27.59,
+        "fxRate": 1.68,
+        "cds": 1325,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 12.59,
+        "npl": 13.53,
+        "nim": 11,
+        "debtGdp": 71.9,
+        "budgetBalance": -16.54,
+        "primaryBalance": -14,
+        "credibility": 18,
+        "trustIndex": 8,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1325 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1325 bp, halting external financing."
+        }
+      },
+      "macroDelta": {
+        "inflation": 2.32,
+        "gdp": 3.5,
+        "gdpGrowth": 1.98,
+        "outputGap": 4.47,
+        "unemployment": -1.94,
+        "commercialLoanRate": -38.49,
+        "fxRate": 0.11,
+        "cds": 207,
+        "fxReserves": 0,
+        "reserveMonths": 0.0,
+        "car": 1.24,
+        "npl": -0.61,
+        "nim": 0,
+        "debtGdp": -1.2,
+        "budgetBalance": -0.3,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": -6,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.43,
+        "hhGini": 0.43,
+        "palmaRatio": 2.21,
+        "defaultRate": 0,
+        "fragileCount": 0,
+        "avgDsti": 25,
+        "avgStress": 72.9,
+        "avgMutfakEnflasyonu": 64
+      },
+      "riskCompass": {
+        "inflationPressure": 98,
+        "recessionRisk": 5,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q3",
+      "elapsedMs": 191.85,
+      "timestampUtc": "2026-12-30T09:12:18.964333+00:00",
+      "preQuarterAction": {
+        "rateUsed": true,
+        "govUsed": true,
+        "taxUsed": true,
+        "fxUsed": true,
+        "targets": {
+          "rate": 5,
+          "gov": 45,
+          "tax": 10,
+          "fx": -12
+        },
+        "before": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        },
+        "after": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        }
+      },
+      "policyApplied": {
+        "policyRate": 5,
+        "govSpending": 45,
+        "ltvLimit": 55,
+        "dstiLimit": 35,
+        "taxWedge": 10,
+        "corpTaxRate": 25,
+        "tlReserveReq": 18,
+        "fxIntervention": -12,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 59.05,
+        "gdp": 245.7,
+        "gdpGrowth": 5.71,
+        "outputGap": 3.93,
+        "unemployment": 7.34,
+        "commercialLoanRate": 27.59,
+        "fxRate": 1.68,
+        "cds": 1325,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 12.59,
+        "npl": 13.53,
+        "nim": 11,
+        "debtGdp": 71.9,
+        "budgetBalance": -16.54,
+        "primaryBalance": -14,
+        "credibility": 18,
+        "trustIndex": 8,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1325 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1325 bp, halting external financing."
+        }
+      },
+      "macroAfter": {
+        "inflation": 62.82,
+        "gdp": 250.4,
+        "gdpGrowth": 7.63,
+        "outputGap": 8.6,
+        "unemployment": 4.91,
+        "commercialLoanRate": 29.3,
+        "fxRate": 1.78,
+        "cds": 1481,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 13.91,
+        "npl": 12.7,
+        "nim": 11,
+        "debtGdp": 70.3,
+        "budgetBalance": -16.75,
+        "primaryBalance": -14,
+        "credibility": 22,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1481 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1481 bp, halting external financing."
+        }
+      },
+      "macroDelta": {
+        "inflation": 3.77,
+        "gdp": 4.7,
+        "gdpGrowth": 1.92,
+        "outputGap": 4.67,
+        "unemployment": -2.43,
+        "commercialLoanRate": 1.71,
+        "fxRate": 0.1,
+        "cds": 156,
+        "fxReserves": 0,
+        "reserveMonths": 0.0,
+        "car": 1.32,
+        "npl": -0.83,
+        "nim": 0,
+        "debtGdp": -1.6,
+        "budgetBalance": -0.21,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": -3,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.431,
+        "hhGini": 0.431,
+        "palmaRatio": 2.23,
+        "defaultRate": 0,
+        "fragileCount": 0,
+        "avgDsti": 25,
+        "avgStress": 73.2,
+        "avgMutfakEnflasyonu": 67.9
+      },
+      "riskCompass": {
+        "inflationPressure": 98,
+        "recessionRisk": 5,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q4",
+      "elapsedMs": 189.9,
+      "timestampUtc": "2026-12-30T09:12:19.249995+00:00",
+      "preQuarterAction": {
+        "rateUsed": true,
+        "govUsed": true,
+        "taxUsed": true,
+        "fxUsed": true,
+        "targets": {
+          "rate": 5,
+          "gov": 45,
+          "tax": 10,
+          "fx": -12
+        },
+        "before": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        },
+        "after": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        }
+      },
+      "policyApplied": {
+        "policyRate": 5,
+        "govSpending": 45,
+        "ltvLimit": 55,
+        "dstiLimit": 35,
+        "taxWedge": 10,
+        "corpTaxRate": 25,
+        "tlReserveReq": 18,
+        "fxIntervention": -12,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 62.82,
+        "gdp": 250.4,
+        "gdpGrowth": 7.63,
+        "outputGap": 8.6,
+        "unemployment": 4.91,
+        "commercialLoanRate": 29.3,
+        "fxRate": 1.78,
+        "cds": 1481,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 13.91,
+        "npl": 12.7,
+        "nim": 11,
+        "debtGdp": 70.3,
+        "budgetBalance": -16.75,
+        "primaryBalance": -14,
+        "credibility": 22,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1481 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1481 bp, halting external financing."
+        }
+      },
+      "macroAfter": {
+        "inflation": 66.79,
+        "gdp": 254.7,
+        "gdpGrowth": 6.86,
+        "outputGap": 9,
+        "unemployment": 3.19,
+        "commercialLoanRate": 30.21,
+        "fxRate": 1.89,
+        "cds": 1615,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 15.16,
+        "npl": 12.05,
+        "nim": 11,
+        "debtGdp": 68.7,
+        "budgetBalance": -16.89,
+        "primaryBalance": -14,
+        "credibility": 26,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1615 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1615 bp, halting external financing."
+        }
+      },
+      "macroDelta": {
+        "inflation": 3.97,
+        "gdp": 4.3,
+        "gdpGrowth": -0.77,
+        "outputGap": 0.4,
+        "unemployment": -1.72,
+        "commercialLoanRate": 0.91,
+        "fxRate": 0.11,
+        "cds": 134,
+        "fxReserves": 0,
+        "reserveMonths": 0.0,
+        "car": 1.25,
+        "npl": -0.65,
+        "nim": 0,
+        "debtGdp": -1.6,
+        "budgetBalance": -0.14,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 0,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.434,
+        "hhGini": 0.434,
+        "palmaRatio": 2.29,
+        "defaultRate": 0,
+        "fragileCount": 1,
+        "avgDsti": 25.4,
+        "avgStress": 73.8,
+        "avgMutfakEnflasyonu": 72.1
+      },
+      "riskCompass": {
+        "inflationPressure": 98,
+        "recessionRisk": 5,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q5",
+      "elapsedMs": 181.95,
+      "timestampUtc": "2026-12-30T09:12:19.529642+00:00",
+      "preQuarterAction": {
+        "rateUsed": true,
+        "govUsed": true,
+        "taxUsed": true,
+        "fxUsed": true,
+        "targets": {
+          "rate": 5,
+          "gov": 45,
+          "tax": 10,
+          "fx": -12
+        },
+        "before": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        },
+        "after": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        }
+      },
+      "policyApplied": {
+        "policyRate": 5,
+        "govSpending": 45,
+        "ltvLimit": 55,
+        "dstiLimit": 35,
+        "taxWedge": 10,
+        "corpTaxRate": 25,
+        "tlReserveReq": 18,
+        "fxIntervention": -12,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 66.79,
+        "gdp": 254.7,
+        "gdpGrowth": 6.86,
+        "outputGap": 9,
+        "unemployment": 3.19,
+        "commercialLoanRate": 30.21,
+        "fxRate": 1.89,
+        "cds": 1615,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 15.16,
+        "npl": 12.05,
+        "nim": 11,
+        "debtGdp": 68.7,
+        "budgetBalance": -16.89,
+        "primaryBalance": -14,
+        "credibility": 26,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1615 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1615 bp, halting external financing."
+        }
+      },
+      "macroAfter": {
+        "inflation": 70.76,
+        "gdp": 259,
+        "gdpGrowth": 6.78,
+        "outputGap": 9,
+        "unemployment": 1.8,
+        "commercialLoanRate": 31.02,
+        "fxRate": 2.02,
+        "cds": 1735,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 16.39,
+        "npl": 11.47,
+        "nim": 11,
+        "debtGdp": 67,
+        "budgetBalance": -17.01,
+        "primaryBalance": -14,
+        "credibility": 30,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1735 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1735 bp, halting external financing."
+        }
+      },
+      "macroDelta": {
+        "inflation": 3.97,
+        "gdp": 4.3,
+        "gdpGrowth": -0.08,
+        "outputGap": 0,
+        "unemployment": -1.39,
+        "commercialLoanRate": 0.81,
+        "fxRate": 0.13,
+        "cds": 120,
+        "fxReserves": 0,
+        "reserveMonths": 0.0,
+        "car": 1.23,
+        "npl": -0.58,
+        "nim": 0,
+        "debtGdp": -1.7,
+        "budgetBalance": -0.12,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 0,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.439,
+        "hhGini": 0.439,
+        "palmaRatio": 2.39,
+        "defaultRate": 0,
+        "fragileCount": 2,
+        "avgDsti": 26,
+        "avgStress": 74.5,
+        "avgMutfakEnflasyonu": 76.5
+      },
+      "riskCompass": {
+        "inflationPressure": 98,
+        "recessionRisk": 5,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q6",
+      "elapsedMs": 216.61,
+      "timestampUtc": "2026-12-30T09:12:19.839172+00:00",
+      "preQuarterAction": {
+        "rateUsed": true,
+        "govUsed": true,
+        "taxUsed": true,
+        "fxUsed": true,
+        "targets": {
+          "rate": 5,
+          "gov": 45,
+          "tax": 10,
+          "fx": -12
+        },
+        "before": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        },
+        "after": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        }
+      },
+      "policyApplied": {
+        "policyRate": 5,
+        "govSpending": 45,
+        "ltvLimit": 55,
+        "dstiLimit": 35,
+        "taxWedge": 10,
+        "corpTaxRate": 25,
+        "tlReserveReq": 18,
+        "fxIntervention": -12,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 70.76,
+        "gdp": 259,
+        "gdpGrowth": 6.78,
+        "outputGap": 9,
+        "unemployment": 1.8,
+        "commercialLoanRate": 31.02,
+        "fxRate": 2.02,
+        "cds": 1735,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 16.39,
+        "npl": 11.47,
+        "nim": 11,
+        "debtGdp": 67,
+        "budgetBalance": -17.01,
+        "primaryBalance": -14,
+        "credibility": 30,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1735 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1735 bp, halting external financing."
+        }
+      },
+      "macroAfter": {
+        "inflation": 74.77,
+        "gdp": 263.4,
+        "gdpGrowth": 6.78,
+        "outputGap": 9,
+        "unemployment": 1.8,
+        "commercialLoanRate": 31.77,
+        "fxRate": 2.16,
+        "cds": 1846,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 17.53,
+        "npl": 11.14,
+        "nim": 11,
+        "debtGdp": 65.3,
+        "budgetBalance": -17.1,
+        "primaryBalance": -14,
+        "credibility": 34,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1846 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1846 bp, halting external financing."
+        }
+      },
+      "macroDelta": {
+        "inflation": 4.01,
+        "gdp": 4.4,
+        "gdpGrowth": 0.0,
+        "outputGap": 0,
+        "unemployment": 0.0,
+        "commercialLoanRate": 0.75,
+        "fxRate": 0.14,
+        "cds": 111,
+        "fxReserves": 0,
+        "reserveMonths": 0.0,
+        "car": 1.14,
+        "npl": -0.33,
+        "nim": 0,
+        "debtGdp": -1.7,
+        "budgetBalance": -0.09,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 0,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.449,
+        "hhGini": 0.449,
+        "palmaRatio": 2.57,
+        "defaultRate": 0,
+        "fragileCount": 7,
+        "avgDsti": 27.2,
+        "avgStress": 75.4,
+        "avgMutfakEnflasyonu": 80.8
+      },
+      "riskCompass": {
+        "inflationPressure": 98,
+        "recessionRisk": 5,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q7",
+      "elapsedMs": 182.12,
+      "timestampUtc": "2026-12-30T09:12:20.111320+00:00",
+      "preQuarterAction": {
+        "rateUsed": true,
+        "govUsed": true,
+        "taxUsed": true,
+        "fxUsed": true,
+        "targets": {
+          "rate": 5,
+          "gov": 45,
+          "tax": 10,
+          "fx": -12
+        },
+        "before": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        },
+        "after": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        }
+      },
+      "policyApplied": {
+        "policyRate": 5,
+        "govSpending": 45,
+        "ltvLimit": 55,
+        "dstiLimit": 35,
+        "taxWedge": 10,
+        "corpTaxRate": 25,
+        "tlReserveReq": 18,
+        "fxIntervention": -12,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 74.77,
+        "gdp": 263.4,
+        "gdpGrowth": 6.78,
+        "outputGap": 9,
+        "unemployment": 1.8,
+        "commercialLoanRate": 31.77,
+        "fxRate": 2.16,
+        "cds": 1846,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 17.53,
+        "npl": 11.14,
+        "nim": 11,
+        "debtGdp": 65.3,
+        "budgetBalance": -17.1,
+        "primaryBalance": -14,
+        "credibility": 34,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1846 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1846 bp, halting external financing."
+        }
+      },
+      "macroAfter": {
+        "inflation": 78.82,
+        "gdp": 267.9,
+        "gdpGrowth": 6.78,
+        "outputGap": 9,
+        "unemployment": 1.8,
+        "commercialLoanRate": 32.48,
+        "fxRate": 2.32,
+        "cds": 1950,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 18.67,
+        "npl": 10.81,
+        "nim": 11,
+        "debtGdp": 63.5,
+        "budgetBalance": -17.17,
+        "primaryBalance": -14,
+        "credibility": 38,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1950 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1950 bp, halting external financing."
+        }
+      },
+      "macroDelta": {
+        "inflation": 4.05,
+        "gdp": 4.5,
+        "gdpGrowth": 0.0,
+        "outputGap": 0,
+        "unemployment": 0.0,
+        "commercialLoanRate": 0.71,
+        "fxRate": 0.16,
+        "cds": 104,
+        "fxReserves": 0,
+        "reserveMonths": 0.0,
+        "car": 1.14,
+        "npl": -0.33,
+        "nim": 0,
+        "debtGdp": -1.8,
+        "budgetBalance": -0.07,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 0,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.459,
+        "hhGini": 0.459,
+        "palmaRatio": 2.79,
+        "defaultRate": 0,
+        "fragileCount": 35,
+        "avgDsti": 28.7,
+        "avgStress": 76.5,
+        "avgMutfakEnflasyonu": 85.2
+      },
+      "riskCompass": {
+        "inflationPressure": 98,
+        "recessionRisk": 5,
+        "financialStability": 8
+      }
+    },
+    {
+      "quarter": "Q8",
+      "elapsedMs": 194.33,
+      "timestampUtc": "2026-12-30T09:12:20.399953+00:00",
+      "preQuarterAction": {
+        "rateUsed": true,
+        "govUsed": true,
+        "taxUsed": true,
+        "fxUsed": true,
+        "targets": {
+          "rate": 5,
+          "gov": 45,
+          "tax": 10,
+          "fx": -12
+        },
+        "before": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        },
+        "after": {
+          "policyRate": 5,
+          "govSpending": 45,
+          "taxWedge": 10,
+          "fxIntervention": -12
+        }
+      },
+      "policyApplied": {
+        "policyRate": 5,
+        "govSpending": 45,
+        "ltvLimit": 55,
+        "dstiLimit": 35,
+        "taxWedge": 10,
+        "corpTaxRate": 25,
+        "tlReserveReq": 18,
+        "fxIntervention": -12,
+        "guidance": "hawkish"
+      },
+      "macroBefore": {
+        "inflation": 78.82,
+        "gdp": 267.9,
+        "gdpGrowth": 6.78,
+        "outputGap": 9,
+        "unemployment": 1.8,
+        "commercialLoanRate": 32.48,
+        "fxRate": 2.32,
+        "cds": 1950,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 18.67,
+        "npl": 10.81,
+        "nim": 11,
+        "debtGdp": 63.5,
+        "budgetBalance": -17.17,
+        "primaryBalance": -14,
+        "credibility": 38,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 1950 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 1950 bp, halting external financing."
+        }
+      },
+      "macroAfter": {
+        "inflation": 82.94,
+        "gdp": 272.4,
+        "gdpGrowth": 6.78,
+        "outputGap": 9,
+        "unemployment": 1.8,
+        "commercialLoanRate": 33.16,
+        "fxRate": 2.5,
+        "cds": 2051,
+        "fxReserves": 3,
+        "reserveMonths": 0.6,
+        "car": 19.81,
+        "npl": 10.48,
+        "nim": 11,
+        "debtGdp": 61.6,
+        "budgetBalance": -17.22,
+        "primaryBalance": -14,
+        "credibility": 42,
+        "trustIndex": 5,
+        "expectationRegime": "adaptive",
+        "transmissionBroken": true,
+        "terminalCollapse": {
+          "code": "RESERVE_EXHAUSTION",
+          "titleTr": "Ödemeler Dengesi ve Rezerv Çöküşü",
+          "titleEn": "Balance of Payments & Reserve Exhaustion",
+          "reasonTr": "Brüt rezervler 0.8 ayın altına (0.6 ay) inerken CDS 2051 bp ile dış finansman kanalı kapandı.",
+          "reasonEn": "Gross reserves fell below 0.8 months (0.6 mo) with CDS at 2051 bp, halting external financing."
+        }
+      },
+      "macroDelta": {
+        "inflation": 4.12,
+        "gdp": 4.5,
+        "gdpGrowth": 0.0,
+        "outputGap": 0,
+        "unemployment": 0.0,
+        "commercialLoanRate": 0.68,
+        "fxRate": 0.18,
+        "cds": 101,
+        "fxReserves": 0,
+        "reserveMonths": 0.0,
+        "car": 1.14,
+        "npl": -0.33,
+        "nim": 0,
+        "debtGdp": -1.9,
+        "budgetBalance": -0.05,
+        "primaryBalance": 0,
+        "credibility": 4,
+        "trustIndex": 0,
+        "expectationRegime": null,
+        "transmissionBroken": 0,
+        "terminalCollapse": null
+      },
+      "householdAfter": {
+        "gini": 0.469,
+        "hhGini": 0.469,
+        "palmaRatio": 3.04,
+        "defaultRate": 0,
+        "fragileCount": 77,
+        "avgDsti": 30.7,
+        "avgStress": 77.6,
+        "avgMutfakEnflasyonu": 89.6
+      },
+      "riskCompass": {
+        "inflationPressure": 98,
+        "recessionRisk": 5,
+        "financialStability": 8
+      }
+    }
+  ],
+  "totalWallSec": 5.52,
+  "version": "v3_full_economic_certified",
+  "block": "block_05",
+  "regime": "POPULIST_FISCAL_EXPANSION_AND_RESERVE_BURN_DOM_SLIDER",
+  "liveUrl": "https://econchess.com.tr/",
+  "platformVersion": "EconChess Platform v1.7.0"
+}
