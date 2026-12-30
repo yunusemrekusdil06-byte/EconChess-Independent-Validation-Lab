@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "task": "TASK7_MONTE_CARLO_PERMUTATION_ABLATION",
+    "indexSha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+    "timestampUtc": "2026-12-30T02:37:06.706Z"
+  },
+  "partA_monteCarlo100": {
+    "seeds": 100,
+    "quarters": 16,
+    "totalAgentQuarters": 1600000,
+    "macroQ16": {
+      "inflation": -1.5,
+      "unemployment": 24.41,
+      "npl": 26.6,
+      "car": 11.09,
+      "gdpGrowth": -2.01
+    },
+    "householdVsMacroDivergence": {
+      "macroUnemploymentPct": 24.41,
+      "hhUnemploymentMeanPct": 21.4,
+      "unempGapPp": -3.01,
+      "macroNplPct": 26.6,
+      "hhDefaultRateMeanPct": 32.35,
+      "defaultVsNplGapPp": 5.75
+    },
+    "distributions": {
+      "q0_gini": {
+        "n": 100,
+        "mean": 0.4198,
+        "std": 0.0006,
+        "min": 0.418,
+        "max": 0.421,
+        "range": 0.003,
+        "cvPct": 0.14
+      },
+      "q16_gini": {
+        "n": 100,
+        "mean": 0.5794,
+        "std": 0.0008,
+        "min": 0.576,
+        "max": 0.581,
+        "range": 0.005,
+        "cvPct": 0.14
+      },
+      "q0_palma": {
+        "n": 100,
+        "mean": 2.0547,
+        "std": 0.0073,
+        "min": 2.04,
+        "max": 2.07,
+        "range": 0.03,
+        "cvPct": 0.35
+      },
+      "q16_palma": {
+        "n": 100,
+        "mean": 6.6279,
+        "std": 0.0426,
+        "min": 6.44,
+        "max": 6.72,
+        "range": 0.28,
+        "cvPct": 0.64
+      },
+      "q0_defaultRate": {
+        "n": 100,
+        "mean": 3.475,
+        "std": 0.6201,
+        "min": 1.9,
+        "max": 4.9,
+        "range": 3,
+        "cvPct": 17.84
+      },
+      "q16_defaultRate": {
+        "n": 100,
+        "mean": 32.35,
+        "std": 0.7705,
+        "min": 30.5,
+        "max": 34.1,
+        "range": 3.6,
+        "cvPct": 2.38
+      },
+      "q0_unemployedCount": {
+        "n": 100,
+        "mean": 85.92,
+        "std": 9.8343,
+        "min": 63,
+        "max": 115,
+        "range": 52,
+        "cvPct": 11.45
+      },
+      "q16_unemployedCount": {
+        "n": 100,
+        "mean": 214.02,
+        "std": 11.3921,
+        "min": 186,
+        "max": 250,
+        "range": 64,
+        "cvPct": 5.32
+      },
+      "q0_avgStress": {
+        "n": 100,
+        "mean": 50.739,
+        "std": 0.1476,
+        "min": 50.4,
+        "max": 51.1,
+        "range": 0.7,
+        "cvPct": 0.29
+      },
+      "q16_avgStress": {
+        "n": 100,
+        "mean": 55.553,
+        "std": 0.1276,
+        "min": 55.2,
+        "max": 55.8,
+        "range": 0.6,
+        "cvPct": 0.23
+      },
+      "q0_avgDsti": {
+        "n": 100,
+        "mean": 52.825,
+        "std": 0.141,
+        "min": 52.5,
+        "max": 53.1,
+        "range": 0.6,
+        "cvPct": 0.27
+      },
+      "q16_avgDsti": {
+        "n": 100,
+        "mean": 51.389,
+        "std": 0.1799,
+        "min": 50.8,
+        "max": 51.8,
+        "range": 1,
+        "cvPct": 0.35
+      },
+      "q16_avgConsumptionIdx": {
+        "n": 100,
+        "mean": 0.7434,
+        "std": 0.0005,
+        "min": 0.743,
+        "max": 0.744,
+        "range": 0.001,
+        "cvPct": 0.07
+      },
+      "q16_fragileCount": {
+        "n": 100,
+        "mean": 588.84,
+        "std": 1.1808,
+        "min": 585,
+        "max": 591,
+        "range": 6,
+        "cvPct": 0.2
+      }
+    }
+  },
+  "partB_permutationOrderDependence": {
+    "seed": 2026,
+    "agentCount": 1000,
+    "aggregateOrig": {
+      "gini": 0.431,
+      "palmaRatio": 2.21,
+      "defaultRate": 37,
+      "unemployedCount": 80,
+      "avgStress": 60.3,
+      "avgConsumptionIdx": 0.702
+    },
+    "aggregateReversed": {
+      "gini": 0.431,
+      "palmaRatio": 2.21,
+      "defaultRate": 37,
+      "unemployedCount": 83,
+      "avgStress": 60.3,
+      "avgConsumptionIdx": 0.701
+    },
+    "individualAgentsDivergedByOrder": {
+      "empChanged": 87,
+      "defChanged": 6,
+      "stressChanged": 182,
+      "incomeChanged": 948
+    },
+    "aggregateDiverged": true
+  },
+  "partC_householdAblation": {
+    "normalPopQ16": {
+      "defaultRate": 31.9,
+      "unemployedCount": 216,
+      "avgStress": 55.6,
+      "avgConsumptionIdx": 0.743,
+      "gini": 0.579
+    },
+    "catastrophicPopQ16": {
+      "defaultRate": 100,
+      "unemployedCount": 1000,
+      "avgStress": 100,
+      "avgConsumptionIdx": 0.05,
+      "gini": 0.42
+    },
+    "maxMacroAbsDiffAcross16Q": 0,
+    "ablationMacroDiffs": {
+      "inflation": 0,
+      "gdp": 0,
+      "gdpGrowth": 0,
+      "outputGap": 0,
+      "debtGdp": 0,
+      "cds": 0,
+      "unemployment": 0,
+      "budgetBalance": 0,
+      "primaryBalance": 0,
+      "fxRate": 0,
+      "fxReserves": 0,
+      "npl": 0,
+      "car": 0,
+      "credibility": 0,
+      "trustIndex": 0,
+      "politicalFriction": 0
+    }
+  },
+  "partD_deterministicReproducibility": {
+    "seed": 777,
+    "bitExactMatch": true
+  },
+  "assertionsPassed": 5,
+  "assertionsTotal": 5
+}
