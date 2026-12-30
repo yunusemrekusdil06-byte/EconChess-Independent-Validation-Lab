@@ -52,3 +52,19 @@
 | `B2_1BYTE_INDEX_TAMPER` | live_index.html geçici kopyasına 1 boşluk baytı eklendi | `FAIL (rc!=0)` | `FAIL (rc=1)` | SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b | **PASS** |
 | `B3_TERM2_LOCK_BYPASS` | SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı | `FAIL (rc!=0)` | `FAIL (rc=1)` | SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True | **PASS** |
 | `B4_STEPMACRO_BYPASS_INJECTION` | Runner kopyasına sahte stepMacro(state, policy) eklendi | `FAIL (rc!=0)` | `FAIL (rc=1)` | ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks | **PASS** |
+
+## [EK — BLOK 03 EKONOMETRİ & PYTHON PANEL EŞİTLEMESİ] Blok 02 (Ortodoks Taylor vs Hold)
+- **Python Ham Panel CSV:** `BLOCK_02_PANEL_QUARTERLY_GEMINI.csv` (**240 çeyrek satırı**, 25 sütun).
+
+| Regresyon Çifti (X → Y) | n | Pearson r | R² | OLS β (Eğim) | α (Sabit) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `trustIndex → finalScore` | 20 | 0.5896 | 0.3476 | 0.3019 | 38.9462 |
+| `credibility → finalScore` | 20 | -0.1071 | 0.0115 | -0.0866 | 61.4104 |
+| `hh_avgStress → trustIndex` | 20 | -0.0924 | 0.0085 | -0.318 | 67.3207 |
+| `hh_avgStress → finalScore` | 20 | -0.3999 | 0.1599 | -0.7046 | 81.6044 |
+| `hh_defaultRate → npl` | 20 | 0.9126 | 0.8328 | 0.3393 | 2.6452 |
+| `hh_avgStress → gdpGrowth` | 20 | -0.7902 | 0.6245 | -0.0709 | 5.4149 |
+| `hh_mutfakEnf → inflation` | 20 | 1.0 | 1.0 | 0.9388 | -0.0154 |
+| **Karşı-Olgusal** `ΔTrust → ΔSkor` | 20 | 0.5141 | 0.2643 | 0.2658 | 2.4772 |
+| **Karşı-Olgusal** `ΔStres → ΔSkor` | 20 | 0.0716 | 0.0051 | 0.1272 | 11.5034 |
+- **Güven–Kredibilite Kopukluğu:** `|Trust − Cred|` ort=`35.7`, maks=`93` | **Rejimler (240Ç):** `{'rational': 148, 'mixed': 48, 'adaptive': 44}` | `transmissionBroken=44Ç`.
