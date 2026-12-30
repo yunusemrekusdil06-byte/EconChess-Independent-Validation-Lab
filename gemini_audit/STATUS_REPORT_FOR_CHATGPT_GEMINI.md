@@ -87,3 +87,11 @@
 - 20 kart (`10 G20 + 6 Arketip + 4 Tarihsel Kriz`) Sabit Hold rejiminde gerçek Chrome DOM ile baştan koşuldu (`167.36 sn`).
 - Katman Alfa (`A1–A5`) `5/5 PASS` (`242` canlı nokta, `4864` delta, `0` hata); Katman Beta (`B0–B4`) `5/5 CERTIFIED_PASS`.
 - Yeni tescillenen canlı-UI hataları (`MI-047`, `MI-048`, `MI-050`) ve tekrar doğrulanan kök hatalar (`MI-011`, `MI-024`, `MI-001/040`) ülke/kart bazlı olarak `MASTER_ISSUES_GEMINI.md` çizgi altına işlendi (`56c1bffe75`).
+---
+
+# DENETİM SIFIRLAMA ÇİZGİSİ #2 — V3 BAŞLANGICI (30 Aralık 2026)
+
+> **Yine yapmış olduğum hatalar yüzünden Yunus Bey beni tekrardan başlattı.** Önceki kayıtlar silinmeden korunmuştur.
+
+- **Neden Sıfırlandı:** ABD/USD küresel rezerv para statüsü körlüğünün (`MI-051`) yalnızca payda hatası sanılması ve üniversite/bağımsız kurum standardında **beklenti kanalı, güven endeksi ve davranışsal/psikolojik/sosyolojik iktisat (rasyonel + rasyonel olmayan davranışlar)** pür ampirik ölçümlerinin (`MI-052`) blok denetimlerine dahil edilmemesi.
+- **Yeni V3 Protokolü:** 1. Faz / Blok 01'den itibaren her blok **`@alfa-denetimi` (`A1–A5`) + `@beta-denetimi` (`B0–B4`) + `@iktisat-gerceklik-denetimi` (`E1–E7`) + `@hardwork-team`** 4'lü kalkanıyla `v3_full_economic_certified/` altında sıfırdan koşulacaktır.
