@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "task": "TASK6_EXTREME_DISTRIBUTION_STRESS_LAB",
+    "indexSha256": "d53f5204191241182d2eda741b952beccd29ec350d401ee7572a5675605f989e",
+    "timestampUtc": "2026-12-30T02:29:18.218Z"
+  },
+  "scenarios": {
+    "S1_all_income_to_1_of_1000_zeros": {
+      "n": 1000,
+      "trueMathGini": 0.999,
+      "engineReportedGini": 0.72,
+      "lorenzCurveImpliedGini": 0.9491,
+      "giniError": -0.279,
+      "lorenzVsGiniInternalContradiction": 0.2291,
+      "palmaRatio": 2500.25,
+      "lorenzAt95Pct": {
+        "x": 95,
+        "y": 0.1
+      },
+      "lorenzAt100Pct": {
+        "x": 100,
+        "y": 100
+      },
+      "sanitizeStateGini": 0.7
+    },
+    "S2_perfect_equality_1000": {
+      "n": 1000,
+      "trueMathGini": 0,
+      "engineReportedGini": 0.18,
+      "lorenzCurveImpliedGini": 0,
+      "giniError": 0.18,
+      "palmaRatio": 0.25,
+      "sanitizeStateGini": 0.2
+    },
+    "S3_negative_and_zero_incomes": {
+      "n": 1000,
+      "engineReportedGini": 0.499,
+      "palmaRatio": 2.75,
+      "lorenzAt50Pct": {
+        "x": 50,
+        "y": 25
+      },
+      "lorenzAt95Pct": {
+        "x": 95,
+        "y": 47.5
+      },
+      "note": "Math.max(1.0, realIncome || 1.0) silently replaces all -5000 and 0 incomes with +1.0"
+    },
+    "S4_extreme_wealth_inequality_equal_income": {
+      "trueWealthGini": 0.999,
+      "engineReportedGini": 0.18,
+      "palmaRatio": 0.25,
+      "wealthBlindness": true
+    },
+    "S5_small_samples": {
+      "n_1": {
+        "n": 1,
+        "trueMathGini": 0,
+        "engineGini": 0.18,
+        "palmaRatio": 1,
+        "lorenzPointsCount": 21
+      },
+      "n_2": {
+        "n": 2,
+        "trueMathGini": 0.5,
+        "engineGini": 0.5,
+        "palmaRatio": 1000000,
+        "lorenzPointsCount": 21
+      },
+      "n_3": {
+        "n": 3,
+        "trueMathGini": 0.6667,
+        "engineGini": 0.667,
+        "palmaRatio": 1000000,
+        "lorenzPointsCount": 21
+      },
+      "n_5": {
+        "n": 5,
+        "trueMathGini": 0.8,
+        "engineGini": 0.72,
+        "palmaRatio": 500000,
+        "lorenzPointsCount": 21
+      },
+      "n_10": {
+        "n": 10,
+        "trueMathGini": 0.9,
+        "engineGini": 0.72,
+        "palmaRatio": 250000,
+        "lorenzPointsCount": 21
+      }
+    },
+    "S7_stepHouseholds_on_extreme_distribution": {
+      "beforeGini_engine": 0.72,
+      "afterGini_engine": 0.72,
+      "afterGini_trueMath": 0.9911,
+      "afterPalma": 312.18,
+      "afterAvgStress": 64,
+      "afterDefaultRate": 99.9,
+      "afterFragileCount": 999,
+      "minAgentIncomeAfterStep": 8,
+      "maxAgentIncomeAfterStep": 998187.1
+    }
+  },
+  "macroFeedbackTest": {
+    "giniLowStart": 0.2,
+    "giniHighStart": 0.7,
+    "giniLowEnd": 0.2,
+    "giniHighEnd": 0.7,
+    "maxAbsMacroDiffAcross16Q": 0,
+    "macroDiffs": {
+      "inflation": 0,
+      "gdp": 0,
+      "gdpGrowth": 0,
+      "outputGap": 0,
+      "debtGdp": 0,
+      "cds": 0,
+      "unemployment": 0,
+      "budgetBalance": 0,
+      "primaryBalance": 0,
+      "fxRate": 0,
+      "fxReserves": 0,
+      "npl": 0,
+      "car": 0,
+      "credibility": 0,
+      "trustIndex": 0,
+      "politicalFriction": 0
+    },
+    "scorecardComparison": {
+      "lowGini_totalScore": 19.5,
+      "highGini_totalScore": 18.1,
+      "lowGini_incomeEquitySubscore": null,
+      "highGini_incomeEquitySubscore": null
+    }
+  },
+  "assertionsPassed": 12,
+  "assertionsTotal": 12
+}
