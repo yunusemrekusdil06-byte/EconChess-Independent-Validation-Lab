@@ -1,0 +1,207 @@
+{
+  "verdict": "ALFA PASS",
+  "gates": [
+    {
+      "gate": "A1",
+      "name": "Kaynak Bütünlüğü (SHA-256 Mühür)",
+      "status": "PASS",
+      "checked": 23,
+      "errors": []
+    },
+    {
+      "gate": "A2",
+      "name": "Mimari & Kestirme Yasağı (Zero-Shortcut)",
+      "status": "PASS",
+      "checked": 57,
+      "errors": []
+    },
+    {
+      "gate": "A3",
+      "name": "Canlı Referans & Yapısal Kural Eşitliği",
+      "status": "PASS",
+      "checked": 120,
+      "errors": []
+    },
+    {
+      "gate": "A4",
+      "name": "İç Matematik & Veri Tutarlılığı",
+      "status": "PASS",
+      "checked": 463,
+      "errors": []
+    },
+    {
+      "gate": "A5",
+      "name": "Şeffaf Kanıt & CEO Dökümü",
+      "status": "PASS",
+      "checked": 15,
+      "errors": [],
+      "evidence_rows": [
+        {
+          "scenario_id": "custom_hyper_em",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 1,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "RESERVE_EXHAUSTION",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_hyper_em",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 1,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "BANKING_COLLAPSE",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_hyper_em",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 1,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "BANKING_COLLAPSE",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_debt_deflation",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 2,
+          "score": 16.4,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_debt_deflation",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 75.0,
+          "grade": "B",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_debt_deflation",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 16,
+          "score": 83.7,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_commodity_boom",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 4,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_commodity_boom",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 28.5,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_commodity_boom",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 16,
+          "score": 87.2,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_stagflation_weak",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 2,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "RESERVE_EXHAUSTION",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_stagflation_weak",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 4,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "BANKING_COLLAPSE",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_stagflation_weak",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 5,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "BANKING_COLLAPSE",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_unequal_em",
+          "persona": "saboteur",
+          "q_start": 0,
+          "q_end": 5,
+          "score": 0.0,
+          "grade": "F",
+          "term2_unlocked": false,
+          "terminal_collapsed": "SOVEREIGN_DEFAULT",
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_unequal_em",
+          "persona": "mediocre_student",
+          "q_start": 0,
+          "q_end": 8,
+          "score": 83.6,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        },
+        {
+          "scenario_id": "custom_unequal_em",
+          "persona": "chief_economist",
+          "q_start": 0,
+          "q_end": 16,
+          "score": 89.9,
+          "grade": "A",
+          "term2_unlocked": true,
+          "terminal_collapsed": null,
+          "app_errors": 0
+        }
+      ]
+    }
+  ]
+}
