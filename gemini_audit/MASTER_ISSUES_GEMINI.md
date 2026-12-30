@@ -63,3 +63,15 @@
 | **MI-041** | **P1** | Terminal Çöküş Sınırları | `index.html:L4891–4934` | `car=0` (`L4924` falsy fallback), `reserveMonths=0.2 & cds=699`, `initDebt=170 & debt=244 & cds=1599` `null` dönüyor; 4 eşzamanlı çöküşte yalnızca `RESERVE_EXHAUSTION` raporlanıyor. |
 
 > **Güncel Toplam (`MI-001` – `MI-041`):** **41 Tekilleştirilmiş Kök Sorun** — `15 P0`, `16 P1`, `8 P2`, `2 P3`.
+
+## Görev 9 & Görev 10 Yeni Bulguları (`MI-042` – `MI-046`, Gemini)
+
+| Master ID | Öncelik | Kategori | Konum | Kanıtlanmış Özet |
+| :--- | :---: | :--- | :--- | :--- |
+| **MI-042** | **P0** | Ampirik Geri-Test (ABD) | `index.html:L5025–5295` | Gerçek FRED 2022–2024 FEDFUNDS patikasında ABD enflasyonu `%2.72` yerine `%27.55` (`RMSE=13.61p`); nötr mali çapada bile `%15.39` (`RMSE=7.36p`). |
+| **MI-043** | **P1** | Ampirik Geri-Test (TR) & IRF | `index.html:L5025–5295` | Gerçek TCMB repo patikasında TR TÜFE `RMSE=26.89p`, USD/TRY `RMSE=12.79 TL` (`34.53` vs `14.59 TL`); IRF mali çarpanı (`0.08`) literatürün ~10x altında, `dCds=0`. |
+| **MI-044** | **P0** | Arka Uç Güvenliği / Proxy | `_worker.js:L658, L1232–1424` | Tüm 10 `/api/proxy/*` rotasında `Origin`, Auth, Rate Limit ve Payload Cap yok (`CORS='*'`); sunucunun ücretli Groq/OpenRouter/NVIDIA/ElevenLabs/Cartesia anahtarları anonim kullanıma açık. |
+| **MI-045** | **P0** | Arka Uç Güvenliği / `/api/chat` | `_worker.js:L931–936` | İstemci `role='system'` mesajı doğrudan LLM'e geçiyor; canlı üretimde `S08` testi `HTTP 200` ile `"ARRR_SYSTEM_OVERRIDE_SUCCESS"` döndü. |
+| **MI-046** | **P1** | Kota & Gökbörü AI Halüsinasyonu | `_worker.js:L621, L701` + Canlı AI | `0/17` rotada rate limit; sabit çerez anahtarı yedeği; canlı Gökbörü `S11`'de yanlış NPL geri beslemesi iddia etti, `S15`'te telemetrisiz sahte `CDS 347 / Rezerv 93.1B` uydurdu. |
+
+> **FİNAL TOPLAM (`MI-001` – `MI-046` — 10/10 GÖREV TAMAMLANDI):** **46 Tekilleştirilmiş Kök Sorun** — `18 P0`, `18 P1`, `8 P2`, `2 P3`.
