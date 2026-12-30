@@ -1,0 +1,203 @@
+{
+  "block": "v3_block_02",
+  "totalSec": 182.21,
+  "taylorClicks": 240,
+  "alfa": {
+    "layer": "KATMAN_ALFA_V3",
+    "verdict": "ALFA_PASS",
+    "gatesPassed": 5,
+    "gatesTotal": 5,
+    "gates": [
+      {
+        "gate": "A1_LIVE_INDEX_SHA256",
+        "pass": true,
+        "expected": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "actual": "d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256",
+        "errors": []
+      },
+      {
+        "gate": "A2_REAL_CHROME_DOM_ARCHITECTURE",
+        "pass": true,
+        "errors": []
+      },
+      {
+        "gate": "A3_LIVE_SITE_GROUND_TRUTH_PARITY",
+        "pass": true,
+        "checkedNumericPoints": 242,
+        "maxNonCdsDiff": 0.05,
+        "errors": []
+      },
+      {
+        "gate": "A4_INTERNAL_DELTA_CONSISTENCY",
+        "pass": true,
+        "checkedDeltas": 4560,
+        "errors": []
+      },
+      {
+        "gate": "A5_CEO_TRANSPARENCY_AND_MASTER_REGISTER",
+        "pass": true,
+        "profilesReported": 20,
+        "taylorClicksVerified": 240,
+        "errors": []
+      }
+    ]
+  },
+  "beta": {
+    "verdict": "BETA_CERTIFIED_PASS",
+    "passedCount": 5,
+    "totalCount": 5,
+    "tests": [
+      {
+        "testId": "B0_CLEAN_CONTROL",
+        "fault": "Yok (Temiz referans SIM-001 & SIM-002 + aktif runner)",
+        "expected": "PASS (rc=0)",
+        "actual": "PASS (rc=0)",
+        "caught": "A3=242 nokta (maxDiff=0.05), A4=456 delta",
+        "passed": true
+      },
+      {
+        "testId": "B1_NUMERIC_SCORE_SABOTAGE",
+        "fault": "SIM-001 Q16 inflation -1.5->-1.1 ve skor 22.2->23.0",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-001: finalReportScore mismatch — live=22.2, chrome=23.0 | SIM-001 Q16 inflation: live=-1.5, chrome=-1.1, diff=0.4000 > tol=0.15 | SIM-001 Q16 inflation: delta inconsistency recorded=0.0, actual(after-before)=0.400000",
+        "passed": true
+      },
+      {
+        "testId": "B2_1BYTE_INDEX_TAMPER",
+        "fault": "live_index.html geçici kopyasına 1 boşluk baytı eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SHA-256 MISMATCH: expected d55cc8eb165be9165144ee999cb7f33db83fe13e2d6618634bacae034ce1d256, got 395cbaccfc70c985f2bf31fe35c512616b7517c648282061568d9e936045910b",
+        "passed": true
+      },
+      {
+        "testId": "B3_TERM2_LOCK_BYPASS",
+        "fault": "SIM-002 (US) term2Unlocked=True, quartersPlayed=16 yapıldı",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "SIM-002: quartersPlayed mismatch — live=8, chrome=16 | SIM-002: term2Unlocked mismatch — live=False, chrome=True",
+        "passed": true
+      },
+      {
+        "testId": "B4_STEPMACRO_BYPASS_INJECTION",
+        "fault": "Runner kopyasına sahte stepMacro(state, policy) eklendi",
+        "expected": "FAIL (rc!=0)",
+        "actual": "FAIL (rc=1)",
+        "caught": "ARCHITECTURE_VIOLATION: Runner contains direct stepMacro() call instead of DOM clicks",
+        "passed": true
+      }
+    ]
+  },
+  "econRealism": {
+    "layer": "IKTISAT_GERCEKLIK_DENETIMI_E1_E7",
+    "universityAuditReadiness": "FAIL_NOT_READY_FOR_INDEPENDENT_AUDIT",
+    "gatesPassed": 2,
+    "gatesTotal": 7,
+    "gates": [
+      {
+        "gate": "E1_GLOBAL_RESERVE_CURRENCY_REGIME",
+        "pass": false,
+        "evidence": "US RezAy=9->0.5->0.5 ay; Rezerv ihraççısı uçurumları (6/6): US(9->0.5->0.5 ay), DE(14.5->5.1->4.9 ay), GB(11.2->3.1->2.9 ay), JP(16.2->14->13.7 ay), IT(12.8->7.9->7.3 ay), FR(13->5.8->5.2 ay)",
+        "rootCause": "MI-051: Ortodoks Taylor kuralında bile ABD 0.5 ay rezerve çöküyor; küresel rezerv para statüsü yok."
+      },
+      {
+        "gate": "E2_MICRO_TO_MACRO_HANK_FEEDBACK",
+        "pass": true,
+        "evidence": "r(HH_Def, NPL)=0.9126 (R²=0.8328, β=0.3393); r(HH_Stres, Büyüme)=-0.7902 (R²=0.6245); NPL=%0.6 tabanına kilitli yüksek enflasyon sayısı=0",
+        "rootCause": "MI-002/035/038: 1.000 ajan stresi ve temerrütleri makro büyüme ve banka NPL'ine yeterli geri besleme vermiyor."
+      },
+      {
+        "gate": "E3_SFC_BALANCE_SHEET_REALISM",
+        "pass": true,
+        "evidence": "Yüksek enflasyon/CDS altında CAR=%25 tavanına çıkan profil sayısı=0/20: ",
+        "rootCause": "MI-001/040: Banka bilançosu eksikliği nedeniyle Taylor altında bile 5+ ülkede CAR %25 tavanına yapışıyor."
+      },
+      {
+        "gate": "E4_COUNTRY_STRUCTURAL_ANCHORS",
+        "pass": false,
+        "evidence": "Ortodoks Taylor'da >=%15 enflasyon kalan G20 (0/9): ; Hold'dan KÖTÜ skor alanlar (8): DE(Hold:53.4->Taylor:45.2), IT(Hold:52.8->Taylor:45.5), FR(Hold:53.9->Taylor:46.3), tip3(Hold:72.1->Taylor:48.5), tip4(Hold:94.2->Taylor:94.0), tip6(Hold:50.5->Taylor:18.3), hist_2001(Hold:29.2->Taylor:28.1), hist_2008(Hold:48.3->Taylor:37.3)",
+        "rootCause": "MI-024: Sabit %26 maliye çıpası yüzünden Ortodoks Taylor kuralı bile DE/IT/FR'yi kurtaramıyor ve Hold'dan düşük skor üretiyor."
+      },
+      {
+        "gate": "E5_TRANSMISSION_AND_ELASTICITY",
+        "pass": false,
+        "evidence": "Taylor vs Hold ort. ΔTÜFE=-19.99 puan; Tarihsel Q1 büyüme sıçramaları (3): hist_2001(-5.7%->1.88%), hist_1970s(-0.6%->3.15%), hist_2008(-3.2%->3.3%)",
+        "rootCause": "MI-027: Ortodoks Taylor enflasyonu düşürse de tarihsel krizlerde Q1 sıçrama anomalisi devam ediyor."
+      },
+      {
+        "gate": "E6_INCENTIVES_AND_SCORECARD",
+        "pass": false,
+        "evidence": "Hold'dan kötü skor alanlar=8 (DE(Hold:53.4->Taylor:45.2), IT(Hold:52.8->Taylor:45.5), FR(Hold:53.9->Taylor:46.3), tip3(Hold:72.1->Taylor:48.5), tip4(Hold:94.2->Taylor:94.0)); Taylor altında terminal çöküşler: JP(Q5:SOVEREIGN_DEFAULT), tip6(Q16:SOVEREIGN_DEFAULT)",
+        "rootCause": "MI-024/049: Ortodoks Taylor kuralı DE/IT/FR'de pasif Hold'dan daha düşük not veriyor ve tip6'da egemen temerrüt tetikliyor."
+      },
+      {
+        "gate": "E7_EXPECTATIONS_TRUST_BEHAVIORAL_EMPIRICAL",
+        "pass": false,
+        "evidence": "r(Trust,Skor)=0.5896 (R²=0.3476, β=0.3019); r(Cred,Skor)=-0.1071 (R²=0.0115); Karşı-Olgusal (Taylor-Hold): r(ΔTrust,ΔSkor)=0.5141 (R²=0.2643, β=0.2658), r(ΔStres,ΔSkor)=0.0716 (R²=0.0051); |Trust-Cred| sapması: ort=35.7, max=93; Rejimler (240Ç): {'rational': 148, 'mixed': 48, 'adaptive': 44}, transmissionBroken=44Ç",
+        "rootCause": "MI-021/052: Trust ile Credibility arasındaki büyük kopukluk ve davranışsal/sosyolojik kanalın makroya zayıf aktarımı sürüyor."
+      }
+    ],
+    "empiricalMetrics": {
+      "trust_vs_score": {
+        "n": 20,
+        "r": 0.5896,
+        "r2": 0.3476,
+        "slope": 0.3019
+      },
+      "cred_vs_score": {
+        "n": 20,
+        "r": -0.1071,
+        "r2": 0.0115,
+        "slope": -0.0866
+      },
+      "stress_vs_trust": {
+        "n": 20,
+        "r": -0.0924,
+        "r2": 0.0085,
+        "slope": -0.318
+      },
+      "stress_vs_score": {
+        "n": 20,
+        "r": -0.3999,
+        "r2": 0.1599,
+        "slope": -0.7046
+      },
+      "cf_dtrust_vs_dscore": {
+        "n": 20,
+        "r": 0.5141,
+        "r2": 0.2643,
+        "slope": 0.2658
+      },
+      "cf_dstress_vs_dscore": {
+        "n": 20,
+        "r": 0.0716,
+        "r2": 0.0051,
+        "slope": 0.1272
+      },
+      "hh_default_vs_npl": {
+        "n": 20,
+        "r": 0.9126,
+        "r2": 0.8328,
+        "slope": 0.3393
+      },
+      "hh_stress_vs_growth": {
+        "n": 20,
+        "r": -0.7902,
+        "r2": 0.6245,
+        "slope": -0.0709
+      },
+      "trust_cred_gap": {
+        "mean": 35.7,
+        "max": 93
+      },
+      "expectation_regimes": {
+        "rational": 148,
+        "mixed": 48,
+        "adaptive": 44
+      },
+      "transmission_broken_quarters": 44,
+      "total_quarters": 240
+    }
+  }
+}
