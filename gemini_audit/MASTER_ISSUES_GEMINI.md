@@ -85,3 +85,12 @@
 - **Tam 3'lü Kalkan:** Her blokta **`@alfa-denetimi` (`A1–A5`)**, **`@beta-denetimi` (`B0–B4` gerçek hata enjeksiyonu)** ve **`@hardwork-team`** eksiksiz koşturulur; tek bir kapı veya tek bir sabotaj testi `FAIL` verirse ilerleme durdurulur.
 - **Eksiksiz Kayıt Zorunluluğu:** Her blokta kullanılan tüm ekonomiler (10 G20 ülkesi, 6 arketip, 4 tarihsel kriz ve **"Kendi Ülkeni Yarat"** özel ekonomileri), uygulanan politikalar, başlangıç–bitiş çeyrekleri (`Q0 → Q8/Q16`), durdurma/kilit noktaları, Q8/final puanları, her ekonomide yakalanan somut hatalar ve Alfa+Beta ham denetim çıktıları hem bu dosyalara hem de sohbete CEO özeti olarak yazılır.
 - **Sıfır Silme Kuralı:** Eski `block_01` – `block_04` arşiv dosyaları silinmez; yeni sıfırdan başlatılan sertifikalı koşular `gemini_audit/11_empirical_300_sim_lab/v2_alfa_beta_certified/` dizini altında kaydedilir.
+### [V2] Faz 1 / Blok 01 (Sabit Hold) Sertifikalı Yeni & Tekrar Doğrulanan Hatalar (`SIM-001` – `SIM-020`)
+
+| Master ID | Öncelik | Kategori | Etkilenen Kartlar (V2 Blok 01) | Kanıtlı Özet |
+| :--- | :---: | :--- | :--- | :--- |
+| **MI-047** | **P1** | UI Kaydırıcı Kuantizasyonu | `US, DE, IT, FR, CA, BR, tip6, hist_2008` | Oyuncu kaydırıcıya hiç dokunmadan Q1'i çalıştırdığında `0.5p` adımlı DOM kaydırıcısı ondalıklı başlangıç faizlerini (`4.25→4.5`, `2.75→3.0`, `13.75→14.0`, `0.25→0.5`) sessizce yuvarlıyor. |
+| **MI-048** | **P0** | Rezerv-Ayı / İthalat Paydası | `US, DE, GB, JP, CN, IT, FR, CA, BR, tip1, tip6, hist_1970s, hist_2008, hist_2022` | Dolar rezervi (`fxReserves`) sabit/artarken `Q0→Q1` geçişinde `reserveMonths` tek çeyrekte sert düşüyor (`US 9.0→0.5`, `DE 14.5→5.1`, `GB 11.2→3.1`). |
+| **MI-050** | **P1** | 2. Dönem Kilit Çelişkisi | `tip3` | `tip3` Q8'de `72.1 (B)` gibi yüksek performans notu almasına rağmen `trustIndex < 45` eşiği yüzünden 2. döneme kilitleniyor. |
+| **MI-011** *(Tekrar)* | **P1** | Terminal Çöküş Sonrası Devam | `JP, tip2` | Terminal çöküş tetiklenmesine rağmen simülasyon durmuyor ve Q8'e kadar oynamaya devam ediyor. |
+| **MI-024** *(Tekrar)* | **P0** | G20 Sabit Maliye Çıpası | `DE, GB, CN, IT, FR, CA` | Politika değişikliği yapılmadan G20 ülkeleri sabit Türkiye maliye çıpası yüzünden hiperenflasyona (`%31–%66`) patlıyor. |
