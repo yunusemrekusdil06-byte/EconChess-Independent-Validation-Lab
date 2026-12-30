@@ -221,3 +221,11 @@ Başka bir yapay zeka bu depoya girdiğinde hangi dosyanın ne işe yaradığın
 - 📁 `gemini_audit/11_empirical_300_sim_lab/v3_full_economic_certified/block_01`
 - 📁 `gemini_audit/11_empirical_300_sim_lab/v3_full_economic_certified/block_02`
 - 📁 `gemini_audit/11_empirical_300_sim_lab/v3_full_economic_certified/block_03`
+
+---
+
+## 7. Hocalar ve İnsan Okuyucu İçin Zorunlu Sade Türkçe Günlük ve Hata Kayıt Kuralı (30 Aralık 2026 — Kalıcı Kural)
+
+1. **Günlükte ve Hata Raporlarında Kısaltma Kodu Yasağı:** `gemini_audit/LAB_DAILY_JOURNAL_GEMINI.md` ve hocalara sunulacak Türkçe özet dosyalarında yalnızca `MI-049`, `MI-051` gibi şifreli teknik kısaltmalar yazmak **kesinlikle yasaktır**.
+2. **Ülke Ülke, Eksiksiz Sade Türkçe Kayıt:** Blok 07'den Blok 15'e kadar her blok tamamlandığında, o blokta yakalanan **bütün** hatalar (sadece en büyük birkaç tanesi değil, ülke ve senaryo bazında yakalanan her bir açık) sade, anlaşılır, akademik sunuma hazır Türkçe cümlelerle (`"İtalya'da şu politikayı uyguladık, enflasyon şuraya çıktı ama 2. döneme geçti"`, `"Fransa'da ekonomi bozulmasına rağmen puanı Taylor kuralını geçti"` vb.) günlük dosyasına eklenmelidir.
+3. **Mevcut Blok 01–06 Referans Kitabı:** İlk 120 simülasyonun (Blok 01–06) tamamının ülke ülke sade Türkçe hata dökümü `gemini_audit/11_empirical_300_sim_lab/v3_full_economic_certified/HOCALAR_ICIN_TURKCE_TAM_DENETIM_GUNLUGU_BLOK_01_06_GEMINI.md` dosyasında ve `gemini_audit/LAB_DAILY_JOURNAL_GEMINI.md` altında kalıcı olarak kayıtlıdır.
