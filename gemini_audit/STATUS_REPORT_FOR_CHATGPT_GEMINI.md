@@ -73,3 +73,13 @@
   - Üretim koduna (`index.html`, `_worker.js`) ve ChatGPT dosyalarına **tek bir satır dahi dokunulmadı**.
   - Tüm bulgular `gemini_audit/MASTER_ISSUES_GEMINI.md` ve `MASTER_ISSUES_GEMINI.jsonl` içinde **`MI-001` – `MI-046`** (**46 tekilleştirilmiş kök sorun: `18 P0, 18 P1, 8 P2, 2 P3`**) olarak birleştirildi ve SHA-256 ile mühürlendi.
 - **Sıradaki Faz (Kullanıcı Onayı ile):** 46 kök sorunun 10–12 mantıksal iyileştirme partisine (Faz/Part planına) bölünmesi ve üretim kodunun adım adım düzeltilip yeniden test edilmesi.
+---
+
+# DENETİM SIFIRLAMA VE YENİDEN BAŞLATMA ÇİZGİSİ (30 Aralık 2026)
+
+> **Resmî Kayıt Notu:** Bu çizginin üstünde yer alan kayıtlar **silinmeden tarihsel arşiv olarak korunmuştur**. Önceki sürümlerde yaşanan teknik aksamalar, eksik denetim kapsamı (Katman Beta'nın her blokta koşturulmaması ve Katman Alfa A2/A3/A5 kapılarının blok bazında raporlanmaması) ve özet düzeyde kalan raporlama nedeniyle gelinen noktadan sonra **tüm denetimler 1. Faz / Blok 01'den itibaren sıfırdan yeniden başlatılacaktır**.
+
+### Yeni Dönem Zorunlu Denetim ve Şeffaflık Protokolü (`v2_alfa_beta_certified`)
+- **Tam 3'lü Kalkan:** Her blokta **`@alfa-denetimi` (`A1–A5`)**, **`@beta-denetimi` (`B0–B4` gerçek hata enjeksiyonu)** ve **`@hardwork-team`** eksiksiz koşturulur; tek bir kapı veya tek bir sabotaj testi `FAIL` verirse ilerleme durdurulur.
+- **Eksiksiz Kayıt Zorunluluğu:** Her blokta kullanılan tüm ekonomiler (10 G20 ülkesi, 6 arketip, 4 tarihsel kriz ve **"Kendi Ülkeni Yarat"** özel ekonomileri), uygulanan politikalar, başlangıç–bitiş çeyrekleri (`Q0 → Q8/Q16`), durdurma/kilit noktaları, Q8/final puanları, her ekonomide yakalanan somut hatalar ve Alfa+Beta ham denetim çıktıları hem bu dosyalara hem de sohbete CEO özeti olarak yazılır.
+- **Sıfır Silme Kuralı:** Eski `block_01` – `block_04` arşiv dosyaları silinmez; yeni sıfırdan başlatılan sertifikalı koşular `gemini_audit/11_empirical_300_sim_lab/v2_alfa_beta_certified/` dizini altında kaydedilir.
