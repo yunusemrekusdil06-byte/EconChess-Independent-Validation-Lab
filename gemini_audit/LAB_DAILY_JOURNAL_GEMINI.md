@@ -131,3 +131,14 @@
 - **Tam 3'lü Kalkan:** Her blokta **`@alfa-denetimi` (`A1–A5`)**, **`@beta-denetimi` (`B0–B4` gerçek hata enjeksiyonu)** ve **`@hardwork-team`** eksiksiz koşturulur; tek bir kapı veya tek bir sabotaj testi `FAIL` verirse ilerleme durdurulur.
 - **Eksiksiz Kayıt Zorunluluğu:** Her blokta kullanılan tüm ekonomiler (10 G20 ülkesi, 6 arketip, 4 tarihsel kriz ve **"Kendi Ülkeni Yarat"** özel ekonomileri), uygulanan politikalar, başlangıç–bitiş çeyrekleri (`Q0 → Q8/Q16`), durdurma/kilit noktaları, Q8/final puanları, her ekonomide yakalanan somut hatalar ve Alfa+Beta ham denetim çıktıları hem bu dosyalara hem de sohbete CEO özeti olarak yazılır.
 - **Sıfır Silme Kuralı:** Eski `block_01` – `block_04` arşiv dosyaları silinmez; yeni sıfırdan başlatılan sertifikalı koşular `gemini_audit/11_empirical_300_sim_lab/v2_alfa_beta_certified/` dizini altında kaydedilir.
+### [V2] Faz 1 / Blok 01 Tamamlandı (`SIM-001` – `SIM-020` | Sabit Hold | `20/300`)
+- **Yürütme:** 20 kart (`10 G20 + 6 Arketip + 4 Tarihsel Kriz`), politika kaydırıcılarına dokunulmadan gerçek Chrome DOM ile koşuldu (`167.36 sn`). 2. dönem açılan: `12/20`, Q8'de kilitlenen: `8/20`.
+- **Alfa Denetimi (`A1–A5`):** **`ALFA_PASS` (`5/5`)** — A1 SHA-256 tamam, A2 20/20 gerçek Chrome DOM, A3 `242` canlı nokta (`maxDiff=0.05`), A4 `4864/4864` delta (`0` hata), A5 20/20 kart + Master Defter tamam.
+- **Beta Denetimi (`B0–B4`):** **`BETA_CERTIFIED_PASS` (`5/5`)** — B0 temiz `rc=0`; B1 sayısal sabotaj, B2 1-bayt kurcalama, B3 2. dönem kilit ihlali, B4 `stepMacro()` bypass enjeksiyonlarının 4'ü de `rc=1` ile yakalandı.
+- **Ülke/Kart Bazlı Yakalanan Hatalar:**
+  - `MI-047` (0.5p Kaydırıcı Kuantizasyonu): `US, DE, IT, FR, CA, BR, tip6, hist_2008`
+  - `MI-048` (Q0→Q1 Rezerv-Ayı Uçurumu): `US, DE, GB, JP, CN, IT, FR, CA, BR, tip1, tip6, hist_1970s, hist_2008, hist_2022`
+  - `MI-011` (Terminal Çöküş Sonrası Devam): `JP, tip2`
+  - `MI-024` (G20 Sabit Maliye Hiperenflasyonu): `DE, GB, CN, IT, FR, CA`
+  - `MI-050` (Yüksek Not + Güven Kilidi): `tip3`
+- **Dosyalar:** `v2_alfa_beta_certified/block_01/` (`SIM-001..020`, CSV `2e922d9fa0`, Rapor `b3a7850f28`, Sertifika `98d96837ca`).
