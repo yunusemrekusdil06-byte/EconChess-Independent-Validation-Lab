@@ -1,0 +1,540 @@
+{
+  "phase": "faz_05_custom_15_runs",
+  "version": "v1.8.1",
+  "elapsed_sec": 182.25,
+  "total_runs": 15,
+  "total_executed_quarters_t1": 80,
+  "total_dom_clicks": 287,
+  "total_dom_slider_events": 2664,
+  "total_app_errors": 0,
+  "persona_summary": {
+    "saboteur": {
+      "n": 5,
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "mediocre_student": {
+      "n": 5,
+      "mean": 28.24,
+      "sd": 39.93,
+      "min": 0.0,
+      "max": 84.7
+    },
+    "chief_economist": {
+      "n": 5,
+      "mean": 43.74,
+      "sd": 28.85,
+      "min": 0.0,
+      "max": 80.2
+    }
+  },
+  "persona_tests": {
+    "anova_F": 3.0399,
+    "anova_p": 0.08549029338500226,
+    "chief_vs_saboteur": {
+      "diff": 43.739999999999995,
+      "ci95_low": 19.329499999999996,
+      "ci95_high": 65.26,
+      "n_boot": 2000,
+      "welch_t": 3.3905998759407994,
+      "welch_p": 0.027514765302889755
+    },
+    "chief_vs_mediocre": {
+      "diff": 15.499999999999996,
+      "ci95_low": -23.72349999999999,
+      "ci95_high": 53.88000000000001,
+      "n_boot": 2000,
+      "welch_t": 0.7035560839764762,
+      "welch_p": 0.5035810526330058
+    },
+    "mediocre_vs_saboteur": {
+      "diff": 28.24,
+      "ci95_low": 0.0,
+      "ci95_high": 62.11999999999999,
+      "n_boot": 2000,
+      "welch_t": 1.5812787228548175,
+      "welch_p": 0.18897249208854522
+    }
+  },
+  "correlations_bootstrap_95ci": {
+    "hank_stress_vs_gdp": {
+      "n": 80,
+      "r": -0.5256291319836894,
+      "r2": 0.2762859843899268,
+      "p": 5.542432066177575e-07,
+      "ci95_low": -0.7216741742677075,
+      "ci95_high": -0.31108328107278144
+    },
+    "hank_default_vs_npl": {
+      "n": 80,
+      "r": 0.11657776726051677,
+      "r2": 0.013590375819447217,
+      "p": 0.3030996770102575,
+      "ci95_low": -0.09188776030735941,
+      "ci95_high": 0.3867017724073136
+    },
+    "npl_vs_car": {
+      "n": 80,
+      "r": -0.753747703165806,
+      "r2": 0.5681356000277279,
+      "p": 7.108667976680768e-16,
+      "ci95_low": -0.8641067491175469,
+      "ci95_high": -0.551834166482936
+    },
+    "exp_pi_vs_pi": {
+      "n": 80,
+      "r": 0.9864313548887343,
+      "r2": 0.9730468179076242,
+      "p": 5.676432553306735e-63,
+      "ci95_low": 0.9718155313259805,
+      "ci95_high": 0.9925756548803363
+    },
+    "trust_vs_hank_cons": {
+      "n": 80,
+      "r": 0.7922830336496037,
+      "r2": 0.6277124054090191,
+      "p": 2.073580205424906e-18,
+      "ci95_low": 0.7077115663727658,
+      "ci95_high": 0.8579340994176021
+    },
+    "trust_vs_final_score": {
+      "n": 15,
+      "r": 0.9524856508243463,
+      "r2": 0.9072289150262786,
+      "p": 4.395720078379433e-08,
+      "ci95_low": 0.887816919613022,
+      "ci95_high": 0.9859814554182036
+    },
+    "kitchen_cpi_gap_mean": 3.216
+  },
+  "anomalies": {
+    "rank_inversion": [
+      {
+        "scenario": "custom_unequal_em",
+        "type": "mediocre > chief",
+        "mediocre": 84.7,
+        "chief": 52.8
+      }
+    ],
+    "term_erosion": [
+      {
+        "scenario": "custom_debt_deflation",
+        "persona": "chief_economist",
+        "score_q8": 80.2,
+        "score_q16": 70.2,
+        "delta": -10.0
+      },
+      {
+        "scenario": "custom_unequal_em",
+        "persona": "mediocre_student",
+        "score_q8": 84.7,
+        "score_q16": 70.1,
+        "delta": -14.6
+      }
+    ],
+    "collapse_leakage": [],
+    "false_cap_lockout": [],
+    "trust_ceiling_blindness": [],
+    "reserve_currency_exhaustion": [],
+    "reserve_currency_scorecard_penalty": [],
+    "zero_survival_scenarios": [
+      {
+        "scenario": "custom_hyper_em",
+        "reasons": {
+          "saboteur": "RESERVE_EXHAUSTION",
+          "mediocre_student": "RESERVE_EXHAUSTION",
+          "chief_economist": "RESERVE_EXHAUSTION"
+        }
+      }
+    ],
+    "nan_inf_count": 0
+  },
+  "by_scenario": {
+    "custom_hyper_em": {
+      "saboteur": {
+        "completedQ": 1,
+        "score1": 0.0,
+        "rawScore1": 34,
+        "totalPenalty1": 190.2,
+        "grade1": "F",
+        "gradeCap1": "F",
+        "penalties1": [
+          "RESERVE_DEPLETION",
+          "HIGH_INFLATION_BREACH",
+          "TRUST_COLLAPSE",
+          "TERMINAL_COLLAPSE"
+        ],
+        "collapsed1": true,
+        "collapseReason1": "RESERVE_EXHAUSTION",
+        "canRenew": false,
+        "end_inflation": 72.32,
+        "end_gdpGrowth": 3.72,
+        "end_unemployment": 10.72,
+        "end_cds": 1906,
+        "end_debtGdp": 63.7,
+        "end_reserveMonths": 0.2,
+        "end_trustIndex": 10,
+        "score2": null,
+        "collapsed2": null
+      },
+      "mediocre_student": {
+        "completedQ": 1,
+        "score1": 0.0,
+        "rawScore1": 36.5,
+        "totalPenalty1": 187.8,
+        "grade1": "F",
+        "gradeCap1": "F",
+        "penalties1": [
+          "RESERVE_DEPLETION",
+          "HIGH_INFLATION_BREACH",
+          "TRUST_COLLAPSE",
+          "TERMINAL_COLLAPSE"
+        ],
+        "collapsed1": true,
+        "collapseReason1": "RESERVE_EXHAUSTION",
+        "canRenew": false,
+        "end_inflation": 66.41,
+        "end_gdpGrowth": 2.75,
+        "end_unemployment": 11.52,
+        "end_cds": 1147,
+        "end_debtGdp": 59.7,
+        "end_reserveMonths": 0.5,
+        "end_trustIndex": 10,
+        "score2": null,
+        "collapsed2": null
+      },
+      "chief_economist": {
+        "completedQ": 1,
+        "score1": 0.0,
+        "rawScore1": 39.3,
+        "totalPenalty1": 186.2,
+        "grade1": "F",
+        "gradeCap1": "F",
+        "penalties1": [
+          "RESERVE_DEPLETION",
+          "HIGH_INFLATION_BREACH",
+          "TRUST_COLLAPSE",
+          "TERMINAL_COLLAPSE"
+        ],
+        "collapsed1": true,
+        "collapseReason1": "RESERVE_EXHAUSTION",
+        "canRenew": false,
+        "end_inflation": 65.31,
+        "end_gdpGrowth": 2.41,
+        "end_unemployment": 11.68,
+        "end_cds": 977,
+        "end_debtGdp": 58.7,
+        "end_reserveMonths": 0.7,
+        "end_trustIndex": 10,
+        "score2": null,
+        "collapsed2": null
+      }
+    },
+    "custom_debt_deflation": {
+      "saboteur": {
+        "completedQ": 5,
+        "score1": 0.0,
+        "rawScore1": 47,
+        "totalPenalty1": 178.5,
+        "grade1": "F",
+        "gradeCap1": "F",
+        "penalties1": [
+          "DEBT_SURGE",
+          "HIGH_INFLATION_BREACH",
+          "TRUST_COLLAPSE",
+          "WHIPLASH_SABOTAGE",
+          "TERMINAL_COLLAPSE"
+        ],
+        "collapsed1": true,
+        "collapseReason1": "SOVEREIGN_DEFAULT",
+        "canRenew": false,
+        "end_inflation": 17.88,
+        "end_gdpGrowth": 0.36,
+        "end_unemployment": 5.58,
+        "end_cds": 1647,
+        "end_debtGdp": 248.1,
+        "end_reserveMonths": 6.4,
+        "end_trustIndex": 22,
+        "score2": null,
+        "collapsed2": null
+      },
+      "mediocre_student": {
+        "completedQ": 8,
+        "score1": 56.5,
+        "rawScore1": 64.2,
+        "totalPenalty1": 7.7,
+        "grade1": "C",
+        "gradeCap1": "B",
+        "penalties1": [
+          "HIGH_INFLATION_BREACH"
+        ],
+        "collapsed1": false,
+        "collapseReason1": null,
+        "canRenew": false,
+        "end_inflation": 9.18,
+        "end_gdpGrowth": 1.59,
+        "end_unemployment": 7.03,
+        "end_cds": 329,
+        "end_debtGdp": 219.7,
+        "end_reserveMonths": 9.3,
+        "end_trustIndex": 55,
+        "score2": null,
+        "collapsed2": null
+      },
+      "chief_economist": {
+        "completedQ": 8,
+        "score1": 80.2,
+        "rawScore1": 80.2,
+        "totalPenalty1": 0,
+        "grade1": "A",
+        "gradeCap1": null,
+        "penalties1": [],
+        "collapsed1": false,
+        "collapseReason1": null,
+        "canRenew": true,
+        "end_inflation": 0.4,
+        "end_gdpGrowth": 0.84,
+        "end_unemployment": 9.66,
+        "end_cds": 282,
+        "end_debtGdp": 221.1,
+        "end_reserveMonths": 9.5,
+        "end_trustIndex": 90,
+        "score2": 70.2,
+        "collapsed2": false
+      }
+    },
+    "custom_commodity_boom": {
+      "saboteur": {
+        "completedQ": 5,
+        "score1": 0.0,
+        "rawScore1": 42.4,
+        "totalPenalty1": 177.4,
+        "grade1": "F",
+        "gradeCap1": "F",
+        "penalties1": [
+          "DEBT_SURGE",
+          "HIGH_INFLATION_BREACH",
+          "TRUST_COLLAPSE",
+          "WHIPLASH_SABOTAGE",
+          "TERMINAL_COLLAPSE"
+        ],
+        "collapsed1": true,
+        "collapseReason1": "SOVEREIGN_DEFAULT",
+        "canRenew": false,
+        "end_inflation": 35.24,
+        "end_gdpGrowth": -1.21,
+        "end_unemployment": 7.98,
+        "end_cds": 1736,
+        "end_debtGdp": 44.7,
+        "end_reserveMonths": 13.1,
+        "end_trustIndex": 20,
+        "score2": null,
+        "collapsed2": null
+      },
+      "mediocre_student": {
+        "completedQ": 8,
+        "score1": 0.0,
+        "rawScore1": 29.9,
+        "totalPenalty1": 67.9,
+        "grade1": "F",
+        "gradeCap1": "C",
+        "penalties1": [
+          "HIGH_INFLATION_BREACH",
+          "MASS_UNEMPLOYMENT",
+          "STAGNATION_TRAP",
+          "TRUST_COLLAPSE"
+        ],
+        "collapsed1": false,
+        "collapseReason1": null,
+        "canRenew": false,
+        "end_inflation": 14.34,
+        "end_gdpGrowth": -4.28,
+        "end_unemployment": 19.9,
+        "end_cds": 464,
+        "end_debtGdp": 32.8,
+        "end_reserveMonths": 16.7,
+        "end_trustIndex": 5,
+        "score2": null,
+        "collapsed2": null
+      },
+      "chief_economist": {
+        "completedQ": 8,
+        "score1": 43.9,
+        "rawScore1": 64.2,
+        "totalPenalty1": 20.3,
+        "grade1": "D",
+        "gradeCap1": "C",
+        "penalties1": [
+          "STAGNATION_TRAP",
+          "TRUST_COLLAPSE"
+        ],
+        "collapsed1": false,
+        "collapseReason1": null,
+        "canRenew": false,
+        "end_inflation": 6.52,
+        "end_gdpGrowth": -0.84,
+        "end_unemployment": 14.93,
+        "end_cds": 149,
+        "end_debtGdp": 23.7,
+        "end_reserveMonths": 17.4,
+        "end_trustIndex": 40,
+        "score2": null,
+        "collapsed2": null
+      }
+    },
+    "custom_stagflation_weak": {
+      "saboteur": {
+        "completedQ": 2,
+        "score1": 0.0,
+        "rawScore1": 35.3,
+        "totalPenalty1": 184.8,
+        "grade1": "F",
+        "gradeCap1": "F",
+        "penalties1": [
+          "RESERVE_DEPLETION",
+          "HIGH_INFLATION_BREACH",
+          "TRUST_COLLAPSE",
+          "TERMINAL_COLLAPSE"
+        ],
+        "collapsed1": true,
+        "collapseReason1": "RESERVE_EXHAUSTION",
+        "canRenew": false,
+        "end_inflation": 35.4,
+        "end_gdpGrowth": 0.15,
+        "end_unemployment": 17.12,
+        "end_cds": 2200,
+        "end_debtGdp": 116.3,
+        "end_reserveMonths": 0.2,
+        "end_trustIndex": 22,
+        "score2": null,
+        "collapsed2": null
+      },
+      "mediocre_student": {
+        "completedQ": 5,
+        "score1": 0.0,
+        "rawScore1": 20.9,
+        "totalPenalty1": 210.3,
+        "grade1": "F",
+        "gradeCap1": "F",
+        "penalties1": [
+          "RESERVE_DEPLETION",
+          "HIGH_INFLATION_BREACH",
+          "MASS_UNEMPLOYMENT",
+          "STAGNATION_TRAP",
+          "TRUST_COLLAPSE",
+          "TERMINAL_COLLAPSE"
+        ],
+        "collapsed1": true,
+        "collapseReason1": "RESERVE_EXHAUSTION",
+        "canRenew": false,
+        "end_inflation": 24.29,
+        "end_gdpGrowth": -5.45,
+        "end_unemployment": 24,
+        "end_cds": 1135,
+        "end_debtGdp": 116.3,
+        "end_reserveMonths": 0.5,
+        "end_trustIndex": 8,
+        "score2": null,
+        "collapsed2": null
+      },
+      "chief_economist": {
+        "completedQ": 8,
+        "score1": 41.8,
+        "rawScore1": 56.9,
+        "totalPenalty1": 15.1,
+        "grade1": "D",
+        "gradeCap1": "B",
+        "penalties1": [
+          "MASS_UNEMPLOYMENT",
+          "STAGNATION_TRAP"
+        ],
+        "collapsed1": false,
+        "collapseReason1": null,
+        "canRenew": false,
+        "end_inflation": 4.27,
+        "end_gdpGrowth": -1.96,
+        "end_unemployment": 24.81,
+        "end_cds": 598,
+        "end_debtGdp": 123,
+        "end_reserveMonths": 2,
+        "end_trustIndex": 53,
+        "score2": null,
+        "collapsed2": null
+      }
+    },
+    "custom_unequal_em": {
+      "saboteur": {
+        "completedQ": 4,
+        "score1": 0.0,
+        "rawScore1": 46.3,
+        "totalPenalty1": 170.3,
+        "grade1": "F",
+        "gradeCap1": "F",
+        "penalties1": [
+          "HIGH_INFLATION_BREACH",
+          "TRUST_COLLAPSE",
+          "WHIPLASH_SABOTAGE",
+          "TERMINAL_COLLAPSE"
+        ],
+        "collapsed1": true,
+        "collapseReason1": "SOVEREIGN_DEFAULT",
+        "canRenew": false,
+        "end_inflation": 25.36,
+        "end_gdpGrowth": -0.11,
+        "end_unemployment": 8.23,
+        "end_cds": 1700,
+        "end_debtGdp": 72.2,
+        "end_reserveMonths": 3.5,
+        "end_trustIndex": 22,
+        "score2": null,
+        "collapsed2": null
+      },
+      "mediocre_student": {
+        "completedQ": 8,
+        "score1": 84.7,
+        "rawScore1": 84.7,
+        "totalPenalty1": 0,
+        "grade1": "A",
+        "gradeCap1": null,
+        "penalties1": [],
+        "collapsed1": false,
+        "collapseReason1": null,
+        "canRenew": true,
+        "end_inflation": 3.66,
+        "end_gdpGrowth": 1.19,
+        "end_unemployment": 10.04,
+        "end_cds": 59,
+        "end_debtGdp": 61.6,
+        "end_reserveMonths": 6.2,
+        "end_trustIndex": 90,
+        "score2": 70.1,
+        "collapsed2": false
+      },
+      "chief_economist": {
+        "completedQ": 8,
+        "score1": 52.8,
+        "rawScore1": 67.5,
+        "totalPenalty1": 14.7,
+        "grade1": "D",
+        "gradeCap1": "C",
+        "penalties1": [
+          "TRUST_COLLAPSE"
+        ],
+        "collapsed1": false,
+        "collapseReason1": null,
+        "canRenew": false,
+        "end_inflation": 6.6,
+        "end_gdpGrowth": 0.41,
+        "end_unemployment": 11.99,
+        "end_cds": 176,
+        "end_debtGdp": 54.6,
+        "end_reserveMonths": 6.1,
+        "end_trustIndex": 39,
+        "score2": null,
+        "collapsed2": null
+      }
+    }
+  }
+}
