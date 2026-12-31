@@ -1,0 +1,2298 @@
+{
+  "phase": "faz_04_k1_k2_k4",
+  "version": "v1.8.1",
+  "elapsed_sec": 397.09,
+  "dom_clicks": 609,
+  "dom_slider_events": 1504,
+  "app_errors": 0,
+  "K1": {
+    "status": "FAIL",
+    "countries": [
+      "TR",
+      "US",
+      "DE",
+      "GB",
+      "JP",
+      "BR"
+    ],
+    "means": {
+      "chief": 61.75,
+      "simple_taylor": 53.17,
+      "do_nothing": 29.52
+    },
+    "chief_vs_taylor_boot95": {
+      "diff": 8.583,
+      "ci95_low": -2.835,
+      "ci95_high": 21.917,
+      "n_boot": 2000,
+      "paired_p": 0.08367187462293516
+    },
+    "chief_vs_donothing_boot95": {
+      "diff": 32.233,
+      "ci95_low": 20.666,
+      "ci95_high": 44.217,
+      "n_boot": 2000,
+      "paired_p": 0.009313010000156085
+    },
+    "chief_beats_taylor_count": 6,
+    "chief_beats_donothing_count": 6,
+    "rows": [
+      {
+        "country": "TR",
+        "do_nothing": 50.0,
+        "simple_taylor": 24.0,
+        "chief_economist": 51.9,
+        "chief_minus_dn": 1.9,
+        "chief_minus_taylor": 27.9
+      },
+      {
+        "country": "US",
+        "do_nothing": 28.5,
+        "simple_taylor": 46.7,
+        "chief_economist": 54.3,
+        "chief_minus_dn": 25.8,
+        "chief_minus_taylor": 7.6
+      },
+      {
+        "country": "DE",
+        "do_nothing": 13.3,
+        "simple_taylor": 61.4,
+        "chief_economist": 64.4,
+        "chief_minus_dn": 51.1,
+        "chief_minus_taylor": 3.0
+      },
+      {
+        "country": "GB",
+        "do_nothing": 32.0,
+        "simple_taylor": 59.0,
+        "chief_economist": 64.4,
+        "chief_minus_dn": 32.4,
+        "chief_minus_taylor": 5.4
+      },
+      {
+        "country": "JP",
+        "do_nothing": 13.0,
+        "simple_taylor": 66.7,
+        "chief_economist": 67.8,
+        "chief_minus_dn": 54.8,
+        "chief_minus_taylor": 1.1
+      },
+      {
+        "country": "BR",
+        "do_nothing": 40.3,
+        "simple_taylor": 61.2,
+        "chief_economist": 67.7,
+        "chief_minus_dn": 27.4,
+        "chief_minus_taylor": 6.5
+      }
+    ],
+    "full_details": [
+      {
+        "country": "TR",
+        "do_nothing": 50.0,
+        "simple_taylor": 24.0,
+        "chief_economist": 51.9,
+        "chief_minus_dn": 1.9,
+        "chief_minus_taylor": 27.9,
+        "details": {
+          "do_nothing": {
+            "country": "TR",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 50.0,
+            "rawScore": 61.5,
+            "grade": "D",
+            "penalties": [
+              "MASS_UNEMPLOYMENT",
+              "STAGNATION_TRAP"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 30.08,
+                "gdpGrowth": 3,
+                "u": 8.3,
+                "cds": 284,
+                "debtGdp": 29.8,
+                "trust": 66,
+                "rate": 36
+              },
+              {
+                "q": 1,
+                "pi": 26.3,
+                "gdpGrowth": 1.09,
+                "u": 9.03,
+                "cds": 257,
+                "debtGdp": 29.6,
+                "trust": 59,
+                "rate": 36
+              },
+              {
+                "q": 2,
+                "pi": 22.26,
+                "gdpGrowth": -0.25,
+                "u": 10.29,
+                "cds": 222,
+                "debtGdp": 29.8,
+                "trust": 62,
+                "rate": 36
+              },
+              {
+                "q": 3,
+                "pi": 17.82,
+                "gdpGrowth": -1.1,
+                "u": 11.84,
+                "cds": 196,
+                "debtGdp": 30.4,
+                "trust": 65,
+                "rate": 36
+              },
+              {
+                "q": 4,
+                "pi": 13.13,
+                "gdpGrowth": -1.7,
+                "u": 13.57,
+                "cds": 197,
+                "debtGdp": 31.3,
+                "trust": 66,
+                "rate": 36
+              },
+              {
+                "q": 5,
+                "pi": 8.55,
+                "gdpGrowth": -1.52,
+                "u": 15.14,
+                "cds": 204,
+                "debtGdp": 32.5,
+                "trust": 67,
+                "rate": 36
+              },
+              {
+                "q": 6,
+                "pi": 4.81,
+                "gdpGrowth": -1.43,
+                "u": 16.59,
+                "cds": 208,
+                "debtGdp": 33.9,
+                "trust": 67,
+                "rate": 36
+              },
+              {
+                "q": 7,
+                "pi": 2.5,
+                "gdpGrowth": -1.43,
+                "u": 17.97,
+                "cds": 210,
+                "debtGdp": 35.5,
+                "trust": 70,
+                "rate": 36
+              },
+              {
+                "q": 8,
+                "pi": 0.34,
+                "gdpGrowth": -1.43,
+                "u": 19.28,
+                "cds": 218,
+                "debtGdp": 37.3,
+                "trust": 73,
+                "rate": 36
+              }
+            ]
+          },
+          "simple_taylor": {
+            "country": "TR",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 24.0,
+            "rawScore": 46.3,
+            "grade": "F",
+            "penalties": [
+              "MASS_UNEMPLOYMENT",
+              "STAGNATION_TRAP",
+              "TRUST_COLLAPSE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 30.08,
+                "gdpGrowth": 3,
+                "u": 8.3,
+                "cds": 284,
+                "debtGdp": 29.8,
+                "trust": 66,
+                "rate": 36
+              },
+              {
+                "q": 1,
+                "pi": 25.97,
+                "gdpGrowth": 0.8,
+                "u": 9.15,
+                "cds": 255,
+                "debtGdp": 30.1,
+                "trust": 60,
+                "rate": 47.5
+              },
+              {
+                "q": 2,
+                "pi": 21.54,
+                "gdpGrowth": -0.89,
+                "u": 10.67,
+                "cds": 220,
+                "debtGdp": 30.6,
+                "trust": 63,
+                "rate": 39.5
+              },
+              {
+                "q": 3,
+                "pi": 17.01,
+                "gdpGrowth": -1.59,
+                "u": 12.41,
+                "cds": 208,
+                "debtGdp": 31.1,
+                "trust": 66,
+                "rate": 30.5
+              },
+              {
+                "q": 4,
+                "pi": 12.85,
+                "gdpGrowth": -1.39,
+                "u": 13.98,
+                "cds": 211,
+                "debtGdp": 31.6,
+                "trust": 67,
+                "rate": 22.5
+              },
+              {
+                "q": 5,
+                "pi": 10.18,
+                "gdpGrowth": -0.95,
+                "u": 15.28,
+                "cds": 280,
+                "debtGdp": 32.1,
+                "trust": 53,
+                "rate": 16
+              },
+              {
+                "q": 6,
+                "pi": 9.26,
+                "gdpGrowth": -1.25,
+                "u": 16.65,
+                "cds": 324,
+                "debtGdp": 32.5,
+                "trust": 39,
+                "rate": 12
+              },
+              {
+                "q": 7,
+                "pi": 8.52,
+                "gdpGrowth": -2.81,
+                "u": 18.61,
+                "cds": 357,
+                "debtGdp": 33.1,
+                "trust": 25,
+                "rate": 11
+              },
+              {
+                "q": 8,
+                "pi": 7.83,
+                "gdpGrowth": -3.84,
+                "u": 20.9,
+                "cds": 391,
+                "debtGdp": 33.8,
+                "trust": 11,
+                "rate": 9.5
+              }
+            ]
+          },
+          "chief_economist": {
+            "country": "TR",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 51.9,
+            "rawScore": 63.5,
+            "grade": "D",
+            "penalties": [
+              "MASS_UNEMPLOYMENT",
+              "STAGNATION_TRAP"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 30.08,
+                "gdpGrowth": 3,
+                "u": 8.3,
+                "cds": 284,
+                "debtGdp": 29.8,
+                "trust": 66,
+                "rate": 36
+              },
+              {
+                "q": 1,
+                "pi": 26.15,
+                "gdpGrowth": 0.91,
+                "u": 9.11,
+                "cds": 257,
+                "debtGdp": 29.3,
+                "trust": 60,
+                "rate": 41
+              },
+              {
+                "q": 2,
+                "pi": 21.93,
+                "gdpGrowth": -0.64,
+                "u": 10.53,
+                "cds": 221,
+                "debtGdp": 29.2,
+                "trust": 63,
+                "rate": 39.5
+              },
+              {
+                "q": 3,
+                "pi": 17.39,
+                "gdpGrowth": -1.49,
+                "u": 12.24,
+                "cds": 200,
+                "debtGdp": 29.3,
+                "trust": 66,
+                "rate": 34.5
+              },
+              {
+                "q": 4,
+                "pi": 12.86,
+                "gdpGrowth": -1.76,
+                "u": 13.97,
+                "cds": 205,
+                "debtGdp": 29.6,
+                "trust": 67,
+                "rate": 32
+              },
+              {
+                "q": 5,
+                "pi": 8.49,
+                "gdpGrowth": -1.43,
+                "u": 15.48,
+                "cds": 212,
+                "debtGdp": 30,
+                "trust": 68,
+                "rate": 29.5
+              },
+              {
+                "q": 6,
+                "pi": 5.02,
+                "gdpGrowth": -1.43,
+                "u": 16.91,
+                "cds": 215,
+                "debtGdp": 30.8,
+                "trust": 68,
+                "rate": 27
+              },
+              {
+                "q": 7,
+                "pi": 2.45,
+                "gdpGrowth": -1.43,
+                "u": 18.27,
+                "cds": 217,
+                "debtGdp": 31.6,
+                "trust": 71,
+                "rate": 24.5
+              },
+              {
+                "q": 8,
+                "pi": 0.51,
+                "gdpGrowth": -1.43,
+                "u": 19.56,
+                "cds": 225,
+                "debtGdp": 32.5,
+                "trust": 74,
+                "rate": 22
+              }
+            ]
+          }
+        }
+      },
+      {
+        "country": "US",
+        "do_nothing": 28.5,
+        "simple_taylor": 46.7,
+        "chief_economist": 54.3,
+        "chief_minus_dn": 25.8,
+        "chief_minus_taylor": 7.6,
+        "details": {
+          "do_nothing": {
+            "country": "US",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 28.5,
+            "rawScore": 62.2,
+            "grade": "F",
+            "penalties": [
+              "RESERVE_DEPLETION",
+              "HIGH_INFLATION_BREACH"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 3.7,
+                "gdpGrowth": 2.9,
+                "u": 4,
+                "cds": 42,
+                "debtGdp": 122.4,
+                "trust": 88,
+                "rate": 4.25
+              },
+              {
+                "q": 1,
+                "pi": 4.56,
+                "gdpGrowth": 3.46,
+                "u": 3.98,
+                "cds": 57,
+                "debtGdp": 123.9,
+                "trust": 91,
+                "rate": 4.5
+              },
+              {
+                "q": 2,
+                "pi": 5.51,
+                "gdpGrowth": 3.41,
+                "u": 3.98,
+                "cds": 108,
+                "debtGdp": 125.4,
+                "trust": 91,
+                "rate": 4.5
+              },
+              {
+                "q": 3,
+                "pi": 6.35,
+                "gdpGrowth": 3.53,
+                "u": 3.92,
+                "cds": 143,
+                "debtGdp": 126.7,
+                "trust": 91,
+                "rate": 4.5
+              },
+              {
+                "q": 4,
+                "pi": 7.16,
+                "gdpGrowth": 3.63,
+                "u": 3.82,
+                "cds": 167,
+                "debtGdp": 127.9,
+                "trust": 91,
+                "rate": 4.5
+              },
+              {
+                "q": 5,
+                "pi": 7.95,
+                "gdpGrowth": 3.7,
+                "u": 3.7,
+                "cds": 184,
+                "debtGdp": 128.9,
+                "trust": 91,
+                "rate": 4.5
+              },
+              {
+                "q": 6,
+                "pi": 8.72,
+                "gdpGrowth": 3.76,
+                "u": 3.57,
+                "cds": 197,
+                "debtGdp": 129.8,
+                "trust": 84,
+                "rate": 4.5
+              },
+              {
+                "q": 7,
+                "pi": 9.6,
+                "gdpGrowth": 3.84,
+                "u": 3.42,
+                "cds": 207,
+                "debtGdp": 130.5,
+                "trust": 76,
+                "rate": 4.5
+              },
+              {
+                "q": 8,
+                "pi": 10.7,
+                "gdpGrowth": 3.94,
+                "u": 3.25,
+                "cds": 219,
+                "debtGdp": 130.9,
+                "trust": 68,
+                "rate": 4.5
+              }
+            ]
+          },
+          "simple_taylor": {
+            "country": "US",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 46.7,
+            "rawScore": 74.9,
+            "grade": "D",
+            "penalties": [
+              "RESERVE_DEPLETION",
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 3.7,
+                "gdpGrowth": 2.9,
+                "u": 4,
+                "cds": 42,
+                "debtGdp": 122.4,
+                "trust": 88,
+                "rate": 4.25
+              },
+              {
+                "q": 1,
+                "pi": 4.39,
+                "gdpGrowth": 3.41,
+                "u": 4,
+                "cds": 57,
+                "debtGdp": 124.2,
+                "trust": 91,
+                "rate": 6.5
+              },
+              {
+                "q": 2,
+                "pi": 4.92,
+                "gdpGrowth": 3.23,
+                "u": 4.07,
+                "cds": 110,
+                "debtGdp": 126.3,
+                "trust": 94,
+                "rate": 7.5
+              },
+              {
+                "q": 3,
+                "pi": 5.13,
+                "gdpGrowth": 3.16,
+                "u": 4.15,
+                "cds": 146,
+                "debtGdp": 128.6,
+                "trust": 97,
+                "rate": 8.5
+              },
+              {
+                "q": 4,
+                "pi": 5.18,
+                "gdpGrowth": 3.1,
+                "u": 4.23,
+                "cds": 172,
+                "debtGdp": 130.9,
+                "trust": 98,
+                "rate": 8.5
+              },
+              {
+                "q": 5,
+                "pi": 5.16,
+                "gdpGrowth": 3.05,
+                "u": 4.3,
+                "cds": 189,
+                "debtGdp": 133.3,
+                "trust": 98,
+                "rate": 8.5
+              },
+              {
+                "q": 6,
+                "pi": 5.13,
+                "gdpGrowth": 3.03,
+                "u": 4.36,
+                "cds": 201,
+                "debtGdp": 135.7,
+                "trust": 98,
+                "rate": 8.5
+              },
+              {
+                "q": 7,
+                "pi": 5.11,
+                "gdpGrowth": 3.04,
+                "u": 4.39,
+                "cds": 210,
+                "debtGdp": 138.2,
+                "trust": 98,
+                "rate": 8.5
+              },
+              {
+                "q": 8,
+                "pi": 5.1,
+                "gdpGrowth": 3.06,
+                "u": 4.39,
+                "cds": 216,
+                "debtGdp": 140.7,
+                "trust": 98,
+                "rate": 8.5
+              }
+            ]
+          },
+          "chief_economist": {
+            "country": "US",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 54.3,
+            "rawScore": 76.3,
+            "grade": "D",
+            "penalties": [
+              "RESERVE_DEPLETION"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 3.7,
+                "gdpGrowth": 2.9,
+                "u": 4,
+                "cds": 42,
+                "debtGdp": 122.4,
+                "trust": 88,
+                "rate": 4.25
+              },
+              {
+                "q": 1,
+                "pi": 3.9,
+                "gdpGrowth": 3.43,
+                "u": 4.22,
+                "cds": 57,
+                "debtGdp": 123.7,
+                "trust": 91,
+                "rate": 6.5
+              },
+              {
+                "q": 2,
+                "pi": 4.05,
+                "gdpGrowth": 3.2,
+                "u": 4.5,
+                "cds": 97,
+                "debtGdp": 125.2,
+                "trust": 94,
+                "rate": 6.5
+              },
+              {
+                "q": 3,
+                "pi": 4.04,
+                "gdpGrowth": 3.15,
+                "u": 4.75,
+                "cds": 124,
+                "debtGdp": 126.8,
+                "trust": 97,
+                "rate": 6.5
+              },
+              {
+                "q": 4,
+                "pi": 4.01,
+                "gdpGrowth": 3.16,
+                "u": 4.94,
+                "cds": 142,
+                "debtGdp": 128.5,
+                "trust": 98,
+                "rate": 6.5
+              },
+              {
+                "q": 5,
+                "pi": 3.98,
+                "gdpGrowth": 3.15,
+                "u": 5.1,
+                "cds": 155,
+                "debtGdp": 130.2,
+                "trust": 98,
+                "rate": 6.5
+              },
+              {
+                "q": 6,
+                "pi": 3.95,
+                "gdpGrowth": 3.15,
+                "u": 5.23,
+                "cds": 164,
+                "debtGdp": 131.9,
+                "trust": 98,
+                "rate": 6.5
+              },
+              {
+                "q": 7,
+                "pi": 3.93,
+                "gdpGrowth": 3.16,
+                "u": 5.32,
+                "cds": 170,
+                "debtGdp": 133.6,
+                "trust": 98,
+                "rate": 6.5
+              },
+              {
+                "q": 8,
+                "pi": 3.92,
+                "gdpGrowth": 3.18,
+                "u": 5.38,
+                "cds": 174,
+                "debtGdp": 135.3,
+                "trust": 98,
+                "rate": 6.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "country": "DE",
+        "do_nothing": 13.3,
+        "simple_taylor": 61.4,
+        "chief_economist": 64.4,
+        "chief_minus_dn": 51.1,
+        "chief_minus_taylor": 3.0,
+        "details": {
+          "do_nothing": {
+            "country": "DE",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 13.3,
+            "rawScore": 61.2,
+            "grade": "F",
+            "penalties": [
+              "HIGH_INFLATION_BREACH",
+              "WHIPLASH_SABOTAGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 2.6,
+                "gdpGrowth": 0.8,
+                "u": 3.5,
+                "cds": 28,
+                "debtGdp": 63.4,
+                "trust": 91,
+                "rate": 2.75
+              },
+              {
+                "q": 1,
+                "pi": 4.49,
+                "gdpGrowth": 3.87,
+                "u": 3.88,
+                "cds": 37,
+                "debtGdp": 66.1,
+                "trust": 91,
+                "rate": 3
+              },
+              {
+                "q": 2,
+                "pi": 6.48,
+                "gdpGrowth": 4.01,
+                "u": 4.14,
+                "cds": 89,
+                "debtGdp": 68.7,
+                "trust": 91,
+                "rate": 3
+              },
+              {
+                "q": 3,
+                "pi": 8.37,
+                "gdpGrowth": 4.26,
+                "u": 4.25,
+                "cds": 125,
+                "debtGdp": 71.1,
+                "trust": 85,
+                "rate": 3
+              },
+              {
+                "q": 4,
+                "pi": 10.36,
+                "gdpGrowth": 4.47,
+                "u": 4.25,
+                "cds": 158,
+                "debtGdp": 73.2,
+                "trust": 77,
+                "rate": 3
+              },
+              {
+                "q": 5,
+                "pi": 12.63,
+                "gdpGrowth": 4.66,
+                "u": 4.17,
+                "cds": 195,
+                "debtGdp": 75.1,
+                "trust": 69,
+                "rate": 3
+              },
+              {
+                "q": 6,
+                "pi": 15.24,
+                "gdpGrowth": 4.87,
+                "u": 4.02,
+                "cds": 239,
+                "debtGdp": 76.7,
+                "trust": 61,
+                "rate": 3
+              },
+              {
+                "q": 7,
+                "pi": 18.01,
+                "gdpGrowth": 5.1,
+                "u": 3.8,
+                "cds": 290,
+                "debtGdp": 78,
+                "trust": 53,
+                "rate": 3
+              },
+              {
+                "q": 8,
+                "pi": 20.72,
+                "gdpGrowth": 4.7,
+                "u": 3.78,
+                "cds": 348,
+                "debtGdp": 79.1,
+                "trust": 45,
+                "rate": 3
+              }
+            ]
+          },
+          "simple_taylor": {
+            "country": "DE",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 61.4,
+            "rawScore": 74.2,
+            "grade": "C",
+            "penalties": [
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 2.6,
+                "gdpGrowth": 0.8,
+                "u": 3.5,
+                "cds": 28,
+                "debtGdp": 63.4,
+                "trust": 91,
+                "rate": 2.75
+              },
+              {
+                "q": 1,
+                "pi": 4.41,
+                "gdpGrowth": 3.85,
+                "u": 3.89,
+                "cds": 37,
+                "debtGdp": 66.2,
+                "trust": 94,
+                "rate": 4
+              },
+              {
+                "q": 2,
+                "pi": 5.95,
+                "gdpGrowth": 3.83,
+                "u": 4.22,
+                "cds": 89,
+                "debtGdp": 69.2,
+                "trust": 97,
+                "rate": 7.5
+              },
+              {
+                "q": 3,
+                "pi": 6.8,
+                "gdpGrowth": 3.77,
+                "u": 4.53,
+                "cds": 125,
+                "debtGdp": 72.3,
+                "trust": 98,
+                "rate": 10
+              },
+              {
+                "q": 4,
+                "pi": 7.03,
+                "gdpGrowth": 3.61,
+                "u": 4.85,
+                "cds": 152,
+                "debtGdp": 75.5,
+                "trust": 98,
+                "rate": 11
+              },
+              {
+                "q": 5,
+                "pi": 6.98,
+                "gdpGrowth": 3.49,
+                "u": 5.17,
+                "cds": 172,
+                "debtGdp": 78.8,
+                "trust": 98,
+                "rate": 11.5
+              },
+              {
+                "q": 6,
+                "pi": 6.89,
+                "gdpGrowth": 3.45,
+                "u": 5.46,
+                "cds": 186,
+                "debtGdp": 82.1,
+                "trust": 98,
+                "rate": 11
+              },
+              {
+                "q": 7,
+                "pi": 6.8,
+                "gdpGrowth": 3.44,
+                "u": 5.69,
+                "cds": 195,
+                "debtGdp": 85.4,
+                "trust": 98,
+                "rate": 11
+              },
+              {
+                "q": 8,
+                "pi": 6.73,
+                "gdpGrowth": 3.43,
+                "u": 5.88,
+                "cds": 202,
+                "debtGdp": 88.7,
+                "trust": 98,
+                "rate": 11
+              }
+            ]
+          },
+          "chief_economist": {
+            "country": "DE",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 64.4,
+            "rawScore": 76.1,
+            "grade": "C",
+            "penalties": [
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 2.6,
+                "gdpGrowth": 0.8,
+                "u": 3.5,
+                "cds": 28,
+                "debtGdp": 63.4,
+                "trust": 91,
+                "rate": 2.75
+              },
+              {
+                "q": 1,
+                "pi": 3.87,
+                "gdpGrowth": 3.66,
+                "u": 4.04,
+                "cds": 37,
+                "debtGdp": 66.2,
+                "trust": 94,
+                "rate": 4
+              },
+              {
+                "q": 2,
+                "pi": 4.75,
+                "gdpGrowth": 3.59,
+                "u": 4.52,
+                "cds": 88,
+                "debtGdp": 69.2,
+                "trust": 97,
+                "rate": 6.5
+              },
+              {
+                "q": 3,
+                "pi": 5.12,
+                "gdpGrowth": 3.53,
+                "u": 4.95,
+                "cds": 122,
+                "debtGdp": 72.3,
+                "trust": 98,
+                "rate": 8
+              },
+              {
+                "q": 4,
+                "pi": 5.19,
+                "gdpGrowth": 3.43,
+                "u": 5.36,
+                "cds": 146,
+                "debtGdp": 75.5,
+                "trust": 98,
+                "rate": 8.5
+              },
+              {
+                "q": 5,
+                "pi": 5.34,
+                "gdpGrowth": 3.69,
+                "u": 5.73,
+                "cds": 163,
+                "debtGdp": 78.6,
+                "trust": 98,
+                "rate": 8.5
+              },
+              {
+                "q": 6,
+                "pi": 5.41,
+                "gdpGrowth": 3.69,
+                "u": 6.04,
+                "cds": 175,
+                "debtGdp": 81.7,
+                "trust": 98,
+                "rate": 8.5
+              },
+              {
+                "q": 7,
+                "pi": 5.44,
+                "gdpGrowth": 3.64,
+                "u": 6.31,
+                "cds": 183,
+                "debtGdp": 84.6,
+                "trust": 98,
+                "rate": 8.5
+              },
+              {
+                "q": 8,
+                "pi": 5.44,
+                "gdpGrowth": 3.62,
+                "u": 6.53,
+                "cds": 184,
+                "debtGdp": 87.5,
+                "trust": 98,
+                "rate": 8.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "country": "GB",
+        "do_nothing": 32.0,
+        "simple_taylor": 59.0,
+        "chief_economist": 64.4,
+        "chief_minus_dn": 32.4,
+        "chief_minus_taylor": 5.4,
+        "details": {
+          "do_nothing": {
+            "country": "GB",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 32.0,
+            "rawScore": 61.1,
+            "grade": "F",
+            "penalties": [
+              "LOW_RESERVES",
+              "HIGH_INFLATION_BREACH"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 3.6,
+                "gdpGrowth": 1.8,
+                "u": 4.7,
+                "cds": 38,
+                "debtGdp": 94.3,
+                "trust": 87,
+                "rate": 4
+              },
+              {
+                "q": 1,
+                "pi": 4.61,
+                "gdpGrowth": 3.94,
+                "u": 4.59,
+                "cds": 40,
+                "debtGdp": 96.7,
+                "trust": 87,
+                "rate": 4
+              },
+              {
+                "q": 2,
+                "pi": 5.95,
+                "gdpGrowth": 4.01,
+                "u": 4.45,
+                "cds": 101,
+                "debtGdp": 99,
+                "trust": 87,
+                "rate": 4
+              },
+              {
+                "q": 3,
+                "pi": 7.22,
+                "gdpGrowth": 4.16,
+                "u": 4.26,
+                "cds": 142,
+                "debtGdp": 101.2,
+                "trust": 87,
+                "rate": 4
+              },
+              {
+                "q": 4,
+                "pi": 8.48,
+                "gdpGrowth": 4.29,
+                "u": 4.04,
+                "cds": 172,
+                "debtGdp": 103.2,
+                "trust": 84,
+                "rate": 4
+              },
+              {
+                "q": 5,
+                "pi": 9.8,
+                "gdpGrowth": 4.41,
+                "u": 3.79,
+                "cds": 194,
+                "debtGdp": 105,
+                "trust": 76,
+                "rate": 4
+              },
+              {
+                "q": 6,
+                "pi": 11.37,
+                "gdpGrowth": 4.55,
+                "u": 3.51,
+                "cds": 219,
+                "debtGdp": 106.5,
+                "trust": 68,
+                "rate": 4
+              },
+              {
+                "q": 7,
+                "pi": 13.32,
+                "gdpGrowth": 4.72,
+                "u": 3.2,
+                "cds": 250,
+                "debtGdp": 107.7,
+                "trust": 60,
+                "rate": 4
+              },
+              {
+                "q": 8,
+                "pi": 15.54,
+                "gdpGrowth": 4.87,
+                "u": 2.87,
+                "cds": 287,
+                "debtGdp": 108.6,
+                "trust": 52,
+                "rate": 4
+              }
+            ]
+          },
+          "simple_taylor": {
+            "country": "GB",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 59.0,
+            "rawScore": 75.7,
+            "grade": "C",
+            "penalties": [
+              "LOW_RESERVES",
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 3.6,
+                "gdpGrowth": 1.8,
+                "u": 4.7,
+                "cds": 38,
+                "debtGdp": 94.3,
+                "trust": 87,
+                "rate": 4
+              },
+              {
+                "q": 1,
+                "pi": 4.45,
+                "gdpGrowth": 3.89,
+                "u": 4.61,
+                "cds": 40,
+                "debtGdp": 96.9,
+                "trust": 90,
+                "rate": 6
+              },
+              {
+                "q": 2,
+                "pi": 5.33,
+                "gdpGrowth": 3.81,
+                "u": 4.56,
+                "cds": 102,
+                "debtGdp": 99.7,
+                "trust": 93,
+                "rate": 7.5
+              },
+              {
+                "q": 3,
+                "pi": 5.8,
+                "gdpGrowth": 3.74,
+                "u": 4.53,
+                "cds": 144,
+                "debtGdp": 102.7,
+                "trust": 96,
+                "rate": 9
+              },
+              {
+                "q": 4,
+                "pi": 5.97,
+                "gdpGrowth": 3.62,
+                "u": 4.54,
+                "cds": 173,
+                "debtGdp": 105.9,
+                "trust": 98,
+                "rate": 10
+              },
+              {
+                "q": 5,
+                "pi": 5.98,
+                "gdpGrowth": 3.53,
+                "u": 4.57,
+                "cds": 194,
+                "debtGdp": 109.1,
+                "trust": 98,
+                "rate": 10
+              },
+              {
+                "q": 6,
+                "pi": 5.95,
+                "gdpGrowth": 3.5,
+                "u": 4.59,
+                "cds": 208,
+                "debtGdp": 112.4,
+                "trust": 98,
+                "rate": 10
+              },
+              {
+                "q": 7,
+                "pi": 5.94,
+                "gdpGrowth": 3.53,
+                "u": 4.58,
+                "cds": 219,
+                "debtGdp": 115.7,
+                "trust": 98,
+                "rate": 10
+              },
+              {
+                "q": 8,
+                "pi": 5.94,
+                "gdpGrowth": 3.52,
+                "u": 4.56,
+                "cds": 227,
+                "debtGdp": 119,
+                "trust": 98,
+                "rate": 10
+              }
+            ]
+          },
+          "chief_economist": {
+            "country": "GB",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 64.4,
+            "rawScore": 76.7,
+            "grade": "C",
+            "penalties": [
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 3.6,
+                "gdpGrowth": 1.8,
+                "u": 4.7,
+                "cds": 38,
+                "debtGdp": 94.3,
+                "trust": 87,
+                "rate": 4
+              },
+              {
+                "q": 1,
+                "pi": 3.97,
+                "gdpGrowth": 3.92,
+                "u": 4.82,
+                "cds": 40,
+                "debtGdp": 97,
+                "trust": 90,
+                "rate": 6
+              },
+              {
+                "q": 2,
+                "pi": 4.34,
+                "gdpGrowth": 3.77,
+                "u": 4.97,
+                "cds": 102,
+                "debtGdp": 99.9,
+                "trust": 93,
+                "rate": 6.5
+              },
+              {
+                "q": 3,
+                "pi": 4.4,
+                "gdpGrowth": 3.69,
+                "u": 5.12,
+                "cds": 143,
+                "debtGdp": 103,
+                "trust": 96,
+                "rate": 7.5
+              },
+              {
+                "q": 4,
+                "pi": 4.49,
+                "gdpGrowth": 3.61,
+                "u": 5.26,
+                "cds": 171,
+                "debtGdp": 106.2,
+                "trust": 98,
+                "rate": 7.5
+              },
+              {
+                "q": 5,
+                "pi": 4.5,
+                "gdpGrowth": 3.56,
+                "u": 5.38,
+                "cds": 191,
+                "debtGdp": 109.4,
+                "trust": 98,
+                "rate": 7.5
+              },
+              {
+                "q": 6,
+                "pi": 4.51,
+                "gdpGrowth": 3.57,
+                "u": 5.46,
+                "cds": 204,
+                "debtGdp": 112.6,
+                "trust": 98,
+                "rate": 7.5
+              },
+              {
+                "q": 7,
+                "pi": 4.54,
+                "gdpGrowth": 3.6,
+                "u": 5.51,
+                "cds": 214,
+                "debtGdp": 115.8,
+                "trust": 98,
+                "rate": 7.5
+              },
+              {
+                "q": 8,
+                "pi": 4.58,
+                "gdpGrowth": 3.59,
+                "u": 5.53,
+                "cds": 221,
+                "debtGdp": 119,
+                "trust": 98,
+                "rate": 7.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "country": "JP",
+        "do_nothing": 13.0,
+        "simple_taylor": 66.7,
+        "chief_economist": 67.8,
+        "chief_minus_dn": 54.8,
+        "chief_minus_taylor": 1.1,
+        "details": {
+          "do_nothing": {
+            "country": "JP",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 13.0,
+            "rawScore": 59.9,
+            "grade": "F",
+            "penalties": [
+              "HIGH_INFLATION_BREACH",
+              "WHIPLASH_SABOTAGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 2.5,
+                "gdpGrowth": 1.1,
+                "u": 2.5,
+                "cds": 34,
+                "debtGdp": 248,
+                "trust": 86,
+                "rate": 1.5
+              },
+              {
+                "q": 1,
+                "pi": 4.26,
+                "gdpGrowth": 2.34,
+                "u": 2.59,
+                "cds": 58,
+                "debtGdp": 249.1,
+                "trust": 86,
+                "rate": 1.5
+              },
+              {
+                "q": 2,
+                "pi": 6.28,
+                "gdpGrowth": 2.48,
+                "u": 2.6,
+                "cds": 133,
+                "debtGdp": 249.8,
+                "trust": 86,
+                "rate": 1.5
+              },
+              {
+                "q": 3,
+                "pi": 8.24,
+                "gdpGrowth": 2.72,
+                "u": 2.5,
+                "cds": 189,
+                "debtGdp": 249.9,
+                "trust": 85,
+                "rate": 1.5
+              },
+              {
+                "q": 4,
+                "pi": 10.28,
+                "gdpGrowth": 2.98,
+                "u": 2.31,
+                "cds": 241,
+                "debtGdp": 249.4,
+                "trust": 77,
+                "rate": 1.5
+              },
+              {
+                "q": 5,
+                "pi": 12.58,
+                "gdpGrowth": 3.24,
+                "u": 2.04,
+                "cds": 292,
+                "debtGdp": 248.1,
+                "trust": 69,
+                "rate": 1.5
+              },
+              {
+                "q": 6,
+                "pi": 15.03,
+                "gdpGrowth": 3.5,
+                "u": 1.8,
+                "cds": 346,
+                "debtGdp": 246.1,
+                "trust": 61,
+                "rate": 1.5
+              },
+              {
+                "q": 7,
+                "pi": 17.63,
+                "gdpGrowth": 3.73,
+                "u": 1.8,
+                "cds": 403,
+                "debtGdp": 243.3,
+                "trust": 53,
+                "rate": 1.5
+              },
+              {
+                "q": 8,
+                "pi": 20.41,
+                "gdpGrowth": 3.83,
+                "u": 1.8,
+                "cds": 463,
+                "debtGdp": 239.8,
+                "trust": 45,
+                "rate": 1.5
+              }
+            ]
+          },
+          "simple_taylor": {
+            "country": "JP",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 66.7,
+            "rawScore": 71.7,
+            "grade": "C",
+            "penalties": [
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 2.5,
+                "gdpGrowth": 1.1,
+                "u": 2.5,
+                "cds": 34,
+                "debtGdp": 248,
+                "trust": 86,
+                "rate": 1.5
+              },
+              {
+                "q": 1,
+                "pi": 4.05,
+                "gdpGrowth": 2.28,
+                "u": 2.62,
+                "cds": 58,
+                "debtGdp": 249.9,
+                "trust": 89,
+                "rate": 4
+              },
+              {
+                "q": 2,
+                "pi": 5.42,
+                "gdpGrowth": 2.18,
+                "u": 2.75,
+                "cds": 137,
+                "debtGdp": 252.7,
+                "trust": 92,
+                "rate": 7
+              },
+              {
+                "q": 3,
+                "pi": 6.08,
+                "gdpGrowth": 2.03,
+                "u": 2.91,
+                "cds": 195,
+                "debtGdp": 256.4,
+                "trust": 95,
+                "rate": 9.5
+              },
+              {
+                "q": 4,
+                "pi": 6.32,
+                "gdpGrowth": 1.86,
+                "u": 3.09,
+                "cds": 239,
+                "debtGdp": 260.6,
+                "trust": 98,
+                "rate": 10.5
+              },
+              {
+                "q": 5,
+                "pi": 6.34,
+                "gdpGrowth": 1.76,
+                "u": 3.27,
+                "cds": 272,
+                "debtGdp": 265,
+                "trust": 98,
+                "rate": 10.5
+              },
+              {
+                "q": 6,
+                "pi": 6.3,
+                "gdpGrowth": 1.71,
+                "u": 3.42,
+                "cds": 294,
+                "debtGdp": 265,
+                "trust": 98,
+                "rate": 10.5
+              },
+              {
+                "q": 7,
+                "pi": 6.25,
+                "gdpGrowth": 1.71,
+                "u": 3.54,
+                "cds": 308,
+                "debtGdp": 265,
+                "trust": 98,
+                "rate": 10.5
+              },
+              {
+                "q": 8,
+                "pi": 6.18,
+                "gdpGrowth": 1.69,
+                "u": 3.65,
+                "cds": 317,
+                "debtGdp": 265,
+                "trust": 98,
+                "rate": 10.5
+              }
+            ]
+          },
+          "chief_economist": {
+            "country": "JP",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 67.8,
+            "rawScore": 72.8,
+            "grade": "C",
+            "penalties": [
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 2.5,
+                "gdpGrowth": 1.1,
+                "u": 2.5,
+                "cds": 34,
+                "debtGdp": 248,
+                "trust": 86,
+                "rate": 1.5
+              },
+              {
+                "q": 1,
+                "pi": 3.55,
+                "gdpGrowth": 2.26,
+                "u": 2.89,
+                "cds": 58,
+                "debtGdp": 249.7,
+                "trust": 89,
+                "rate": 4
+              },
+              {
+                "q": 2,
+                "pi": 4.2,
+                "gdpGrowth": 2.09,
+                "u": 3.28,
+                "cds": 127,
+                "debtGdp": 252.3,
+                "trust": 92,
+                "rate": 6
+              },
+              {
+                "q": 3,
+                "pi": 4.33,
+                "gdpGrowth": 1.95,
+                "u": 3.65,
+                "cds": 176,
+                "debtGdp": 255.5,
+                "trust": 95,
+                "rate": 7
+              },
+              {
+                "q": 4,
+                "pi": 4.29,
+                "gdpGrowth": 1.85,
+                "u": 3.99,
+                "cds": 212,
+                "debtGdp": 259.1,
+                "trust": 98,
+                "rate": 7.5
+              },
+              {
+                "q": 5,
+                "pi": 4.64,
+                "gdpGrowth": 1.83,
+                "u": 4.26,
+                "cds": 238,
+                "debtGdp": 262.6,
+                "trust": 98,
+                "rate": 7
+              },
+              {
+                "q": 6,
+                "pi": 4.52,
+                "gdpGrowth": 1.84,
+                "u": 4.47,
+                "cds": 255,
+                "debtGdp": 265,
+                "trust": 98,
+                "rate": 7.5
+              },
+              {
+                "q": 7,
+                "pi": 4.51,
+                "gdpGrowth": 1.82,
+                "u": 4.64,
+                "cds": 268,
+                "debtGdp": 265,
+                "trust": 98,
+                "rate": 7.5
+              },
+              {
+                "q": 8,
+                "pi": 4.48,
+                "gdpGrowth": 1.8,
+                "u": 4.79,
+                "cds": 277,
+                "debtGdp": 265,
+                "trust": 98,
+                "rate": 7.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "country": "BR",
+        "do_nothing": 40.3,
+        "simple_taylor": 61.2,
+        "chief_economist": 67.7,
+        "chief_minus_dn": 27.4,
+        "chief_minus_taylor": 6.5,
+        "details": {
+          "do_nothing": {
+            "country": "BR",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 40.3,
+            "rawScore": 66.4,
+            "grade": "D",
+            "penalties": [
+              "DEBT_SURGE",
+              "STAGNATION_TRAP"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 4.82,
+                "gdpGrowth": 2.4,
+                "u": 6.8,
+                "cds": 165,
+                "debtGdp": 88.2,
+                "trust": 74,
+                "rate": 13.75
+              },
+              {
+                "q": 1,
+                "pi": 4.62,
+                "gdpGrowth": 1.8,
+                "u": 7.33,
+                "cds": 143,
+                "debtGdp": 91.3,
+                "trust": 77,
+                "rate": 14
+              },
+              {
+                "q": 2,
+                "pi": 4.27,
+                "gdpGrowth": 1.08,
+                "u": 8.11,
+                "cds": 152,
+                "debtGdp": 94.8,
+                "trust": 80,
+                "rate": 14
+              },
+              {
+                "q": 3,
+                "pi": 3.76,
+                "gdpGrowth": 0.72,
+                "u": 8.98,
+                "cds": 161,
+                "debtGdp": 98.5,
+                "trust": 83,
+                "rate": 14
+              },
+              {
+                "q": 4,
+                "pi": 3.2,
+                "gdpGrowth": 0.51,
+                "u": 9.88,
+                "cds": 175,
+                "debtGdp": 102.5,
+                "trust": 86,
+                "rate": 14
+              },
+              {
+                "q": 5,
+                "pi": 2.63,
+                "gdpGrowth": 0.37,
+                "u": 10.77,
+                "cds": 190,
+                "debtGdp": 106.7,
+                "trust": 89,
+                "rate": 14
+              },
+              {
+                "q": 6,
+                "pi": 2.08,
+                "gdpGrowth": 0.25,
+                "u": 11.65,
+                "cds": 209,
+                "debtGdp": 111.2,
+                "trust": 92,
+                "rate": 14
+              },
+              {
+                "q": 7,
+                "pi": 1.6,
+                "gdpGrowth": 0.1,
+                "u": 12.52,
+                "cds": 249,
+                "debtGdp": 116,
+                "trust": 95,
+                "rate": 14
+              },
+              {
+                "q": 8,
+                "pi": 1.06,
+                "gdpGrowth": -0.08,
+                "u": 13.4,
+                "cds": 284,
+                "debtGdp": 121.1,
+                "trust": 96,
+                "rate": 14
+              }
+            ]
+          },
+          "simple_taylor": {
+            "country": "BR",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 61.2,
+            "rawScore": 71.3,
+            "grade": "C",
+            "penalties": [
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 4.82,
+                "gdpGrowth": 2.4,
+                "u": 6.8,
+                "cds": 165,
+                "debtGdp": 88.2,
+                "trust": 74,
+                "rate": 13.75
+              },
+              {
+                "q": 1,
+                "pi": 5.12,
+                "gdpGrowth": 1.92,
+                "u": 7.28,
+                "cds": 154,
+                "debtGdp": 90.8,
+                "trust": 77,
+                "rate": 9.5
+              },
+              {
+                "q": 2,
+                "pi": 5.22,
+                "gdpGrowth": 1.47,
+                "u": 7.85,
+                "cds": 171,
+                "debtGdp": 93.5,
+                "trust": 80,
+                "rate": 9
+              },
+              {
+                "q": 3,
+                "pi": 5.25,
+                "gdpGrowth": 1.4,
+                "u": 8.35,
+                "cds": 185,
+                "debtGdp": 96.3,
+                "trust": 83,
+                "rate": 8.5
+              },
+              {
+                "q": 4,
+                "pi": 5.26,
+                "gdpGrowth": 1.37,
+                "u": 8.77,
+                "cds": 199,
+                "debtGdp": 99.1,
+                "trust": 86,
+                "rate": 8
+              },
+              {
+                "q": 5,
+                "pi": 5.14,
+                "gdpGrowth": 1.38,
+                "u": 9.1,
+                "cds": 210,
+                "debtGdp": 101.9,
+                "trust": 89,
+                "rate": 8
+              },
+              {
+                "q": 6,
+                "pi": 5.04,
+                "gdpGrowth": 1.37,
+                "u": 9.37,
+                "cds": 219,
+                "debtGdp": 104.8,
+                "trust": 92,
+                "rate": 8
+              },
+              {
+                "q": 7,
+                "pi": 5.13,
+                "gdpGrowth": 1.34,
+                "u": 9.59,
+                "cds": 227,
+                "debtGdp": 107.6,
+                "trust": 92,
+                "rate": 7.5
+              },
+              {
+                "q": 8,
+                "pi": 4.94,
+                "gdpGrowth": 1.29,
+                "u": 9.79,
+                "cds": 233,
+                "debtGdp": 110.6,
+                "trust": 95,
+                "rate": 8
+              }
+            ]
+          },
+          "chief_economist": {
+            "country": "BR",
+            "completedQ": 8,
+            "collapsed": false,
+            "collapseReason": null,
+            "score": 67.7,
+            "rawScore": 73.4,
+            "grade": "C",
+            "penalties": [
+              "DEBT_SURGE"
+            ],
+            "traj": [
+              {
+                "q": 0,
+                "pi": 4.82,
+                "gdpGrowth": 2.4,
+                "u": 6.8,
+                "cds": 165,
+                "debtGdp": 88.2,
+                "trust": 74,
+                "rate": 13.75
+              },
+              {
+                "q": 1,
+                "pi": 4.92,
+                "gdpGrowth": 2.08,
+                "u": 7.34,
+                "cds": 150,
+                "debtGdp": 90.5,
+                "trust": 77,
+                "rate": 11.5
+              },
+              {
+                "q": 2,
+                "pi": 4.89,
+                "gdpGrowth": 1.51,
+                "u": 8.04,
+                "cds": 157,
+                "debtGdp": 92.8,
+                "trust": 80,
+                "rate": 9
+              },
+              {
+                "q": 3,
+                "pi": 4.86,
+                "gdpGrowth": 1.45,
+                "u": 8.65,
+                "cds": 166,
+                "debtGdp": 95,
+                "trust": 83,
+                "rate": 7.5
+              },
+              {
+                "q": 4,
+                "pi": 4.9,
+                "gdpGrowth": 1.51,
+                "u": 9.12,
+                "cds": 177,
+                "debtGdp": 97.1,
+                "trust": 86,
+                "rate": 7
+              },
+              {
+                "q": 5,
+                "pi": 4.75,
+                "gdpGrowth": 1.55,
+                "u": 9.49,
+                "cds": 184,
+                "debtGdp": 99.3,
+                "trust": 89,
+                "rate": 7.5
+              },
+              {
+                "q": 6,
+                "pi": 4.86,
+                "gdpGrowth": 1.55,
+                "u": 9.79,
+                "cds": 191,
+                "debtGdp": 101.5,
+                "trust": 92,
+                "rate": 7
+              },
+              {
+                "q": 7,
+                "pi": 4.7,
+                "gdpGrowth": 1.5,
+                "u": 10.05,
+                "cds": 195,
+                "debtGdp": 103.8,
+                "trust": 95,
+                "rate": 7.5
+              },
+              {
+                "q": 8,
+                "pi": 4.81,
+                "gdpGrowth": 1.46,
+                "u": 10.27,
+                "cds": 200,
+                "debtGdp": 106,
+                "trust": 98,
+                "rate": 7
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "K2": {
+    "status": "PASS",
+    "irfs": {
+      "US_rate_plus200bp": {
+        "d_inflation_pp": {
+          "Q1": -0.17,
+          "Q4": -1.44,
+          "Q8": -3.86
+        },
+        "d_gdpGrowth_pp": {
+          "Q1": -0.05,
+          "Q4": -0.33,
+          "Q8": -0.55
+        },
+        "price_puzzle": false,
+        "disinflation_ok": true,
+        "base_score": 28.5,
+        "shocked_score": 51.3
+      },
+      "TR_rate_plus200bp": {
+        "d_inflation_pp": {
+          "Q1": -0.06,
+          "Q4": -0.48,
+          "Q8": -0.37
+        },
+        "d_gdpGrowth_pp": {
+          "Q1": -0.05,
+          "Q4": -0.15,
+          "Q8": 0.0
+        },
+        "price_puzzle": false,
+        "disinflation_ok": true,
+        "base_score": 50.0,
+        "shocked_score": 41.9
+      },
+      "US_tariff_plus5pp": {
+        "d_inflation_pp": {
+          "Q1": 0.54,
+          "Q4": 1.48,
+          "Q8": 4.26
+        },
+        "d_gdpGrowth_pp": {
+          "Q1": -0.21,
+          "Q4": -0.29,
+          "Q8": -0.16
+        },
+        "gdp_contraction_ok": true,
+        "base_score": 28.5,
+        "shocked_score": 12.6
+      },
+      "DE_tariff_plus5pp": {
+        "d_inflation_pp": {
+          "Q1": 0.4,
+          "Q4": 1.24,
+          "Q8": 2.33
+        },
+        "d_gdpGrowth_pp": {
+          "Q1": -0.15,
+          "Q4": -0.18,
+          "Q8": -0.58
+        },
+        "gdp_contraction_ok": true,
+        "base_score": 13.3,
+        "shocked_score": 0.0
+      },
+      "US_govSpending_plus2pp": {
+        "d_inflation_pp": {
+          "Q1": 0.05,
+          "Q4": 0.37,
+          "Q8": 1.36
+        },
+        "d_gdpGrowth_pp": {
+          "Q1": 0.1,
+          "Q4": 0.14,
+          "Q8": 0.19
+        }
+      },
+      "DE_govSpending_plus2pp": {
+        "d_inflation_pp": {
+          "Q1": 0.03,
+          "Q4": 0.18,
+          "Q8": 0.42
+        },
+        "d_gdpGrowth_pp": {
+          "Q1": 0.05,
+          "Q4": 0.08,
+          "Q8": -0.15
+        }
+      }
+    }
+  },
+  "K4": {
+    "status": "PASS",
+    "strictly_decreasing": true,
+    "flat_plateau_steps": 0,
+    "non_monotonic_up_steps": 0,
+    "score_span": [
+      25.9,
+      14.8
+    ],
+    "sweep": [
+      {
+        "govSpending": 38.0,
+        "score": 25.9,
+        "rawScore": 64,
+        "grade": "F",
+        "pi": 17.58,
+        "gdpGrowth": 4.69,
+        "cds": 211,
+        "debtGdp": 69.7,
+        "trust": 52,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 38.5,
+        "score": 24.5,
+        "rawScore": 63.5,
+        "grade": "F",
+        "pi": 17.89,
+        "gdpGrowth": 4.74,
+        "cds": 223,
+        "debtGdp": 70.5,
+        "trust": 51,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 39.0,
+        "score": 23.7,
+        "rawScore": 63.3,
+        "grade": "F",
+        "pi": 18.09,
+        "gdpGrowth": 4.78,
+        "cds": 234,
+        "debtGdp": 71.3,
+        "trust": 51,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 39.5,
+        "score": 22.6,
+        "rawScore": 63,
+        "grade": "F",
+        "pi": 18.31,
+        "gdpGrowth": 4.82,
+        "cds": 245,
+        "debtGdp": 72.2,
+        "trust": 51,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 40.0,
+        "score": 21.7,
+        "rawScore": 62.7,
+        "grade": "F",
+        "pi": 18.52,
+        "gdpGrowth": 4.86,
+        "cds": 256,
+        "debtGdp": 73.1,
+        "trust": 51,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 40.5,
+        "score": 20.9,
+        "rawScore": 62.6,
+        "grade": "F",
+        "pi": 18.73,
+        "gdpGrowth": 4.9,
+        "cds": 266,
+        "debtGdp": 74,
+        "trust": 51,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 41.0,
+        "score": 20.2,
+        "rawScore": 62.6,
+        "grade": "F",
+        "pi": 18.95,
+        "gdpGrowth": 4.94,
+        "cds": 277,
+        "debtGdp": 74.7,
+        "trust": 51,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 41.5,
+        "score": 16.4,
+        "rawScore": 61.6,
+        "grade": "F",
+        "pi": 19.9,
+        "gdpGrowth": 5,
+        "cds": 299,
+        "debtGdp": 75.4,
+        "trust": 45,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 42.0,
+        "score": 15.5,
+        "rawScore": 61.5,
+        "grade": "F",
+        "pi": 20.11,
+        "gdpGrowth": 5.04,
+        "cds": 310,
+        "debtGdp": 76.2,
+        "trust": 45,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      },
+      {
+        "govSpending": 42.5,
+        "score": 14.8,
+        "rawScore": 61.5,
+        "grade": "F",
+        "pi": 20.34,
+        "gdpGrowth": 5.08,
+        "cds": 321,
+        "debtGdp": 76.9,
+        "trust": 45,
+        "collapsed": false,
+        "penalties": [
+          "HIGH_INFLATION_BREACH",
+          "WHIPLASH_SABOTAGE"
+        ]
+      }
+    ]
+  }
+}
