@@ -1,0 +1,1120 @@
+{
+  "phase": "faz_04_k3_sobol",
+  "version": "v1.8.1",
+  "elapsed_sec": 534.66,
+  "dom_clicks": 1370,
+  "dom_slider_events": 192,
+  "app_errors": 0,
+  "status": "FAIL",
+  "policyRate_active_both": false,
+  "monopoly_detected": true,
+  "dead_levers_detected": true,
+  "countries": {
+    "TR": {
+      "baseline_score": 50.0,
+      "total_first_order_variance": 1256.6144,
+      "variance_shares_pct": {
+        "policyRate": 0.11,
+        "ltvLimit": 47.43,
+        "taxWedge": 0.03,
+        "tlReserveReq": 0.0,
+        "govSpending": 1.18,
+        "dstiLimit": 47.49,
+        "corpTaxRate": 0.63,
+        "fxIntervention": 0.54,
+        "corridorUpper": 0.01,
+        "rediscountQuota": 0.0,
+        "tariffRate": 2.58,
+        "exportSubsidy": 0.0
+      },
+      "ranked_shares": [
+        [
+          "dstiLimit",
+          47.49
+        ],
+        [
+          "ltvLimit",
+          47.43
+        ],
+        [
+          "tariffRate",
+          2.58
+        ],
+        [
+          "govSpending",
+          1.18
+        ],
+        [
+          "corpTaxRate",
+          0.63
+        ],
+        [
+          "fxIntervention",
+          0.54
+        ],
+        [
+          "policyRate",
+          0.11
+        ],
+        [
+          "taxWedge",
+          0.03
+        ],
+        [
+          "corridorUpper",
+          0.01
+        ],
+        [
+          "tlReserveReq",
+          0.0
+        ],
+        [
+          "rediscountQuota",
+          0.0
+        ],
+        [
+          "exportSubsidy",
+          0.0
+        ]
+      ],
+      "dead_levers_lt_1pct": [
+        "policyRate",
+        "taxWedge",
+        "tlReserveReq",
+        "corpTaxRate",
+        "fxIntervention",
+        "corridorUpper",
+        "rediscountQuota",
+        "exportSubsidy"
+      ],
+      "dead_lever_count": 8,
+      "top1_lever": [
+        "dstiLimit",
+        47.49
+      ],
+      "top2_combined_pct": 94.92,
+      "policyRate_share_pct": 0.11,
+      "details": {
+        "policyRate": {
+          "baseline_val": 36.0,
+          "variance": 1.3336,
+          "score_span": 3.1,
+          "points": [
+            {
+              "val": 32.0,
+              "score": 52.0,
+              "rawScore": 63,
+              "pi": 2.23,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 34.5,
+              "score": 50.9,
+              "rawScore": 62.3,
+              "pi": 0.33,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 37.5,
+              "score": 48.9,
+              "rawScore": 60.5,
+              "pi": 0.09,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 40.0,
+              "score": 49.1,
+              "rawScore": 60.7,
+              "pi": 0.37,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        },
+        "ltvLimit": {
+          "baseline_val": 65.0,
+          "variance": 596.024,
+          "score_span": 50.0,
+          "points": [
+            {
+              "val": 50.0,
+              "score": 49.6,
+              "rawScore": 61.1,
+              "pi": 0.26,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 60.0,
+              "score": 49.9,
+              "rawScore": 61.4,
+              "pi": 0.33,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 70.0,
+              "score": 0.0,
+              "rawScore": 49.5,
+              "pi": 0.37,
+              "gdpGrowth": -1.43,
+              "collapsed": true
+            },
+            {
+              "val": 80.0,
+              "score": 0.0,
+              "rawScore": 49.8,
+              "pi": 0.43,
+              "gdpGrowth": -1.43,
+              "collapsed": true
+            }
+          ]
+        },
+        "taxWedge": {
+          "baseline_val": 34.0,
+          "variance": 0.3536,
+          "score_span": 1.7,
+          "points": [
+            {
+              "val": 28.0,
+              "score": 49.6,
+              "rawScore": 60.8,
+              "pi": 0.25,
+              "gdpGrowth": -1.35,
+              "collapsed": false
+            },
+            {
+              "val": 32.0,
+              "score": 49.4,
+              "rawScore": 60.8,
+              "pi": 0.11,
+              "gdpGrowth": -1.4,
+              "collapsed": false
+            },
+            {
+              "val": 36.0,
+              "score": 49.8,
+              "rawScore": 61.3,
+              "pi": 0.15,
+              "gdpGrowth": -1.45,
+              "collapsed": false
+            },
+            {
+              "val": 40.0,
+              "score": 51.1,
+              "rawScore": 62.8,
+              "pi": 0.66,
+              "gdpGrowth": -1.5,
+              "collapsed": false
+            }
+          ]
+        },
+        "tlReserveReq": {
+          "baseline_val": 18.0,
+          "variance": 0.0584,
+          "score_span": 0.7,
+          "points": [
+            {
+              "val": 12.0,
+              "score": 50.4,
+              "rawScore": 61.8,
+              "pi": 0.4,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 16.0,
+              "score": 50.2,
+              "rawScore": 61.6,
+              "pi": 0.36,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 20.0,
+              "score": 49.9,
+              "rawScore": 61.4,
+              "pi": 0.34,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 24.0,
+              "score": 49.7,
+              "rawScore": 61.2,
+              "pi": 0.3,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        },
+        "govSpending": {
+          "baseline_val": 25.5,
+          "variance": 14.788,
+          "score_span": 10.9,
+          "points": [
+            {
+              "val": 21.5,
+              "score": 52.4,
+              "rawScore": 64,
+              "pi": 0.26,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 24.0,
+              "score": 51.3,
+              "rawScore": 62.8,
+              "pi": 0.31,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 27.0,
+              "score": 48.8,
+              "rawScore": 60.2,
+              "pi": 0.39,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 29.5,
+              "score": 41.5,
+              "rawScore": 57.7,
+              "pi": 0.49,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        },
+        "dstiLimit": {
+          "baseline_val": 40.0,
+          "variance": 596.8136,
+          "score_span": 50.0,
+          "points": [
+            {
+              "val": 28.0,
+              "score": 49.7,
+              "rawScore": 61.2,
+              "pi": 0.29,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 36.0,
+              "score": 49.9,
+              "rawScore": 61.4,
+              "pi": 0.34,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 44.0,
+              "score": 0.0,
+              "rawScore": 49.5,
+              "pi": 0.37,
+              "gdpGrowth": -1.43,
+              "collapsed": true
+            },
+            {
+              "val": 52.0,
+              "score": 0.0,
+              "rawScore": 49.7,
+              "pi": 0.4,
+              "gdpGrowth": -1.43,
+              "collapsed": true
+            }
+          ]
+        },
+        "corpTaxRate": {
+          "baseline_val": 25.0,
+          "variance": 7.9136,
+          "score_span": 7.2,
+          "points": [
+            {
+              "val": 19.0,
+              "score": 43.0,
+              "rawScore": 54.1,
+              "pi": -0.04,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 23.0,
+              "score": 49.8,
+              "rawScore": 61.2,
+              "pi": 0.23,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 27.0,
+              "score": 50.2,
+              "rawScore": 61.8,
+              "pi": 0.47,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 31.0,
+              "score": 50.1,
+              "rawScore": 61.8,
+              "pi": 0.32,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        },
+        "fxIntervention": {
+          "baseline_val": 0.0,
+          "variance": 6.7464,
+          "score_span": 7.1,
+          "points": [
+            {
+              "val": -8.0,
+              "score": 44.6,
+              "rawScore": 56.3,
+              "pi": 0.4,
+              "gdpGrowth": -1.64,
+              "collapsed": false
+            },
+            {
+              "val": -3.0,
+              "score": 46.7,
+              "rawScore": 58.2,
+              "pi": 0.34,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 3.0,
+              "score": 50.2,
+              "rawScore": 61.7,
+              "pi": 0.32,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 8.0,
+              "score": 51.7,
+              "rawScore": 63.2,
+              "pi": 1.58,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        },
+        "corridorUpper": {
+          "baseline_val": 3.0,
+          "variance": 0.0784,
+          "score_span": 0.8,
+          "points": [
+            {
+              "val": 1.5,
+              "score": 50.6,
+              "rawScore": 62,
+              "pi": 0.44,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 2.5,
+              "score": 50.0,
+              "rawScore": 61.5,
+              "pi": 0.36,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 3.5,
+              "score": 49.9,
+              "rawScore": 61.4,
+              "pi": 0.34,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 4.5,
+              "score": 49.8,
+              "rawScore": 61.3,
+              "pi": 0.32,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        },
+        "rediscountQuota": {
+          "baseline_val": 90.0,
+          "variance": 0.0024,
+          "score_span": 0.1,
+          "points": [
+            {
+              "val": 60.0,
+              "score": 49.9,
+              "rawScore": 61.4,
+              "pi": 0.35,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 80.0,
+              "score": 49.9,
+              "rawScore": 61.4,
+              "pi": 0.34,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 100.0,
+              "score": 50.0,
+              "rawScore": 61.5,
+              "pi": 0.35,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 120.0,
+              "score": 50.0,
+              "rawScore": 61.5,
+              "pi": 0.35,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        },
+        "tariffRate": {
+          "baseline_val": 8.5,
+          "variance": 32.472,
+          "score_span": 15.1,
+          "points": [
+            {
+              "val": 4.5,
+              "score": 43.8,
+              "rawScore": 55,
+              "pi": -0.05,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 7.0,
+              "score": 36.5,
+              "rawScore": 54.4,
+              "pi": -0.21,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 11.0,
+              "score": 50.6,
+              "rawScore": 62.2,
+              "pi": 0.78,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 14.5,
+              "score": 51.6,
+              "rawScore": 63.3,
+              "pi": 2.02,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        },
+        "exportSubsidy": {
+          "baseline_val": 3.0,
+          "variance": 0.0304,
+          "score_span": 0.5,
+          "points": [
+            {
+              "val": 1.0,
+              "score": 49.9,
+              "rawScore": 61.4,
+              "pi": 0.31,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 2.0,
+              "score": 50.0,
+              "rawScore": 61.5,
+              "pi": 0.34,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 5.0,
+              "score": 50.0,
+              "rawScore": 61.4,
+              "pi": 0.39,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            },
+            {
+              "val": 8.0,
+              "score": 50.4,
+              "rawScore": 61.7,
+              "pi": 0.44,
+              "gdpGrowth": -1.43,
+              "collapsed": false
+            }
+          ]
+        }
+      }
+    },
+    "US": {
+      "baseline_score": 28.5,
+      "total_first_order_variance": 601.884,
+      "variance_shares_pct": {
+        "policyRate": 54.06,
+        "ltvLimit": 1.24,
+        "taxWedge": 7.9,
+        "tlReserveReq": 0.79,
+        "govSpending": 6.66,
+        "dstiLimit": 1.05,
+        "corpTaxRate": 0.25,
+        "fxIntervention": 15.79,
+        "corridorUpper": 0.1,
+        "rediscountQuota": 0.01,
+        "tariffRate": 10.95,
+        "exportSubsidy": 1.2
+      },
+      "ranked_shares": [
+        [
+          "policyRate",
+          54.06
+        ],
+        [
+          "fxIntervention",
+          15.79
+        ],
+        [
+          "tariffRate",
+          10.95
+        ],
+        [
+          "taxWedge",
+          7.9
+        ],
+        [
+          "govSpending",
+          6.66
+        ],
+        [
+          "ltvLimit",
+          1.24
+        ],
+        [
+          "exportSubsidy",
+          1.2
+        ],
+        [
+          "dstiLimit",
+          1.05
+        ],
+        [
+          "tlReserveReq",
+          0.79
+        ],
+        [
+          "corpTaxRate",
+          0.25
+        ],
+        [
+          "corridorUpper",
+          0.1
+        ],
+        [
+          "rediscountQuota",
+          0.01
+        ]
+      ],
+      "dead_levers_lt_1pct": [
+        "tlReserveReq",
+        "corpTaxRate",
+        "corridorUpper",
+        "rediscountQuota"
+      ],
+      "dead_lever_count": 4,
+      "top1_lever": [
+        "policyRate",
+        54.06
+      ],
+      "top2_combined_pct": 69.85,
+      "policyRate_share_pct": 54.06,
+      "details": {
+        "policyRate": {
+          "baseline_val": 4.25,
+          "variance": 325.3656,
+          "score_span": 46.8,
+          "points": [
+            {
+              "val": 0.25,
+              "score": 0.0,
+              "rawScore": 58.4,
+              "pi": 19.11,
+              "gdpGrowth": 5.08,
+              "collapsed": false
+            },
+            {
+              "val": 2.75,
+              "score": 15.2,
+              "rawScore": 59.4,
+              "pi": 14.74,
+              "gdpGrowth": 4.43,
+              "collapsed": false
+            },
+            {
+              "val": 5.75,
+              "score": 46.8,
+              "rawScore": 72.3,
+              "pi": 7.53,
+              "gdpGrowth": 3.49,
+              "collapsed": false
+            },
+            {
+              "val": 8.25,
+              "score": 46.1,
+              "rawScore": 75.2,
+              "pi": 4.87,
+              "gdpGrowth": 3.07,
+              "collapsed": false
+            }
+          ]
+        },
+        "ltvLimit": {
+          "baseline_val": 80.0,
+          "variance": 7.4544,
+          "score_span": 7.2,
+          "points": [
+            {
+              "val": 65.0,
+              "score": 31.3,
+              "rawScore": 63.3,
+              "pi": 10.04,
+              "gdpGrowth": 3.77,
+              "collapsed": false
+            },
+            {
+              "val": 75.0,
+              "score": 29.4,
+              "rawScore": 62.5,
+              "pi": 10.48,
+              "gdpGrowth": 3.88,
+              "collapsed": false
+            },
+            {
+              "val": 85.0,
+              "score": 24.9,
+              "rawScore": 60.2,
+              "pi": 11.3,
+              "gdpGrowth": 4.02,
+              "collapsed": false
+            },
+            {
+              "val": 95.0,
+              "score": 24.1,
+              "rawScore": 60.5,
+              "pi": 11.73,
+              "gdpGrowth": 4.13,
+              "collapsed": false
+            }
+          ]
+        },
+        "taxWedge": {
+          "baseline_val": 29.0,
+          "variance": 47.5744,
+          "score_span": 20.0,
+          "points": [
+            {
+              "val": 23.0,
+              "score": 39.5,
+              "rawScore": 68.2,
+              "pi": 8.78,
+              "gdpGrowth": 3.9,
+              "collapsed": false
+            },
+            {
+              "val": 27.0,
+              "score": 31.8,
+              "rawScore": 63.9,
+              "pi": 10.09,
+              "gdpGrowth": 3.93,
+              "collapsed": false
+            },
+            {
+              "val": 31.0,
+              "score": 23.5,
+              "rawScore": 59.8,
+              "pi": 11.7,
+              "gdpGrowth": 3.97,
+              "collapsed": false
+            },
+            {
+              "val": 35.0,
+              "score": 19.5,
+              "rawScore": 59.2,
+              "pi": 13.02,
+              "gdpGrowth": 3.99,
+              "collapsed": false
+            }
+          ]
+        },
+        "tlReserveReq": {
+          "baseline_val": 4.0,
+          "variance": 4.7704,
+          "score_span": 5.3,
+          "points": [
+            {
+              "val": -2.0,
+              "score": 24.9,
+              "rawScore": 60.2,
+              "pi": 11.33,
+              "gdpGrowth": 4.02,
+              "collapsed": false
+            },
+            {
+              "val": 2.0,
+              "score": 25.0,
+              "rawScore": 60.1,
+              "pi": 11.24,
+              "gdpGrowth": 4,
+              "collapsed": false
+            },
+            {
+              "val": 6.0,
+              "score": 29.1,
+              "rawScore": 62.4,
+              "pi": 10.54,
+              "gdpGrowth": 3.89,
+              "collapsed": false
+            },
+            {
+              "val": 10.0,
+              "score": 30.2,
+              "rawScore": 62.8,
+              "pi": 10.27,
+              "gdpGrowth": 3.81,
+              "collapsed": false
+            }
+          ]
+        },
+        "govSpending": {
+          "baseline_val": 35.5,
+          "variance": 40.0904,
+          "score_span": 18.1,
+          "points": [
+            {
+              "val": 31.5,
+              "score": 39.4,
+              "rawScore": 68.1,
+              "pi": 8.78,
+              "gdpGrowth": 3.6,
+              "collapsed": false
+            },
+            {
+              "val": 34.0,
+              "score": 31.6,
+              "rawScore": 63.5,
+              "pi": 10.01,
+              "gdpGrowth": 3.82,
+              "collapsed": false
+            },
+            {
+              "val": 37.0,
+              "score": 23.9,
+              "rawScore": 60.4,
+              "pi": 11.79,
+              "gdpGrowth": 4.08,
+              "collapsed": false
+            },
+            {
+              "val": 39.5,
+              "score": 21.3,
+              "rawScore": 60.9,
+              "pi": 12.98,
+              "gdpGrowth": 4.3,
+              "collapsed": false
+            }
+          ]
+        },
+        "dstiLimit": {
+          "baseline_val": 43.0,
+          "variance": 6.3176,
+          "score_span": 6.5,
+          "points": [
+            {
+              "val": 31.0,
+              "score": 30.8,
+              "rawScore": 63.1,
+              "pi": 10.17,
+              "gdpGrowth": 3.8,
+              "collapsed": false
+            },
+            {
+              "val": 39.0,
+              "score": 29.3,
+              "rawScore": 62.5,
+              "pi": 10.52,
+              "gdpGrowth": 3.89,
+              "collapsed": false
+            },
+            {
+              "val": 47.0,
+              "score": 25.0,
+              "rawScore": 60.2,
+              "pi": 11.27,
+              "gdpGrowth": 4,
+              "collapsed": false
+            },
+            {
+              "val": 55.0,
+              "score": 24.3,
+              "rawScore": 60.4,
+              "pi": 11.61,
+              "gdpGrowth": 4.1,
+              "collapsed": false
+            }
+          ]
+        },
+        "corpTaxRate": {
+          "baseline_val": 21.0,
+          "variance": 1.4936,
+          "score_span": 3.3,
+          "points": [
+            {
+              "val": 15.0,
+              "score": 25.6,
+              "rawScore": 61.1,
+              "pi": 11.39,
+              "gdpGrowth": 4.31,
+              "collapsed": false
+            },
+            {
+              "val": 19.0,
+              "score": 28.4,
+              "rawScore": 62.4,
+              "pi": 10.8,
+              "gdpGrowth": 4.06,
+              "collapsed": false
+            },
+            {
+              "val": 23.0,
+              "score": 28.7,
+              "rawScore": 62.1,
+              "pi": 10.58,
+              "gdpGrowth": 3.82,
+              "collapsed": false
+            },
+            {
+              "val": 27.0,
+              "score": 28.9,
+              "rawScore": 61.8,
+              "pi": 10.39,
+              "gdpGrowth": 3.58,
+              "collapsed": false
+            }
+          ]
+        },
+        "fxIntervention": {
+          "baseline_val": 0.0,
+          "variance": 95.036,
+          "score_span": 28.5,
+          "points": [
+            {
+              "val": -8.0,
+              "score": 0.0,
+              "rawScore": 50.3,
+              "pi": 10.78,
+              "gdpGrowth": 1.75,
+              "collapsed": true
+            },
+            {
+              "val": -3.0,
+              "score": 11.5,
+              "rawScore": 57.6,
+              "pi": 12.55,
+              "gdpGrowth": 3.22,
+              "collapsed": false
+            },
+            {
+              "val": 3.0,
+              "score": 20.3,
+              "rawScore": 59.7,
+              "pi": 12.88,
+              "gdpGrowth": 4.02,
+              "collapsed": false
+            },
+            {
+              "val": 8.0,
+              "score": 9.2,
+              "rawScore": 57.9,
+              "pi": 16.76,
+              "gdpGrowth": 4.17,
+              "collapsed": false
+            }
+          ]
+        },
+        "corridorUpper": {
+          "baseline_val": 0.5,
+          "variance": 0.6064,
+          "score_span": 2.0,
+          "points": [
+            {
+              "val": -1.0,
+              "score": 28.5,
+              "rawScore": 62.2,
+              "pi": 10.7,
+              "gdpGrowth": 3.94,
+              "collapsed": false
+            },
+            {
+              "val": 0.0,
+              "score": 28.5,
+              "rawScore": 62.2,
+              "pi": 10.7,
+              "gdpGrowth": 3.94,
+              "collapsed": false
+            },
+            {
+              "val": 1.0,
+              "score": 29.2,
+              "rawScore": 62.5,
+              "pi": 10.54,
+              "gdpGrowth": 3.92,
+              "collapsed": false
+            },
+            {
+              "val": 2.0,
+              "score": 30.5,
+              "rawScore": 63.1,
+              "pi": 10.27,
+              "gdpGrowth": 3.87,
+              "collapsed": false
+            }
+          ]
+        },
+        "rediscountQuota": {
+          "baseline_val": 120.0,
+          "variance": 0.0424,
+          "score_span": 0.6,
+          "points": [
+            {
+              "val": 90.0,
+              "score": 28.8,
+              "rawScore": 62.3,
+              "pi": 10.61,
+              "gdpGrowth": 3.92,
+              "collapsed": false
+            },
+            {
+              "val": 110.0,
+              "score": 28.7,
+              "rawScore": 62.3,
+              "pi": 10.66,
+              "gdpGrowth": 3.93,
+              "collapsed": false
+            },
+            {
+              "val": 130.0,
+              "score": 28.5,
+              "rawScore": 62.2,
+              "pi": 10.71,
+              "gdpGrowth": 3.95,
+              "collapsed": false
+            },
+            {
+              "val": 150.0,
+              "score": 28.2,
+              "rawScore": 62.1,
+              "pi": 10.78,
+              "gdpGrowth": 3.96,
+              "collapsed": false
+            }
+          ]
+        },
+        "tariffRate": {
+          "baseline_val": 5.5,
+          "variance": 65.9144,
+          "score_span": 22.6,
+          "points": [
+            {
+              "val": 1.5,
+              "score": 33.7,
+              "rawScore": 64.8,
+              "pi": 9.7,
+              "gdpGrowth": 3.96,
+              "collapsed": false
+            },
+            {
+              "val": 4.0,
+              "score": 30.4,
+              "rawScore": 63.1,
+              "pi": 10.33,
+              "gdpGrowth": 3.95,
+              "collapsed": false
+            },
+            {
+              "val": 8.0,
+              "score": 20.6,
+              "rawScore": 59.3,
+              "pi": 12.62,
+              "gdpGrowth": 3.88,
+              "collapsed": false
+            },
+            {
+              "val": 11.5,
+              "score": 11.1,
+              "rawScore": 57,
+              "pi": 15.39,
+              "gdpGrowth": 3.68,
+              "collapsed": false
+            }
+          ]
+        },
+        "exportSubsidy": {
+          "baseline_val": 1.5,
+          "variance": 7.2184,
+          "score_span": 6.6,
+          "points": [
+            {
+              "val": -0.5,
+              "score": 29.6,
+              "rawScore": 62.6,
+              "pi": 10.45,
+              "gdpGrowth": 3.88,
+              "collapsed": false
+            },
+            {
+              "val": 0.5,
+              "score": 29.2,
+              "rawScore": 62.5,
+              "pi": 10.53,
+              "gdpGrowth": 3.89,
+              "collapsed": false
+            },
+            {
+              "val": 3.5,
+              "score": 24.5,
+              "rawScore": 60.2,
+              "pi": 11.45,
+              "gdpGrowth": 4.04,
+              "collapsed": false
+            },
+            {
+              "val": 6.5,
+              "score": 23.0,
+              "rawScore": 60.3,
+              "pi": 12.08,
+              "gdpGrowth": 4.18,
+              "collapsed": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}
