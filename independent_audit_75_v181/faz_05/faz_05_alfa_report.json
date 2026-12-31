@@ -1,0 +1,35 @@
+{
+  "verdict": "ALFA PASS",
+  "gates_passed": 5,
+  "gates_total": 5,
+  "gates": {
+    "A1": {
+      "status": "PASS",
+      "checked_files": 22,
+      "errors": []
+    },
+    "A2": {
+      "status": "PASS",
+      "dom_clicks": 287,
+      "dom_slider_events": 2664,
+      "app_errors": 0,
+      "errors": []
+    },
+    "A3": {
+      "status": "PASS",
+      "checked_runs": 15,
+      "errors": []
+    },
+    "A4": {
+      "status": "PASS",
+      "checked_points": 3055,
+      "nan_count": 0,
+      "errors": []
+    },
+    "A5": {
+      "status": "PASS",
+      "total_runs_logged": 15,
+      "errors": []
+    }
+  }
+}
