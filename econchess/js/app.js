@@ -43,9 +43,7 @@
       studentName: ''
     },
     aiMode: (typeof sessionStorage !== 'undefined' && ['fast','smart','deep'].indexOf(sessionStorage.getItem('ec_ai_mode')) !== -1) ? sessionStorage.getItem('ec_ai_mode') : 'smart',
-    aiMode: (typeof sessionStorage !== 'undefined' && ['fast','smart','deep'].indexOf(sessionStorage.getItem('ec_ai_mode')) !== -1) ? sessionStorage.getItem('ec_ai_mode') : 'smart',
     instantMode: false,
-    aiBriefing: null,
     aiBriefing: null,
     isThinking: false,
     initialState: null,
@@ -1000,12 +998,6 @@
       });
     }
     if (root.EconChessChatWidget) root.EconChessChatWidget.bindWidget(app);
-    document.querySelectorAll('[data-ai-mode]').forEach(function (btn) {
-      btn.addEventListener('click', function () { setAiMode(btn.getAttribute('data-ai-mode')); });
-    });
-    setAiMode(app.aiMode || 'smart');
-    var preBtn = document.getElementById('btn-precommit-consult');
-    if (preBtn) preBtn.addEventListener('click', consultPreCommitAdvisor);
     document.querySelectorAll('[data-ai-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () { setAiMode(btn.getAttribute('data-ai-mode')); });
     });

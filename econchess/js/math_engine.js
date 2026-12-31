@@ -786,7 +786,7 @@
     var inst = institutional || { cbIndependence: 65, fiscalCredibility: 65, ruleOfLaw: 65 };
     var sh = shockEffect || { inflationShock: 0, growthShock: 0, fxShockPct: 0, cdsShock: 0, reserveShock: 0, budgetShock: 0 };
 
-    var corridorTightening = ((p.corridorUpper || 3.0) - 3.0) * 0.92 + ((p.corridorLower || -3.0) + 3.0) * 0.28;
+    var corridorTightening = ((p.corridorUpper || 3.0) - 3.0) * 0.92 + ((p.corridorLower || -3.0) + 3.0) * 0.55;
     var effectiveRate = clamp(p.policyRate + corridorTightening, 0.0, 75.0);
     var prevEffRate = isFinite(Number(s.effectiveRate)) ? Number(s.effectiveRate) : s.policyRate;
     var fgCtx = Object.assign({}, s, { _currEffectiveRate: effectiveRate });
@@ -903,19 +903,24 @@
     var ltvFactor = (p.ltvLimit - 70) / 22;
     var dstiFactor = (p.dstiLimit - 42) / 20;
     var rrDrag = (p.tlReserveReq - 12) / 10;
-    var rediscountBoost = ((p.rediscountQuota || 50) - 50) / 85;
-    var creditImpulse = clamp(0.74 * ltvFactor + 0.52 * dstiFactor - 1.38 * rrDrag + 0.68 * rediscountBoost, -3.5, 3.5);
+    var rediscountBoost = ((p.rediscountQuota || 50) - 50) / 60;
+    var creditImpulse = clamp(0.84 * ltvFactor + 0.68 * dstiFactor - 1.38 * rrDrag + 1.15 * rediscountBoost, -3.5, 3.5);
     if (transmissionBroken && creditImpulse > 0) creditImpulse *= 0.45; // Broken transmission weakens credit easing
 
-    // v1.8.2 (E4): Country-specific structural fiscal anchor (eliminates artificial Q1 IS shock in US/DE/FR/IT)
+    // v1.8.2 (E4) + v1.8.3 (K3): Country-specific structural fiscal anchor with smooth high-inflation dampening
     var initGovAnchor = (inst && isFinite(Number(inst.initialGovSpending))) ? Number(inst.initialGovSpending) : 25.5;
-    var fiscalImpulse = (p.govSpending - initGovAnchor) * 0.085;
+    var highInfFiscalW = 1.0 / (1.0 + Math.exp(-(s.inflation - 18.0) / 3.0));
+    var fiscalSlope = 0.085 - 0.023 * highInfFiscalW;
+    var fiscalImpulse = (p.govSpending - initGovAnchor) * fiscalSlope;
     var corpTaxDrag = (p.corpTaxRate - 22.0) * 0.115;
     var taxWedgeDrag = (p.taxWedge - 30.0) * 0.045;
-    // v1.8.1 (E2): Smooth continuous HANK stress-to-demand channel (no avgStress>38 blind threshold)
+    // v1.8.1 (E2) + v1.8.3 (K3): Smooth continuous HANK stress & macro-prudential credit-consumption channel
     var hhStressDrag = (householdSummary && isFinite(Number(householdSummary.avgStress)))
       ? -((Number(householdSummary.avgStress) - 24.0) / 42.0) * 2.15 : 0;
-    var hhMod = householdSummary ? clamp((householdSummary.avgConsumptionIdx - 1.0) * 2.4 + hhStressDrag, -4.5, 1.5) : 0;
+    var hhCreditLift = 0.22 * dstiFactor + 0.18 * ltvFactor;
+    var hhMod = householdSummary
+      ? clamp((householdSummary.avgConsumptionIdx - 1.0) * 2.4 + hhStressDrag + hhCreditLift, -4.5, 1.8)
+      : clamp(hhCreditLift, -1.5, 1.5);
 
     // 2-Quarter Monetary Transmission Lag Pipeline (Friedman Lags: 25% in t, 45% in t+1, 30% in t+2)
     var laggedRealRate = 0.25 * realRate + 0.45 * s.lagRealRate1 + 0.30 * s.lagRealRate2;
@@ -961,6 +966,21 @@
       nextCds -= Math.min(20, (Math.min(taylorGap, 10.0) - 2.0) * 2.4);
     }
     nextCds = clamp(nextCds, minCdsFloor, 2200);
+    // v1.8.3 (K5): Sovereign CDS & FX-burn trust erosion with E7 |Trust - Cred| <= 18 re-alignment
+    var cdsStressDrag = nextCds > 250 ? Math.min(8.0, (nextCds - 250) / 110) : 0;
+    var fxBurnTrustDrag = (p.fxIntervention < -3.0) ? Math.min(5.5, (-p.fxIntervention - 3.0) * 0.65) : 0;
+    var externalRiskTrustDrag = roundTo(cdsStressDrag + fxBurnTrustDrag, 2);
+    if (externalRiskTrustDrag > 0) {
+      trustDelta = roundTo(trustDelta - externalRiskTrustDrag, 2);
+      nextTrustIndex = Math.round(clamp(nextTrustIndex - externalRiskTrustDrag, 5, 98));
+      if (fg.nextCredibility - nextTrustIndex > 18) {
+        fg.nextCredibility = Math.round(clamp(nextTrustIndex + 18, 10, 98));
+      } else if (nextTrustIndex - fg.nextCredibility > 18) {
+        nextTrustIndex = Math.round(clamp(fg.nextCredibility + 18, 5, 98));
+      }
+      nextExpectationRegime = nextTrustIndex >= 68 ? 'rational' : (nextTrustIndex >= 45 ? 'mixed' : 'adaptive');
+      transmissionBroken = nextTrustIndex < 45;
+    }
 
     var fxIntUipCoef = (p.fxIntervention < 0 && realRate < 0) ? 0.10 : 0.30;
     var uipDep = ((s.inflation - 2.5) / 4.0) * 0.52 - ((effectiveRate - 4.0) / 4.0) * 0.40 - rrDrag * 0.42 + ((nextCds - s.cds) / 100.0) * 1.7 + p.fxIntervention * fxIntUipCoef + (sh.fxShockPct || 0);
@@ -1015,16 +1035,16 @@
     // Eq. (13) Fiscal & Debt Dynamics
     var tariffRevGdp = Math.min(18.0, tariffRate) * 0.09 - Math.max(0, tariffRate - 18.0) * 0.04;
     var exportSubsidyCostGdp = exportSubsidy * 0.11;
-    // v1.6.7 (EC-BUG-206): Laffer-curve revenue concavity above extreme tax thresholds (>42% wedge, >32% corp)
-    var lafferWedgeDrag = Math.pow(Math.max(0, p.taxWedge - 42.0), 1.35) * 0.16;
-    var lafferCorpDrag = Math.pow(Math.max(0, p.corpTaxRate - 32.0), 1.35) * 0.18;
-    // v1.8.2 (E4): Country-anchored differential primary balance (prevents fixed-EM revenue collapse in advanced economies)
+    // v1.8.3 (E4 + K3): Country-anchored differential primary balance & differential Laffer curve (fixes FR Q0->Q1 drift)
     var initRef = (inst && inst.initialState) ? inst.initialState : s;
     var initPB = isFinite(Number(initRef.primaryBalance)) ? Number(initRef.primaryBalance) : (Number(initRef.budgetBalance !== undefined ? initRef.budgetBalance : -3.0) + 1.5);
     var initTaxW = (inst && isFinite(Number(inst.initialTaxWedge))) ? Number(inst.initialTaxWedge) : p.taxWedge;
     var initCorpT = (inst && isFinite(Number(inst.initialCorpTaxRate))) ? Number(inst.initialCorpTaxRate) : p.corpTaxRate;
+    var lafferWedgeDrag = (Math.pow(Math.max(0, p.taxWedge - 42.0), 1.35) - Math.pow(Math.max(0, initTaxW - 42.0), 1.35)) * 0.16;
+    var lafferCorpDrag = (Math.pow(Math.max(0, p.corpTaxRate - 32.0), 1.35) - Math.pow(Math.max(0, initCorpT - 32.0), 1.35)) * 0.18;
     var dTaxRev = 0.22 * (p.taxWedge - initTaxW) + 0.19 * (p.corpTaxRate - initCorpT) - lafferWedgeDrag - lafferCorpDrag + 0.15 * nextOutputGap;
-    var nextPrimaryBalance = clamp(initPB + dTaxRev - 0.68 * (p.govSpending - initGovAnchor) - (exportSubsidy - 2.0) * 0.11 + (tariffRevGdp - 0.54) + (sh.budgetShock || 0), -14.0, 10.0);
+    var govSpendPassThrough = 0.68 - 0.10 * highInfFiscalW;
+    var nextPrimaryBalance = clamp(initPB + dTaxRev - govSpendPassThrough * (p.govSpending - initGovAnchor) - (exportSubsidy - 2.0) * 0.11 + (tariffRevGdp - 0.54) + (sh.budgetShock || 0), -14.0, 10.0);
     var rawInterestBill = (s.debtGdp * Math.max(1.0, (effectiveRate * 0.45 + nextCds / 100.0))) / 100.0 * 0.22;
     var initInterestBill = (isFinite(Number(initRef.budgetBalance)) && isFinite(Number(initPB)))
       ? clamp(initPB - Number(initRef.budgetBalance), 0.3, 12.0) : rawInterestBill;
@@ -1038,9 +1058,9 @@
     var gDec = nextGdpGrowth / 400.0;
     var nextDebtGdp = clamp(((1 + rDec) / (1 + gDec)) * s.debtGdp - nextPrimaryBalance / 4.0 + Math.max(0, uipDep) * 0.06, 6.0, 265.0);
 
-    var nextTradeBalance = clamp(0.66 * s.tradeBalance + 0.34 * (s.tradeBalance + uipDep * 0.10 - 0.20 * nextOutputGap + tradePolicyImpulse + rediscountBoost * 0.7), -15.0, 15.0);
+    var nextTradeBalance = clamp(0.66 * s.tradeBalance + 0.34 * (s.tradeBalance + uipDep * 0.10 - 0.20 * nextOutputGap + tradePolicyImpulse + rediscountBoost * 0.88), -15.0, 15.0);
     var nextTermsOfTrade = clamp(s.termsOfTrade + (dTariff * 0.18 - retaliationDrag * 1.4 - uipDep * 0.12 + dSub * 0.10), 78.0, 128.0);
-    var nextCA = clamp(0.68 * s.currentAccount + 0.32 * (s.currentAccount + uipDep * 0.11 - 0.22 * nextOutputGap - 0.12 * creditImpulse + tradePolicyImpulse * 0.9 + rediscountBoost * 0.8), -14.0, 14.0);
+    var nextCA = clamp(0.68 * s.currentAccount + 0.32 * (s.currentAccount + uipDep * 0.11 - 0.22 * nextOutputGap - 0.12 * creditImpulse + tradePolicyImpulse * 0.9 + rediscountBoost * 0.98), -14.0, 14.0);
 
     var nextDepositRate = clamp(effectiveRate * 0.94 + p.tlReserveReq * 0.08 + nextCds / 450.0, 0.1, 75.0);
     var trustRiskWedge = transmissionBroken ? (45 - nextTrustIndex) * 0.22 : 0;
@@ -1064,7 +1084,7 @@
     var crisisNplPush = (nextCds > 600 ? (nextCds - 600) / 480.0 : 0) * prudentialShield + (realLoanRate > 12.0 ? (realLoanRate - 12.0) * 0.035 * prudentialShield : 0);
     var hhDefaultPush = hhDefRate * 0.042 * prudentialShield;
     var disinfRelief = (s.inflation > 12.0 && nextInflation < s.inflation && realRate >= 0 && nextCds < 1150) ? 0.78 : 0;
-    var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (1.0 - 0.35 * shieldStrength) + 0.028 * Math.max(0, realRate - 5.0) * prudentialShield + 0.017 * Math.max(0, p.dstiLimit - 45) + 0.010 * Math.max(0, p.ltvLimit - 75) + crisisNplPush + hhDefaultPush - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - disinfRelief;
+    var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (1.0 - 0.35 * shieldStrength) + 0.028 * Math.max(0, realRate - 5.0) * prudentialShield + 0.022 * Math.max(0, p.dstiLimit - 42) + 0.015 * Math.max(0, p.ltvLimit - 72) + crisisNplPush + hhDefaultPush - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - 0.08 * rediscountBoost - disinfRelief;
     var nextNpl = clamp(s.npl + nplDrift, 0.6, 32.0);
     var effectiveCarNim = (nextCds > 500 || nextNpl > 12.0) ? Math.min(nextNim, 4.8) : Math.min(nextNim, 6.2);
     var recapCushion = 1.22 * shieldStrength * sigFn((12.5 - s.car) / 1.5) * sigFn((1150.0 - nextCds) / 160.0);
@@ -1476,6 +1496,22 @@
       );
     }
 
+    // 1b. v1.8.3 (K5): Reserve-independent continuous Sovereign Risk Premium (CDS) Spike penalty
+    var cdsFin = Number(finalState.cds || 0);
+    var cdsJump = cdsFin - Number(initialState.cds || 0);
+    var cdsExcess = Math.max(cdsFin - 320, cdsJump - 180);
+    if (cdsExcess > 0) {
+      var cdsPen = roundTo(38.0 / (1 + Math.exp(-0.012 * (cdsExcess - 180))), 1);
+      var cdsCap = cdsFin >= 600 ? 'D' : (cdsFin >= 450 ? 'C' : null);
+      var cdsScoreCap = cdsFin >= 600 ? 59 : (cdsFin >= 450 ? 69 : 100);
+      applyPenalty(
+        'SOVEREIGN_RISK_SPIKE', cdsPen, cdsScoreCap, cdsCap,
+        'Egemen Risk Primi (CDS) Patlaması', 'Sovereign Risk Premium (CDS) Spike',
+        'CDS ' + Math.round(cdsFin) + ' bp düzeyine (+' + Math.round(cdsJump) + ' bp) fırlayarak piyasa güvenini tahrip etti.',
+        'Sovereign CDS surged to ' + Math.round(cdsFin) + ' bp (+' + Math.round(cdsJump) + ' bp), eroding market confidence.'
+      );
+    }
+
     // 2. Horizon-scaled continuous Debt Surge (eliminates flat 68.0 plateau & DE/IT/FR Term-2 erosion)
     if (debtJumpNorm > 12.0) {
       var debtPenPts = roundTo(Math.min(28, (debtJumpNorm - 12.0) * 0.95 + 1.5), 1);
@@ -1492,8 +1528,8 @@
       var inheritedCrisisDisinf = (initInf >= 20.0 && progressRatio >= 0.35 && finInf < initInf * 0.68);
       var rawInfPen = Math.min(38, Math.pow(Math.max(0, finInf - 6.5), 1.25) * 2.35);
       var infPenPts = roundTo(inheritedCrisisDisinf ? rawInfPen * (1 - 0.65 * progressRatio) : rawInfPen, 1);
-      var infCap = inheritedCrisisDisinf ? 72 : (finInf >= 16.0 ? 48 : (finInf >= 10.0 ? 64 : Math.round(clamp(96 - (finInf - 6.5) * 8.5, 65, 96))));
-      var infCapGrade = inheritedCrisisDisinf ? 'B' : (finInf >= 16.0 ? 'D' : (finInf >= 10.0 ? 'C' : null));
+      var infCap = inheritedCrisisDisinf ? 72 : (finInf >= 16.0 ? 48 : (finInf >= 10.0 ? 64 : (finInf >= 8.5 ? 69 : Math.round(clamp(96 - (finInf - 6.5) * 8.5, 65, 96)))));
+      var infCapGrade = inheritedCrisisDisinf ? 'B' : (finInf >= 16.0 ? 'D' : (finInf >= 8.5 ? 'C' : null));
       applyPenalty(
         'HIGH_INFLATION_BREACH', infPenPts, infCap, infCapGrade,
         'Yüksek Enflasyon Çıpa Kaybı', 'High Inflation Anchor Loss',
@@ -1540,9 +1576,12 @@
       );
     }
 
-    if (maxPiSpike >= 14.0 || (minTrustPath < 35 && finalTrust >= 45)) {
+    var whiplashPiPen = 16.0 / (1 + Math.exp(-0.35 * (maxPiSpike - 14.0)));
+    var whiplashTrustPen = (minTrustPath < 35 && finalTrust >= 45) ? (4.0 + (35 - minTrustPath) * 0.25) : 0;
+    var whiplashPts = roundTo(Math.max(whiplashPiPen, whiplashTrustPen), 1);
+    if (whiplashPts >= 1.0) {
       applyPenalty(
-        'WHIPLASH_SABOTAGE', roundTo(8 + Math.max(0, maxPiSpike - 14.0) * 0.5, 1), 100, null,
+        'WHIPLASH_SABOTAGE', whiplashPts, 100, null,
         'Dönem İçi İstikrarsızlık ve Zikzak Cezası', 'Mid-Term Instability & Whiplash Penalty',
         'Dönem içinde sert enflasyon sıçraması (+' + maxPiSpike.toFixed(1) + ' puan) veya güven çöküşü (min ' + Math.round(minTrustPath) + ') yaşandı.',
         'Severe mid-term inflation spike (+' + maxPiSpike.toFixed(1) + ' pp) or trust collapse (min ' + Math.round(minTrustPath) + ') incurred a path-stability penalty.'
@@ -1622,28 +1661,6 @@
       costShock.push(shockPart);
     }
     return { labels: labels, inertia: inertia, demand: demand, fxErpt: fxErpt, costShock: costShock };
-  }
-
-  function computeYieldCurve(state, policy, institutional) {
-    var i0 = Number((policy && policy.policyRate != null ? policy.policyRate : state.policyRate) || 7);
-    var pi = Number(state.inflation || 8.5);
-    var cdsPct = Number(state.cds || 180) / 100;
-    var cred = Number.isFinite(Number(state.credibility)) ? Number(state.credibility) : 72;
-    var gap = Number(state.outputGap || 0);
-    var realStance = i0 - pi;
-    var credTerm = (75 - cred) * 0.035;
-    var y3m = roundTo(Math.max(0.2, i0 + 0.15), 2);
-    var y1y = roundTo(Math.max(0.3, i0 + 0.35 - realStance * 0.12 + cdsPct * 0.18), 2);
-    var y2y = roundTo(Math.max(0.4, i0 + 0.55 - realStance * 0.24 + cdsPct * 0.34 + credTerm * 0.5), 2);
-    var y5y = roundTo(Math.max(0.5, i0 + 0.85 - realStance * 0.38 + cdsPct * 0.56 + credTerm * 0.9 - gap * 0.08), 2);
-    var y10y = roundTo(Math.max(0.6, i0 + 1.15 - realStance * 0.48 + cdsPct * 0.78 + credTerm * 1.25 - gap * 0.12), 2);
-    var spread10_2 = roundTo(y10y - y2y, 2);
-    return {
-      tenors: ['3A', '1Y', '2Y', '5Y', '10Y'],
-      yields: [y3m, y1y, y2y, y5y, y10y],
-      spread10_2: spread10_2,
-      inverted: spread10_2 < 0
-    };
   }
 
 
@@ -1815,8 +1832,7 @@
     autoCalibrateScenario: autoCalibrateScenario,
     estimateFxReserves: estimateFxReserves,
     formatReserves: formatReserves,
-    computeScorecard: computeScorecard,
-    computeYieldCurve: computeYieldCurve
+    computeScorecard: computeScorecard
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

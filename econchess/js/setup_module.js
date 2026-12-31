@@ -137,7 +137,7 @@
 
     if (presetTab === 'g20' && Array.isArray(M.G20_COUNTRIES)) {
       archContainer.innerHTML =
-        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[360px] overflow-y-auto pr-0.5">' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
         M.G20_COUNTRIES.map(function (c) {
           var active = app.setup.archetypeId === ('g20_' + c.code);
           return (
