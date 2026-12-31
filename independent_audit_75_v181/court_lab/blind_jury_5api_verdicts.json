@@ -1,0 +1,151 @@
+{
+  "audit_target": "MacroSim-vB (EconChess v1.8.1 anonymized)",
+  "timestamp_utc": "2026-12-31T03:30:43Z",
+  "total_jurors": 5,
+  "vote_tally": {
+    "PASS": 0,
+    "CONDITIONAL_PASS": 0,
+    "REJECT": 5,
+    "OTHER": 0
+  },
+  "jurors": [
+    {
+      "id": "jury_1_nvidia",
+      "assigned_provider": "NVIDIA NIM",
+      "executed_provider": "NVIDIA NIM",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "failover_used": false,
+      "role": "Makro-İktisat Teori ve Kavramsal Sağlamlık Hakemi",
+      "elapsed_sec": 4.73,
+      "errors": [],
+      "parsed": {
+        "raw_text": "The user wants me to act as a blind juror evaluating MacroSim-vB based on the provided anonymized empirical evidence. I need to output a JSON with specific keys: verdict, confidence_pct, key_strengths, critical_blockers, blind_spots_or_contradictions, rationale_tr.\n\nLet me analyze the evidence:\n\n**Integrity & Mutation Proof (A1-A5, B0-B4):** PASS. Strong integrity, no tampering, clean execution.\n\n**Economic Reality, HANK & Scoring Anomalies (E1-E8):** Mixed.\n- E1: Reserve currency regime - terminal exhaustion fixed (3->0) BUT scorecard still applies RESERVE_DEPLETION penalty (-22 pts) to reserve issuers (11 hits). This is a critical flaw.\n- E2: HANK feedback - strong correlations (r=-0.8003 avgStress/GDP, r=+0.6068 defaultRate/NPL). PASS.\n- E3: Banking SFC - strong r(NPL, CAR)=-0.8167, 0 zombie CAR. PASS.\n- E4: Structural anchors - r(ExpectedPi, Pi)=+0.9793 excellent. BUT US & IT fiscalDiscipline=0/100 due to fixed EM-style Debt/GDP ceiling. PARTIAL_FAIL.\n- E5: Behavioral - Kitchen CPI diff +2.24pp, r(Trust, HANK Cons)=+0.7546. PASS.\n- E6: Incentive monotonicity - rank inversion dropped from 32% to 8% (2/25), but still 2 cases (Archetype-1, Custom-Unequal-EM). FAIL.\n- E7: Trust & F",
+        "verdict": "REJECT"
+      }
+    },
+    {
+      "id": "jury_2_groq",
+      "assigned_provider": "Groq",
+      "executed_provider": "Pollinations (Failover: openai)",
+      "model": "openai (pollinations_failover)",
+      "failover_used": true,
+      "role": "Dış Kırmızı Takım Savcısı (İstismar & Goodhart Avcısı)",
+      "elapsed_sec": 8.25,
+      "errors": [
+        "openai/gpt-oss-120b:429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions",
+        "llama-3.3-70b-versatile:404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions"
+      ],
+      "parsed": {
+        "verdict": "REJECT",
+        "confidence_pct": 88,
+        "key_strengths": [
+          "A1-A5/B0-B4 mutasyon direnci: 0 JS exception, 0 NaN/Infinity; 20/20 meta-tests PASS.",
+          "E6’da rank inversion düşüşü 8/25’ten 2/25’e indi (95% CI [0.0%, 20.0%]) ve E7’de Trust-FinalScore korelasyonu güçlü (r=+0.8655).",
+          "K5 Goodhart denemelerinde adlandırılmış exploit yok (0.0 F) ve Pi>=10%’de max skor 34.2’ye düşüyor (0 A/B exploit)."
+        ],
+        "critical_blockers": [
+          "K3 (Sobol 12-lever): TR’de dual-lever monopoly 47.49%+47.43%=94.92% ve 50→0 BANKING_COLLAPSE cliff’i; US’da da yeterli kapsama yok (policyRate=54.06%, 4/12 levers <1% dead) -> FAIL kritik.",
+          "E7/E8 term_erosion & guidance cliff: term_erosion’da 4 anomali (ör. -71.9, -9.3, -10.0, -14.6) ve FAIL; guidanceBreach ile Trust 58→5, U=19.05%, GDPg=-4.22% ve Q16 score 9.2 (F) (-71.9 pt cliff).",
+          "E1 scorecard tutarsızlığı: RESERVE_EXHAUSTION collapse 3→0 iken reserve issuer’lara RESERVE_DEPLETION (-22 pts) hâlâ uygulanıyor; 11 hit (US|chief 76.3→54.3 D Term-2 locked).",
+          "E8’de rank_inversion FAIL ve false_cap_lockout FAIL (US|chief, hist_2008|chief); ayrıca zero_survival 1/25 (Custom-Hyper-EM) — sert cliff riskleri var."
+        ],
+        "blind_spots_or_contradictions": [
+          "K5 PASS deniyor (Goodhart denemelerinde exploit 0.0 F/A/B), ancak E7/E8’de guidanceBreach ve term_erosion gibi ciddi skor/çöküş patolojileri “Goodhart karşı dirence” rağmen fonksiyonel hata yüzeyi olduğunu gösteriyor."
+        ],
+        "rationale_tr": "Nicel olarak sert kalifikasyon şartı için ana kriterler sağlanmıyor. K3’te (Sobol) TR’de 12 kaldıraç arasında dual-lever monopoly 94.92% ve 50→0 BANKING_COLLAPSE cliff’i var; US tarafında da tek policyRate dominansı (54.06%) nedeniyle genel sağlamlık başarısız. E7/E8’de guidanceBreach ile Trust 58→5 ve Q16 9.2 (F) (-71.9 pt cliff) ile term_erosion 4 kez FAIL bildiriliyor. Ayrıca E1’de reserve exhaustion collapse (3→0) olmasına rağmen -22’lik deplesyon cezası sürüyor. Bu bloklar alfa=0.05 sertifikasyonunu geçersiz kılar."
+      }
+    },
+    {
+      "id": "jury_3_cloudflare",
+      "assigned_provider": "Cloudflare Workers AI",
+      "executed_provider": "Cloudflare Workers AI",
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "failover_used": false,
+      "role": "Kod, Matematik Denklem ve Biçimsel Sözleşme Müfettişi",
+      "elapsed_sec": 9.33,
+      "errors": [],
+      "parsed": {
+        "verdict": "REJECT",
+        "confidence_pct": 92,
+        "key_strengths": [
+          "Güvenilir SHA-256 doğrulaması",
+          "Başarılı beta arızası enjeksiyonu",
+          "İyileştirilmiş HANK 1000-Household Feedback"
+        ],
+        "critical_blockers": [
+          "E1'de RESERVE_DEPLETION uygulaması hatalı (11 vaka)",
+          "E7'de guidanceBreach Trust'ı düşürüyor (58->5)",
+          "K3'te kritik duyarlılık analizi başarısız (TR: 94.92% dual-lever monopoly)"
+        ],
+        "blind_spots_or_contradictions": [
+          "E4'te sabit EM-stil Debt/GDP tavanı",
+          "K1'de non-normal dağılım (Shapiro-Wilk p=0.0122)"
+        ],
+        "rationale_tr": "Sistem, bazı kritik testlerde başarısız olduğu ve önemli hatalar içerdiği için reddedilmiştir."
+      }
+    },
+    {
+      "id": "jury_4_zai",
+      "assigned_provider": "Z.ai",
+      "executed_provider": "Pollinations (Failover: openai)",
+      "model": "openai (pollinations_failover)",
+      "failover_used": true,
+      "role": "Ekonometri, IRF, Sobol ve %95 Güven Aralığı (Bootstrap CI) İstatistik Bilirkişisi",
+      "elapsed_sec": 7.96,
+      "errors": [
+        "glm-4.5-flash:429 Client Error: Too Many Requests for url: https://api.z.ai/api/paas/v4/chat/completions"
+      ],
+      "parsed": {
+        "verdict": "REJECT",
+        "confidence_pct": 84,
+        "key_strengths": [
+          "ANOVA ve bootstrap bulguları belirgin ayrım gösteriyor (F=37.982, p=5.47e-12; 2000 bootstrap 95% CI).",
+          "IRF/karşılaştırmada Wilcoxon p=0.0312 ile tek testte alpha=0.05 eşiği aşılıyor."
+        ],
+        "critical_blockers": [
+          "K1: eşleştirilmiş/bağımsız bootstrap ve t-test/CI tutarsız; eşleştirilmiş bootstrap CI [+3.350, +16.617] pozitifken t-test p=0.0837 (0.05'ten büyük) ve CI [-2.835, +21.917] 0'ı içeriyor.",
+          "K3 Sobol: US tarafında policyRate=54.06% tek başına baskın ama 4/12 lever <1% ölü; TR tarafında dstiLimit=47.49% ve ltvLimit=47.43% ile 94.92% birleşik monopoly/çöküş klifi (50->0) var; bu, yönetişimin aşırı iki-levere tekilleşmesini ve genelleşebilirlik sorununu doğuruyor.",
+          "Phase-5 HANK default->NPL: yalnızca 'custom stress alone' için zayıf (r=+0.1166, p=0.303) sinyal bildiriliyor; ancak genel NPL ilişkisinde anlamlılık var gibi sunulsa da Phase-5 spesifik non-significance raporu sert reddi destekliyor."
+        ],
+        "blind_spots_or_contradictions": [
+          "E2/E3’te korelasyonlar yüksek ve çok anlamlı (örn r(ExpectedPi,Pi)=0.9793) iken, Phase-5/ankomale detektörlerinde 'FAIL' sayıları (term_erosion=4, false_cap_lockout=2, rank_inversion=2) nedenleri ve aynı veri havuzu ile istatistiksel bağları net değil.",
+          "K1'de 'paired bootstrap' ve 'exact Wilcoxon' geçiyor ancak t-test p=0.0837 ve Shapiro-Wilk p=0.0122 normal olmama iddiası test seçimi/multiplicity netliğini belirsiz kılıyor."
+        ],
+        "rationale_tr": "Kantitatif olarak bazı alt parçalarda güçlü kanıtlar (E1-E6/E7 korelasyonları, E1’de saboteur/cheif farkları) bulunsa da sert sertifikasyon kriteri için panel düzeyinde temel uyuşmazlıklar var. K1’de bağımsız CI 0’ı içeriyor ve t-test p=0.0837 ile alpha=0.05’te yetersiz kalıyor; testler arası uyum sorunu var. K3 Sobol’da US’te tek levere aşırı bağımlılık (policyRate=54.06%) ve TR’de iki leveryle %94.92 birleşik klif (50->0) aşırı spesifik davranışa işaret ediyor. Ayrıca Phase-5 HANK default->NPL için non-significance (p=0.303) raporu reddi güçlendiriyor."
+      }
+    },
+    {
+      "id": "jury_5_openrouter",
+      "assigned_provider": "OpenRouter",
+      "executed_provider": "Pollinations (Failover: openai)",
+      "model": "openai (pollinations_failover)",
+      "failover_used": true,
+      "role": "Denetçiyi Denetleyen Kör Meta-Denetçi",
+      "elapsed_sec": 7.45,
+      "errors": [
+        "openrouter/free:429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions"
+      ],
+      "parsed": {
+        "verdict": "REJECT",
+        "confidence_pct": 88,
+        "key_strengths": [
+          "A1-A5/B0-B4 mutasyon-tamponlama kanıtı: 0 JS exception/NaN/Infinity ve 20/20 meta-test PASS",
+          "E2/E3/E5 için istatistiksel olarak güçlü ilişkiler (p=8.62e-106; r(NPL,CAR)=-0.8167 vb.)",
+          "K4 ve K5’te deterministik/robust görünümler (monotoni ihlali 0/hiç yok; A/B exploit 0.0 F)"
+        ],
+        "critical_blockers": [
+          "K1’de karşılaştırmalar: “unpaired” %95 GA [-2.835, +21.917] 0’ı kapsıyor; ayrıca raporda “paired t-test p=0.0837” ile FAIL eşiği (alpha=0.05) aşılmış",
+          "K3’te US için FAIL: policyRate=54.06% ama 4/12 levers <1% dead; TR’de 94.92% dual-lever tekelleşme (cliff) ve simetri/kalıcılık sorunu",
+          "E1/E4/E7/E8’de mantıksal tutarsızlık/katı kurallar: rezerv rejim çökse de RESERVE_DEPLETION (-22) uygulanıyor; E4’te US&IT fiscalDiscipline=0/100 sabit tavan; E7’de guidanceBreach Trust 58->5 ve Q16 score 9.2 (F) (-71.9 pt) gibi büyük rejim kırılması",
+          "E8’de birçok dedektörde FAIL sinyali: term_erosion (4 vaka) FAIL ve false_cap_lockout (2 vaka) FAIL (adetler net ve toplam 75 run içinde sistematik)"
+        ],
+        "blind_spots_or_contradictions": [
+          "K1’de hem unpaired CI hem paired t-test aynı raporda verilirken, hangi testin “sertifika” kararı için birincil sayıldığı belirsiz",
+          "E1’de terminal RESERVE_EXHAUSTION çöküşü varken scorecard’ın aynı anda RESERVE_DEPLETION uygulaması, nedensellik/etiket tutarlılığı açısından çelişebilir",
+          "US vs TR ayrımlarında (K3/K1) metriklerin ağırlıklandırması veya simülasyon ajanlarının karşılaştırılabilirliği tam açıklanmamış"
+        ],
+        "rationale_tr": "Quantitative olarak en kritik nokta K1 ve K3. K1’de unpaired %95 CI 0’ı kapsıyor ve paired t-test p=0.0837 (alpha=0.05) eşik altında değil; ayrıca TR Taylor/Do-Nothing ayrımında TR’nin Do-Nothing’e ılımlı üstünlüğü (Wilcoxon p=0.0312 ile “geçmiş” olsa da) karar kuralı belirsiz kalıyor. K3’te US tarafında FAIL ve TR’de 94.92% tekelleşme/cliff gösterimi, sertifika için yeterli genellenebilirlik vermiyor. E2/E3/E5 güçlü olsa da sistematik FAIL blokları nedeniyle genel REJECT."
+      }
+    }
+  ]
+}
