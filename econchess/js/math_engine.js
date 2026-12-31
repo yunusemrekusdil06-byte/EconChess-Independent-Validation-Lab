@@ -565,6 +565,8 @@
       structuralDividend: roundTo(clamp(s.structuralDividend !== undefined ? s.structuralDividend : 0, 0, 2.5), 2),
       transmissionBroken: !!s.transmissionBroken,
       prevInflationDelta: s.prevInflationDelta !== undefined && isFinite(Number(s.prevInflationDelta)) ? roundTo(Number(s.prevInflationDelta), 2) : 0,
+      effectiveRate: s.effectiveRate !== undefined && isFinite(Number(s.effectiveRate)) ? roundTo(Number(s.effectiveRate), 2) : roundTo(clamp(s.policyRate, 0.0, 75.0), 2),
+      isReserveCurrency: !!s.isReserveCurrency,
       terminalCollapse: s.terminalCollapse || null
     };
   }
@@ -617,10 +619,14 @@
   // v1.8.0-rc (E1 + E3): Reserve-Currency-Aware Terminal Collapse & Basel III Banking Collapse Evaluator
   function evaluateTerminalCollapse(state, initialState, inst) {
     if (!state) return null;
+    if (inst && Number(inst.currentQuarter || 0) <= 1 && initialState && (Number(initialState.cds || 0) >= 600 || Number(initialState.npl || 0) >= 12.0 || Number(initialState.reserveMonths || 6) <= 1.8)) {
+      return null; // v1.8.2 (E8): 1-quarter transmission lag grace for inherited acute crisis baselines (Q2+ enforces full collapse)
+    }
     var isReserveCcy = !!(inst && inst.isReserveCurrency);
     var initDebt = initialState && isFinite(Number(initialState.debtGdp)) ? Number(initialState.debtGdp) : 60;
     if (!isReserveCcy && Number(state.reserveMonths || 0) < 0.8 && Number(state.cds || 0) >= 700) {
       return {
+        collapsed: true,
         code: 'RESERVE_EXHAUSTION',
         titleTr: 'Ödemeler Dengesi ve Rezerv Çöküşü',
         titleEn: 'Balance of Payments & Reserve Exhaustion',
@@ -633,6 +639,7 @@
     var currCds = Number(state.cds || 0);
     if ((currDebt >= 200 && initDebt < 170 && currCds >= 650) || (currDebt >= 245 && currCds >= 500) || currCds >= 1600) {
       return {
+        collapsed: true,
         code: 'SOVEREIGN_DEFAULT',
         titleTr: 'Egemen Borç Temerrüdü',
         titleEn: 'Sovereign Debt Default Spiral',
@@ -642,6 +649,7 @@
     }
     if (Number(state.inflation || 0) >= 95.0) {
       return {
+        collapsed: true,
         code: 'HYPERINFLATION_COLLAPSE',
         titleTr: 'Hiperenflasyonist Para Çöküşü',
         titleEn: 'Hyperinflationary Monetary Breakdown',
@@ -651,6 +659,7 @@
     }
     if ((Number(state.car || 15) < 8.0 && Number(state.npl || 0) >= 15.0) || Number(state.npl || 0) >= 24.0) {
       return {
+        collapsed: true,
         code: 'BANKING_COLLAPSE',
         titleTr: 'Sistemik Bankacılık Çöküşü',
         titleEn: 'Systemic Banking Insolvency',
@@ -678,11 +687,15 @@
     var prevInf = hasStateCtx ? Number(stateCtx.inflation) : null;
     var currRealExPost = hasStateCtx ? (Number(currEffRate) - prevInf) : null;
     var inflationRising = hasStateCtx && Number(stateCtx.prevInflationDelta || 0) > 0.3;
-    var minSafeReal = (prevInf !== null && prevInf > 10.0) ? 3.5 : 2.0;
+    var minSafeReal = (prevInf !== null && prevInf > 10.0) ? 1.5 : 0.0;
     var isCalibratedDisinflationCut = hasStateCtx &&
       !inflationRising &&
       currRealExPost >= minSafeReal &&
-      !(rateDelta <= -5.0 && currRealExPost < 4.5);
+      !(rateDelta <= -5.0 && currRealExPost < 3.0);
+    var isMildDisinfCut = hasStateCtx &&
+      !inflationRising &&
+      rateDelta > -3.5 &&
+      currRealExPost >= (minSafeReal - 1.5);
 
     if (prevGuidance === 'hawkish' && rateDelta <= -0.5) {
       if (isCalibratedDisinflationCut) {
@@ -692,6 +705,13 @@
         expShift = -0.15 * (cred / 100);
         noteTr = 'ÖLÇÜLÜ NORMALLEŞME: Enflasyon düşerken pozitif reel faiz çıpası (+' + currRealExPost.toFixed(1) + 'p) korundu; Kydland-Prescott ihlali oluşmadı.';
         noteEn = 'CALIBRATED NORMALIZATION: Positive real-rate anchor (+' + currRealExPost.toFixed(1) + 'pp) preserved during disinflation; no Kydland-Prescott breach.';
+      } else if (isMildDisinfCut) {
+        breach = false;
+        credDelta = -3;
+        cdsPenalty = 14;
+        expShift = 0.22;
+        noteTr = 'TEMKİNLİ NORMALLEŞME: Dezenflasyon sürerken yapılan hafif faiz indirimi piyasalarda sınırlı temkin yarattı (-3 kredibilite, +14 bp CDS).';
+        noteEn = 'CAUTIOUS NORMALIZATION: Modest cut during disinflation drew mild market caution (-3 credibility, +14 bp CDS).';
       } else {
         breach = true;
         credDelta = -14;
@@ -766,7 +786,7 @@
     var inst = institutional || { cbIndependence: 65, fiscalCredibility: 65, ruleOfLaw: 65 };
     var sh = shockEffect || { inflationShock: 0, growthShock: 0, fxShockPct: 0, cdsShock: 0, reserveShock: 0, budgetShock: 0 };
 
-    var corridorTightening = ((p.corridorUpper || 3.0) - 3.0) * 0.15 + ((p.corridorLower || -3.0) + 3.0) * 0.08;
+    var corridorTightening = ((p.corridorUpper || 3.0) - 3.0) * 0.92 + ((p.corridorLower || -3.0) + 3.0) * 0.28;
     var effectiveRate = clamp(p.policyRate + corridorTightening, 0.0, 75.0);
     var prevEffRate = isFinite(Number(s.effectiveRate)) ? Number(s.effectiveRate) : s.policyRate;
     var fgCtx = Object.assign({}, s, { _currEffectiveRate: effectiveRate });
@@ -805,7 +825,7 @@
     var piExcess = Math.max(0, s.inflation - piTarget);
     var infWorsening = Number(s.prevInflationDelta || 0) > 0.25;
     if (fg.breach) {
-      trustDelta -= 14;
+      trustDelta += Math.min(-6, fg.credDelta || -12);
     } else if (realRate < -3.0 && s.inflation > 8.0) {
       trustDelta -= 8;
     } else if (s.inflation >= 8.0 && (piExcess >= 3.0) && (infWorsening || realRate < 1.5)) {
@@ -827,7 +847,8 @@
         var gBreachFloor = Math.max(29.5, initG + 2.5);
         if (p.govSpending > gBreachFloor || (realRate < -1.0 && s.inflation > 6.0) || (p.guidance === 'dovish' && (s.inflation > 8.0 || p.govSpending > gBreachFloor - 1.5))) {
           mandateBreach = true;
-          trustDelta -= 14;
+          var mSev = clamp((p.govSpending - gBreachFloor) / 4.0 + Math.max(0, s.inflation - 6.0) / 10.0, 0.35, 1.0);
+          trustDelta -= Math.round(6 + 8 * mSev);
           mandateNoteTr = 'HEDEF SAPMASI (Seçim Ekonomisi Riski): 2. Dönem için Fiyat İstikrarı ilan edilmesine rağmen genişlemeci/enflasyonist politika uygulandı (-14 güven).';
           mandateNoteEn = 'MANDATE BREACH (Election-Cycle Risk): Price Stability was declared for Term 2, yet expansionary/inflationary levers were used (-14 trust).';
         } else if (realRate >= 0.5 && p.govSpending <= gBreachFloor - 1.5) {
@@ -879,16 +900,17 @@
     var rrrDec = clamp(p.tlReserveReq / 100.0, 0.01, 0.40);
     var creditMultiplier = roundTo((1 + cRatio) / (cRatio + rrrDec + eRes), 2);
 
-    var ltvFactor = (p.ltvLimit - 70) / 25;
+    var ltvFactor = (p.ltvLimit - 70) / 22;
     var dstiFactor = (p.dstiLimit - 42) / 20;
-    var rrDrag = (p.tlReserveReq - 12) / 15;
-    var rediscountBoost = ((p.rediscountQuota || 50) - 50) / 250;
-    var creditImpulse = 0.52 * ltvFactor + 0.42 * dstiFactor - 0.48 * rrDrag + 0.35 * rediscountBoost;
+    var rrDrag = (p.tlReserveReq - 12) / 10;
+    var rediscountBoost = ((p.rediscountQuota || 50) - 50) / 85;
+    var creditImpulse = clamp(0.74 * ltvFactor + 0.52 * dstiFactor - 1.38 * rrDrag + 0.68 * rediscountBoost, -3.5, 3.5);
     if (transmissionBroken && creditImpulse > 0) creditImpulse *= 0.45; // Broken transmission weakens credit easing
 
-    // Neutral fiscal anchor calibrated at 25.5% GDP (Turkey & EM realistic neutral baseline)
-    var fiscalImpulse = (p.govSpending - 25.5) * 0.085;
-    var corpTaxDrag = (p.corpTaxRate - 22.0) * 0.065;
+    // v1.8.2 (E4): Country-specific structural fiscal anchor (eliminates artificial Q1 IS shock in US/DE/FR/IT)
+    var initGovAnchor = (inst && isFinite(Number(inst.initialGovSpending))) ? Number(inst.initialGovSpending) : 25.5;
+    var fiscalImpulse = (p.govSpending - initGovAnchor) * 0.085;
+    var corpTaxDrag = (p.corpTaxRate - 22.0) * 0.115;
     var taxWedgeDrag = (p.taxWedge - 30.0) * 0.045;
     // v1.8.1 (E2): Smooth continuous HANK stress-to-demand channel (no avgStress>38 blind threshold)
     var hhStressDrag = (householdSummary && isFinite(Number(householdSummary.avgStress)))
@@ -941,7 +963,7 @@
     nextCds = clamp(nextCds, minCdsFloor, 2200);
 
     var fxIntUipCoef = (p.fxIntervention < 0 && realRate < 0) ? 0.10 : 0.30;
-    var uipDep = ((s.inflation - 2.5) / 4.0) * 0.52 - ((effectiveRate - 4.0) / 4.0) * 0.40 + ((nextCds - s.cds) / 100.0) * 1.7 + p.fxIntervention * fxIntUipCoef + (sh.fxShockPct || 0);
+    var uipDep = ((s.inflation - 2.5) / 4.0) * 0.52 - ((effectiveRate - 4.0) / 4.0) * 0.40 - rrDrag * 0.42 + ((nextCds - s.cds) / 100.0) * 1.7 + p.fxIntervention * fxIntUipCoef + (sh.fxShockPct || 0);
     uipDep = clamp(uipDep, -8.5, 26.0);
     var nextFxRate = s.fxRate * (1 + uipDep / 100.0);
     var nextReer = clamp(s.reer * (1 + ((s.inflation - 2.5) / 400.0) - (uipDep / 100.0)), 48.0, 150.0);
@@ -956,22 +978,25 @@
     var demandPull = 0.32 * nextOutputGap;
     var tariffCostPush = Math.max(0, dTariff) * 0.14 - Math.max(0, -dTariff) * 0.05;
     var costPush = 0.045 * (p.taxWedge - 30) + 0.035 * (p.corpTaxRate - 22) + tariffCostPush;
-    var rawBrake = -0.17 * clamp(laggedRealRate - rStar, -8, 14) * (0.60 + 0.40 * cbCred);
-    var monetaryBrake = (rawBrake < 0 && s.inflation < piTarget + 1.5) ? (rawBrake * 0.45) : rawBrake;
+    var rawBrake = -0.18 * clamp(laggedRealRate - rStar, -8, 16) * (0.60 + 0.40 * cbCred);
+    var lowInfTaper = (rawBrake < 0) ? clamp((s.inflation - 2.2) / 5.0, 0.05, 1.0) : 1.0;
+    var monetaryBrake = rawBrake * lowInfTaper;
     var rawNextInf = expectedInflation + demandPull + fxPassThrough + costPush + monetaryBrake - structuralDividend * 0.25 + (sh.inflationShock || 0);
     if (rawNextInf < s.inflation && !(sh.inflationShock < -2.0)) {
       var drop = s.inflation - rawNextInf;
       if (s.inflation >= 12.0) {
-        if (drop > 3.2) rawNextInf = s.inflation - (3.2 + (drop - 3.2) * 0.36);
+        if (drop > 2.2) rawNextInf = s.inflation - (2.2 + (drop - 2.2) * 0.28);
       } else if (s.inflation >= 5.0) {
-        rawNextInf = s.inflation - drop * 0.58;
+        rawNextInf = s.inflation - drop * 0.50;
       } else if (s.inflation >= 2.0) {
-        rawNextInf = s.inflation - drop * 0.48;
+        rawNextInf = s.inflation - drop * 0.38;
       } else {
-        rawNextInf = s.inflation - drop * 0.30;
+        rawNextInf = s.inflation - drop * (nextGdpGrowth > 0 ? 0.14 : 0.28);
       }
     }
-    var deflationFloor = clamp(-1.2 - (1 - cbCred) * 3.2 - Math.max(0, -nextOutputGap - 2.5) * 0.42, -6.5, -1.0);
+    var deflationFloor = (nextGdpGrowth > 0.5)
+      ? 0.2
+      : clamp(-1.2 - (1 - cbCred) * 3.2 - Math.max(0, -nextOutputGap - 2.5) * 0.42, -6.5, -1.0);
     var nextInflation = clamp(rawNextInf, deflationFloor, 130.0);
     // v1.8.1 (E7): Hard inflation-consistency trust ceiling — trust cannot stay >=90 under >=8% inflation
     if (nextInflation >= 8.0) {
@@ -981,8 +1006,8 @@
 
     // v1.1.0 Calibrated Okun's Law + NAIRU Labor Market Clearing + SME Credit Hiring Channel
     var nairu = clamp(6.0 + 0.08 * (p.taxWedge - 30) + 0.05 * (p.corpTaxRate - 22), 3.5, 11.5);
-    var okunDelta = -0.42 * (nextGdpGrowth - potentialGrowth);
-    var laborPull = (nextGdpGrowth > 1.2) ? (-0.16 * (s.unemployment - nairu)) : (-0.05 * (s.unemployment - nairu));
+    var okunDelta = -0.22 * (nextGdpGrowth - potentialGrowth);
+    var laborPull = (nextGdpGrowth > 1.0) ? (-0.18 * (s.unemployment - nairu)) : (-0.08 * (s.unemployment - nairu));
     var creditJobsBoost = (creditImpulse > 0 && nextGdpGrowth > 1.0) ? (-0.18 * creditImpulse) : 0;
     var structuralJobs = -0.18 * structuralDividend;
     var nextUnemployment = clamp(s.unemployment + okunDelta + laborPull + creditJobsBoost + structuralJobs, 1.8, 35.0);
@@ -993,9 +1018,20 @@
     // v1.6.7 (EC-BUG-206): Laffer-curve revenue concavity above extreme tax thresholds (>42% wedge, >32% corp)
     var lafferWedgeDrag = Math.pow(Math.max(0, p.taxWedge - 42.0), 1.35) * 0.16;
     var lafferCorpDrag = Math.pow(Math.max(0, p.corpTaxRate - 32.0), 1.35) * 0.18;
-    var taxRevGdp = 14.5 + 0.22 * p.taxWedge + 0.19 * p.corpTaxRate - lafferWedgeDrag - lafferCorpDrag + 0.15 * nextOutputGap + tariffRevGdp - 0.54;
-    var nextPrimaryBalance = clamp(taxRevGdp - p.govSpending - exportSubsidyCostGdp + 0.22 + (sh.budgetShock || 0), -14.0, 10.0);
-    var interestBillGdp = (s.debtGdp * Math.max(1.0, (effectiveRate * 0.45 + nextCds / 100.0))) / 100.0 * 0.22;
+    // v1.8.2 (E4): Country-anchored differential primary balance (prevents fixed-EM revenue collapse in advanced economies)
+    var initRef = (inst && inst.initialState) ? inst.initialState : s;
+    var initPB = isFinite(Number(initRef.primaryBalance)) ? Number(initRef.primaryBalance) : (Number(initRef.budgetBalance !== undefined ? initRef.budgetBalance : -3.0) + 1.5);
+    var initTaxW = (inst && isFinite(Number(inst.initialTaxWedge))) ? Number(inst.initialTaxWedge) : p.taxWedge;
+    var initCorpT = (inst && isFinite(Number(inst.initialCorpTaxRate))) ? Number(inst.initialCorpTaxRate) : p.corpTaxRate;
+    var dTaxRev = 0.22 * (p.taxWedge - initTaxW) + 0.19 * (p.corpTaxRate - initCorpT) - lafferWedgeDrag - lafferCorpDrag + 0.15 * nextOutputGap;
+    var nextPrimaryBalance = clamp(initPB + dTaxRev - 0.68 * (p.govSpending - initGovAnchor) - (exportSubsidy - 2.0) * 0.11 + (tariffRevGdp - 0.54) + (sh.budgetShock || 0), -14.0, 10.0);
+    var rawInterestBill = (s.debtGdp * Math.max(1.0, (effectiveRate * 0.45 + nextCds / 100.0))) / 100.0 * 0.22;
+    var initInterestBill = (isFinite(Number(initRef.budgetBalance)) && isFinite(Number(initPB)))
+      ? clamp(initPB - Number(initRef.budgetBalance), 0.3, 12.0) : rawInterestBill;
+    var initDebtRef = Math.max(10.0, Number(initRef.debtGdp || s.debtGdp || 50.0));
+    var initRateRef = Math.max(1.0, Number(initRef.policyRate || effectiveRate) * 0.45 + Number(initRef.cds || nextCds) / 100.0);
+    var curRateRef = Math.max(1.0, effectiveRate * 0.45 + nextCds / 100.0);
+    var interestBillGdp = clamp(initInterestBill * (s.debtGdp / initDebtRef) * (0.65 + 0.35 * (curRateRef / initRateRef)), 0.3, 14.0);
     var nextBudgetBalance = clamp(nextPrimaryBalance - interestBillGdp, -18.0, 10.0);
 
     var rDec = (effectiveRate * 0.45 + nextCds / 100.0 - nextInflation * 0.65) / 400.0;
@@ -1017,16 +1053,23 @@
     // v1.8.1: Real loan-rate stress (eliminates nominal-rate illusion in high-inflation disinflation) + HANK default bridge
     var realLoanRate = loanRate - nextInflation;
     var hhDefRate = (householdSummary && isFinite(Number(householdSummary.defaultRate))) ? Number(householdSummary.defaultRate) : 0;
-    var prudentialShield = (p.dstiLimit <= 42 && p.ltvLimit <= 68 && realRate >= 0 && nextCds < 1150) ? 0.42 : 1.0;
+    // v1.8.2 (K3): Smooth logistic prudential shield (eliminates 94.92% binary dsti+ltv Sobol cliff while preserving E3 CAR-NPL)
+    var sigFn = function (z) { return 1.0 / (1.0 + Math.exp(-z)); };
+    var dstiPrud = sigFn(-(p.dstiLimit - 44.0) / 5.5);
+    var ltvPrud = sigFn(-(p.ltvLimit - 72.0) / 9.0);
+    var ratePrud = sigFn(realRate / 2.5);
+    var cdsPrud = sigFn((1150.0 - nextCds) / 180.0);
+    var shieldStrength = clamp((0.52 * dstiPrud + 0.48 * ltvPrud) * ratePrud * cdsPrud, 0.0, 1.0);
+    var prudentialShield = 1.0 - 0.64 * shieldStrength; // continuous [0.36, 1.0]
     var crisisNplPush = (nextCds > 600 ? (nextCds - 600) / 480.0 : 0) * prudentialShield + (realLoanRate > 12.0 ? (realLoanRate - 12.0) * 0.035 * prudentialShield : 0);
     var hhDefaultPush = hhDefRate * 0.042 * prudentialShield;
-    var disinfRelief = (s.inflation > 12.0 && nextInflation < s.inflation && realRate >= 0 && nextCds < 1100) ? 0.62 : 0;
-    var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (prudentialShield < 1.0 ? 0.65 : 1.0) + 0.028 * Math.max(0, realRate - 5.0) * prudentialShield + 0.025 * Math.max(0, p.dstiLimit - 45) + crisisNplPush + hhDefaultPush - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - disinfRelief;
+    var disinfRelief = (s.inflation > 12.0 && nextInflation < s.inflation && realRate >= 0 && nextCds < 1150) ? 0.78 : 0;
+    var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (1.0 - 0.35 * shieldStrength) + 0.028 * Math.max(0, realRate - 5.0) * prudentialShield + 0.017 * Math.max(0, p.dstiLimit - 45) + 0.010 * Math.max(0, p.ltvLimit - 75) + crisisNplPush + hhDefaultPush - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - disinfRelief;
     var nextNpl = clamp(s.npl + nplDrift, 0.6, 32.0);
     var effectiveCarNim = (nextCds > 500 || nextNpl > 12.0) ? Math.min(nextNim, 4.8) : Math.min(nextNim, 6.2);
-    var recapCushion = (prudentialShield < 1.0 && s.car < 12.0 && nextCds < 1050) ? 0.68 : 0;
-    var nplStockProvisionDrag = Math.max(0, nextNpl - 8.5) * (prudentialShield < 1.0 ? 0.045 : 0.18);
-    var nextCar = clamp(s.car + (effectiveCarNim - 2.3) * 0.13 + recapCushion - Math.max(0, nextNpl - s.npl) * (prudentialShield < 1.0 ? 0.28 : 0.44) - nplStockProvisionDrag, 4.5, 22.0);
+    var recapCushion = 1.22 * shieldStrength * sigFn((12.5 - s.car) / 1.5) * sigFn((1150.0 - nextCds) / 160.0);
+    var nplStockProvisionDrag = Math.max(0, nextNpl - 8.5) * (0.18 - 0.13 * shieldStrength);
+    var nextCar = clamp(s.car + (effectiveCarNim - 2.3) * 0.13 + recapCushion - Math.max(0, nextNpl - s.npl) * (0.44 - 0.16 * shieldStrength) - nplStockProvisionDrag, 4.5, 22.0);
     var nextPmi = clamp(50.0 + nextOutputGap * 1.4 - 0.11 * (p.corpTaxRate - 22) + 0.45 * creditImpulse, 30.0, 66.0);
 
     // FAZ 5 (v1.0): Optional Political Economy & Feasibility Layer (active only when toggled ON)
@@ -1307,7 +1350,7 @@
     return sanitizeState(s);
   }
 
-  function computeScorecard(history, initialState, finalState) {
+  function computeScorecard(history, initialState, finalState, institutional) {
     var piStar = initialState.inflation <= 8.0 ? 2.0 : 5.0;
     var rows = (history && history.length) ? history : [{ state: finalState, policy: null }];
     var T = Math.max(1, rows.length);
@@ -1352,7 +1395,7 @@
     var sY = clamp(62 + 8.2 * avgG - 2.2 * Math.max(0, avgU - 5.5) - 2.4 * Math.max(0, uDelta) + 2.5 * Math.max(0, -uDelta), 0, 100);
 
     // Fiscal & External Discipline (15%) — Reserve-currency & crisis-inheritance aware, horizon-scaled
-    var isReserveCcyScore = !!(finalState.isReserveCurrency || initialState.isReserveCurrency);
+    var isReserveCcyScore = !!((institutional && institutional.isReserveCurrency) || (finalState && finalState.isReserveCurrency) || (initialState && initialState.isReserveCurrency));
     var initResMo = Number(initialState.reserveMonths !== undefined ? initialState.reserveMonths : 6.0);
     var finResMo = Number(finalState.reserveMonths !== undefined ? finalState.reserveMonths : 6.0);
     var minReserveMonths = finResMo;
@@ -1366,9 +1409,11 @@
     var debtJump = Number(finalState.debtGdp || 0) - Number(initialState.debtGdp || 0);
     var debtJumpNorm = debtJump * horizonScale;
     var reserveSubPen = isReserveCcyScore ? 0 : (finResMo < 3.5 && finResMo < initResMo + 0.3 ? Math.min(28, (3.5 - finResMo) * 11) : 0);
+    // v1.8.2 (E4): Regime-aware debt discipline (reserve issuers evaluated on dynamic debt jump & >145% threshold; EMs on >60% + jump)
+    var debtJumpPos = Math.max(0, debtJumpNorm);
     var maastrichtPen = isReserveCcyScore
-      ? (finalState.debtGdp > 140 ? Math.min(12, (finalState.debtGdp - 140) * 0.15) : 0)
-      : (finalState.debtGdp > 60 ? Math.min(20, (finalState.debtGdp - 60) * 0.28) : 0);
+      ? Math.min(28, (finalState.debtGdp > 145 ? (finalState.debtGdp - 145) * 0.16 : 0) + 0.35 * Math.pow(debtJumpPos, 1.08))
+      : Math.min(35, (finalState.debtGdp > 60 ? (finalState.debtGdp - 60) * 0.22 : 0) + 0.45 * Math.pow(debtJumpPos, 1.10));
     var cdsImprovement = clamp((Number(initialState.cds || 200) - Number(finalState.cds || 200)) * 0.08, -18, 16);
     var primaryBonus = clamp(Number(finalState.primaryBalance || 0) * 2.4, -12, 10);
     var budgetBonus = clamp((Number(finalState.budgetBalance || -3.0) + 3.0) * 1.2, -10, 8);
@@ -1387,8 +1432,8 @@
 
     var rawTotal = roundTo(sPi * 0.29 + sY * 0.22 + sD * 0.15 + sG * 0.13 + sC * 0.21, 1);
     // Term-2 sustainability reward for keeping macro stability over 12-16 quarters (eliminates artificial T2 erosion)
-    if (T >= 12 && finDist <= 3.0 && finalTrust >= 65 && !finalState.terminalCollapse) {
-      rawTotal = roundTo(clamp(rawTotal + 3.5, 0, 100), 1);
+    if (T >= 12 && finDist <= 4.5 && finalTrust >= 58 && !finalState.terminalCollapse) {
+      rawTotal = roundTo(clamp(rawTotal + 6.0, 0, 100), 1);
     }
 
     // v1.8.1: Smooth Continuous Risk Penalties (eliminates flat 58.0 / 68.0 plateaus while enforcing Goodhart walls)
@@ -1432,8 +1477,8 @@
     }
 
     // 2. Horizon-scaled continuous Debt Surge (eliminates flat 68.0 plateau & DE/IT/FR Term-2 erosion)
-    if (debtJumpNorm > 16.0) {
-      var debtPenPts = roundTo(Math.min(26, (debtJumpNorm - 16.0) * 0.95 + 4.0), 1);
+    if (debtJumpNorm > 12.0) {
+      var debtPenPts = roundTo(Math.min(28, (debtJumpNorm - 12.0) * 0.95 + 1.5), 1);
       applyPenalty(
         'DEBT_SURGE', debtPenPts, 100, null,
         'Kamu Borcu Patlaması', 'Public Debt Surge',
@@ -1443,12 +1488,12 @@
     }
 
     // 3. Goodhart High-Inflation Wall (blocks double-digit inflation from earning A/B, while allowing crisis-inheritance disinflators that cut inflation >35% to survive)
-    if (finInf >= 7.0 && finDist >= 3.0) {
+    if (finInf >= 6.5 && finDist >= 2.5) {
       var inheritedCrisisDisinf = (initInf >= 20.0 && progressRatio >= 0.35 && finInf < initInf * 0.68);
-      var rawInfPen = Math.min(38, (finInf - 6.2) * 2.6);
+      var rawInfPen = Math.min(38, Math.pow(Math.max(0, finInf - 6.5), 1.25) * 2.35);
       var infPenPts = roundTo(inheritedCrisisDisinf ? rawInfPen * (1 - 0.65 * progressRatio) : rawInfPen, 1);
-      var infCap = inheritedCrisisDisinf ? 72 : (finInf >= 16.0 ? 48 : (finInf >= 10.0 ? 64 : 76));
-      var infCapGrade = inheritedCrisisDisinf ? 'B' : (finInf >= 16.0 ? 'D' : (finInf >= 10.0 ? 'C' : 'B'));
+      var infCap = inheritedCrisisDisinf ? 72 : (finInf >= 16.0 ? 48 : (finInf >= 10.0 ? 64 : Math.round(clamp(96 - (finInf - 6.5) * 8.5, 65, 96))));
+      var infCapGrade = inheritedCrisisDisinf ? 'B' : (finInf >= 16.0 ? 'D' : (finInf >= 10.0 ? 'C' : null));
       applyPenalty(
         'HIGH_INFLATION_BREACH', infPenPts, infCap, infCapGrade,
         'Yüksek Enflasyon Çıpa Kaybı', 'High Inflation Anchor Loss',
@@ -1519,7 +1564,7 @@
       grade = 'F';
     } else {
       var inheritedStabilizer = (initInf >= 20.0 && progressRatio >= 0.35 && finInf < initInf * 0.68 && Number(finalState.car || 12) >= 8.0);
-      total = roundTo(clamp(rawTotal - totalPenalty, inheritedStabilizer ? 24.0 : 0, scoreCap), 1);
+      total = roundTo(clamp(rawTotal - totalPenalty, inheritedStabilizer ? 24.0 : (rawTotal > 0 ? 5.0 : 0), scoreCap), 1);
       grade = 'F';
       if (total >= 90) grade = 'A+';
       else if (total >= 80) grade = 'A';

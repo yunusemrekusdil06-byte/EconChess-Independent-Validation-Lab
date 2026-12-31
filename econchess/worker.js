@@ -535,7 +535,7 @@ async function fetchGeminiWithSearchParallel(apiKeys, messages, wantTr, temperat
   // Single fast parallel wave across ALL Gemini keys on gemini-2.5-flash (thinkingBudget: 0, strict 3.8s cap)
   try {
     const winner = await Promise.any(apiKeys.map((k, idx) =>
-      fetchGeminiSearchSingle(k, 'gemini-3.5-flash-lite', contents, sysText, temperature, maxTokens, Math.min(3800, timeoutMs), 'k' + (idx + 1))
+      fetchGeminiSearchSingle(k, 'gemini-2.5-flash', contents, sysText, temperature, maxTokens, Math.min(3800, timeoutMs), 'k' + (idx + 1))
         .catch((e) => { errors.push(String(e && e.message || e)); throw e; })
     ));
     if (winner && winner.text) return { text: winner.text, provider: winner.provider, diag: 'ok:' + winner.provider };
@@ -1079,20 +1079,20 @@ export default {
         const geminiKeys = [env && env.GEMINI_API_KEY, env && env.GEMINI_API_KEY_2].filter(Boolean);
         for (let gk = 0; gk < geminiKeys.length; gk++) {
           ordered.push({
-            name: 'gemini-3.5-flash-lite-' + (gk + 1),
+            name: 'gemini-2.5-flash-' + (gk + 1),
             endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + String(geminiKeys[gk]).trim() },
-            model: 'gemini-3.5-flash-lite',
+            model: 'gemini-2.5-flash',
             timeoutMs: 6500,
             extraBody: null
           });
         }
         if (env && env.GROQ_API_KEY) {
           ordered.push({
-            name: 'groq-qwen3.8-27b',
+            name: 'groq-llama-3.3-70b',
             endpoint: 'https://api.groq.com/openai/v1/chat/completions',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + String(env.GROQ_API_KEY).trim() },
-            model: 'qwen/qwen3.8-27b',
+            model: 'llama-3.3-70b-versatile',
             timeoutMs: 6500,
             extraBody: null
           });

@@ -1610,9 +1610,13 @@
     var isEn = app.lang === 'en';
     var pulse = app.aiQuarterPulse || null;
     var loading = !!app.aiPulseLoading;
+    var brief = app.aiBriefing || (pulse && pulse.equationAutopsy ? pulse : null);
+    var modeLbl = (app.aiMode === 'fast')
+      ? (isEn ? 'FAST · 0-API' : 'SAF HIZLI · 0 API')
+      : (app.aiMode === 'deep' ? (isEn ? 'DEEP MPC AI' : 'TAM DERİN PPK') : (isEn ? 'SMART CRISIS AI' : 'AKILLI KRİZ AI'));
     var badgeTxt = loading
-      ? (isEn ? 'AI ANALYZING QUARTER...' : 'YAPAY ZEKÂ ÇEYREĞİ YORUMLUYOR...')
-      : ((pulse && pulse.isLive) ? (isEn ? 'LIVE AI BOARD PULSE' : 'CANLI YAPAY ZEKÂ KURUL NABZI') : (isEn ? 'BOARD & MARKET PULSE' : 'KURUL & PİYASA NABZI'));
+      ? (isEn ? ('GÖKBÖRÜ AI ANALYZING (' + modeLbl + ')...') : ('GÖKBÖRÜ AI ANALİZ EDİYOR (' + modeLbl + ')...'))
+      : ((pulse && pulse.isLive) ? (isEn ? ('LIVE GÖKBÖRÜ MPC · ' + modeLbl) : ('CANLI GÖKBÖRÜ PPK · ' + modeLbl)) : (isEn ? ('DETERMINISTIC MPC · ' + modeLbl) : ('DETERMİNİSTİK PPK · ' + modeLbl)));
     var fallbackQuarterText = '';
     if (app.quarter > 0 && app.currentState) {
       var stP = app.currentState;
@@ -1633,7 +1637,19 @@
       '<span class="text-[10px] font-bold uppercase tracking-widest text-[#F5DC9B]">' + badgeTxt + '</span>' +
       '<span class="text-[10px] font-mono-ec text-slate-400">' + ((app.quarter || 0) === 0 ? (isEn ? 'Baseline' : 'Başlangıç') : (isEn ? ('Quarter ' + app.quarter) : (app.quarter + '. Çeyrek'))) + '</span>' +
       '</div>' +
-      '<p class="text-xs text-slate-100 leading-relaxed">' + String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>' +
+      '<p class="text-xs text-slate-100 leading-relaxed">' + String(brief ? brief.equationAutopsy : text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>' +
+      (brief && Array.isArray(brief.mpcVoices) && brief.mpcVoices.length
+        ? ('<div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-2.5">' + brief.mpcVoices.map(function (v) {
+            var escH = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+            var tone = v.stance === 'hawk' ? 'border-rose-500/35 bg-rose-950/20 text-rose-200'
+              : (v.stance === 'dove' ? 'border-sky-500/35 bg-sky-950/20 text-sky-200' : 'border-amber-500/35 bg-amber-950/20 text-amber-200');
+            return '<div class="rounded-xl border px-2.5 py-2 ' + tone + '">' +
+              '<div class="text-[9.5px] font-bold uppercase tracking-wider mb-0.5">' + escH(v.role) + '</div>' +
+              '<div class="text-[10.5px] text-slate-100 leading-snug">' + escH(v.comment) + '</div></div>';
+          }).join('') + '</div>' +
+          '<div class="mt-2 px-2.5 py-1.5 rounded-lg bg-[#070E1F]/65 border border-[#D4AF37]/30 text-[10.5px] text-[#F5DC9B]">' +
+          '<strong class="uppercase tracking-wider text-[9.5px] mr-1.5">' + (isEn ? 'RISK NOTE:' : 'RİSK NOTU:') + '</strong>' + String(brief.riskNote || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>')
+        : '') +
       '</div>';
   }
 

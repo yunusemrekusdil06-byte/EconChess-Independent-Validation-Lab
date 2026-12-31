@@ -413,6 +413,16 @@
       maxQuarters: (app && app.maxQuarters) || 8,
       socraticMode: !!(app && app.aiSocraticMode),
       pendingPressTopic: (app && app.pendingPressQuestion) ? app.pendingPressQuestion.topic : null,
+      aiMode: (app && app.aiMode) ? app.aiMode : 'smart',
+      latestBriefing: (app && app.aiBriefing) ? {
+        quarter: app.aiBriefing.quarter,
+        source: app.aiBriefing.source,
+        equationAutopsy: app.aiBriefing.equationAutopsy,
+        riskNote: app.aiBriefing.riskNote,
+        mpcVoices: (app.aiBriefing.mpcVoices || []).map(function (v) { return (v.role || '') + ': ' + (v.comment || ''); })
+      } : null,
+      latestEquations: (app && Array.isArray(app.history) && app.history.length && app.history[app.history.length - 1].equations)
+        ? app.history[app.history.length - 1].equations : null,
       state: st ? {
         inflation: Number(Number(st.inflation || 0).toFixed(1)),
         policyRate: Number(Number(st.policyRate || 0).toFixed(1)),
@@ -2002,6 +2012,34 @@
     });
   }
 
+
+  function consultPreCommit(app, ghostPreview) {
+    if (!app || !app.currentState) return;
+    var isEn = app.lang === 'en';
+    var st = app.currentState;
+    var pol = app.policy || {};
+    var g = ghostPreview || {};
+    var gState = g.nextState || g;
+    var dPi = isFinite(Number(gState.inflation)) ? (Number(gState.inflation) - Number(st.inflation || 0)) : 0;
+    var dGdp = isFinite(Number(gState.gdpGrowth)) ? (Number(gState.gdpGrowth) - Number(st.gdpGrowth || 0)) : 0;
+    var dCds = isFinite(Number(gState.cds)) ? Math.round(Number(gState.cds) - Number(st.cds || 0)) : 0;
+    var dUnemp = isFinite(Number(gState.unemployment)) ? (Number(gState.unemployment) - Number(st.unemployment || 0)) : 0;
+    var msg = isEn
+      ? ('[PRE-COMMIT CHECK · Q' + (app.quarter + 1) + '] Candidate levers: Rate ' + Number(pol.policyRate || 0).toFixed(1) + '%, GovSpend ' + Number(pol.govSpending || 0).toFixed(1) + '%, DSTI ' + Number(pol.dstiLimit || 0) + '%, LTV ' + Number(pol.ltvLimit || 0) + '%, Guidance ' + (pol.guidance || 'neutral') + '. Ghost preview: CPI ' + Number(st.inflation || 0).toFixed(1) + '% -> ' + Number(gState.inflation || st.inflation || 0).toFixed(1) + '% (' + (dPi >= 0 ? '+' : '') + dPi.toFixed(1) + 'pp), GDP ' + Number(gState.gdpGrowth || st.gdpGrowth || 0).toFixed(1) + '% (' + (dGdp >= 0 ? '+' : '') + dGdp.toFixed(1) + 'pp), Unemp ' + Number(gState.unemployment || st.unemployment || 0).toFixed(1) + '% (' + (dUnemp >= 0 ? '+' : '') + dUnemp.toFixed(1) + 'pp), CDS ' + Math.round(gState.cds || st.cds || 0) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + '). Evaluate risks before I commit.')
+      : ('[KARAR ÖNCESİ DANIŞMA · Ç' + (app.quarter + 1) + '] Aday kollar: Faiz %' + Number(pol.policyRate || 0).toFixed(1) + ', Kamu Harcaması %' + Number(pol.govSpending || 0).toFixed(1) + ', DSTI %' + Number(pol.dstiLimit || 0) + ', LTV %' + Number(pol.ltvLimit || 0) + ', Yönlendirme ' + (pol.guidance || 'neutral') + '. Önizleme: TÜFE %' + Number(st.inflation || 0).toFixed(1) + ' → %' + Number(gState.inflation || st.inflation || 0).toFixed(1) + ' (' + (dPi >= 0 ? '+' : '') + dPi.toFixed(1) + 'p), GSYH %' + Number(gState.gdpGrowth || st.gdpGrowth || 0).toFixed(1) + ' (' + (dGdp >= 0 ? '+' : '') + dGdp.toFixed(1) + 'p), İşsizlik %' + Number(gState.unemployment || st.unemployment || 0).toFixed(1) + ' (' + (dUnemp >= 0 ? '+' : '') + dUnemp.toFixed(1) + 'p), CDS ' + Math.round(gState.cds || st.cds || 0) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + '). Onaylamadan önce bu hamlenin risklerini değerlendir.');
+    openPanel(app);
+    var inp = document.getElementById('ec-ai-input');
+    var form = document.getElementById('ec-ai-form');
+    if (inp) {
+      inp.value = msg;
+      if (form && typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else if (form) {
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      }
+    }
+  }
+
   root.EconChessChatWidget = {
     bindWidget: bindWidget,
     openPanel: openPanel,
@@ -2012,6 +2050,7 @@
     runCounterfactualCheck: runCounterfactualCheck,
     pushPressConferenceQuestion: pushPressConferenceQuestion,
     evaluateProactiveNudge: evaluateProactiveNudge,
-    dismissNudge: dismissNudge
+    dismissNudge: dismissNudge,
+    consultPreCommit: consultPreCommit
   };
 })(typeof window !== 'undefined' ? window : globalThis);

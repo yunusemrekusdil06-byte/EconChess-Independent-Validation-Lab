@@ -42,7 +42,11 @@
       student: '',
       studentName: ''
     },
+    aiMode: (typeof sessionStorage !== 'undefined' && ['fast','smart','deep'].indexOf(sessionStorage.getItem('ec_ai_mode')) !== -1) ? sessionStorage.getItem('ec_ai_mode') : 'smart',
+    aiMode: (typeof sessionStorage !== 'undefined' && ['fast','smart','deep'].indexOf(sessionStorage.getItem('ec_ai_mode')) !== -1) ? sessionStorage.getItem('ec_ai_mode') : 'smart',
     instantMode: false,
+    aiBriefing: null,
+    aiBriefing: null,
     isThinking: false,
     initialState: null,
     currentState: null,
@@ -273,6 +277,7 @@
     app.pendingShockId = null;
     app.shockHistory = [];
     app._lastAuditReport = null;
+    app.aiBriefing = null;
     app.aiQuarterPulse = null;
     app.aiPulseLoading = false;
     app.preHistory = typeof M.generatePreHistory === 'function' ? M.generatePreHistory(initState) : [];
@@ -430,7 +435,13 @@
       isReserveCurrency: isReserveCcy,
       initialGovSpending: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.govSpending)))
         ? Number(app.baselinePolicy.govSpending)
-        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.govSpending))) ? Number(app.setup.policy.govSpending) : 27.0)
+        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.govSpending))) ? Number(app.setup.policy.govSpending) : 27.0),
+      initialTaxWedge: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.taxWedge)))
+        ? Number(app.baselinePolicy.taxWedge)
+        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.taxWedge))) ? Number(app.setup.policy.taxWedge) : 30.0),
+      initialCorpTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.corpTaxRate)))
+        ? Number(app.baselinePolicy.corpTaxRate)
+        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.corpTaxRate))) ? Number(app.setup.policy.corpTaxRate) : 22.0)
     });
     var res = M.stepMacro(prevState, app.policy, stepInst, shock, app.households, prevPolicy.guidance || 'neutral');
     var guidanceEval = (res && res.guidanceResult) ? res.guidanceResult : null;
@@ -442,6 +453,7 @@
     app.quarter += 1;
     app.currentState = res.nextState;
     app._lastAuditReport = null;
+    app.aiBriefing = null;
     app.aiQuarterPulse = null;
     app.aiPulseLoading = false;
     var hadMandateBreach = !!(res.equations && res.equations.mandateBreach);
@@ -525,42 +537,37 @@
       root.EconChessTerminal.showEmergencyBulletin(shock, app.quarter, app.lang === 'en');
     }
 
-    // Faz 3 (v9.4): Active live AI enrichment of 10 household/sector profiles + Board & Market Pulse
-    var canTryLiveAi = (typeof location !== 'undefined' && /^https?:/.test(location.protocol)) ||
-      (root.EconChessAI && root.EconChessAI.getVaultStatus && root.EconChessAI.getVaultStatus().llmCount > 0);
-    var prevSt = app.history.length >= 2 ? app.history[app.history.length - 2].state : null;
+    // v1.8.2 (AI Part 1+2): Single Unified Structured JSON Briefing (eliminates 3-way 429 collision!)
+    var prevSt = app.history.length >= 2 ? app.history[app.history.length - 2].state : prevState;
     var targetQ = app.quarter;
+    var activeAiMode = app.aiMode || 'smart';
 
-    if (root.EconChessAI && typeof root.EconChessAI.generateQuarterPulse === 'function') {
-      app.aiPulseLoading = true;
-      if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
-      root.EconChessAI.generateQuarterPulse(targetQ, res.nextState, app.policy, prevSt, app.latestAgents, app.lang).then(function (pulseRes) {
-        if (app.quarter !== targetQ) return;
+    if (root.EconChessAI && typeof root.EconChessAI.generateUnifiedQuarterBriefing === 'function') {
+      if (activeAiMode === 'fast') {
         app.aiPulseLoading = false;
-        app.aiQuarterPulse = pulseRes;
+        var fastBrief = root.EconChessAI.buildDeterministicQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, app.lang, 'fast');
+        app.aiBriefing = fastBrief;
+        app.aiQuarterPulse = fastBrief;
         if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
-      }).catch(function () {
-        if (app.quarter === targetQ) {
+      } else {
+        app.aiPulseLoading = true;
+        if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
+        root.EconChessAI.generateUnifiedQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, prevPolicy, app.lang, activeAiMode).then(function (briefRes) {
+          if (app.quarter !== targetQ) return;
           app.aiPulseLoading = false;
+          app.aiBriefing = briefRes;
+          app.aiQuarterPulse = briefRes;
           if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
-        }
-      });
+        }).catch(function () {
+          if (app.quarter === targetQ) {
+            app.aiPulseLoading = false;
+            if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
+          }
+        });
+      }
     }
 
-    var dRateAbs = prevSt ? Math.abs(Number(app.policy.policyRate || 0) - Number(prevSt.policyRate || 0)) : 0;
-    var shouldEnrichAgents = (targetQ % 2 === 1) || dRateAbs >= 1.5;
-    if (canTryLiveAi && shouldEnrichAgents && A && typeof A.enrichWithByokLLM === 'function') {
-      A.enrichWithByokLLM(app.latestAgents, res.nextState, app.policy, app.lang, prevSt).then(function (resAi) {
-        if (app.quarter !== targetQ) return;
-        if (resAi && resAi.used && Array.isArray(resAi.agents) && resAi.agents.length === app.latestAgents.length) {
-          app.latestAgents = resAi.agents;
-          if (root.EconChessCockpit) root.EconChessCockpit.renderPersonas(app, app.latestAgents);
-          if (root.EconChessTerminal) root.EconChessTerminal.renderTerminalAndSynthesis(app);
-        }
-      }).catch(function () {});
-    }
-
-    // Feature 3: Live PPK Press Conference Journalist Question in EconChess AI
+    // Deterministic Press Conference Prompt & Proactive Nudge (0 extra API calls)
     if (root.EconChessChatWidget && typeof root.EconChessChatWidget.pushPressConferenceQuestion === 'function') {
       root.EconChessChatWidget.pushPressConferenceQuestion(app, app.quarter, res.nextState, prevState, app.policy);
       if (typeof root.EconChessChatWidget.evaluateProactiveNudge === 'function') {
@@ -595,7 +602,11 @@
   function startSecondMandate(priorityKey) {
     var allowed = ['price_stability', 'growth_jobs', 'balanced_welfare'];
     var prio = allowed.indexOf(priorityKey) !== -1 ? priorityKey : 'price_stability';
-    var sc = M.computeScorecard(app.history.slice(1), app.initialState, app.currentState);
+    var scG20 = (app.setup && app.setup.g20Code) ? String(app.setup.g20Code).toUpperCase() : null;
+    var scArchId = (app.setup && app.setup.archetypeId) ? String(app.setup.archetypeId) : '';
+    var scIsRes = !!((scG20 && { US: 1, DE: 1, FR: 1, IT: 1, GB: 1, JP: 1 }[scG20]) ||
+      { hist_2008: 1, hist_1970s: 1, hist_2022: 1, tip6: 1 }[scArchId]);
+    var sc = M.computeScorecard(app.history.slice(1), app.initialState, app.currentState, { isReserveCurrency: scIsRes });
     var trust = Number(app.currentState && app.currentState.trustIndex != null ? app.currentState.trustIndex : (app.currentState && app.currentState.credibility || 0));
     if (app.terminalCollapsed || app.quarter < 8 || sc.totalScore < 60 || trust < 45) {
       showToast(app.lang === 'en'
@@ -639,32 +650,53 @@
       return;
     }
 
-    var instEl = document.getElementById('toggle-instant-mode'); if (app.instantMode || (instEl && instEl.checked)) {
-      commitQuarterStep();
-      return;
-    }
-
-    app.isThinking = true;
+    // v1.8.2 (AI Part 1): Zero fake 22.4s setTimeout! Deterministic math commits immediately;
+    // live AI progress (in smart/deep mode) is bound strictly to the real LLM Promise inside commitQuarterStep().
     clearThoughtTimers();
-    var isEn = app.lang === 'en';
-    var steps = buildThoughtSteps(isEn, app.quarter + 1, app.policy, app.currentState);
-    var stepDurationMs = 2800; // 8 steps * 2.8s = 22.4 seconds (realistic 20-25s Gemini-style flow)
-
-    steps.forEach(function (line, idx) {
-      var tid = setTimeout(function () {
-        var pct = Math.round(((idx + 1) / steps.length) * 96);
-        setThinkingStreamUI(true, line, pct);
-      }, idx * stepDurationMs);
-      _thoughtTimerIds.push(tid);
-    });
-
-    var doneTid = setTimeout(function () {
-      app.isThinking = false;
-      setThinkingStreamUI(false, '', 100);
-      commitQuarterStep();
-    }, steps.length * stepDurationMs);
-    _thoughtTimerIds.push(doneTid);
+    app.isThinking = false;
+    setThinkingStreamUI(false, '', 100);
+    commitQuarterStep();
   }
+
+  function setAiMode(mode) {
+    if (['fast', 'smart', 'deep'].indexOf(mode) === -1) return;
+    app.aiMode = mode;
+    app.instantMode = (mode === 'fast');
+    try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('ec_ai_mode', mode); } catch (_) {}
+    document.querySelectorAll('[data-ai-mode]').forEach(function (btn) {
+      var on = btn.getAttribute('data-ai-mode') === mode;
+      btn.classList.toggle('bg-[#D4AF37]/25', on);
+      btn.classList.toggle('border-[#D4AF37]/75', on);
+      btn.classList.toggle('text-[#F5DC9B]', on);
+      btn.classList.toggle('text-slate-300', !on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  app.setAiMode = setAiMode;
+
+  function consultPreCommitAdvisor() {
+    if (!app.currentState || app.isThinking) return;
+    var activeG20 = (app.setup && app.setup.g20Code) ? String(app.setup.g20Code).toUpperCase() : null;
+    var activeArchId = (app.setup && app.setup.archetypeId) ? String(app.setup.archetypeId) : '';
+    var isRes = !!((activeG20 && { US: 1, DE: 1, FR: 1, IT: 1, GB: 1, JP: 1 }[activeG20]) ||
+      { hist_2008: 1, hist_1970s: 1, hist_2022: 1, tip6: 1 }[activeArchId]);
+    var ghostInst = Object.assign({}, app.institutional || {}, {
+      currentQuarter: app.quarter + 1,
+      initialState: app.initialState || null,
+      countryCode: activeG20,
+      isReserveCurrency: isRes,
+      initialGovSpending: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.govSpending))) ? Number(app.baselinePolicy.govSpending) : 27.0,
+      initialTaxWedge: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.taxWedge))) ? Number(app.baselinePolicy.taxWedge) : 30.0,
+      initialCorpTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.corpTaxRate))) ? Number(app.baselinePolicy.corpTaxRate) : 22.0
+    });
+    var ghost = (M && typeof M.predictGhostStep === 'function')
+      ? M.predictGhostStep(app.currentState, app.policy, ghostInst)
+      : null;
+    if (root.EconChessChatWidget && typeof root.EconChessChatWidget.consultPreCommit === 'function') {
+      root.EconChessChatWidget.consultPreCommit(app, ghost);
+    }
+  }
+  app.consultPreCommitAdvisor = consultPreCommitAdvisor;
   app.executeQuarter = executeQuarter;
   app.executeQuarterStep = executeQuarter;
 
@@ -692,6 +724,7 @@
     }
     app.lastGuidanceResult = snap.lastGuidanceResult;
     app._lastAuditReport = null;
+    app.aiBriefing = null;
     app.aiQuarterPulse = null;
     app.aiPulseLoading = false;
     app.undoCount += 1;
@@ -766,6 +799,7 @@
     app.logs = obj.logs || [];
     app.undoStack = [];
     app._lastAuditReport = null;
+    app.aiBriefing = null;
     app.aiQuarterPulse = null;
     app.aiPulseLoading = false;
     updateAtmosphere();
@@ -966,6 +1000,18 @@
       });
     }
     if (root.EconChessChatWidget) root.EconChessChatWidget.bindWidget(app);
+    document.querySelectorAll('[data-ai-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setAiMode(btn.getAttribute('data-ai-mode')); });
+    });
+    setAiMode(app.aiMode || 'smart');
+    var preBtn = document.getElementById('btn-precommit-consult');
+    if (preBtn) preBtn.addEventListener('click', consultPreCommitAdvisor);
+    document.querySelectorAll('[data-ai-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setAiMode(btn.getAttribute('data-ai-mode')); });
+    });
+    setAiMode(app.aiMode || 'smart');
+    var preBtn = document.getElementById('btn-precommit-consult');
+    if (preBtn) preBtn.addEventListener('click', consultPreCommitAdvisor);
     if (root.EconChessReport) root.EconChessReport.bindReportControls(app);
 
     var startBtn = document.getElementById('btn-landing-start');

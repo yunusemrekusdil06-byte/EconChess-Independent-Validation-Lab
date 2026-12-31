@@ -61,7 +61,12 @@
     var fin = app.currentState;
     var completedQ = Math.max(0, Number(app.quarter) || 0);
     var quarters = completedQ;
-    var scorecard = M.computeScorecard(app.history.slice(1), init, fin);
+    var repG20 = (app.setup && app.setup.g20Code) ? String(app.setup.g20Code).toUpperCase() : null;
+    var repArchId = (app.setup && app.setup.archetypeId) ? String(app.setup.archetypeId) : '';
+    var repIsRes = !!((fin && fin.isReserveCurrency) ||
+      (repG20 && { US: 1, DE: 1, FR: 1, IT: 1, GB: 1, JP: 1 }[repG20]) ||
+      { hist_2008: 1, hist_1970s: 1, hist_2022: 1, tip6: 1 }[repArchId]);
+    var scorecard = M.computeScorecard(app.history.slice(1), init, fin, { isReserveCurrency: repIsRes });
     scorecard.baseTotalScore = scorecard.totalScore;
     scorecard.baseLetterGrade = scorecard.letterGrade;
     scorecard.pressBonus = 0;
@@ -379,6 +384,7 @@
         }
       } else {
         mandateBox.classList.add('hidden');
+        mandateBox.innerHTML = '';
       }
     }
 
@@ -843,13 +849,14 @@
     var sc = app._lastReportData.scorecard;
     var isEn = app.lang === 'en';
     var base = Number(sc.baseTotalScore !== undefined ? sc.baseTotalScore : sc.totalScore);
+    var isCollapsed = !!(app.currentState && app.currentState.terminalCollapse) || sc.gradeCap === 'F';
     var delta = 0;
-    if (answeredCount > 0) {
+    if (answeredCount > 0 && !isCollapsed) {
       var rawDelta = (Number(totCred || 0) * 0.45) + (-Number(totCds || 0) * 0.08);
       delta = Math.round(Math.max(-8.0, Math.min(8.0, rawDelta)) * 10) / 10;
     }
-    var newTotal = Math.round(Math.max(0, Math.min(100, base + delta)) * 10) / 10;
-    var newGrade = computeLetterGrade(newTotal);
+    var newTotal = isCollapsed ? 0.0 : Math.round(Math.max(0, Math.min(100, base + delta)) * 10) / 10;
+    var newGrade = isCollapsed ? 'F' : computeLetterGrade(newTotal);
 
     sc.pressBonus = delta;
     sc.totalScore = newTotal;
