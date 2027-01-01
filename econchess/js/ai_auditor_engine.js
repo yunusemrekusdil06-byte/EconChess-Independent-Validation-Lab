@@ -1068,10 +1068,11 @@
   // ============================================================================
   // v1.8.2 (AI Part 1 + 2): Unified Structured JSON Quarter Briefing + Cache + Mechanical Direction Sanity Gate
   // ============================================================================
-  function buildBriefingCacheKey(quarter, nextState, policy, aiMode, lang) {
+  function buildBriefingCacheKey(quarter, nextState, policy, aiMode, lang, projectId) {
     var st = nextState || {};
     var pol = policy || {};
-    return 'ec_brief_v190_' + [
+    return 'ec_brief_v192_' + [
+      String(projectId || 'default'),
       String(lang || 'tr'),
       String(aiMode || 'fast'),
       'Q' + String(quarter || 0),
@@ -1300,7 +1301,7 @@
     return validCount >= 4 ? out : null;
   }
 
-  async function generateUnifiedQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, prevPolicy, lang, aiMode, households, prevAgents) {
+  async function generateUnifiedQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, prevPolicy, lang, aiMode, households, prevAgents, projectId) {
     var mode = (aiMode === 'fast' || aiMode === 'deep' || aiMode === 'smart') ? aiMode : 'smart';
     var fallback = buildDeterministicQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, lang, mode);
 
@@ -1308,7 +1309,7 @@
     if (mode === 'fast') return fallback;
 
     // 2. SessionStorage cache check (0 duplicate API calls on repeat/undo)
-    var cacheKey = buildBriefingCacheKey(quarter, nextState, policy, mode, lang);
+    var cacheKey = buildBriefingCacheKey(quarter, nextState, policy, mode, lang, projectId);
     try {
       if (typeof sessionStorage !== 'undefined') {
         var cachedRaw = sessionStorage.getItem(cacheKey);

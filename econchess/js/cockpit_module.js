@@ -572,6 +572,7 @@
         '</div>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+        (p.aiVoiced ? '<span class="text-[9.5px] font-mono-ec px-1.5 py-0.5 rounded-lg border border-cyan-400/45 bg-cyan-500/15 text-cyan-200">' + (isEn ? 'Live AI' : 'Canlı AI') + '</span>' : '') +
         '<span class="text-[10px] font-mono-ec px-2 py-0.5 rounded-lg border ' + trustCls + '">' + (isEn ? 'Trust ' : 'Güven ') + trustVal + ' • ' + regTag + '</span>' +
         '<span class="text-[10px] font-mono-ec px-2.5 py-0.5 rounded-lg border ' + badgeCls + '">' + p.metricLabel + ': ' + p.metricVal + '</span>' +
         '</div>' +
