@@ -2789,13 +2789,19 @@ html.ec-drawer-open body {
   max-height: 100dvh !important;
   overflow: hidden !important;
   flex-direction: column !important;
-  background: rgba(7, 13, 28, 0.78) !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  backdrop-filter: blur(28px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(140%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.22) !important;
 }
 #academy-modal-panel:not(.hidden) {
   display: flex !important;
 }
 html.ec-theme-light #academy-modal-panel {
-  background: rgba(250, 248, 244, 0.90) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(28px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(140%) !important;
+  border-left: 1px solid rgba(15, 23, 42, 0.14) !important;
 }
 #drawer-scroll-container {
   flex: 1 1 0% !important;
@@ -3084,4 +3090,131 @@ html.ec-theme-light [class*="text-amber-200"] {
 }
 html.ec-theme-light .bg-amber-400 {
   background-color: #B45309 !important;
+}
+
+
+/* === v1.8.5: True Transparent Frosted Drawer (Zero Navy/Yellow), Legible Light-Mode Gokboru, Prominent Finish Glass Button === */
+#academy-modal-panel,
+#academy-modal-panel.ec-drawer-glass {
+  background: rgba(255, 255, 255, 0.11) !important;
+  backdrop-filter: blur(28px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(145%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: -12px 0 42px rgba(0, 0, 0, 0.35) !important;
+}
+html.ec-theme-light #academy-modal-panel,
+html.ec-theme-light #academy-modal-panel.ec-drawer-glass {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(28px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(145%) !important;
+  border-left: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+#academy-modal-panel > div:first-child {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+html.ec-theme-light #academy-modal-panel > div:first-child {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
+/* Zero yellow/navy inside drawer */
+#academy-modal-panel .ec-subcard,
+#academy-modal-panel .ec-settings-card,
+#academy-modal-panel .ec-preset-card,
+#academy-modal-panel .ec-project-row {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  color: #F8FAFC !important;
+}
+html.ec-theme-light #academy-modal-panel .ec-subcard,
+html.ec-theme-light #academy-modal-panel .ec-settings-card,
+html.ec-theme-light #academy-modal-panel .ec-preset-card,
+html.ec-theme-light #academy-modal-panel .ec-project-row {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0F172A !important;
+}
+#academy-modal-panel h2,
+#academy-modal-panel h3,
+#academy-modal-panel .text-\[\#F5DC9B\],
+#academy-modal-panel .text-\[\#F1D592\] {
+  color: #FFFFFF !important;
+}
+html.ec-theme-light #academy-modal-panel h2,
+html.ec-theme-light #academy-modal-panel h3,
+html.ec-theme-light #academy-modal-panel .text-\[\#F5DC9B\],
+html.ec-theme-light #academy-modal-panel .text-\[\#F1D592\] {
+  color: #0F172A !important;
+}
+#academy-modal-panel #btn-drawer-back,
+#academy-modal-panel #btn-close-drawer {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+html.ec-theme-light #academy-modal-panel #btn-drawer-back,
+html.ec-theme-light #academy-modal-panel #btn-close-drawer {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  color: #0F172A !important;
+}
+
+/* Fix Light-Mode Gokboru AI Panel Text (Zero White-on-White!) */
+html.ec-theme-light #ec-ai-panel,
+html.ec-theme-light #ec-ai-panel .ec-ai-msg-bot,
+html.ec-theme-light #ec-ai-panel .ec-ai-msg-bot *,
+html.ec-theme-light #ec-ai-panel .ec-ai-rich,
+html.ec-theme-light #ec-ai-panel .ec-ai-p,
+html.ec-theme-light #ec-ai-panel .ec-ai-list,
+html.ec-theme-light #ec-ai-panel .ec-ai-list li,
+html.ec-theme-light #ec-ai-panel .ec-ai-strong,
+html.ec-theme-light #ec-ai-panel .ec-ai-kv-row,
+html.ec-theme-light #ec-ai-panel .ec-ai-kv-lbl,
+html.ec-theme-light #ec-ai-panel .ec-ai-msg-user {
+  color: #0F172A !important;
+}
+html.ec-theme-light #ec-ai-panel .ec-ai-heading,
+html.ec-theme-light #ec-ai-panel .ec-ai-kv-title {
+  color: #0369A1 !important;
+  border-bottom-color: rgba(3, 105, 161, 0.25) !important;
+}
+html.ec-theme-light #ec-ai-panel .ec-ai-code {
+  background: rgba(15, 23, 42, 0.08) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0F172A !important;
+}
+html.ec-theme-light #ec-ai-panel .ec-ai-msg-bot {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+}
+html.ec-theme-light #ec-ai-panel .ec-ai-msg-user {
+  background: rgba(226, 232, 240, 0.92) !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Prominent Full-Width Frosted Glass "Bitir ve Rapor Al" Button */
+.ec-finish-glass-btn {
+  width: 100% !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+.ec-finish-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  transform: translateY(-1px);
+}
+html.ec-theme-light .ec-finish-glass-btn {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.28) !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+}
+html.ec-theme-light .ec-finish-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: #0F172A !important;
 }

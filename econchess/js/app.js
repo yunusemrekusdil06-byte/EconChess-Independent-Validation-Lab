@@ -295,22 +295,25 @@
 
     var cCode = (app.classroom && (app.classroom.classCode || app.classroom.code)) || '';
     var classTag = cCode ? (' | ' + (app.lang === 'en' ? 'Class Code: ' : 'Sınıf Kodu: ') + cCode) : '';
+    var initFragPct = Math.round(((pop.fragileCount || 0) / Math.max(1, pop.householdCount || 1000)) * 1000) / 10;
     app.logs = [
       {
         q: app.lang === 'en' ? 'Base' : 'Başlangıç', layer: 'SYS',
         text: app.lang === 'en'
-          ? ('EconChess v1.4 initialized | 8-Quarter Horizon, 2Q Transmission Lag, 31 Equations, 1,000 Households & 12 Sector Profiles' + classTag + '.')
-          : ('EconChess v1.4 çekirdeği başlatıldı | 8 Çeyrek Ufuk, 2 Çeyrek Aktarım Gecikmesi, 31 Denklem, 1.000 Yapay Zekâ Ajanı ve 12 Sektör Profili' + classTag + '.')
+          ? ('Simulation ready: 8-quarter policy horizon. Decisions take 2 quarters to reach full impact' + classTag + '.')
+          : ('Simülasyon hazır: 8 çeyreklik politika dönemi başlıyor. Aldığın kararların tam etkisi 2 çeyrek gecikmeyle hissedilir' + classTag + '.')
       },
       {
         q: app.lang === 'en' ? 'Base' : 'Başlangıç', layer: 'MATH',
-        text: (app.lang === 'en' ? 'Baseline: ' : 'Başlangıç dengesi: ') + 'CPI=%' + initState.inflation.toFixed(1) + ', GDP=$' + initState.gdp.toFixed(0) + 'B, u=%' + initState.unemployment.toFixed(1) + ', CDS=' + Math.round(initState.cds) + 'bp.'
+        text: app.lang === 'en'
+          ? ('Starting Economy: Inflation ' + initState.inflation.toFixed(1) + '%, Unemployment ' + initState.unemployment.toFixed(1) + '%, Country Risk (CDS) ' + Math.round(initState.cds) + ' bp.')
+          : ('Başlangıç Ekonomisi: Enflasyon %' + initState.inflation.toFixed(1) + ', İşsizlik %' + initState.unemployment.toFixed(1) + ', Ülke Risk Primi (CDS) ' + Math.round(initState.cds) + ' bp.')
       },
       {
         q: app.lang === 'en' ? 'Base' : 'Başlangıç', layer: 'MICRO',
         text: app.lang === 'en'
-          ? ('Heterogeneous Monte Carlo household distribution initialized (' + (pop.householdCount || 1000).toLocaleString('en-US') + ' households). Fragile borrowers (DSTI>50%): ' + pop.fragileCount + '/' + (pop.householdCount || 1000) + '.')
-          : ('Heterojen Monte Carlo hanehalkı dağılımı oluşturuldu (' + (pop.householdCount || 1000).toLocaleString('tr-TR') + ' hane). Kırılgan borçlu (DSTI>%50): ' + pop.fragileCount + '/' + (pop.householdCount || 1000) + ' hane.')
+          ? ('Household Snapshot: ' + initFragPct + '% of households currently spend over half their income on debt repayments.')
+          : ('Hanehalkı Görünümü: Hanehalklarının %' + initFragPct + '’i şu an gelirinin yarısından fazlasını borç ödemesine ayırıyor.')
       }
     ];
 

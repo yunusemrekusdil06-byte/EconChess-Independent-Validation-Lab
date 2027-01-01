@@ -333,6 +333,46 @@
       roleTr: 'Yükseldiğinde kamu bütçe gelirini destekler, ancak özel sektör yatırım iştahını ve imalat PMI endeksini baskılar.',
       roleEn: 'Boosts fiscal revenues while dampening corporate investment appetite and manufacturing PMI.'
     },
+    bondOperation: {
+      titleTr: 'APİ: Devlet Tahvili Al / Sat ($ Milyar)', titleEn: 'OMO: Gov. Bond Buy / Sell ($ Billion)', sym: '\text{OMO}_t',
+      tex: '\Delta M_t = +\text{Tahvil Alımı} - \text{Tahvil Satımı}',
+      defTr: 'Merkez Bankasının açık piyasa işlemleriyle devlet tahvili alarak piyasaya nakit vermesi (+) veya tahvil satarak piyasadan nakit çekmesi (-) aracıdır.',
+      defEn: 'Open market operations where buying bonds (+) injects liquidity into banks and selling bonds (-) drains liquidity.',
+      roleTr: 'Tahvil alımı kredi ve büyümeyi destekler ama enflasyon/kur baskısı yaratabilir; tahvil satımı piyasayı sıkılaştırıp enflasyonu frenler.',
+      roleEn: 'Bond purchases ease liquidity and credit but can add inflation/FX pressure; bond sales tighten conditions and cool inflation.'
+    },
+    palmaRatio: {
+      titleTr: 'Palma Oranı (En Zengin %10 / En Yoksul %40)', titleEn: 'Palma Ratio (Top 10% / Bottom 40%)', sym: 'P = \frac{Y_{10\%}}{Y_{40\%}}',
+      tex: 'P_t = \frac{\text{En Zengin \%10 Gelir Payı}}{\text{En Yoksul \%40 Gelir Payı}}',
+      defTr: 'Toplumdaki en zengin %10’luk kesimin toplam gelirinin, en yoksul %40’lık kesimin toplam gelirine oranıdır.',
+      defEn: 'Ratio of the richest 10% of the population’s share of income to the poorest 40%’s share.',
+      roleTr: '1.0–1.5 arası dengeli kabul edilir; 2.0 üzerine çıkması gelir adaletsizliğinin belirginleştiğini gösterir.',
+      roleEn: 'Values around 1.0–1.5 indicate balanced distribution; above 2.0 signals widening income inequality.'
+    },
+    trustRegime: {
+      titleTr: 'Güven Endeksi ve Beklenti Rejimi (0–100)', titleEn: 'Trust Index & Expectations Regime (0–100)', sym: 'T_t',
+      tex: 'T_t \in [0, 100]: \; \ge 68\;(\text{Rasyonel}),\; 45\text{–}67\;(\text{Karma}),\; <45\;(\text{Uyarlayıcı})',
+      defTr: 'Merkez Bankasının sözlü yönlendirmesiyle fiili kararlarının tutarlılığını, reel faiz çıpasını ve enflasyon kontrolünü 0–100 arasında puanlar.',
+      defEn: 'Scores 0–100 how much markets and households trust the Central Bank based on guidance consistency, real rates, and inflation control.',
+      roleTr: '68+ Rasyonel (piyasa sözüne güvenir, enflasyon hızlı düşer); 45–67 Karma; 45 altı Uyarlayıcı (güven kırılır, faiz kararlarının etkisi zayıflar).',
+      roleEn: '68+ Rational (credible anchor); 45–67 Mixed; below 45 Adaptive (policy transmission weakens and inflation becomes sticky).'
+    },
+    rateSpread: {
+      titleTr: 'Politika Faizi – Kredi Faizi Makası', titleEn: 'Policy-to-Loan Rate Spread', sym: 'i^{\text{kredi}} - i^{\text{politika}}',
+      tex: '\text{Makas}_t = i_t^{\text{ticari kredi}} - i_t^{\text{politika}}',
+      defTr: 'Bankaların şirketlere ve hanelere verdiği kredi faizi ile Merkez Bankasının politika faizi arasındaki farktır.',
+      defEn: 'Gap between commercial bank lending rates and the Central Bank policy rate.',
+      roleTr: 'Risk primi (CDS), takipteki krediler veya düşük güven arttıkça bankalar kendilerini korumak için bu makası açar; kredi pahalılaşır.',
+      roleEn: 'Higher country risk (CDS), bad loans, or weak credibility force banks to widen this spread, making credit more expensive.'
+    },
+    carNpl: {
+      titleTr: 'Bankacılık Sağlamlığı (Sermaye Yeterliliği & Takipteki Kredi)', titleEn: 'Banking Health (Capital Adequacy & NPL)', sym: '\text{SYR / NPL}',
+      tex: '\text{SYR} \ge \%12\;(\text{Güvenli}), \qquad \text{Takipteki Kredi} < \%5',
+      defTr: 'Sermaye Yeterliliği bankaların krizlere karşı özkaynak tamponunu; Takipteki Kredi ise 90 günden uzun süre ödenmeyen sorunlu kredilerin oranını gösterir.',
+      defEn: 'Capital Adequacy measures bank loss-absorption buffers; Non-Performing Loans measure overdue loans (>90 days).',
+      roleTr: 'Sermaye yeterliliği %12 altına iner veya takipteki krediler yükselirse bankalar kredi musluğunu kısar ve finansal istikrar bozulur.',
+      roleEn: 'If capital falls below 12% or bad loans climb, banks restrict lending and financial stability weakens.'
+    },
     fxIntervention: {
       titleTr: 'Döviz Müdahalesi ($ Milyar)', titleEn: 'FX Intervention ($ Billion)', sym: '\\text{FXInt}_t',
       tex: '\\Delta \\text{Res}_t = \\text{FXInt}_t + \\text{CapFlow}_t + CA_t',

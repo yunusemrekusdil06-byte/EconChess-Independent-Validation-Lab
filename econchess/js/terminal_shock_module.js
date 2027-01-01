@@ -135,24 +135,35 @@
     var isEn = app.lang === 'en';
     var qTag = isEn ? ('Quarter ' + quarter) : (quarter + '. Çeyrek');
     var exPost = eq.realRateExPost !== undefined ? eq.realRateExPost : Math.round((next.policyRate - next.inflation) * 10) / 10;
+    var dPi = Number(next.inflation || 0) - Number(prev.inflation || 0);
+    var dGdp = Number(next.gdpGrowth || 0) - Number(prev.gdpGrowth || 0);
+    var dCds = Math.round(Number(next.cds || 0) - Number(prev.cds || 0));
+    var stanceTr = exPost >= 4 ? 'Sıkı reel faiz (+' + exPost.toFixed(1) + 'p)' : (exPost < 0 ? 'Negatif reel faiz (' + exPost.toFixed(1) + 'p)' : 'Dengeli reel faiz (+' + exPost.toFixed(1) + 'p)');
+    var piEffTr = dPi <= -0.3 ? 'enflasyon baskısı geriledi (%' + next.inflation.toFixed(1) + ')' : (dPi >= 0.3 ? 'enflasyon yukarı yönlü hızlandı (%' + next.inflation.toFixed(1) + ')' : 'enflasyon yatay seyretti (%' + next.inflation.toFixed(1) + ')');
+    var gdpEffTr = dGdp <= -0.3 ? 'ekonomik büyüme yavaşladı (%' + next.gdpGrowth.toFixed(1) + ')' : (dGdp >= 0.3 ? 'ekonomik aktivite canlandı (%' + next.gdpGrowth.toFixed(1) + ')' : 'büyüme dengesini korudu (%' + next.gdpGrowth.toFixed(1) + ')');
+
     app.logs.push({
       layer: 'MATH', q: qTag,
       text: isEn
-        ? 'Macro & Taylor | Ex-Post Real=' + (exPost >= 0 ? '+' : '') + exPost + '% | Ex-Ante=' + (eq.realRate >= 0 ? '+' : '') + eq.realRate + '% | Taylor=' + eq.taylorRate + '% (Gap ' + (eq.taylorGap >= 0 ? '+' : '') + eq.taylorGap + ') | UIP dFX=' + (eq.uipDepreciation >= 0 ? '+' : '') + eq.uipDepreciation + '%'
-        : 'Makro & Taylor | Basit Reel=' + (exPost >= 0 ? '+' : '') + exPost + '% | Beklenen Reel=' + (eq.realRate >= 0 ? '+' : '') + eq.realRate + '% | Taylor=' + eq.taylorRate + '% (Sapma ' + (eq.taylorGap >= 0 ? '+' : '') + eq.taylorGap + ') | Kur dFX=' + (eq.uipDepreciation >= 0 ? '+' : '') + eq.uipDepreciation + '%'
+        ? ('Cause → Effect: Real rate (' + (exPost >= 0 ? '+' : '') + exPost.toFixed(1) + 'pp) → Inflation moved to ' + next.inflation.toFixed(1) + '% (' + (dPi >= 0 ? '+' : '') + dPi.toFixed(1) + 'pp) while GDP growth reached ' + next.gdpGrowth.toFixed(1) + '%.')
+        : ('Neden → Sonuç: ' + stanceTr + ' → ' + piEffTr + '; buna karşılık ' + gdpEffTr + '.')
     });
+
+    var fragPct = Math.round(((hh.fragileCount || 0) / Math.max(1, hh.householdCount || 1000)) * 1000) / 10;
     app.logs.push({
       layer: 'MICRO', q: qTag,
       text: isEn
-        ? (hh.householdCount || 1000).toLocaleString('en-US') + ' Households & 12 Groups | Gini=' + hh.gini.toFixed(3) + ' | Avg Stress=' + hh.avgStress + '/100 | Kitchen CPI=' + hh.avgMutfakEnflasyonu + '% | Fragile=' + hh.fragileCount + (hh.defaultRate ? (' | Default=' + hh.defaultRate + '%') : '')
-        : (hh.householdCount || 1000).toLocaleString('tr-TR') + ' Yapay Zekâ Ajanı ve 12 Kesim | Gini=' + hh.gini.toFixed(3) + ' | Ort. Stres=' + hh.avgStress + '/100 | Mutfak Enf.=' + hh.avgMutfakEnflasyonu + '% | Kırılgan=' + hh.fragileCount + ' Ajan' + (hh.defaultRate ? (' | Temerrüt=%' + hh.defaultRate) : '')
+        ? ('Households: Kitchen inflation is ' + hh.avgMutfakEnflasyonu + '% → ' + fragPct + '% of households face high debt pressure (Avg stress ' + hh.avgStress + '/100).')
+        : ('Hanehalkı Etkisi: Mutfak enflasyonu %' + hh.avgMutfakEnflasyonu + ' düzeyinde → Hanehalklarının %' + fragPct + '’i yüksek borç baskısı altında (Ortalama stres ' + hh.avgStress + '/100).')
     });
+
     app.logs.push({
       layer: 'INST', q: qTag,
       text: isEn
-        ? 'Banking & Credibility | NIM=' + next.nim.toFixed(2) + '% | NPL=' + next.npl.toFixed(2) + '% | CDS=' + next.cds + 'bp | CB Credibility=' + next.credibility + '/100'
-        : 'Bankacılık & Kredibilite | NIM=' + next.nim.toFixed(2) + '% | NPL=' + next.npl.toFixed(2) + '% | CDS=' + next.cds + 'bp | MB Kredibilite=' + next.credibility + '/100'
+        ? ('Markets & Banks: Country risk (CDS) shifted to ' + Math.round(next.cds) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + ') → Credibility stands at ' + next.credibility + '/100, non-performing loans at ' + next.npl.toFixed(1) + '%.')
+        : ('Piyasa ve Bankalar: Ülke risk primi (CDS) ' + Math.round(next.cds) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + ') → Güven Endeksi ' + next.credibility + '/100, takipteki kredi oranı %' + next.npl.toFixed(1) + '.')
     });
+
     if (fgResult && fgResult.breach) {
       app.logs.push({ layer: 'CRISIS', q: qTag, text: isEn ? (fgResult.noteEn || fgResult.noteTr) : fgResult.noteTr });
     } else if (fgResult && fgResult.credDelta > 0) {
@@ -162,8 +173,8 @@
       app.logs.push({
         layer: 'CRISIS', q: qTag,
         text: isEn
-          ? 'EXTERNAL SHOCK | ' + shock.nameEn + ' [' + shock.severityLabelEn + '] | dCPI=+' + shock.inflationShock + 'pp, dGDP=' + shock.growthShock + 'pp, dCDS=+' + shock.cdsShock + 'bp'
-          : 'DIŞSAL ŞOK | ' + shock.nameTr + ' [' + shock.severityLabelTr + '] | dTÜFE=+' + shock.inflationShock + 'p, dGSYH=' + shock.growthShock + 'p, dCDS=+' + shock.cdsShock + 'bp'
+          ? 'External Shock (' + shock.nameEn + ') → Added +' + shock.inflationShock + 'pp inflation pressure and ' + shock.growthShock + 'pp growth drag.'
+          : 'Dışsal Şok (' + shock.nameTr + ') → Enflasyona +' + shock.inflationShock + ' puan baskı, büyümeye ' + shock.growthShock + ' puan etki yaptı.'
       });
     }
     if (guards && guards.length) {
@@ -204,24 +215,25 @@
 
     if (microEl && hh) {
       var nHh = hh.householdCount || (hh.agents ? hh.agents.length : 1000);
+      var fragPct = Math.round(((hh.fragileCount || 0) / Math.max(1, nHh)) * 1000) / 10;
       var defTagEn = hh.defaultRate > 0 ? (' | Default: ' + hh.defaultRate + '%') : '';
       var defTagTr = hh.defaultRate > 0 ? (' | Temerrüt: %' + hh.defaultRate) : '';
       microEl.innerHTML = isEn
-        ? '<p><strong>1. Kitchen CPI & Cost of Living:</strong> Mean food/energy inflation is <span class="text-[#C4B5FD] font-mono-ec">' + hh.avgMutfakEnflasyonu + '%</span>.</p>' +
-          '<p class="mt-1.5"><strong>2. Debt Squeeze (DSTI):</strong> <span class="text-rose-400 font-mono-ec">' + hh.fragileCount + ' of ' + nHh.toLocaleString('en-US') + '</span> households exceed 50% DSTI (Mean: ' + hh.avgDsti + '%' + defTagEn + ').</p>' +
-          '<p class="mt-1.5"><strong>3. Distribution & Credibility:</strong> Lorenz Gini <span class="text-[#F5DC9B] font-mono-ec">' + hh.gini.toFixed(3) + '</span>; mean stress ' + hh.avgStress + '/100; CB Credibility ' + s.credibility + '/100.</p>'
-        : '<p><strong>1. Mutfak Enflasyonu:</strong> Hanelerin hissettiği ortalama gıda/enerji enflasyonu <span class="text-[#C4B5FD] font-mono-ec">%' + hh.avgMutfakEnflasyonu + '</span> düzeyinde.</p>' +
-          '<p class="mt-1.5"><strong>2. Borç Sıkışması (DSTI):</strong> ' + nHh.toLocaleString('tr-TR') + ' haneden <span class="text-rose-400 font-mono-ec">' + hh.fragileCount + ' hane</span> %50 kritik eşiğini aştı (Ort. DSTI: %' + hh.avgDsti + defTagTr + ').</p>' +
-          '<p class="mt-1.5"><strong>3. Dağılım ve Kredibilite:</strong> Lorenz Gini <span class="text-[#F5DC9B] font-mono-ec">' + hh.gini.toFixed(3) + '</span>, ortalama stres ' + hh.avgStress + '/100, MB Kredibilitesi ' + s.credibility + '/100.</p>';
+        ? '<p><strong>1. Kitchen Inflation:</strong> Households feel an average food/energy inflation of <span class="text-[#C4B5FD] font-mono-ec">' + hh.avgMutfakEnflasyonu + '%</span>.</p>' +
+          '<p class="mt-1.5"><strong>2. Household Debt Burden:</strong> <span class="text-rose-400 font-mono-ec">' + fragPct + '%</span> of households spend over half their income on debt (Avg ratio: ' + hh.avgDsti + '%' + defTagEn + ').</p>' +
+          '<p class="mt-1.5"><strong>3. Inequality & Trust:</strong> Gini index <span class="text-sky-300 font-mono-ec">' + hh.gini.toFixed(3) + '</span>; avg stress ' + hh.avgStress + '/100; CB Trust ' + s.credibility + '/100.</p>'
+        : '<p><strong>1. Mutfak Enflasyonu:</strong> Hanehalklarının hissettiği ortalama gıda ve enerji enflasyonu <span class="text-[#C4B5FD] font-mono-ec">%' + hh.avgMutfakEnflasyonu + '</span> düzeyinde.</p>' +
+          '<p class="mt-1.5"><strong>2. Borç Yükü (Borç/Gelir Oranı):</strong> Hanehalklarının <span class="text-rose-400 font-mono-ec">%' + fragPct + '’i</span> gelirinin yarısından fazlasını borç ödemesine ayırıyor (Ort. borç/gelir: %' + hh.avgDsti + defTagTr + ').</p>' +
+          '<p class="mt-1.5"><strong>3. Gelir Dağılımı ve Güven:</strong> Gini katsayısı <span class="text-sky-300 font-mono-ec">' + hh.gini.toFixed(3) + '</span>, ortalama stres ' + hh.avgStress + '/100, Merkez Bankası Güveni ' + s.credibility + '/100.</p>';
     }
     if (macroEl) {
       macroEl.innerHTML = isEn
-        ? '<p><strong>1. Demand & Growth:</strong> Simple real policy rate <span class="text-[#F5DC9B] font-mono-ec">' + (realRate >= 0 ? '+' : '') + realRate.toFixed(1) + '%</span>; output gap ' + s.outputGap.toFixed(1) + '%, growth ' + s.gdpGrowth.toFixed(1) + '%.</p>' +
-          '<p class="mt-1.5"><strong>2. Fiscal Stance:</strong> Public debt <span class="text-[#67E8F9] font-mono-ec">' + s.debtGdp.toFixed(1) + '% GDP</span> (Budget: ' + s.budgetBalance.toFixed(1) + '%).</p>' +
-          '<p class="mt-1.5"><strong>3. External & Risk:</strong> Sovereign CDS ' + s.cds + ' bp; FX reserves cover ' + s.reserveMonths.toFixed(1) + ' months of imports.</p>'
-        : '<p><strong>1. Talep ve Büyüme:</strong> Basit reel faiz <span class="text-[#F5DC9B] font-mono-ec">' + (realRate >= 0 ? '+' : '') + realRate.toFixed(1) + '%</span>; çıktı açığı %' + s.outputGap.toFixed(1) + ', büyüme %' + s.gdpGrowth.toFixed(1) + '.</p>' +
-          '<p class="mt-1.5"><strong>2. Mali Duruş:</strong> Kamu borcu/GSYH <span class="text-[#67E8F9] font-mono-ec">%' + s.debtGdp.toFixed(1) + '</span> (Bütçe: %' + s.budgetBalance.toFixed(1) + ', Birincil: %' + s.primaryBalance.toFixed(1) + ').</p>' +
-          '<p class="mt-1.5"><strong>3. Dış Denge:</strong> CDS risk primi ' + s.cds + ' bp, MB rezervleri ' + s.reserveMonths.toFixed(1) + ' aylık ithalatı karşılıyor.</p>';
+        ? '<p><strong>1. Demand & Growth:</strong> Real policy rate <span class="text-sky-300 font-mono-ec">' + (realRate >= 0 ? '+' : '') + realRate.toFixed(1) + '%</span>; capacity gap ' + s.outputGap.toFixed(1) + '%, growth ' + s.gdpGrowth.toFixed(1) + '%.</p>' +
+          '<p class="mt-1.5"><strong>2. Public Budget:</strong> Public debt <span class="text-[#67E8F9] font-mono-ec">' + s.debtGdp.toFixed(1) + '% GDP</span> (Budget: ' + s.budgetBalance.toFixed(1) + '%, Primary: ' + s.primaryBalance.toFixed(1) + '%).</p>' +
+          '<p class="mt-1.5"><strong>3. External Balance:</strong> Risk premium (CDS) ' + s.cds + ' bp; FX reserves cover ' + s.reserveMonths.toFixed(1) + ' months of imports.</p>'
+        : '<p><strong>1. Talep ve Büyüme:</strong> Reel faiz <span class="text-sky-300 font-mono-ec">' + (realRate >= 0 ? '+' : '') + realRate.toFixed(1) + '%</span>; ekonomi kapasite açığı %' + s.outputGap.toFixed(1) + ', reel büyüme %' + s.gdpGrowth.toFixed(1) + '.</p>' +
+          '<p class="mt-1.5"><strong>2. Kamu Bütçesi:</strong> Kamu borcu/GSYH <span class="text-[#67E8F9] font-mono-ec">%' + s.debtGdp.toFixed(1) + '</span> (Bütçe dengesi: %' + s.budgetBalance.toFixed(1) + ', Faiz dışı bütçe: %' + s.primaryBalance.toFixed(1) + ').</p>' +
+          '<p class="mt-1.5"><strong>3. Dış Denge:</strong> Ülke risk primi (CDS) ' + s.cds + ' bp, Merkez Bankası rezervleri ' + s.reserveMonths.toFixed(1) + ' aylık ithalatı karşılıyor.</p>';
     }
   }
 

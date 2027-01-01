@@ -383,13 +383,13 @@
       var tbVal = Number(stTr.tradeBalance !== undefined ? stTr.tradeBalance : (stTr.currentAccount || 0) * 0.85);
       var totVal = Number(stTr.termsOfTrade !== undefined ? stTr.termsOfTrade : 100.0);
       tradeEl.innerHTML = TRADE_LEVERS.map(function (lv) { return leverHtml(lv, app, isEn); }).join('') +
-        '<div class="grid grid-cols-2 gap-1.5 pt-1 text-[10px] font-mono-ec">' +
-        '<div class="rounded-lg bg-[#050B18]/75 border border-slate-700/60 px-2 py-1.5 flex items-center justify-between gap-1">' +
-        '<span class="text-slate-400">' + (isEn ? 'Trade Bal.' : 'Dış Ticaret') + '</span>' +
-        '<span class="font-bold ' + (tbVal >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + fmtPct(tbVal, isEn, true) + '</span></div>' +
-        '<div class="rounded-lg bg-[#050B18]/75 border border-slate-700/60 px-2 py-1.5 flex items-center justify-between gap-1">' +
-        '<span class="text-slate-400">' + (isEn ? 'Terms Trade' : 'Ticaret Had.') + '</span>' +
-        '<span class="font-bold text-[#F1D592]">' + totVal.toFixed(1) + '</span></div></div>';
+        '<div class="grid grid-cols-2 gap-1.5 pt-1.5 text-[10px] font-mono-ec">' +
+        '<div class="rounded-lg bg-white/5 border border-slate-700/60 px-2.5 py-2 space-y-0.5">' +
+        '<div class="flex items-center justify-between gap-1 font-sans"><span class="text-slate-300">' + (isEn ? 'Trade Balance' : 'Dış Ticaret') + '</span><button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="tradeBalance" aria-label="Trade Balance Info">i</button></div>' +
+        '<div class="text-[11.5px] font-bold ' + (tbVal >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + fmtPct(tbVal, isEn, true) + ' <span class="text-[9px] font-sans font-normal text-slate-400">' + (tbVal >= 0 ? (isEn ? '(Surplus)' : '(Fazla)') : (isEn ? '(Deficit)' : '(Açık)')) + '</span></div></div>' +
+        '<div class="rounded-lg bg-white/5 border border-slate-700/60 px-2.5 py-2 space-y-0.5">' +
+        '<div class="flex items-center justify-between gap-1 font-sans"><span class="text-slate-300">' + (isEn ? 'Terms of Trade' : 'Ticaret Hadleri') + '</span><button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="termsOfTrade" aria-label="Terms of Trade Info">i</button></div>' +
+        '<div class="text-[11.5px] font-bold text-sky-300">' + totVal.toFixed(1) + ' <span class="text-[9px] font-sans font-normal text-slate-400">' + (isEn ? '(100=Base)' : '(100=Baz)') + '</span></div></div></div>';
     }
 
     document.querySelectorAll('[data-lever-key]').forEach(function (inp) {
@@ -606,13 +606,13 @@
           var spread = Number((Number(s.commercialLoanRate || 0) - Number(s.policyRate || 0))).toFixed(1);
           var broken = !!s.transmissionBroken || trIdx < 45;
           var regTxt = trIdx >= 68 ? (isEn ? 'Rational' : 'Rasyonel') : (trIdx >= 45 ? (isEn ? 'Mixed' : 'Karma') : (isEn ? 'Adaptive' : 'Uyarlayıcı'));
-          return '<div class="col-span-2 rounded-lg bg-[#070B14]/75 border ' + (broken ? 'border-rose-500/55' : 'border-[#D4AF37]/35') + ' py-1.5 px-2.5 text-left">' +
-            '<div class="flex items-center justify-between gap-2 text-[10px] font-sans">' +
-            '<span class="text-slate-300">' + (isEn ? 'Trust Index & Regime' : 'Güven Endeksi & Rejim') + '</span>' +
-            '<span class="font-mono-ec font-bold ' + (trIdx >= 68 ? 'text-emerald-300' : (trIdx >= 45 ? 'text-amber-300' : 'text-rose-400')) + '">' + trIdx + '/100 • ' + regTxt + '</span></div>' +
-            '<div class="flex items-center justify-between gap-2 text-[10px] font-sans mt-0.5">' +
-            '<span class="text-slate-400">' + (isEn ? 'Policy-to-Loan Rate Spread' : 'Politika Faizi – Kredi Faizi Makası') + '</span>' +
-            '<span class="font-mono-ec font-bold ' + (broken ? 'text-rose-400' : 'text-[#67E8F9]') + '">+' + spread + (isEn ? ' pp' : ' puan') + (broken ? (isEn ? ' (BROKEN)' : ' (KIRIK AKTARIM)') : '') + '</span></div></div>';
+          return '<div class="col-span-2 rounded-xl bg-white/5 border ' + (broken ? 'border-rose-500/55' : 'border-slate-600/50') + ' py-2.5 px-3 text-left space-y-1.5">' +
+            '<div class="flex items-center justify-between gap-2 text-[11px] font-sans">' +
+            '<span class="flex items-center gap-1.5 font-semibold text-slate-200">' + (isEn ? 'Trust Index & Regime' : 'Güven Endeksi & Rejim') + '<button type="button" class="ec-info-btn !w-4 !h-4 !text-[9.5px]" data-info-key="trustRegime" aria-label="Trust Index Info">i</button></span>' +
+            '<span class="font-mono-ec text-[11.5px] font-bold ' + (trIdx >= 68 ? 'text-emerald-300' : (trIdx >= 45 ? 'text-amber-300' : 'text-rose-400')) + '">' + trIdx + '/100 • ' + regTxt + '</span></div>' +
+            '<div class="flex items-center justify-between gap-2 text-[10.5px] font-sans pt-1 border-t border-slate-700/40">' +
+            '<span class="flex items-center gap-1.5 text-slate-300">' + (isEn ? 'Policy-to-Loan Spread' : 'Politika – Kredi Faizi Makası') + '<button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="rateSpread" aria-label="Spread Info">i</button></span>' +
+            '<span class="font-mono-ec font-bold ' + (broken ? 'text-rose-400' : 'text-[#67E8F9]') + '">+' + spread + (isEn ? ' pp' : ' puan') + (broken ? (isEn ? ' (WEAK)' : ' (ZAYIF AKTARIM)') : '') + '</span></div></div>';
         })() +
         '</div>';
     }
@@ -778,16 +778,21 @@
     var p80p20 = quintiles[4].sharePct / Math.max(0.1, quintiles[0].sharePct);
 
     var summaryRow =
-      '<div class="grid grid-cols-3 gap-1.5 text-center font-mono-ec">' +
-      '<div class="rounded-lg bg-[#070B14]/60 border border-slate-700/55 py-1.5 px-2">' +
-      '<div class="text-[9.5px] text-slate-400 font-sans">' + (isEn ? 'Gini Index' : 'Gini Katsayısı') + '</div>' +
-      '<div class="text-[12px] font-bold text-[#F5DC9B]">' + Number(app.households.gini || 0).toFixed(3) + '</div></div>' +
-      '<div class="rounded-lg bg-[#070B14]/60 border border-slate-700/55 py-1.5 px-2">' +
-      '<div class="text-[9.5px] text-slate-400 font-sans">' + (isEn ? 'Palma (T10/B40)' : 'Palma (Ü10/A40)') + '</div>' +
-      '<div class="text-[12px] font-bold ' + (palma > 2.0 ? 'text-rose-400' : 'text-[#67E8F9]') + '">' + palma.toFixed(2) + 'x</div></div>' +
-      '<div class="rounded-lg bg-[#070B14]/60 border border-slate-700/55 py-1.5 px-2">' +
-      '<div class="text-[9.5px] text-slate-400 font-sans">' + (isEn ? 'Q5 / Q1 Ratio' : 'Üst%20 / Alt%20') + '</div>' +
-      '<div class="text-[12px] font-bold text-amber-300">' + p80p20.toFixed(1) + 'x</div></div>' +
+      '<div class="rounded-lg bg-white/5 border border-slate-700/50 px-3 py-2 text-[10.5px] text-slate-300 leading-snug mb-2">' +
+      (isEn
+        ? '<strong>How to read this:</strong> The closer the Lorenz curve is to the diagonal line, the fairer income distribution is. <strong>Palma</strong> compares the richest 10% to the poorest 40%.'
+        : '<strong>Nasıl okunur?</strong> Lorenz eğrisi çapraz çizgiye ne kadar yakınsa gelir dağılımı o kadar adildir. <strong>Palma Oranı</strong>, en zengin %10’un gelirinin en yoksul %40’ın gelirine kaç katı olduğunu gösterir.') +
+      '</div>' +
+      '<div class="grid grid-cols-3 gap-2 text-center font-mono-ec">' +
+      '<div class="rounded-lg bg-white/5 border border-slate-700/55 py-2 px-2">' +
+      '<div class="flex items-center justify-center gap-1 text-[9.5px] text-slate-300 font-sans"><span>' + (isEn ? 'Gini Index' : 'Gini Katsayısı') + '</span><button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="gini" aria-label="Gini Info">i</button></div>' +
+      '<div class="text-[12.5px] font-bold text-slate-100 mt-0.5">' + Number(app.households.gini || 0).toFixed(3) + '</div></div>' +
+      '<div class="rounded-lg bg-white/5 border border-slate-700/55 py-2 px-2">' +
+      '<div class="flex items-center justify-center gap-1 text-[9.5px] text-slate-300 font-sans"><span>' + (isEn ? 'Palma Ratio' : 'Palma Oranı') + '</span><button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="palmaRatio" aria-label="Palma Info">i</button></div>' +
+      '<div class="text-[12.5px] font-bold ' + (palma > 2.0 ? 'text-rose-400' : 'text-[#67E8F9]') + ' mt-0.5">' + palma.toFixed(2) + 'x</div></div>' +
+      '<div class="rounded-lg bg-white/5 border border-slate-700/55 py-2 px-2">' +
+      '<div class="text-[9.5px] text-slate-300 font-sans">' + (isEn ? 'Top 20% / Bot 20%' : 'En Zengin / En Yoksul %20') + '</div>' +
+      '<div class="text-[12.5px] font-bold text-slate-100 mt-0.5">' + p80p20.toFixed(1) + 'x</div></div>' +
       '</div>';
 
     var bars = quintiles.map(function (item) {
@@ -1650,12 +1655,9 @@
     var pulse = app.aiQuarterPulse || null;
     var loading = !!app.aiPulseLoading;
     var brief = app.aiBriefing || (pulse && pulse.equationAutopsy ? pulse : null);
-    var modeLbl = (app.aiMode === 'fast')
-      ? (isEn ? 'FAST · 0-API' : 'SAF HIZLI · 0 API')
-      : (app.aiMode === 'deep' ? (isEn ? 'DEEP MPC AI' : 'TAM DERİN PPK') : (isEn ? 'SMART CRISIS AI' : 'AKILLI KRİZ AI'));
     var badgeTxt = loading
-      ? (isEn ? ('GÖKBÖRÜ AI ANALYZING (' + modeLbl + ')...') : ('GÖKBÖRÜ AI ANALİZ EDİYOR (' + modeLbl + ')...'))
-      : ((pulse && pulse.isLive) ? (isEn ? ('LIVE GÖKBÖRÜ MPC · ' + modeLbl) : ('CANLI GÖKBÖRÜ PPK · ' + modeLbl)) : (isEn ? ('DETERMINISTIC MPC · ' + modeLbl) : ('DETERMİNİSTİK PPK · ' + modeLbl)));
+      ? (isEn ? 'QUARTER ASSESSMENT (PREPARING...)' : 'DÖNEM DEĞERLENDİRMESİ (HAZIRLANIYOR...)')
+      : (isEn ? 'QUARTER ASSESSMENT' : 'DÖNEM DEĞERLENDİRMESİ');
     var fallbackQuarterText = '';
     if (app.quarter > 0 && app.currentState) {
       var stP = app.currentState;
@@ -1686,8 +1688,8 @@
               '<div class="text-[9.5px] font-bold uppercase tracking-wider mb-0.5">' + escH(v.role) + '</div>' +
               '<div class="text-[10.5px] text-slate-100 leading-snug">' + escH(v.comment) + '</div></div>';
           }).join('') + '</div>' +
-          '<div class="mt-2 px-2.5 py-1.5 rounded-lg bg-[#070E1F]/65 border border-[#D4AF37]/30 text-[10.5px] text-[#F5DC9B]">' +
-          '<strong class="uppercase tracking-wider text-[9.5px] mr-1.5">' + (isEn ? 'RISK NOTE:' : 'RİSK NOTU:') + '</strong>' + String(brief.riskNote || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>')
+          '<div class="mt-2 px-2.5 py-1.5 rounded-lg bg-white/5 border border-slate-600/45 text-[10.5px] text-slate-200">' +
+          '<strong class="uppercase tracking-wider text-[9.5px] mr-1.5 text-sky-300">' + (isEn ? 'WATCH NOTE:' : 'İZLEME NOTU:') + '</strong>' + String(brief.riskNote || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>')
         : '') +
       '</div>';
   }

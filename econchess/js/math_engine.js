@@ -703,7 +703,7 @@
         credDelta = 0;
         cdsPenalty = 0;
         expShift = -0.15 * (cred / 100);
-        noteTr = 'ÖLÇÜLÜ NORMALLEŞME: Enflasyon düşerken pozitif reel faiz çıpası (+' + currRealExPost.toFixed(1) + 'p) korundu; Kydland-Prescott ihlali oluşmadı.';
+        noteTr = 'ÖLÇÜLÜ NORMALLEŞME: Enflasyon düşerken pozitif reel faiz çıpası (+' + currRealExPost.toFixed(1) + 'p) korundu; piyasaya verilen sözle kararın uyumlu kaldı.';
         noteEn = 'CALIBRATED NORMALIZATION: Positive real-rate anchor (+' + currRealExPost.toFixed(1) + 'pp) preserved during disinflation; no Kydland-Prescott breach.';
       } else if (isMildDisinfCut) {
         breach = false;
@@ -717,7 +717,7 @@
         credDelta = -14;
         cdsPenalty = 75;
         expShift = 1.35;
-        noteTr = 'ZAMAN TUTARSIZLIĞI (Kydland-Prescott): Şahin sözlü yönlendirmeye rağmen reel faiz çıpasını aşındıran erken faiz indirimi yapıldı; kredibilite -14 puan düştü, CDS +75 bp sıçradı.';
+        noteTr = 'SÖZLÜ YÖNLENDİRME ÇELİŞKİSİ: Piyasaya sıkı duruş sözü verip erken faiz indirimi yaptığın için güven 14 puan düştü ve risk primi (CDS) +75 bp yükseldi.';
         noteEn = 'TIME INCONSISTENCY (Kydland-Prescott): Premature rate cut eroded the real-rate anchor despite Hawkish guidance; credibility dropped -14 pts, CDS jumped +75 bp.';
       }
     } else if (prevGuidance === 'dovish' && rateDelta >= 1.5) {
@@ -1272,7 +1272,7 @@
       if (row.guidanceBreach) {
         events.push({
           quarter: row.quarter, qLabel: qLabel, severity: 'critical',
-          titleTr: 'Kydland-Prescott Kredibilite Kırılması', titleEn: 'Kydland-Prescott Credibility Breach',
+          titleTr: 'Sözlü Yönlendirme Çelişkisi ve Güven Kaybı', titleEn: 'Kydland-Prescott Credibility Breach',
           descTr: 'Sözlü yönlendirme ile çelişen faiz kararı beklentileri bozdu (Kredibilite: ' + st.credibility + '/100).',
           descEn: 'Rate action contradicted forward guidance, unanchoring expectations (Credibility: ' + st.credibility + '/100).'
         });

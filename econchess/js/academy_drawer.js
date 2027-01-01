@@ -1,6 +1,6 @@
 /* === academy_drawer.js === */
 /**
- * EconChess Platform v1.8.4 — 100% Bilingual (TR | EN) Academy Drawer,
+ * EconChess Platform v1.8.5 — 100% Bilingual (TR | EN) Academy Drawer,
  * 18 KaTeX Equations, 25-Variable Dictionary, Global i18n Switcher & Data Sources / Session Panel.
  * Strictly TR | EN only. Zero Emojis. Zero Monomorphism/Polymorphism/BYOK/Provider Leaks.
  */
@@ -163,10 +163,10 @@
       chart_2_title: '2. Reel Büyüme (%) & İşsizlik Oranı (%)',
       chart_3_title: '3. Döviz Kuru & CDS Risk Primi (bp)',
       chart_4_title: '4. Ticari Kredi (%), NPL & Kamu Borcu',
-      adv_charts_toggle: 'İleri Bölüşüm Analizi: Lorenz Eğrisi ve %20 Gelir Dilimleri (Gini & Palma)',
+      adv_charts_toggle: 'Gelir Dağılımı Analizi: Lorenz Eğrisi, Gini ve Palma',
       lorenz_title: 'Gelir Dağılımı (Lorenz Eğrisi) ve Gini',
       quintile_title: '%20 Gelir Dilimleri: Reel Alım Gücü ve Gelir Payı',
-      macro_acct_toggle: '4 Sektörlü Makro Muhasebe (IMF FPP) ve Şeffaf Enflasyon Ayrıştırması',
+      macro_acct_toggle: '4 Sektörlü Makro Denge ve Enflasyonun Kaynakları',
       cot_title: '>_ Otonom Muhakeme Terminali (CoT Log)',
       log_all: 'Tümü',
       synth_micro_title: 'Mikro ve Toplumsal Sentez',
@@ -216,7 +216,7 @@
       drawer_settings: 'Ayarlar ve Tema',
       drawer_credits: 'Akademik Künye, DOI ve Yasal Haklar',
       ai_gokboru_credit: 'Gökbörü AI Çekirdeği ile Güçlendirilmiştir',
-      footer_legal: 'Geliştirici: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Sürüm: EconChess Platform v1.8.4 | &copy; 2026 EconChess. Tüm Hakları Saklıdır (5846 Sayılı FSEK Kapsamında Korumalıdır).'
+      footer_legal: 'Geliştirici: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Sürüm: EconChess Platform v1.8.5 | &copy; 2026 EconChess. Tüm Hakları Saklıdır (5846 Sayılı FSEK Kapsamında Korumalıdır).'
     },
     en: {
       landing_cta: 'START SIMULATION',
@@ -319,7 +319,7 @@
       drawer_dict: 'Smart Economic Data Dictionary',
       drawer_credits: 'Academic Credits, DOI & Legal Rights',
       ai_gokboru_credit: 'Powered by Gökbörü AI Core',
-      footer_legal: 'Developer: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Version: EconChess Platform v1.8.4 | &copy; 2026 EconChess. All Rights Reserved (Protected under Law No. 5846).'
+      footer_legal: 'Developer: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Version: EconChess Platform v1.8.5 | &copy; 2026 EconChess. All Rights Reserved (Protected under Law No. 5846).'
     }
   };
 
@@ -744,8 +744,8 @@
     }
     if (document) {
       document.title = isEn
-        ? 'EconChess Platform v1.8.4 — AI-Assisted Behavioral Macroeconomic Simulator'
-        : 'EconChess Platform v1.8.4 — Yapay Zekâ Destekli Davranışsal Makroekonomik Simülatör';
+        ? 'EconChess Platform v1.8.5 — AI-Assisted Behavioral Macroeconomic Simulator'
+        : 'EconChess Platform v1.8.5 — Yapay Zekâ Destekli Davranışsal Makroekonomik Simülatör';
     }
 
     // Invalidate cached audit report & stop active audio so language lock stays 100% strict

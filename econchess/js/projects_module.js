@@ -410,8 +410,8 @@
         dotCls = 'bg-amber-400 animate-pulse';
         label = isEn ? 'Syncing with Google Cloud...' : 'Bulutla eşitleniyor...';
       } else if (st.status === 'unconfigured') {
-        dotCls = 'bg-amber-400';
-        label = isEn ? 'Local Only (Bind Cloudflare KV: ECONCHESS_KV)' : 'Sadece Bu Cihaz (Cloudflare KV: ECONCHESS_KV bağlanmadı)';
+        dotCls = 'bg-slate-400';
+        label = isEn ? 'Saved on this device' : 'Bu cihazda kayıtlı';
       } else if (st.status === 'error') {
         dotCls = 'bg-rose-400';
         label = isEn ? 'Cloud sync paused (offline/retry)' : 'Bulut eşitleme beklemede (tekrar dene)';
@@ -516,13 +516,13 @@
       var isActive = app && app.activeProjectId === p.id;
       var statusBadge = p.completed
         ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[9.5px] font-mono-ec">' + (isEn ? 'Completed' : 'Tamamlandı') + '</span>'
-        : '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[9.5px] font-mono-ec">' + p.quarter + '/' + p.maxQuarters + (isEn ? 'Q' : '. Çeyrek') + '</span>';
+        : '<span class="px-1.5 py-0.5 rounded bg-white/10 border border-white/25 text-slate-100 text-[9.5px] font-mono-ec">' + p.quarter + '/' + p.maxQuarters + (isEn ? 'Q' : '. Çeyrek') + '</span>';
 
       return (
-        '<div class="ec-project-row rounded-xl ec-subcard border ' + (isActive ? 'border-[#D4AF37]/70' : 'border-slate-700/55') + ' p-3 flex items-center justify-between gap-2 transition-colors">' +
+        '<div class="ec-project-row rounded-xl ec-subcard border ' + (isActive ? 'border-white/55' : 'border-slate-700/55') + ' p-3 flex items-center justify-between gap-2 transition-colors">' +
         '<button type="button" data-open-proj="' + p.id + '" class="flex-1 min-w-0 text-left space-y-1">' +
         '<div class="flex items-center gap-1.5 min-w-0">' +
-        (p.pinned ? '<span class="text-[#D4AF37] shrink-0" title="' + (isEn ? 'Pinned' : 'Sabitli') + '">' + pinSvg + '</span>' : '') +
+        (p.pinned ? '<span class="text-slate-200 shrink-0" title="' + (isEn ? 'Pinned' : 'Sabitli') + '">' + pinSvg + '</span>' : '') +
         '<span class="text-xs font-bold text-slate-100 truncate">' + p.title + '</span>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">' +
@@ -531,7 +531,7 @@
         '<span>• ' + formatRelTime(p.updatedAt, isEn) + '</span>' +
         '</div></button>' +
         '<div class="flex items-center gap-1 shrink-0">' +
-        '<button type="button" data-pin-proj="' + p.id + '" title="' + (p.pinned ? (isEn ? 'Unpin' : 'Sabitlemeyi Kaldır') : (isEn ? 'Pin to top' : 'Başa Sabitle')) + '" class="p-1.5 rounded-lg border ' + (p.pinned ? 'border-[#D4AF37]/60 text-[#D4AF37] bg-[#D4AF37]/15' : 'border-slate-700/60 text-slate-400 hover:text-slate-100') + '">' + pinSvg + '</button>' +
+        '<button type="button" data-pin-proj="' + p.id + '" title="' + (p.pinned ? (isEn ? 'Unpin' : 'Sabitlemeyi Kaldır') : (isEn ? 'Pin to top' : 'Başa Sabitle')) + '" class="p-1.5 rounded-lg border ' + (p.pinned ? 'border-white/50 text-white bg-white/15' : 'border-slate-700/60 text-slate-400 hover:text-slate-100') + '">' + pinSvg + '</button>' +
         '<button type="button" data-ren-proj="' + p.id + '" title="' + (isEn ? 'Rename' : 'Yeniden Adlandır') + '" class="p-1.5 rounded-lg border border-slate-700/60 text-slate-400 hover:text-slate-100">' + editSvg + '</button>' +
         '<button type="button" data-del-proj="' + p.id + '" title="' + (isEn ? 'Delete' : 'Sil') + '" class="p-1.5 rounded-lg border border-slate-700/60 text-slate-400 hover:text-rose-400">' + trashSvg + '</button>' +
         '</div></div>'
@@ -546,11 +546,11 @@
     container.innerHTML =
       '<div class="space-y-3">' +
       '<div class="flex items-center justify-between gap-2">' +
-      '<h3 class="text-sm font-bold text-[#F5DC9B]">' + (isEn ? 'Past Projects & Saved Sessions' : 'Geçmiş Projeler ve Kayıtlı Oturumlar') + '</h3>' +
+      '<h3 class="text-sm font-bold text-slate-100">' + (isEn ? 'Past Projects & Saved Sessions' : 'Geçmiş Projeler ve Kayıtlı Oturumlar') + '</h3>' +
       
       '</div>' +
       buildCloudSyncBarHtml(isEn) +
-      '<input type="search" id="ec-projects-search" value="' + _searchQuery.replace(/"/g, '&quot;') + '" placeholder="' + (isEn ? 'Search projects or economy...' : 'Proje veya ülke ara...') + '" class="w-full px-3 py-2 rounded-xl ec-subcard border border-slate-700/65 text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#D4AF37]" />' +
+      '<input type="search" id="ec-projects-search" value="' + _searchQuery.replace(/"/g, '&quot;') + '" placeholder="' + (isEn ? 'Search projects or economy...' : 'Proje veya ülke ara...') + '" class="w-full px-3 py-2 rounded-xl ec-subcard border border-slate-700/65 text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-white/50" />' +
       '<div class="space-y-2">' + rowsHtml + '</div>' +
       '<button type="button" id="btn-drawer-new-project-inner" class="w-full py-2.5 px-4 rounded-xl ec-btn-gold text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">' +
       '<span>+</span><span>' + (isEn ? 'Create New Project' : 'Yeni Proje Oluştur') + '</span>' +

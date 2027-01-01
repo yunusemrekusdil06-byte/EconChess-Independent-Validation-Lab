@@ -1120,64 +1120,94 @@
     var credImp = isFinite(Number(eq.creditImpulse)) ? Number(eq.creditImpulse) : 0;
     var uipDep = isFinite(Number(eq.uipDepreciation)) ? Number(eq.uipDepreciation) : dFx;
 
-    var equationAutopsy = isEn
-      ? ('Q' + quarter + ' Causal Chain: Real rate ' + (realR >= 0 ? '+' : '') + realR.toFixed(1) + 'pp vs Taylor ' + taylorR.toFixed(1) + '% (gap ' + (taylorGap >= 0 ? '+' : '') + taylorGap.toFixed(1) + 'pp); fiscal impulse ' + (fiscImp >= 0 ? '+' : '') + fiscImp.toFixed(2) + ', credit impulse ' + (credImp >= 0 ? '+' : '') + credImp.toFixed(2) + ', UIP FX shift ' + (uipDep >= 0 ? '+' : '') + uipDep.toFixed(1) + '% → CPI ' + Number(st.inflation || 0).toFixed(1) + '% (' + (dPi >= 0 ? '+' : '') + dPi.toFixed(1) + 'pp), GDP ' + Number(st.gdpGrowth || 0).toFixed(1) + '%, CDS ' + Math.round(st.cds || 0) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + ').')
-      : ('Ç' + quarter + ' Denklem Otopsisi: Reel faiz ' + (realR >= 0 ? '+' : '') + realR.toFixed(1) + 'p (Taylor: %' + taylorR.toFixed(1) + ', açık: ' + (taylorGap >= 0 ? '+' : '') + taylorGap.toFixed(1) + 'p); mali itki ' + (fiscImp >= 0 ? '+' : '') + fiscImp.toFixed(2) + ', kredi itkisi ' + (credImp >= 0 ? '+' : '') + credImp.toFixed(2) + ', UIP kur geçişi ' + (uipDep >= 0 ? '+' : '') + uipDep.toFixed(1) + '% → TÜFE %' + Number(st.inflation || 0).toFixed(1) + ' (' + (dPi >= 0 ? '+' : '') + dPi.toFixed(1) + 'p), GSYH %' + Number(st.gdpGrowth || 0).toFixed(1) + ', CDS ' + Math.round(st.cds || 0) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + ').');
+    var bondOp = Number(pol.bondOperation || 0);
+    var leadTr = '';
+    var leadEn = '';
+    if (realR >= 4.0) {
+      leadTr = 'Parasal duruş belirgin şekilde sıkı; bu tablo enflasyon beklentilerini kırmaya çalışırken kredi kanalı üzerinden iç talebi yavaşlatıyor.';
+      leadEn = 'Your monetary stance is clearly tight; it works to anchor inflation expectations while cooling domestic demand through credit.';
+    } else if (realR < 0) {
+      leadTr = 'Reel getiri negatif bölgede kaldığı için tasarruf sahipleri yerel paradan uzaklaşma eğiliminde; fiyatlama davranışı ve kur beklentileri hassaslaşıyor.';
+      leadEn = 'Negative real returns push savers away from local currency, making pricing behavior and exchange-rate expectations fragile.';
+    } else {
+      leadTr = 'Dengeli bir politika bileşimi izleniyor; enflasyon düşüş hızı ile büyüme ve istihdam maliyeti arasındaki ince çizgi korunuyor.';
+      leadEn = 'A balanced policy mix is active, walking the narrow line between disinflation speed and output/employment cost.';
+    }
+    if (Math.abs(bondOp) >= 2.0) {
+      leadTr += (bondOp > 0
+        ? ' Tahvil alımıyla piyasaya ek likidite verilmesi kredi koşullarını gevşetiyor.'
+        : ' Tahvil satımıyla piyasadan likidite çekilmesi finansal koşulları ek olarak sıkılaştırıyor.');
+    }
+    var equationAutopsy = isEn ? leadEn : leadTr;
+
+    var reactionTr = (dPi < -0.5)
+      ? 'Hanehalkı ve firmalar fiyat artış hızındaki yavaşlamayı hissetmeye başladı; ancak kredi maliyetleri yeni tüketim ve yatırım iştahını baskılıyor.'
+      : (dPi > 0.5
+        ? 'Artan fiyat baskısı hanehalkının alım gücü kaygısını büyütüyor; firmalar maliyet artışlarını etiketlere daha hızlı yansıtma eğiliminde.'
+        : 'Piyasa beklentileri henüz net bir kırılma göstermedi; hanehalkı ve şirketler bir sonraki hamlenin kalıcı olup olmayacağını izliyor.');
+
+    var lagTr = '';
+    if (realR >= 5.0 || st.gdpGrowth < 1.0) {
+      lagTr = 'Sıkı para politikasının asıl etkisi 2–3 çeyrek gecikmeyle gelir: Bugünkü sıkılık ilerleyen çeyreklerde enflasyonu aşağı çekerken büyümede sert soğuma ve işsizlik artışı yaratabilir.';
+    } else if (realR < 0 || Number(st.inflation || 0) > 15) {
+      lagTr = 'Gecikmeli aktarım burada aleyhine çalışabilir: Bugün yeterince çıpalanmayan beklentiler 2 çeyrek sonra kur geçişkenliği ve yapışkan enflasyon olarak geri dönebilir.';
+    } else if (Number(st.currentAccount || 0) < -4.0 || Number(st.reserveMonths || 5) < 3.5) {
+      lagTr = 'Dış denge ve rezerv tamponu inceliyor; 2–3 çeyrek içinde dış finansman maliyeti (CDS) artarsa kur üzerinden yeni bir maliyet dalgası tetiklenebilir.';
+    } else {
+      lagTr = 'Alınan kararların etkisinin yaklaşık yarısı 2. çeyrekte hissedilir; şu an gördüğün tablo henüz geçiş sürecinin ilk ayağı, ani yön değişimleri dengeyi bozabilir.';
+    }
+
+    var questionTr = '';
+    if (Number(st.inflation || 0) > 12 && Number(st.unemployment || 0) > 9.5) {
+      questionTr = 'Aynı anda hem enflasyon hem işsizlik yüksek (stagflasyon riski). Önümüzdeki iki çeyrekte önceliğin hangisi olacak: Fiyat istikrarını mı kurtaracaksın, yoksa istihdamı mı koruyacaksın?';
+    } else if (Number(st.inflation || 0) > 10) {
+      questionTr = 'Enflasyonu kalıcı olarak indirmek için kısa vadeli büyüme kaybına ne kadar katlanmaya hazırsın? Maliye politikasını (harcama/vergi) para politikasıyla aynı yöne çekebilir misin?';
+    } else if (Number(st.unemployment || 0) > 10 || Number(st.gdpGrowth || 0) < 0.5) {
+      questionTr = 'Ekonomi soğuyor ve işsizlik artıyor. Enflasyon beklentilerini yeniden bozmadan büyümeyi canlandırmak için hangi aracı (faiz, kredi desteği veya kamu harcaması) seçmelisin?';
+    } else {
+      questionTr = 'Mevcut istikrarı korumak için bir sonraki çeyrekte erken gevşeme tuzağına düşmeden beklentileri nasıl yöneteceksin?';
+    }
 
     var mpcVoices = isEn ? [
       {
-        role: 'Hawk Member',
-        stance: 'hawk',
-        comment: (taylorGap < -0.5 || st.inflation > 6.0)
-          ? ('Policy rate (' + Number(pol.policyRate || 0).toFixed(1) + '%) sits ' + Math.abs(taylorGap).toFixed(1) + 'pp below Taylor (' + taylorR.toFixed(1) + '%); keep real stance positive to anchor expectations.')
-          : ('Positive real rate (+' + realR.toFixed(1) + 'pp) is anchoring CPI (' + Number(st.inflation || 0).toFixed(1) + '%); avoid premature easing.')
-      },
-      {
-        role: 'Dove Member',
+        role: 'Market & Expectations Impact',
         stance: 'dove',
-        comment: (st.unemployment > 9.5 || st.gdpGrowth < 1.0)
-          ? ('Unemployment at ' + Number(st.unemployment || 0).toFixed(1) + '% and GDP ' + Number(st.gdpGrowth || 0).toFixed(1) + '% signal heavy sacrifice ratio; watch household credit stress.')
-          : ('Growth at ' + Number(st.gdpGrowth || 0).toFixed(1) + '% and unemployment ' + Number(st.unemployment || 0).toFixed(1) + '% remain manageable while disinflation proceeds.')
+        comment: (dPi < -0.5)
+          ? 'Households and firms are starting to notice slower price pressures, though tighter financing keeps spending and investment cautious.'
+          : 'Pricing behavior and household expectations remain watchful; markets are testing whether this policy stance will persist.'
       },
       {
-        role: 'Financial Stability',
+        role: 'What Awaits in 2–3 Quarters?',
         stance: 'stability',
-        comment: ('Bank CAR ' + Number(st.car || 0).toFixed(1) + '%, NPL ' + Number(st.npl || 0).toFixed(1) + '%, reserves ' + Number(st.reserveMonths || 0).toFixed(1) + ' mo (DSTI ' + Number(pol.dstiLimit || 0) + '%, LTV ' + Number(pol.ltvLimit || 0) + '%).')
+        comment: (realR >= 5.0 || st.gdpGrowth < 1.0)
+          ? 'Policy works with a 2–3 quarter lag: today’s tightness will cool inflation later, but watch for delayed output slowdown and rising unemployment.'
+          : 'Half of a policy shift hits in Quarter 2: unanchored expectations or reserve strain today can surface as FX pass-through two quarters ahead.'
+      },
+      {
+        role: 'Question to Ask Yourself',
+        stance: 'hawk',
+        comment: (Number(st.inflation || 0) > 10)
+          ? 'What is your top priority over the next two quarters: anchoring inflation permanently, or cushioning short-term growth and jobs?'
+          : 'How will you preserve credibility and avoid easing too early before expectations fully settle?'
       }
     ] : [
-      {
-        role: 'Şahin Üye',
-        stance: 'hawk',
-        comment: (taylorGap < -0.5 || st.inflation > 6.0)
-          ? ('Politika faizi (%' + Number(pol.policyRate || 0).toFixed(1) + ') Taylor eşiğinin (%' + taylorR.toFixed(1) + ') altında; enflasyon (%' + Number(st.inflation || 0).toFixed(1) + ') için sıkı reel duruş korunmalı.')
-          : ('Pozitif reel faiz (' + (realR >= 0 ? '+' : '') + realR.toFixed(1) + 'p) beklentileri çıpalıyor; erken gevşemeden kaçınılmalı.')
-      },
-      {
-        role: 'Güvercin Üye',
-        stance: 'dove',
-        comment: (st.unemployment > 9.5 || st.gdpGrowth < 1.0)
-          ? ('İşsizlik %' + Number(st.unemployment || 0).toFixed(1) + ' ve büyüme %' + Number(st.gdpGrowth || 0).toFixed(1) + ' ile fedakârlık oranı ağırlaşıyor; kredi/talep kanalı izlenmeli.')
-          : ('Büyüme %' + Number(st.gdpGrowth || 0).toFixed(1) + ' ve işsizlik %' + Number(st.unemployment || 0).toFixed(1) + ' bandında dengeli seyrediyor.')
-      },
-      {
-        role: 'Finansal İstikrar',
-        stance: 'stability',
-        comment: ('Bankacılık SYR %' + Number(st.car || 0).toFixed(1) + ', NPL %' + Number(st.npl || 0).toFixed(1) + ', rezerv ' + Number(st.reserveMonths || 0).toFixed(1) + ' ay (DSTI %' + Number(pol.dstiLimit || 0) + ', LTV %' + Number(pol.ltvLimit || 0) + ').')
-      }
+      { role: 'Piyasa ve Beklenti Etkisi', stance: 'dove', comment: reactionTr },
+      { role: '2–3 Çeyrek Sonra Ne Olabilir?', stance: 'stability', comment: lagTr },
+      { role: 'Kendine Sorman Gereken Soru', stance: 'hawk', comment: questionTr }
     ];
 
     var riskFlags = [];
     if (shock) riskFlags.push(isEn ? ('Active Shock: ' + (shock.nameEn || shock.name || 'Macro Shock')) : ('Aktif Şok: ' + (shock.name || shock.labelTr || 'Makro Şok')));
-    if (guidanceEval && guidanceEval.breach) riskFlags.push(isEn ? 'Forward guidance time-inconsistency breach' : 'Sözlü yönlendirme zaman tutarsızlığı ihlali');
-    if (Number(st.npl || 0) >= 10 || Number(st.car || 15) <= 10.5) riskFlags.push(isEn ? ('Banking buffer thinning (CAR ' + Number(st.car).toFixed(1) + '%, NPL ' + Number(st.npl).toFixed(1) + '%)') : ('Bankacılık tamponu inceliyor (SYR %' + Number(st.car).toFixed(1) + ', NPL %' + Number(st.npl).toFixed(1) + ')'));
-    if (Number(st.cds || 0) >= 500) riskFlags.push(isEn ? ('Elevated sovereign CDS (' + Math.round(st.cds) + ' bp)') : ('Yüksek ülke CDS primi (' + Math.round(st.cds) + ' bp)'));
-    if (Number(st.trustIndex || 70) < 45) riskFlags.push(isEn ? ('Broken monetary transmission (Trust ' + Math.round(st.trustIndex) + '/100)') : ('Parasal aktarım kırılması (Güven ' + Math.round(st.trustIndex) + '/100)'));
+    if (guidanceEval && guidanceEval.breach) riskFlags.push(isEn ? 'Forward guidance contradiction lowered credibility' : 'Sözlü yönlendirme ile kararın çelişmesi güveni düşürdü');
+    if (Number(st.npl || 0) >= 10 || Number(st.car || 15) <= 10.5) riskFlags.push(isEn ? 'Bank capital buffer is thinning' : 'Bankacılık sermaye tamponu inceliyor, takipteki krediler artıyor');
+    if (Number(st.cds || 0) >= 500) riskFlags.push(isEn ? 'Country risk premium (CDS) is in stress zone' : 'Ülke risk primi (CDS) stres bölgesinde; dış borçlanma pahalılaşıyor');
+    if (Number(st.trustIndex || 70) < 45) riskFlags.push(isEn ? 'Low credibility is weakening policy transmission' : 'Düşük güven nedeniyle faiz kararlarının piyasaya etkisi zayıflıyor');
 
     var riskNote = riskFlags.length
       ? riskFlags.join(' • ')
       : (isEn
-        ? ('No acute systemic breach; monitor Trust (' + Math.round(st.trustIndex || 68) + '/100) and Debt/GDP (' + Number(st.debtGdp || 0).toFixed(1) + '%).')
-        : ('Akut sistemik kırılma yok; Güven Endeksi (' + Math.round(st.trustIndex || 68) + '/100) ve Kamu Borcu/GSYH (%' + Number(st.debtGdp || 0).toFixed(1) + ') izlenmeli.'));
+        ? ('System is currently stable; keep an eye on Credibility (' + Math.round(st.trustIndex || 68) + '/100) and Public Debt/GDP (' + Number(st.debtGdp || 0).toFixed(1) + '%).')
+        : ('Acil bir kriz sinyali yok; Güven Endeksini (' + Math.round(st.trustIndex || 68) + '/100) ve Kamu Borcu/GSYH oranını (%' + Number(st.debtGdp || 0).toFixed(1) + ') dengede tutmaya odaklan.'));
 
     return {
       mode: aiMode || 'fast',
