@@ -10,18 +10,45 @@
 (function (root) {
   'use strict';
 
+  var _exportSeq = 0;
+
+  function makeUniqueFilename(app, prefix, ext) {
+    _exportSeq += 1;
+    var rawCountry = 'Genel';
+    try {
+      if (app && app.setup) {
+        if (app.setup.g20Code) rawCountry = String(app.setup.g20Code);
+        else if (app.setup.presetName) rawCountry = String(app.setup.presetName);
+        else if (app.setup.titleTr || app.setup.nameTr || app.setup.name) rawCountry = String(app.setup.titleTr || app.setup.nameTr || app.setup.name);
+      }
+    } catch (_) {}
+    rawCountry = rawCountry.split('—')[0].split('-')[0].trim();
+    var safeCountry = rawCountry
+      .replace(/ğ/g, 'g').replace(/Ğ/g, 'G').replace(/ü/g, 'u').replace(/Ü/g, 'U')
+      .replace(/ş/g, 's').replace(/Ş/g, 'S').replace(/ı/g, 'i').replace(/İ/g, 'I')
+      .replace(/ö/g, 'o').replace(/Ö/g, 'O').replace(/ç/g, 'c').replace(/Ç/g, 'C')
+      .replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 20) || 'Senaryo';
+    var qNum = (app && typeof app.quarter === 'number') ? app.quarter : 0;
+    var nowDt = new Date();
+    var pad2 = function (n) { return n < 10 ? ('0' + n) : String(n); };
+    var ts = '' + nowDt.getFullYear() + pad2(nowDt.getMonth() + 1) + pad2(nowDt.getDate()) + '_' + pad2(nowDt.getHours()) + pad2(nowDt.getMinutes()) + pad2(nowDt.getSeconds()) + '_' + _exportSeq;
+    var qSuffix = (app && app.lang === 'en') ? (qNum + 'Q') : (qNum + 'C');
+    return prefix + '_' + safeCountry + '_' + qSuffix + '_' + ts + '.' + ext;
+  }
+
   function triggerBlobDownload(blob, filename) {
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
     a.download = filename;
+    a.rel = 'noopener';
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
     setTimeout(function () {
       try { document.body.removeChild(a); } catch (e) {}
       try { URL.revokeObjectURL(url); } catch (e) {}
-    }, 1500);
+    }, 60000);
   }
 
   function downloadCalibrationTemplate(app) {
@@ -29,8 +56,7 @@
     var csv = bom +
       'donem,tufe,repo_faiz,cds_risk,borc_gsyh,gini,rezerv_ay,cikti_acigi\n' +
       '2026Q1,31.5,37.5,285,34.2,0.415,4.8,1.2\n';
-    triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'EconChess_EVDS_Kalibrasyon_Sablonu.csv');
-    if (app && app.showToast) app.showToast('EVDS kalibrasyon şablonu (.csv) indirildi.');
+    triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), makeUniqueFilename(app, 'EconChess_EVDS_Sablon', 'csv'));
   }
 
   // 1. 4-Sheet Styled ExcelJS Workbook with Live Formulas
@@ -67,7 +93,7 @@
         var lastR = hist.length + 1;
         var metaRows = [
           ['Geliştirici / Kurum', 'Yunus Emre Kuşdil (Dokuz Eylül Üniv.)', 'DOI / Referans', '10.5281/zenodo.22960310'],
-          ['Öğrenci / Sınıf Kodu', (app.classroom.studentName || 'Serbest Oturum'), 'Doğrulama Özeti', rep.verifyHash || 'EC7-LOCAL'],
+          ['Öğrenci / Sınıf Kodu', ((app.classroom && (app.classroom.studentName || app.classroom.student)) || 'Serbest Oturum'), 'Doğrulama Özeti', rep.verifyHash || 'EC7-LOCAL'],
           ['Bileşik Skor / Harf', sc.totalScore + ' / 100 (' + sc.letterGrade + ')', 'Fiyat İstikrarı / Büyüme', sc.priceStability + ' / ' + sc.growthJobs],
           ['Fiyat İstikrarı (%35)', sc.priceStability, 'Büyüme & İstihdam (%25)', sc.growthJobs],
           ['Mali Disiplin (%20)', sc.fiscalDiscipline, 'Gelir Adaleti (%20)', sc.incomeEquity]
@@ -163,12 +189,40 @@
         ws4.columns.forEach(function (col) { col.width = 16; });
 
         var buf = await wb.xlsx.writeBuffer();
-        triggerBlobDownload(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'EconChess_v7_Calisma_Kitabi.xlsx');
-        app.showToast('4 sekmeli canlı formüllü Excel (.xlsx) indirildi.');
+        var xlsxName = makeUniqueFilename(app, 'EconChess_Excel', 'xlsx');
+        triggerBlobDownload(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), xlsxName);
         return;
       } catch (err) {
-        // Fallback to CSV if ExcelJS unavailable
+        // Try SheetJS (XLSX) 4-sheet fallback before CSV
       }
+    }
+    if (typeof root.XLSX !== 'undefined' && root.XLSX.utils) {
+      try {
+        var wb2 = root.XLSX.utils.book_new();
+        var s1Rows = [
+          ['EconChess Akademik Politika Raporu', ''],
+          ['Bileşik Skor', sc.totalScore + ' / 100 (' + sc.letterGrade + ')'],
+          ['Fiyat İstikrarı', sc.priceStability],
+          ['Büyüme ve İstihdam', sc.growthJobs],
+          ['Mali Disiplin', sc.fiscalDiscipline],
+          ['Gelir Adaleti', sc.incomeEquity]
+        ];
+        root.XLSX.utils.book_append_sheet(wb2, root.XLSX.utils.aoa_to_sheet(s1Rows), '1_Yonetici_Ozeti');
+        var s2Rows = [['Donem', 'Politika_Faizi', 'Kamu_Harcamasi', 'Enflasyon', 'Reel_Buyume', 'Issizlik', 'CDS_bp', 'Borc_GSYH', 'Gini', 'Doviz_Kuru', 'MB_Rezerv_B', 'Kredibilite']];
+        hist.forEach(function (h) {
+          var p = h.policy || {}, s = h.state || {};
+          s2Rows.push(['Q' + h.quarter, Number(p.policyRate || 0), Number(p.govSpending || 0), Number(s.inflation || 0), Number(s.gdpGrowth || 0), Number(s.unemployment || 0), Number(s.cds || 0), Number(s.debtGdp || 0), Number(s.gini || 0), Number(s.fxRate || 0), Number(s.fxReserves || 0), Number(s.credibility || 70)]);
+        });
+        root.XLSX.utils.book_append_sheet(wb2, root.XLSX.utils.aoa_to_sheet(s2Rows), '2_Makro_Zaman_Serisi');
+        var s3Rows = [['Kod', 'Rol', 'Sektor', 'Stres_100', 'Guven_100', 'Reel_Gelir', 'DSTI_%', 'Tepki_Metni']];
+        (app.latestAgents || []).forEach(function (ag) {
+          s3Rows.push([ag.code || '', ag.roleTr || '', ag.sectorTr || '', Number(ag.stress || 0), Number(ag.trust || 0), Number(ag.realIncome || 0), Number(ag.dsti || 0), ag.quote || '']);
+        });
+        root.XLSX.utils.book_append_sheet(wb2, root.XLSX.utils.aoa_to_sheet(s3Rows), '3_12_Toplumsal_Kesim');
+        var outArr = root.XLSX.write(wb2, { bookType: 'xlsx', type: 'array' });
+        triggerBlobDownload(new Blob([outArr], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), makeUniqueFilename(app, 'EconChess_Excel', 'xlsx'));
+        return;
+      } catch (err2) {}
     }
     exportStataCsv(app);
   }
@@ -184,8 +238,7 @@
         s.inflation, s.gdp, s.gdpGrowth, s.outputGap, s.unemployment, s.cds, s.debtGdp, s.budgetBalance, (s.tradeBalance !== undefined ? s.tradeBalance : 0), (s.termsOfTrade !== undefined ? s.termsOfTrade : 100), s.fxRate, s.fxReserves, s.gini, s.npl, s.credibility || 70
       ].join(','));
     });
-    triggerBlobDownload(new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' }), 'econchess_panel_data.csv');
-    app.showToast('Ekonometrik panel veri seti (econchess_panel_data.csv) indirildi.');
+    triggerBlobDownload(new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' }), makeUniqueFilename(app, 'EconChess_Panel', 'csv'));
   }
 
   // 3. Real Executable Python Econometric Analysis Script (.py)
@@ -239,8 +292,7 @@
       'plt.savefig("econchess_ekonometri_panel.png", dpi=180)',
       'print("\\nGrafik kaydedildi: econchess_ekonometri_panel.png")'
     ].join('\n');
-    triggerBlobDownload(new Blob([py], { type: 'text/x-python;charset=utf-8' }), 'econchess_analysis.py');
-    app.showToast('Çalıştırılabilir Python ekonometri betiği (econchess_analysis.py) indirildi.');
+    triggerBlobDownload(new Blob([py], { type: 'text/plain;charset=utf-8' }), makeUniqueFilename(app, 'EconChess_Analiz', 'py'));
   }
 
   // 4. Real Executable Stata .do Script
@@ -262,8 +314,7 @@
       'twoway (line inflation quarter) (line policy_rate quarter) (line taylor_rate quarter, lpattern(dash)), title("EconChess: Enflasyon vs Taylor Kurali")',
       'graph export "econchess_stata_plot.png", replace'
     ].join('\n');
-    triggerBlobDownload(new Blob([st], { type: 'text/plain;charset=utf-8' }), 'econchess_analysis.do');
-    app.showToast('Stata ekonometri betiği (econchess_analysis.do) indirildi.');
+    triggerBlobDownload(new Blob([st], { type: 'text/plain;charset=utf-8' }), makeUniqueFilename(app, 'EconChess_Stata', 'do'));
   }
 
   // 5. Overleaf-Ready LaTeX (.tex) Academic Paper
@@ -276,8 +327,9 @@
     var hist = app.history || [];
 
     var ledgerRows = hist.map(function (h) {
-      return 'Q' + h.quarter + ' & ' + h.policy.policyRate.toFixed(1) + '\\% & ' + h.policy.govSpending.toFixed(1) + '\\% & ' +
-        h.state.inflation.toFixed(1) + '\\% & ' + h.state.gdpGrowth.toFixed(1) + '\\% & ' + h.state.cds + ' & ' + h.state.gini.toFixed(3) + ' \\\\';
+      var hp = h.policy || {}, hs = h.state || {};
+      return 'Q' + h.quarter + ' & ' + Number(hp.policyRate || 0).toFixed(1) + '\\% & ' + Number(hp.govSpending || 0).toFixed(1) + '\\% & ' +
+        Number(hs.inflation || 0).toFixed(1) + '\\% & ' + Number(hs.gdpGrowth || 0).toFixed(1) + '\\% & ' + Math.round(Number(hs.cds || 0)) + ' & ' + Number(hs.gini || 0).toFixed(3) + ' \\\\';
     }).join('\n');
 
     var pmItems = (rep.postMortem && rep.postMortem.length)
@@ -372,9 +424,8 @@
       '\\end{document}'
     ].join('\n');
 
-    var texName = (app.lang === 'en') ? 'EconChess_Academic_Paper.tex' : 'EconChess_Akademik_Makale.tex';
-    triggerBlobDownload(new Blob([tex], { type: 'application/x-tex;charset=utf-8' }), texName);
-    app.showToast('Overleaf uyumlu LaTeX akademik makalesi (.tex) indirildi.');
+    var texName = makeUniqueFilename(app, (app.lang === 'en') ? 'EconChess_Paper' : 'EconChess_Makale', 'tex');
+    triggerBlobDownload(new Blob([tex], { type: 'text/plain;charset=utf-8' }), texName);
   }
 
   // 6. v1.0.9 Publication-Grade 100% Bilingual (TR | EN) A4 Academic PDF with Embedded Vector-Crisp Charts
@@ -395,7 +446,6 @@
     }
 
     try {
-      app.showToast(isEn ? 'Generating A4 Academic PDF Report...' : 'A4 Akademik PDF Raporu hazırlanıyor...');
       var W = 1240, H = 1754; // Crisp 150-DPI A4 Portrait (Android & Desktop safe)
 
       // Helper: Rounded Rectangle
@@ -1089,15 +1139,21 @@
       drawFooter(ctx2, 2);
 
       // Helper: Deep Quarter-by-Quarter Causal & Counterfactual Autopsy ("Ne yaptınız -> Neye yol açtı -> Ne yapabilirdiniz?")
-      function buildQuarterAutopsyItem(prev, cur) {
+      function buildQuarterAutopsyItem(prev, cur, prevPrev) {
         var qn = cur.quarter;
         var dRate = (Number(cur.policy.policyRate) || 0) - (Number(prev.policy.policyRate) || 0);
+        var prevDRate = prevPrev ? ((Number(prev.policy.policyRate) || 0) - (Number(prevPrev.policy.policyRate) || 0)) : 0;
+        var isRev = (prevDRate * dRate < 0) && Math.abs(prevDRate) >= 12 && Math.abs(dRate) >= 12;
         var dGov = (Number(cur.policy.govSpending) || 0) - (Number(prev.policy.govSpending) || 0);
         var dInf = (Number(cur.state.inflation) || 0) - (Number(prev.state.inflation) || 0);
         var dGdp = (Number(cur.state.gdpGrowth) || 0) - (Number(prev.state.gdpGrowth) || 0);
         var dCds = Math.round((Number(cur.state.cds) || 0) - (Number(prev.state.cds) || 0));
         var dCred = Math.round((Number(cur.state.credibility || 70)) - (Number(prev.state.credibility || 70)));
         var realR = (Number(cur.policy.policyRate) || 0) - (Number(cur.state.inflation) || 0);
+        var fxNow = Number(cur.state.fxRate || 0).toFixed(2);
+        var resMo = Number(cur.state.reserveMonths || 0).toFixed(1);
+        var trustNow = Math.round(cur.state.trustIndex !== undefined ? cur.state.trustIndex : (cur.state.credibility || 65));
+        var taylorApprox = (2.0 + Number(cur.state.inflation || 0) + 0.5 * Math.max(0, Number(cur.state.inflation || 0) - 5.0)).toFixed(1);
         var fgMap = isEn
           ? { hawkish: 'Hawkish', neutral: 'Neutral', dovish: 'Dovish' }
           : { hawkish: 'Şahin', neutral: 'Nötr', dovish: 'Güvercin' };
@@ -1108,36 +1164,48 @@
           : ('Karar: Faiz ' + fmtPct(cur.policy.policyRate) + ' (' + (dRate >= 0 ? '+' : '') + dRate.toFixed(1) + 'p), Kamu Harcaması ' + fmtPct(cur.policy.govSpending) + ' (' + (dGov >= 0 ? '+' : '') + dGov.toFixed(1) + 'p), Söylem: ' + fgLbl + '.');
 
         var effectTxt = isEn
-          ? ('Effect: CPI ' + fmtPct(prev.state.inflation) + ' -> ' + fmtPct(cur.state.inflation) + ' (' + (dInf >= 0 ? '+' : '') + dInf.toFixed(1) + 'pp), GDP ' + fmtPct(cur.state.gdpGrowth) + ', CDS ' + Math.round(cur.state.cds) + 'bp (' + (dCds >= 0 ? '+' : '') + dCds + '), Credibility ' + Math.round(cur.state.credibility || 70) + '/100 (' + (dCred >= 0 ? '+' : '') + dCred + ').')
-          : ('Sonuç: Enflasyon ' + fmtPct(prev.state.inflation) + ' -> ' + fmtPct(cur.state.inflation) + ' (' + (dInf >= 0 ? '+' : '') + dInf.toFixed(1) + 'p), Büyüme ' + fmtPct(cur.state.gdpGrowth) + ', CDS ' + Math.round(cur.state.cds) + 'bp (' + (dCds >= 0 ? '+' : '') + dCds + '), Kredibilite ' + Math.round(cur.state.credibility || 70) + '/100 (' + (dCred >= 0 ? '+' : '') + dCred + ').');
+          ? ('Effect: CPI ' + fmtPct(prev.state.inflation) + ' -> ' + fmtPct(cur.state.inflation) + ' (' + (dInf >= 0 ? '+' : '') + dInf.toFixed(1) + 'pp), GDP ' + fmtPct(cur.state.gdpGrowth) + ', FX ' + fxNow + ', CDS ' + Math.round(cur.state.cds) + 'bp (' + (dCds >= 0 ? '+' : '') + dCds + '), Trust ' + trustNow + '/100.')
+          : ('Sonuç: Enflasyon ' + fmtPct(prev.state.inflation) + ' -> ' + fmtPct(cur.state.inflation) + ' (' + (dInf >= 0 ? '+' : '') + dInf.toFixed(1) + 'p), Büyüme ' + fmtPct(cur.state.gdpGrowth) + ', Kur ' + fxNow + ', CDS ' + Math.round(cur.state.cds) + 'bp (' + (dCds >= 0 ? '+' : '') + dCds + '), Güven ' + trustNow + '/100.');
 
         var altTxt = '';
-        if (dCred <= -5) {
+        if (isRev) {
           altTxt = isEn
-            ? ('Counterfactual: Credibility fell sharply (' + dCred + ' pts) due to policy-guidance mismatch or premature easing. Aligning guidance with a positive real rate would have avoided asymmetric trust hysteresis.')
-            : ('Ne Yapabilirdiniz: Söylem-eylem çelişkisi veya erken gevşeme kredibiliteyi sert düşürdü (' + dCred + ' puan). Sözlü yönlendirmeyle uyumlu ve pozitif reel faizli bir adım atsaydınız asimetrik güven kaybı yaşanmazdı.');
+            ? ('Q' + qn + ' Counterfactual (Whipsaw Reversal): Reversing the rate by ' + (dRate >= 0 ? '+' : '') + dRate.toFixed(1) + 'pp right after a ' + (prevDRate >= 0 ? '+' : '') + prevDRate.toFixed(1) + 'pp move shattered predictability (Trust ' + trustNow + '/100, CDS ' + Math.round(cur.state.cds) + 'bp). Holding a steady corridor near ' + taylorApprox + '% would have avoided credibility collapse.')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz (Politika Savrulması): Önceki çeyrekteki ' + (prevDRate >= 0 ? '+' : '') + prevDRate.toFixed(1) + 'p hamlenin hemen ardından faizi ' + (dRate >= 0 ? '+' : '') + dRate.toFixed(1) + 'p tersine çevirmek güveni (' + trustNow + '/100) ve CDS (' + Math.round(cur.state.cds) + 'bp) dengesini bozdu; %' + taylorApprox + ' bandında istikrarlı kalınmalıydı.');
+        } else if (dRate <= -15) {
+          altTxt = isEn
+            ? ('Q' + qn + ' Counterfactual (Rate Crash): Slashing rates by ' + dRate.toFixed(1) + 'pp to ' + fmtPct(cur.policy.policyRate) + ' buried real rates (' + realR.toFixed(1) + 'pp) and pushed FX to ' + fxNow + '. A gradual 1-2pp cut only after CPI cooled would have protected reserves (' + resMo + ' mo).')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz (Şok İndirim): Faizi tek hamlede ' + dRate.toFixed(1) + 'p indirip ' + fmtPct(cur.policy.policyRate) + ' yapmak reel faizi ' + realR.toFixed(1) + 'p dibine itip kuru ' + fxNow + ' seviyesine fırlattı; indirim enflasyon kırıldıktan sonra 1–2p kademeli yapılmalıydı.');
+        } else if (dRate >= 15) {
+          altTxt = isEn
+            ? ('Q' + qn + ' Counterfactual (Shock Hike): Jumping +' + dRate.toFixed(1) + 'pp to ' + fmtPct(cur.policy.policyRate) + ' froze credit (GDP ' + fmtPct(cur.state.gdpGrowth) + ', NPL ' + fmtPct(cur.state.npl) + '). Phasing hikes in 2-4pp steps toward ' + taylorApprox + '% would have curbed CPI with far lower bank stress.')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz (Şok Artış): Faizi tek çeyrekte +' + dRate.toFixed(1) + 'p sıçratıp ' + fmtPct(cur.policy.policyRate) + ' yapmak krediyi dondurdu (Büyüme ' + fmtPct(cur.state.gdpGrowth) + ', NPL ' + fmtPct(cur.state.npl) + '); %' + taylorApprox + ' hedefine 2–4p adımlarla çıkılmalıydı.');
+        } else if (dCred <= -5) {
+          altTxt = isEn
+            ? ('Q' + qn + ' Counterfactual: Trust dropped sharply (' + dCred + ' pts to ' + trustNow + '/100) at FX ' + fxNow + ' and CDS ' + Math.round(cur.state.cds) + 'bp. Aligning ' + fgLbl + ' guidance with a rate near ' + taylorApprox + '% would have prevented asymmetric credibility loss.')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz: ' + fgLbl + ' söylem ile fiili hamle çelişince güven ' + dCred + ' puan düşerek ' + trustNow + '/100 oldu (Kur ' + fxNow + ', CDS ' + Math.round(cur.state.cds) + 'bp). Faizi %' + taylorApprox + ' çıpasına yaklaştırmak güven kaybını önlerdi.');
         } else if (realR < -2.0 && cur.state.inflation > 10.0) {
           altTxt = isEn
-            ? ('Counterfactual: Negative real rate (' + realR.toFixed(1) + 'pp) left inflation expectations unanchored. Raising rates closer to the Taylor benchmark with tighter fiscal discipline would have curbed FX pass-through and CDS.')
-            : ('Ne Yapabilirdiniz: Reel faiz eksi bölgede (' + realR.toFixed(1) + 'p) kaldığı için enflasyon beklentileri kırılamadı. Faizi Taylor önerisine yaklaştırıp kamu harcamasını sınırlasaydınız kur geçişkenliği ve CDS baskılanabilirdi.');
+            ? ('Q' + qn + ' Counterfactual: Deeply negative real rate (' + realR.toFixed(1) + 'pp vs ' + fmtPct(cur.state.inflation) + ' CPI) fueled FX (' + fxNow + ') and CDS (' + Math.round(cur.state.cds) + 'bp). Moving toward ' + taylorApprox + '% with tighter spending would have anchored expectations.')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz: Reel faiz ' + realR.toFixed(1) + 'p (TÜFE ' + fmtPct(cur.state.inflation) + ') düzeyinde kaldığı için kur (' + fxNow + ') ve CDS (' + Math.round(cur.state.cds) + 'bp) baskılandı; faizi %' + taylorApprox + ' bandına çekip harcamayı kısmak gerekirdi.');
         } else if (cur.state.gdpGrowth < 0.5 && realR > 6.5) {
           altTxt = isEn
-            ? ('Counterfactual: Over-tightening (real rate +' + realR.toFixed(1) + 'pp) squeezed real output (' + fmtPct(cur.state.gdpGrowth) + '). A milder rate path paired with targeted LTV/DSTI caps would have protected jobs without reigniting CPI.')
-            : ('Ne Yapabilirdiniz: Aşırı sıkılaşma (reel faiz +' + realR.toFixed(1) + 'p) büyümeyi daralttı (' + fmtPct(cur.state.gdpGrowth) + '). Faizi daha kademeli tutup LTV/DSTI sınırlarıyla kredi riskini yönetseydiniz istihdam kaybı azalabilirdi.');
+            ? ('Q' + qn + ' Counterfactual: Over-tightening (+' + realR.toFixed(1) + 'pp real rate) pushed GDP to ' + fmtPct(cur.state.gdpGrowth) + ' and NPL to ' + fmtPct(cur.state.npl) + '. Easing rate pressure slightly while keeping LTV/DSTI caps would have saved jobs.')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz: Aşırı sıkılık (+' + realR.toFixed(1) + 'p reel faiz) büyümeyi ' + fmtPct(cur.state.gdpGrowth) + ' ve NPL oranını ' + fmtPct(cur.state.npl) + ' düzeyine çekti; kademeli faiz ve hedefli LTV/DSTI kullanımı istihdamı korurdu.');
         } else if (dGov >= 1.2 && cur.state.inflation > 8.0) {
           altTxt = isEn
-            ? ('Counterfactual: Fiscal expansion (+' + dGov.toFixed(1) + 'pp) clashed with disinflation and crowded out private credit. Holding primary balance steady would have lowered inflation at a smaller interest-rate cost.')
-            : ('Ne Yapabilirdiniz: Kamu harcaması artışı (+' + dGov.toFixed(1) + 'p) dezenflasyonla çelişip dışlama etkisi yarattı. Faiz dışı dengeyi korusaydınız enflasyon daha düşük faiz maliyetiyle inebilirdi.');
+            ? ('Q' + qn + ' Counterfactual: Fiscal expansion (+' + dGov.toFixed(1) + 'pp to ' + fmtPct(cur.policy.govSpending) + ') clashed with disinflation at ' + fmtPct(cur.state.inflation) + ' CPI. Holding primary balance steady would have lowered inflation with less rate pain.')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz: Kamu harcamasını +' + dGov.toFixed(1) + 'p artırıp ' + fmtPct(cur.policy.govSpending) + ' yapmak %' + Number(cur.state.inflation).toFixed(1) + ' enflasyonla çelişti; faiz dışı denge korunarak daha düşük faizle dezenflasyon sağlanabilirdi.');
         } else if (dCds >= 25) {
           altTxt = isEn
-            ? ('Counterfactual: Sovereign risk jumped (+' + dCds + ' bp). Combining hawkish credibility signals with reserve preservation would have stabilized capital inflows.')
-            : ('Ne Yapabilirdiniz: Ülke risk primi (+' + dCds + ' bp) sıçradı. Şahin iletişimle birlikte rezerv koruma ve bütçe disiplini sinyali verseydiniz sermaye çıkışı frenlenebilirdi.');
+            ? ('Q' + qn + ' Counterfactual: Sovereign CDS jumped +' + dCds + 'bp to ' + Math.round(cur.state.cds) + 'bp while reserves stood at ' + resMo + ' mo. Pairing hawkish discipline with reserve preservation would have stabilized capital flows.')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz: CDS +' + dCds + 'bp sıçrayarak ' + Math.round(cur.state.cds) + 'bp oldu (rezerv ' + resMo + ' ay). Şahin iletişimle birlikte rezerv tamponunu korumak sermaye çıkışını frenlerdi.');
         } else {
           altTxt = isEn
-            ? ('Counterfactual: Policy mix stayed broadly balanced (real rate ' + (realR >= 0 ? '+' : '') + realR.toFixed(1) + 'pp). Maintaining multi-quarter consistency here compounds credibility and lowers the sacrifice ratio.')
-            : ('Ne Yapabilirdiniz: Politika bileşimi genel olarak dengeli seyretti (reel faiz ' + (realR >= 0 ? '+' : '') + realR.toFixed(1) + 'p). Bu disiplini ardışık çeyreklerde sürdürmek kredibiliteyi pekiştirip büyüme maliyetini düşürür.');
+            ? ('Q' + qn + ' Counterfactual: Policy mix stayed relatively balanced (real rate ' + (realR >= 0 ? '+' : '') + realR.toFixed(1) + 'pp, Trust ' + trustNow + '/100, FX ' + fxNow + '). Sustaining this consistency compounds credibility into Q' + (qn + 1) + '.')
+            : ('Ç' + qn + ' Ne Yapabilirdiniz: Politika bileşimi görece dengeli seyretti (reel faiz ' + (realR >= 0 ? '+' : '') + realR.toFixed(1) + 'p, Güven ' + trustNow + '/100, Kur ' + fxNow + '). Bu tutarlılığı Ç' + (qn + 1) + ' döneminde sürdürmek büyüme maliyetini azaltır.');
         }
-        return { q: qn, action: actionTxt, effect: effectTxt, alt: altTxt, stressTone: (dCred <= -5 || dCds >= 25 || dInf >= 2.0) ? '#DC2626' : (dInf <= -1.0 && dCred >= 0 ? '#059669' : '#B45309') };
+        return { q: qn, action: actionTxt, effect: effectTxt, alt: altTxt, stressTone: (isRev || Math.abs(dRate) >= 15 || dCred <= -5 || dCds >= 25 || dInf >= 2.0) ? '#DC2626' : (dInf <= -1.0 && dCred >= 0 ? '#059669' : '#B45309') };
       }
 
       function renderQuarterAutopsyCards(context, startQ, endQ, sectionTitle, yStart) {
@@ -1153,7 +1221,7 @@
         for (var qi = 1; qi < hist.length; qi++) {
           var qNum = hist[qi].quarter;
           if (qNum >= startQ && qNum <= endQ) {
-            items.push(buildQuarterAutopsyItem(hist[qi - 1], hist[qi]));
+            items.push(buildQuarterAutopsyItem(hist[qi - 1], hist[qi], qi >= 2 ? hist[qi - 2] : null));
           }
         }
         if (!items.length) {
@@ -1390,13 +1458,13 @@
       var nowDt = new Date();
       var pad2 = function (n) { return n < 10 ? ('0' + n) : String(n); };
       var ts = '' + nowDt.getFullYear() + pad2(nowDt.getMonth() + 1) + pad2(nowDt.getDate()) + '_' + pad2(nowDt.getHours()) + pad2(nowDt.getMinutes()) + pad2(nowDt.getSeconds());
+      _exportSeq += 1;
       var pdfName = isEn
-        ? ('EconChess_Report_' + safeCountry + '_' + completedQ + 'Q_' + ts + '.pdf')
-        : ('EconChess_Rapor_' + safeCountry + '_' + completedQ + 'C_' + ts + '.pdf');
+        ? ('EconChess_Report_' + safeCountry + '_' + completedQ + 'Q_' + ts + '_' + _exportSeq + '.pdf')
+        : ('EconChess_Rapor_' + safeCountry + '_' + completedQ + 'C_' + ts + '_' + _exportSeq + '.pdf');
 
       var pdfBlob = doc.output('blob');
       triggerBlobDownload(pdfBlob, pdfName);
-      app.showToast(isEn ? ('A4 Academic PDF downloaded (' + pdfName + ').') : ('A4 Akademik PDF indirildi (' + pdfName + ').'));
     } catch (e) {
       app.showToast((isEn ? 'PDF generation error: ' : 'PDF oluşturma hatası: ') + e.message);
       exportLatexPaper(app);

@@ -554,14 +554,23 @@
     if (root.EconChessAI && typeof root.EconChessAI.generateUnifiedQuarterBriefing === 'function') {
       if (activeAiMode === 'fast') {
         app.aiPulseLoading = false;
-        var fastBrief = root.EconChessAI.buildDeterministicQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, app.lang, 'fast');
+        var fastBrief = root.EconChessAI.buildDeterministicQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, app.lang, 'fast', prevPolicy);
         app.aiBriefing = fastBrief;
         app.aiQuarterPulse = fastBrief;
         if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
       } else {
         app.aiPulseLoading = true;
         if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
+        var pulseSafetyTimer = setTimeout(function () {
+          if (app.quarter === targetQ && app.aiPulseLoading) {
+            app.aiPulseLoading = false;
+            app.aiBriefing = root.EconChessAI.buildDeterministicQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, app.lang, activeAiMode, prevPolicy);
+            app.aiQuarterPulse = app.aiBriefing;
+            if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
+          }
+        }, 16000);
         root.EconChessAI.generateUnifiedQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, prevPolicy, app.lang, activeAiMode, app.households, app.latestAgents, app.activeProjectId).then(function (briefRes) {
+          clearTimeout(pulseSafetyTimer);
           if (app.quarter !== targetQ) return;
           app.aiPulseLoading = false;
           app.aiBriefing = briefRes;
@@ -786,16 +795,24 @@
       logs: app.logs
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'EconChess_Session_Q' + app.quarter + '.json';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 1500);
+    var nowS = new Date();
+    var p2 = function (n) { return n < 10 ? ('0' + n) : String(n); };
+    var tsS = '' + nowS.getFullYear() + p2(nowS.getMonth() + 1) + p2(nowS.getDate()) + '_' + p2(nowS.getHours()) + p2(nowS.getMinutes()) + p2(nowS.getSeconds());
+    var sName = 'EconChess_Oturum_C' + app.quarter + '_' + tsS + '.json';
+    if (root.EconChessExport && typeof root.EconChessExport.triggerBlobDownload === 'function') {
+      root.EconChessExport.triggerBlobDownload(blob, sName);
+    } else {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = sName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (_) {}
+        try { URL.revokeObjectURL(url); } catch (_) {}
+      }, 60000);
+    }
     showToast(app.lang === 'en'
       ? 'Simulation session saved to your device.'
       : 'Simülasyon oturumu cihazınıza kaydedildi.');

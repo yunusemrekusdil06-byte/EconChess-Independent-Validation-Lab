@@ -993,7 +993,11 @@
       'Kredi Kalitesi ve Sermaye Tamponu', 'Loan Quality & Capital Buffer'));
 
     // A06: Foreign Portfolio Investor
-    var a6Tr = breach
+    var a6Tr = Math.abs(dRate) >= 15
+      ? (dRate <= -15
+        ? 'Politika faizinin tek çeyrekte ' + Math.abs(dRate).toFixed(0) + ' puan çakılıp %' + Number(policy.policyRate || 0).toFixed(1) + ' olması öngörülebilirliği tamamen bitirdi; ' + Math.round(state.cds || 0) + ' bp CDS ile yerel varlıklardan acil çıkış yapıyoruz.'
+        : 'Tek hamlede +' + dRate.toFixed(0) + ' puanlık şok faiz artışı (%' + Number(policy.policyRate || 0).toFixed(1) + ') normal bir sıkılaşma değil panik sinyali; ' + Math.round(state.cds || 0) + ' bp CDS ve ' + c6.trust + '/100 güvenle yeni fon bağlamıyoruz.')
+      : (breach
       ? 'Merkez Bankasının sözlü yönlendirmesiyle fiili kararı çelişti; güven kaybı nedeniyle tahvil pozisyonlarımızı azaltıp bekle-gör moduna geçtik.'
       : (dRate <= -2.5 && realRate < 0
         ? 'Sert faiz indirimi reel getiriyi negatife (' + fmtSigned(realRate, 1, ' puan') + ') itti; ' + Math.round(state.cds || 0) + ' bp CDS riskine karşı döviz pozisyonuna geçiyoruz.'
@@ -1003,7 +1007,7 @@
             ? 'Ortodoks faiz artışı ve ' + fmtSigned(realRate, 1, ' puan') + ' reel getiri yerel tahvil iştahımızı destekledi; ancak kalıcılığı izliyoruz.'
             : (state.cds >= 420
               ? 'Ülke risk primi (' + Math.round(state.cds || 0) + ' bp) risk limitlerimizin üstünde; kur ve rezerv tamponu güçlenmeden yeni fon sokmuyoruz.'
-              : 'Pozitif reel getiri (' + fmtSigned(realRate, 1, ' puan') + ') ve makul CDS (' + Math.round(state.cds || 0) + ' bp) uzun vadeli portföy girişlerini destekliyor.'))));
+              : 'Pozitif reel getiri (' + fmtSigned(realRate, 1, ' puan') + ') ve makul CDS (' + Math.round(state.cds || 0) + ' bp) uzun vadeli portföy girişlerini destekliyor.')))));
     var a6En = breach
       ? 'Policy actions contradicted forward guidance; we trimmed local bond exposure until credibility is restored.'
       : (realRate < 0
@@ -1103,7 +1107,9 @@
       'Konut Kredisi (LTV) ve İnşaat Finansmanı', 'Mortgage LTV & Financing'));
 
     // A11: Market Economist
-    var a11Tr = breach
+    var a11Tr = Math.abs(dRate) >= 15
+      ? ('Tek çeyrekte ' + (dRate > 0 ? '+' : '') + dRate.toFixed(1) + ' puanlık faiz savrulması (%' + Number(policy.policyRate || 0).toFixed(1) + ') iktisadi öngörülebilirliği parçaladı; güven ' + c11.trust + '/100 düzeyindeyken aktarım mekanizması sağlıklı çalışmaz.')
+      : (breach
       ? 'Sözlü yönlendirmeyle fiili faiz kararı çelişince piyasa güveni ' + c11.trust + '/100 düzeyine indi; beklentileri yeniden çıpalamak için tutarlı adımlar şart.'
       : (dRate <= -2.5 && realRate < 0
         ? 'Politika faizindeki sert indirim reel faizi ' + fmtSigned(realRate, 1, ' puan') + ' bölgesine çekti; 2 çeyrek sonra kur geçişkenliği ve yapışkan enflasyon riski belirginleşiyor.'
@@ -1113,7 +1119,7 @@
             ? 'Faiz artışı reel çıpayı güçlendirdi (' + fmtSigned(realRate, 1, ' puan') + '); dezenflasyon hızı ile büyüme fedakârlığı arasındaki denge önümüzdeki iki çeyrekte netleşecek.'
             : (c11.trust < 45
               ? 'Güven endeksi kritik eşiğin altında (' + c11.trust + '/100); düşük güven yüzünden faiz kararlarının piyasaya aktarımı zayıflamış durumda.'
-              : 'Reel faiz (' + fmtSigned(realRate, 1, ' puan') + ') ve güven dengesi (' + c11.trust + '/100) beklentileri çıpalı tutuyor; erken gevşeme tuzağından kaçınılmalı.'))));
+              : 'Reel faiz (' + fmtSigned(realRate, 1, ' puan') + ') ve güven dengesi (' + c11.trust + '/100) beklentileri çıpalı tutuyor; erken gevşeme tuzağından kaçınılmalı.')))));
     var a11En = breach
       ? 'Policy contradicted forward guidance, lowering trust to ' + c11.trust + '/100; consistent tightening is needed to re-anchor expectations.'
       : (realRate < 0

@@ -150,6 +150,8 @@
       'Content-Type': 'application/json',
       'Authorization': (apiKey && apiKey !== '__SERVER_PROXY__') ? ('Bearer ' + apiKey) : 'Bearer __SERVER_PROXY__'
     }, extraHeaders || {});
+    var eb = extraBody || {};
+    var isJsonMode = !!(eb.response_format && eb.response_format.type === 'json_object');
     var body = Object.assign({
       model: model,
       messages: [
@@ -157,19 +159,28 @@
         { role: 'user', content: userPrompt }
       ],
       temperature: 0.4,
-      max_tokens: 1400
-    }, extraBody || {});
+      max_tokens: 2200
+    }, eb);
     var resp = await fetchWithTimeout(endpoint, {
       method: 'POST',
       headers: headers,
       body: JSON.stringify(body)
-    }, timeoutMs || 14000);
+    }, timeoutMs || 12000);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     var data = await resp.json();
     var msgObj = data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message : null;
-    var text = '';
+    var rawText = '';
     if (msgObj && typeof msgObj.content === 'string' && msgObj.content.trim()) {
-      text = sanitizeAiOutput(msgObj.content.trim(), /türkçe|turkish/i.test(String(systemPrompt || '') + ' ' + String(userPrompt || '')));
+      rawText = msgObj.content.trim();
+    } else if (msgObj && isJsonMode) {
+      var rsn = String(msgObj.reasoning || msgObj.reasoning_content || '').trim();
+      var fb = rsn.indexOf('{');
+      var lb = rsn.lastIndexOf('}');
+      if (fb >= 0 && lb > fb) rawText = rsn.slice(fb, lb + 1);
+    }
+    var text = rawText;
+    if (!isJsonMode && text) {
+      text = sanitizeAiOutput(text, /türkçe|turkish/i.test(String(systemPrompt || '') + ' ' + String(userPrompt || '')));
     }
     if (!text || text.length < 1) throw new Error('Empty response');
     return text;
@@ -177,40 +188,66 @@
 
   var providerCooldownUntil = {};
 
-  // Silent backend failover chain (zero provider names exposed in user-facing UI)
+  // Silent backend failover chain (v2.1.0 live-verified 2027 fast JSON models; zero provider names in UI)
   async function callMultiLlm(systemPrompt, userPrompt, opts) {
     await refreshServerStatus(false);
     var vault = loadVault();
-    var timeoutMs = (opts && opts.timeoutMs) || 18000;
-    var maxTok = (opts && opts.maxTokens) || 1600;
+    var timeoutMs = (opts && opts.timeoutMs) || 14000;
+    var maxTok = Math.max((opts && opts.maxTokens) || 2200, 1800);
+    var temp = (opts && typeof opts.temperature === 'number') ? opts.temperature : 0.4;
+    var jsonMode = !!(opts && opts.jsonMode);
     var attempts = [];
+
+    var groqKey = vault.GROQ_API_KEY || (serverVaultStatus.groq ? '__SERVER_PROXY__' : '');
+    var groqEp = (isHttpHosted() && groqKey === '__SERVER_PROXY__') ? '/api/proxy/groq' : 'https://api.groq.com/openai/v1/chat/completions';
 
     var chain = [
       {
-        id: 'primary',
-        key: vault.GROQ_API_KEY || (serverVaultStatus.groq ? '__SERVER_PROXY__' : ''),
+        id: 'groq-oss-20b',
+        key: groqKey,
         run: function (k) {
-          var ep = (isHttpHosted() && k === '__SERVER_PROXY__') ? '/api/proxy/groq' : 'https://api.groq.com/openai/v1/chat/completions';
-          return callOpenAICompatible(ep, k, 'openai/gpt-oss-120b', systemPrompt, userPrompt, null, timeoutMs, { max_tokens: Math.max(maxTok, 1400) });
+          var eb = { max_tokens: maxTok, temperature: temp, reasoning_effort: 'low' };
+          if (jsonMode) eb.response_format = { type: 'json_object' };
+          return callOpenAICompatible(groqEp, k, 'openai/gpt-oss-20b', systemPrompt, userPrompt, null, Math.min(timeoutMs, 10000), eb);
         }
       },
       {
-        id: 'secondary',
+        id: 'groq-oss-120b',
+        key: groqKey,
+        run: function (k) {
+          var eb = { max_tokens: maxTok, temperature: temp, reasoning_effort: 'low' };
+          if (jsonMode) eb.response_format = { type: 'json_object' };
+          return callOpenAICompatible(groqEp, k, 'openai/gpt-oss-120b', systemPrompt, userPrompt, null, Math.min(timeoutMs, 12000), eb);
+        }
+      },
+      {
+        id: 'groq-qwen38',
+        key: groqKey,
+        run: function (k) {
+          var eb = { max_tokens: maxTok, temperature: temp };
+          if (jsonMode) eb.response_format = { type: 'json_object' };
+          return callOpenAICompatible(groqEp, k, 'qwen/qwen3.8-27b', systemPrompt + ' /no_think', userPrompt, null, Math.min(timeoutMs, 12000), eb);
+        }
+      },
+      {
+        id: 'openrouter-free',
         key: vault.OPENROUTER_API_KEY || (serverVaultStatus.openrouter ? '__SERVER_PROXY__' : ''),
         run: function (k) {
           var ep = (isHttpHosted() && k === '__SERVER_PROXY__') ? '/api/proxy/openrouter' : 'https://openrouter.ai/api/v1/chat/completions';
+          var eb = { max_tokens: maxTok, temperature: temp };
+          if (jsonMode) eb.response_format = { type: 'json_object' };
           return callOpenAICompatible(ep, k, 'openrouter/free', systemPrompt, userPrompt, {
             'HTTP-Referer': 'https://zenodo.org/records/22960310',
-            'X-Title': 'EconChess Platform v1.0'
-          }, timeoutMs, { max_tokens: Math.max(maxTok, 1400) });
+            'X-Title': 'EconChess Platform v2.1'
+          }, Math.min(timeoutMs, 10000), eb);
         }
       },
       {
-        id: 'tertiary',
+        id: 'nvidia-nim',
         key: vault.NVIDIA_NIM_API_KEY || (serverVaultStatus.nvidia ? '__SERVER_PROXY__' : ''),
         run: function (k) {
           var ep = (isHttpHosted() && k === '__SERVER_PROXY__') ? '/api/proxy/nvidia' : 'https://integrate.api.nvidia.com/v1/chat/completions';
-          return callOpenAICompatible(ep, k, 'nvidia/nemotron-3-ultra-550b-a55b', systemPrompt, userPrompt, null, 9000, { max_tokens: Math.max(maxTok, 1400), chat_template_kwargs: { enable_thinking: false } });
+          return callOpenAICompatible(ep, k, 'nvidia/nemotron-3-ultra-550b-a55b', systemPrompt, userPrompt, null, 9000, { max_tokens: maxTok, temperature: temp, chat_template_kwargs: { enable_thinking: false } });
         }
       }
     ];
@@ -226,10 +263,10 @@
       try {
         var text = await prov.run(prov.key);
         attempts.push({ tier: prov.id, status: 'OK' });
-        return { ok: true, isLive: true, text: text, attempts: attempts };
+        return { ok: true, isLive: true, provider: prov.id, text: text, attempts: attempts };
       } catch (err) {
         if (err && String(err.message || '').indexOf('429') >= 0) {
-          providerCooldownUntil[prov.id] = Date.now() + 65000;
+          providerCooldownUntil[prov.id] = Date.now() + 45000;
         }
         attempts.push({ tier: prov.id, status: 'FAIL' });
       }
@@ -324,27 +361,53 @@
       }
     }
 
+    var whipsawQuarters = [];
+    var maxAbsDRate = 0;
+    for (var wi = 1; wi < hist.length; wi++) {
+      var wdr = Number(hist[wi].policy.policyRate) - Number(hist[wi - 1].policy.policyRate);
+      if (Math.abs(wdr) > maxAbsDRate) maxAbsDRate = Math.abs(wdr);
+      if (Math.abs(wdr) >= 15) {
+        whipsawQuarters.push((isEn ? 'Q' : 'Ç') + hist[wi].quarter + ' (' + (wdr > 0 ? '+' : '') + wdr.toFixed(1) + (isEn ? 'pp' : 'p') + ')');
+      }
+    }
+    var isFailingRun = Number(sc.totalScore || 0) < 55 || sc.letterGrade === 'F' || sc.letterGrade === 'D' || whipsawQuarters.length >= 1;
+
     var praiseTr = [];
-    if (dCpiTot <= -1.0) praiseTr.push('enflasyonu dönem başına kıyasla aşağı çekmeyi başardınız');
-    if (Number(fin.cds) <= Number(init.cds) - 10) praiseTr.push('ülke risk primini (CDS) gerileterek piyasa güvenini güçlendirdiniz');
-    if (Number(fin.npl) <= 5.5) praiseTr.push('bankacılık sisteminde takipteki kredi oranını sağlıklı eşikte tuttunuz');
-    if (!praiseTr.length) praiseTr.push('ekonomiyi ani bir finansal kırılmaya sürüklemeden denge koridorunda tuttunuz');
+    if (!isFailingRun) {
+      if (dCpiTot <= -1.0) praiseTr.push('enflasyonu dönem başına kıyasla aşağı çekmeyi başardınız');
+      if (Number(fin.cds) <= Number(init.cds) - 10) praiseTr.push('ülke risk primini (CDS) gerileterek piyasa güvenini güçlendirdiniz');
+      if (Number(fin.npl) <= 5.5) praiseTr.push('bankacılık sisteminde takipteki kredi oranını sağlıklı eşikte tuttunuz');
+      if (!praiseTr.length) praiseTr.push('ekonomiyi ani bir finansal kırılmaya sürüklemeden denge koridorunda tuttunuz');
+    }
 
     var praiseEn = [];
-    if (dCpiTot <= -1.0) praiseEn.push('successfully brought inflation down relative to the starting baseline');
-    if (Number(fin.cds) <= Number(init.cds) - 10) praiseEn.push('compressed sovereign CDS risk premia and reinforced market confidence');
-    if (Number(fin.npl) <= 5.5) praiseEn.push('kept banking-sector non-performing loans well within safe thresholds');
-    if (!praiseEn.length) praiseEn.push('steered the economy without triggering a sudden systemic rupture');
+    if (!isFailingRun) {
+      if (dCpiTot <= -1.0) praiseEn.push('successfully brought inflation down relative to the starting baseline');
+      if (Number(fin.cds) <= Number(init.cds) - 10) praiseEn.push('compressed sovereign CDS risk premia and reinforced market confidence');
+      if (Number(fin.npl) <= 5.5) praiseEn.push('kept banking-sector non-performing loans well within safe thresholds');
+      if (!praiseEn.length) praiseEn.push('steered the economy without triggering a sudden systemic rupture');
+    }
 
-    var cfNote = isEn
-      ? ('Balanced Cause-and-Effect & Counterfactual Review: On the positive side, you ' + praiseEn.join(', and ') + '. ' +
-         (realRateFin < 0 ? 'Where the trajectory left room for improvement was the real interest rate anchor: had you moved the policy rate into positive real territory earlier in the first two quarters alongside tighter fiscal spending, inflation expectations would have anchored faster with less reserve pressure.'
-           : (Number(fin.gdpGrowth) < 0.5 ? 'Where outcomes could have been stronger was pacing: instead of abrupt tightening that weighed on activity, phasing smaller rate adjustments with clear forward guidance and targeted SME rediscount lines would have lowered the employment sacrifice ratio.'
-           : 'Where an even stronger balance was possible was selective credit support: pairing your credible positive real-rate stance with targeted macroprudential breathing room for productive exporters and SMEs could have lifted medium-term growth without reigniting inflation.')))
-      : ('Dengeli Neden-Sonuç ve Karşı-Olgusal Değerlendirme: Öncelikle hakkını vermek gerekir ki bu dönemde ' + praiseTr.join(' ve ') + '. ' +
-         (realRateFin < 0 ? 'Bununla birlikte erken çeyreklerde politika faizinin enflasyonun gerisinde kalması fiyatlama davranışlarını katılaştırdı; ilk çeyreklerden itibaren pozitif reel faiz ve daha sıkı bütçe dengesiyle ilerleseydiniz beklentiler çok daha hızlı çıpalanabilirdi.'
-           : (Number(fin.gdpGrowth) < 0.5 ? 'Ancak sıkılaşma hızının iç talebi sert soğutması büyüme ve istihdam üzerinde baskı yarattı; tek seferlik sert adımlar yerine zamana yayılmış kademeli faiz ayarlamaları ve hedefli KOBİ reeskont desteği kullansaydınız büyüme kaybı daha sınırlı kalabilirdi.'
-           : 'Daha da güçlü bir sonuç için üretken kesimlere seçici alan açılabilirdi; koruduğunuz pozitif reel faiz duruşunu ihracatçı ve KOBİ tarafında kontrollü makro-ihtiyati destekle dengeleseydiniz risk primini bozmadan orta vadeli büyümeyi yukarı taşıyabilirdiniz.')));
+    var cfNote = '';
+    if (whipsawQuarters.length >= 1) {
+      cfNote = isEn
+        ? ('Critical Policy Whipsaw Diagnosis: Abrupt, erratic rate swings in ' + whipsawQuarters.join(', ') + ' (peak single-quarter jump ' + maxAbsDRate.toFixed(1) + ' pp) shattered central bank credibility (' + Math.round(fin.trustIndex || fin.credibility || 20) + '/100), froze credit transmission, and triggered severe balance-sheet dislocation across households and banks (NPL ' + Number(fin.npl || 0).toFixed(1) + '%, CDS ' + Math.round(fin.cds || 0) + ' bp). Rather than swinging rates wildly, maintaining a steady, predictable Taylor-aligned corridor with incremental 1-3 pp steps would have anchored expectations at a fraction of the output and trust cost.')
+        : ('Kritik Politika Savrulması Teşhisi: ' + whipsawQuarters.join(', ') + ' dönemlerindeki aşırı sert faiz savrulmaları (tek çeyrekte en yüksek ' + maxAbsDRate.toFixed(1) + ' puanlık şok) Merkez Bankası kredibilitesini (' + Math.round(fin.trustIndex || fin.credibility || 20) + '/100) ağır biçimde tahrip etti, aktarım mekanizmasını kilitledi ve bankacılık bilançosu ile hanehalkı üzerinde yıkıcı stres yarattı (NPL %' + Number(fin.npl || 0).toFixed(1) + ', CDS ' + Math.round(fin.cds || 0) + ' bp). Faizi uçtan uca savurmak yerine 1–3 puanlık öngörülebilir, kademeli ve sözlü yönlendirmeyle uyumlu adımlar atılsaydı beklentiler çok daha düşük maliyetle çıpalanabilirdi.');
+    } else if (isFailingRun) {
+      cfNote = isEn
+        ? ('Critical Stability Assessment: The policy path closed with a weak score (' + sc.totalScore + '/100, ' + sc.letterGrade + ') as inflation (' + Number(fin.inflation).toFixed(1) + '%), CDS (' + Math.round(fin.cds) + ' bp), and NPL (' + Number(fin.npl).toFixed(1) + '%) deteriorated. Anchoring a credible positive real interest rate early while holding primary fiscal discipline was essential to prevent credibility erosion.')
+        : ('Kritik İstikrar Değerlendirmesi: Politika patikası düşük performans puanıyla (' + sc.totalScore + '/100, ' + sc.letterGrade + ') kapandı; enflasyon (%' + Number(fin.inflation).toFixed(1) + '), CDS (' + Math.round(fin.cds) + ' bp) ve takipteki krediler (%' + Number(fin.npl).toFixed(1) + ') dengeden koptu. İlk çeyreklerden itibaren tutarlı pozitif reel faiz ve mali disiplin sağlanmadan fiyatlama davranışı düzeltilemez.');
+    } else {
+      cfNote = isEn
+        ? ('Balanced Cause-and-Effect & Counterfactual Review: On the positive side, you ' + praiseEn.join(', and ') + '. ' +
+           (realRateFin < 0 ? 'Where the trajectory left room for improvement was the real interest rate anchor: had you moved the policy rate into positive real territory earlier in the first two quarters alongside tighter fiscal spending, inflation expectations would have anchored faster with less reserve pressure.'
+             : (Number(fin.gdpGrowth) < 0.5 ? 'Where outcomes could have been stronger was pacing: instead of abrupt tightening that weighed on activity, phasing smaller rate adjustments with clear forward guidance and targeted SME rediscount lines would have lowered the employment sacrifice ratio.'
+             : 'Where an even stronger balance was possible was selective credit support: pairing your credible positive real-rate stance with targeted macroprudential breathing room for productive exporters and SMEs could have lifted medium-term growth without reigniting inflation.')))
+        : ('Dengeli Neden-Sonuç ve Karşı-Olgusal Değerlendirme: Öncelikle hakkını vermek gerekir ki bu dönemde ' + praiseTr.join(' ve ') + '. ' +
+           (realRateFin < 0 ? 'Bununla birlikte erken çeyreklerde politika faizinin enflasyonun gerisinde kalması fiyatlama davranışlarını katılaştırdı; ilk çeyreklerden itibaren pozitif reel faiz ve daha sıkı bütçe dengesiyle ilerleseydiniz beklentiler çok daha hızlı çıpalanabilirdi.'
+             : (Number(fin.gdpGrowth) < 0.5 ? 'Ancak sıkılaşma hızının iç talebi sert soğutması büyüme ve istihdam üzerinde baskı yarattı; tek seferlik sert adımlar yerine zamana yayılmış kademeli faiz ayarlamaları ve hedefli KOBİ reeskont desteği kullansaydınız büyüme kaybı daha sınırlı kalabilirdi.'
+             : 'Daha da güçlü bir sonuç için üretken kesimlere seçici alan açılabilirdi; koruduğunuz pozitif reel faiz duruşunu ihracatçı ve KOBİ tarafında kontrollü makro-ihtiyati destekle dengeleseydiniz risk primini bozmadan orta vadeli büyümeyi yukarı taşıyabilirdiniz.')));
+    }
 
     var quarterAutopsy = (turningPoints.length ? turningPoints.join(' ') + '\n\n' : '') + cfNote;
 
@@ -448,7 +511,7 @@
       'Write STRICTLY in ' + (isEn ? 'pure, idiomatic English (ZERO Turkish words or characters)' : 'pure, fluent, authoritative Turkish') + '. ' +
       'Zero emojis. NEVER mention IMF, Monomorphism, Polymorphism, AI models, LLMs, or software/API providers. ' +
       'CRITICAL MATH & UNIT RULES: (a) Simple ex-post real rate is PolicyRate - CPI = ' + realRateFin + '%. If RealRate >= 0, NEVER say the real rate is negative. (b) NEVER place a percent sign (%) before basis points, REER index, stress index, or score points (write "208 baz puan", "REER 107,5", "80/100 stres", "68,4 puan" — NEVER "%208 baz puan" or "REER %107,5"). (c) Q0 is strictly the Baseline (Baz Dönem); NEVER call Q0 "İlk çeyrek" or "first quarter" — Q1 is the first quarter. (d) NEVER output internal agent IDs like A01, A02...A12; always use the human sector name. ' +
-      'TONE & FAIRNESS RULE (CRITICAL): Be objective, constructive, and NEVER contrarian for the sake of being contrarian. Explicitly give honest credit for what the policymaker executed well (e.g., disinflation, CDS compression, fiscal discipline, protecting financial stability). At the same time, clearly explain concrete quarter-by-quarter cause-and-effect and realistic counterfactuals ("In Q1 you did X, which led to Y via the 2-quarter transmission lag; had you instead chosen Z, outcome W would likely have been stronger"). Write in rich, natural analytical prose—NEVER dump raw robotic lists of every number. ' +
+      'TONE & HONESTY RULE (CRITICAL): Be ruthlessly grounded in the actual numbers. If the FinalScore < 55, LetterGrade is D/F, or there are extreme rate whipsaws (|delta rate| >= 15pp in any quarter, e.g. 65% -> 0% -> 65%), NEVER praise the policymaker, NEVER use phrases like "takdire şayandır" or "başarılı denge", and directly confront the policy whipsaw, credibility collapse, and banking/household damage. Only give credit when metrics genuinely improved. Write in rich, natural analytical prose—NEVER dump raw robotic lists. ' +
       'Return ONLY valid JSON with exact keys: "quarterAutopsy", "gradeRationale", "agentsSynthesis", "strategicAdvice", "voiceSummary". ' +
       'Make each of the 4 report sections 2 substantive, flowing paragraphs (130-190 words each, separated by \\n\\n): ' +
       '(1) "quarterAutopsy": Quarter-by-quarter cause-and-effect story (what was done right + what alternative move in specific quarters would have produced a better trajectory). ' +
@@ -467,7 +530,7 @@
       'Structural Risk Thresholds Triggered: ' + penaltyCompact + '\n' +
       '12 Household & Sectoral Profiles: ' + agentCompact;
 
-    var res = await callMultiLlm(sysPrompt, userPrompt, { timeoutMs: 26000, maxTokens: 3200 });
+    var res = await callMultiLlm(sysPrompt, userPrompt, { timeoutMs: 20000, maxTokens: 2800, jsonMode: true });
     if (!res.ok || !res.text) return fallback;
 
     try {
@@ -1151,35 +1214,47 @@
     return false;
   }
 
-  function buildDeterministicQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, lang, aiMode) {
+  function buildDeterministicQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, lang, aiMode, prevPolicy) {
     var isEn = lang === 'en';
     var st = nextState || {};
     var prev = prevState || st;
     var pol = policy || {};
     var eq = equations || {};
+    var curRate = Number(pol.policyRate !== undefined ? pol.policyRate : (st.policyRate || 0));
+    var prevRate = prevPolicy && prevPolicy.policyRate !== undefined ? Number(prevPolicy.policyRate) : Number(prev.policyRate !== undefined ? prev.policyRate : curRate);
+    var dRate = curRate - prevRate;
     var dPi = Number(st.inflation || 0) - Number(prev.inflation || 0);
     var dGdp = Number(st.gdpGrowth || 0) - Number(prev.gdpGrowth || 0);
     var dCds = Math.round(Number(st.cds || 0) - Number(prev.cds || 0));
     var dFx = prev.fxRate > 0 ? ((Number(st.fxRate || 0) - Number(prev.fxRate || 0)) / Number(prev.fxRate || 1)) * 100 : 0;
-    var realR = isFinite(Number(eq.realRate)) ? Number(eq.realRate) : (Number(pol.policyRate || 0) - Number(st.inflation || 0));
+    var realR = isFinite(Number(eq.realRate)) ? Number(eq.realRate) : (curRate - Number(st.inflation || 0));
     var taylorR = isFinite(Number(eq.taylorRate)) ? Number(eq.taylorRate) : (2.0 + Number(st.inflation || 0));
-    var taylorGap = isFinite(Number(eq.taylorGap)) ? Number(eq.taylorGap) : (Number(pol.policyRate || 0) - taylorR);
+    var taylorGap = isFinite(Number(eq.taylorGap)) ? Number(eq.taylorGap) : (curRate - taylorR);
     var fiscImp = isFinite(Number(eq.fiscalImpulse)) ? Number(eq.fiscalImpulse) : 0;
     var credImp = isFinite(Number(eq.creditImpulse)) ? Number(eq.creditImpulse) : 0;
     var uipDep = isFinite(Number(eq.uipDepreciation)) ? Number(eq.uipDepreciation) : dFx;
+    var trustNow = Math.round(st.trustIndex !== undefined ? st.trustIndex : (st.credibility || 65));
+    var isExtremeCut = dRate <= -15;
+    var isExtremeHike = dRate >= 15;
 
     var bondOp = Number(pol.bondOperation || 0);
     var leadTr = '';
     var leadEn = '';
-    if (realR >= 4.0) {
-      leadTr = 'Parasal duruş belirgin şekilde sıkı; bu tablo enflasyon beklentilerini kırmaya çalışırken kredi kanalı üzerinden iç talebi yavaşlatıyor.';
-      leadEn = 'Your monetary stance is clearly tight; it works to anchor inflation expectations while cooling domestic demand through credit.';
+    if (isExtremeCut) {
+      leadTr = quarter + '. Çeyrekte politika faizini tek hamlede ' + Math.abs(dRate).toFixed(1) + ' puan birden indirip %' + curRate.toFixed(1) + ' seviyesine çekmen piyasada sert bir politika şoku yarattı (reel faiz ' + realR.toFixed(1) + ' puan, CDS ' + Math.round(st.cds || 0) + ' bp, güven ' + trustNow + '/100).';
+      leadEn = 'Slashing the policy rate by ' + Math.abs(dRate).toFixed(1) + ' pp in Quarter ' + quarter + ' down to ' + curRate.toFixed(1) + '% triggered an acute policy shock (real rate ' + realR.toFixed(1) + ' pp, CDS ' + Math.round(st.cds || 0) + ' bp, trust ' + trustNow + '/100).';
+    } else if (isExtremeHike) {
+      leadTr = quarter + '. Çeyrekte politika faizini tek hamlede +' + dRate.toFixed(1) + ' puan sıçratarak %' + curRate.toFixed(1) + ' düzeyine çıkarman kredi kanalında ani duruş şoku yarattı (reel faiz +' + realR.toFixed(1) + ' puan, büyüme %' + Number(st.gdpGrowth || 0).toFixed(1) + ', güven ' + trustNow + '/100).';
+      leadEn = 'Hiking the policy rate by +' + dRate.toFixed(1) + ' pp in Quarter ' + quarter + ' to ' + curRate.toFixed(1) + '% triggered a sudden-stop credit shock (real rate +' + realR.toFixed(1) + ' pp, growth ' + Number(st.gdpGrowth || 0).toFixed(1) + '%, trust ' + trustNow + '/100).';
+    } else if (realR >= 4.0) {
+      leadTr = quarter + '. Çeyrekte %' + curRate.toFixed(1) + ' faizle parasal duruş belirgin biçimde sıkı (+' + realR.toFixed(1) + 'p reel); enflasyon (%' + Number(st.inflation || 0).toFixed(1) + ') frenlenirken kredi kanalı iç talebi soğutuyor.';
+      leadEn = 'In Quarter ' + quarter + ', your ' + curRate.toFixed(1) + '% policy rate keeps monetary conditions tight (+' + realR.toFixed(1) + ' pp real), leaning against ' + Number(st.inflation || 0).toFixed(1) + '% CPI while cooling domestic credit.';
     } else if (realR < 0) {
-      leadTr = 'Reel getiri negatif bölgede kaldığı için tasarruf sahipleri yerel paradan uzaklaşma eğiliminde; fiyatlama davranışı ve kur beklentileri hassaslaşıyor.';
-      leadEn = 'Negative real returns push savers away from local currency, making pricing behavior and exchange-rate expectations fragile.';
+      leadTr = quarter + '. Çeyrekte reel getiri negatif bölgede (' + realR.toFixed(1) + 'p, TÜFE %' + Number(st.inflation || 0).toFixed(1) + ') kaldığı için tasarruf sahipleri yerel paradan uzaklaşıyor; kur (' + Number(st.fxRate || 0).toFixed(2) + ') ve fiyatlama beklentileri kırılgan.';
+      leadEn = 'In Quarter ' + quarter + ', negative real returns (' + realR.toFixed(1) + ' pp against ' + Number(st.inflation || 0).toFixed(1) + '% CPI) push savers out of local currency and destabilize FX (' + Number(st.fxRate || 0).toFixed(2) + ') expectations.';
     } else {
-      leadTr = 'Dengeli bir politika bileşimi izleniyor; enflasyon düşüş hızı ile büyüme ve istihdam maliyeti arasındaki ince çizgi korunuyor.';
-      leadEn = 'A balanced policy mix is active, walking the narrow line between disinflation speed and output/employment cost.';
+      leadTr = quarter + '. Çeyrekte dengeli politika bileşimi izleniyor (faiz %' + curRate.toFixed(1) + ', TÜFE %' + Number(st.inflation || 0).toFixed(1) + ', büyüme %' + Number(st.gdpGrowth || 0).toFixed(1) + '); dezenflasyon hızı ile istihdam maliyeti arasındaki denge korunuyor.';
+      leadEn = 'Quarter ' + quarter + ' maintains a balanced policy mix (rate ' + curRate.toFixed(1) + '%, CPI ' + Number(st.inflation || 0).toFixed(1) + '%, GDP ' + Number(st.gdpGrowth || 0).toFixed(1) + '%), trading off disinflation pace against employment cost.';
     }
     if (Math.abs(bondOp) >= 2.0) {
       leadTr += (bondOp > 0
@@ -1188,34 +1263,44 @@
     }
     var equationAutopsy = isEn ? leadEn : leadTr;
 
-    var reactionTr = (dPi < -0.5)
-      ? 'Hanehalkı ve firmalar fiyat artış hızındaki yavaşlamayı hissetmeye başladı; ancak kredi maliyetleri yeni tüketim ve yatırım iştahını baskılıyor.'
-      : (dPi > 0.5
-        ? 'Artan fiyat baskısı hanehalkının alım gücü kaygısını büyütüyor; firmalar maliyet artışlarını etiketlere daha hızlı yansıtma eğiliminde.'
-        : 'Piyasa beklentileri henüz net bir kırılma göstermedi; hanehalkı ve şirketler bir sonraki hamlenin kalıcı olup olmayacağını izliyor.');
+    var reactionTr = isExtremeCut
+      ? 'Piyasalar ' + Math.abs(dRate).toFixed(1) + ' puanlık ani faiz çöküşünü öngörülemezlik şoku olarak fiyatladı; döviz kuru ' + Number(st.fxRate || 0).toFixed(2) + ' bandına sıçrarken CDS ' + Math.round(st.cds || 0) + ' bp düzeyinde alarm veriyor.'
+      : (isExtremeHike
+        ? 'Tek çeyrekte +' + dRate.toFixed(1) + ' puanlık sert faiz şoku reel sektörde kredi talebini bıçak gibi kesti; işletme sermayesi ve takipteki kredi (NPL %' + Number(st.npl || 0).toFixed(1) + ') baskısı anında tırmandı.'
+        : (dPi < -0.5
+          ? quarter + '. Çeyrekte enflasyonun %' + Number(st.inflation || 0).toFixed(1) + ' düzeyine gerilemesi hanehalkına kısmi nefes aldırdı; ancak %' + Number(st.commercialLoanRate || curRate).toFixed(1) + ' kredi maliyeti yeni yatırımları frenliyor.'
+          : (dPi > 0.5
+            ? quarter + '. Çeyrekte enflasyonun %' + Number(st.inflation || 0).toFixed(1) + ' bandına yükselmesi geçim kaygısını büyüttü; firmalar kur (' + Number(st.fxRate || 0).toFixed(2) + ') ve maliyet artışlarını etiketlere hızla yansıtıyor.'
+            : quarter + '. Çeyrekte piyasa güveni ' + trustNow + '/100 seviyesinde; hanehalkı ve şirketler mevcut %' + curRate.toFixed(1) + ' faiz duruşunun kalıcı olup olmayacağını test ediyor.')));
 
     var lagTr = '';
-    if (realR >= 5.0) {
-      lagTr = 'Sıkı para politikasının asıl etkisi 2–3 çeyrek gecikmeyle gelir: Bugünkü sıkılık ilerleyen çeyreklerde enflasyonu aşağı çekerken büyümede sert soğuma ve işsizlik artışı yaratabilir.';
+    if (isExtremeCut) {
+      lagTr = 'Bu büyüklükte bir faiz indirim şokunun yıkıcı faturası 2 çeyrek içinde ağırlaşarak gelir: Kırılan beklentiler ve kur geçişkenliği enflasyonu yeniden tırmandırırken rezerv tamponu (' + Number(st.reserveMonths || 0).toFixed(1) + ' ay) hızla eriyebilir.';
+    } else if (isExtremeHike) {
+      lagTr = 'Şok faiz artışının asıl daraltıcı dalgası 2–3 çeyrek sonra vuracak: İç talep ve yatırım sert daralırken işsizlik (%' + Number(st.unemployment || 0).toFixed(1) + ') ve bankacılık NPL oranı (%' + Number(st.npl || 0).toFixed(1) + ') keskin yükselebilir.';
+    } else if (realR >= 5.0) {
+      lagTr = 'Sıkı para politikasının (+' + realR.toFixed(1) + 'p reel) asıl etkisi 2–3 çeyrek gecikmeyle gelir: İlerleyen çeyreklerde enflasyon aşağı çekilirken büyümede (%' + Number(st.gdpGrowth || 0).toFixed(1) + ') soğuma ve işsizlikte artış riski izlenmeli.';
     } else if (realR < 0 && Number(st.gdpGrowth || 0) < 1.0) {
-      lagTr = 'Gevşek para politikasına rağmen büyüme zayıf ve enflasyon baskısı canlı (stagflasyon riski): Çıpalanmayan beklentiler 2–3 çeyrek içinde kur geçişkenliği ve kredi makası yoluyla ekonomik daralmayı derinleştirebilir.';
+      lagTr = 'Negatif reel faize (' + realR.toFixed(1) + 'p) rağmen büyüme zayıf (%' + Number(st.gdpGrowth || 0).toFixed(1) + ') ve enflasyon yüksek (stagflasyon): Çıpalanmayan beklentiler 2–3 çeyrek içinde kur geçişkenliğiyle daralmayı derinleştirebilir.';
     } else if (realR < 0 || Number(st.inflation || 0) > 15) {
-      lagTr = 'Gecikmeli aktarım burada aleyhine çalışabilir: Bugün yeterince çıpalanmayan beklentiler 2 çeyrek sonra kur geçişkenliği ve yapışkan enflasyon olarak geri dönebilir.';
+      lagTr = 'Gecikmeli aktarım burada aleyhine çalışabilir: ' + quarter + '. Çeyrekte çıpalanmayan beklentiler (güven ' + trustNow + '/100) 2 çeyrek sonra yapışkan enflasyon ve kur baskısı olarak geri dönebilir.';
     } else if (Number(st.currentAccount || 0) < -4.0 || Number(st.reserveMonths || 5) < 3.5) {
-      lagTr = 'Dış denge ve rezerv tamponu inceliyor; 2–3 çeyrek içinde dış finansman maliyeti (CDS) artarsa kur üzerinden yeni bir maliyet dalgası tetiklenebilir.';
+      lagTr = 'Dış denge ve rezerv tamponu (' + Number(st.reserveMonths || 0).toFixed(1) + ' ay) inceliyor; 2–3 çeyrek içinde CDS (' + Math.round(st.cds || 0) + ' bp) artarsa kur üzerinden yeni maliyet dalgası tetiklenebilir.';
     } else {
-      lagTr = 'Alınan kararların etkisinin yaklaşık yarısı 2. çeyrekte hissedilir; şu an gördüğün tablo henüz geçiş sürecinin ilk ayağı, ani yön değişimleri dengeyi bozabilir.';
+      lagTr = 'Alınan kararların etkisinin yaklaşık yarısı 2. çeyrekte hissedilir; şu an gördüğün ' + quarter + '. Çeyrek tablosu geçişin ilk ayağı, ani yön değişimleri dengeyi bozabilir.';
     }
 
     var questionTr = '';
-    if (Number(st.inflation || 0) > 12 && Number(st.unemployment || 0) > 9.5) {
-      questionTr = 'Aynı anda hem enflasyon hem işsizlik yüksek (stagflasyon riski). Önümüzdeki iki çeyrekte önceliğin hangisi olacak: Fiyat istikrarını mı kurtaracaksın, yoksa istihdamı mı koruyacaksın?';
+    if (isExtremeCut || isExtremeHike) {
+      questionTr = 'Tek çeyrekte faizi ' + (dRate > 0 ? '+' : '') + dRate.toFixed(1) + ' puan savurarak piyasa güvenini ' + trustNow + '/100 seviyesine indirdin. Bir sonraki çeyrekte öngörülebilir, kademeli bir patikaya dönüp güveni nasıl onaracaksın?';
+    } else if (Number(st.inflation || 0) > 12 && Number(st.unemployment || 0) > 9.5) {
+      questionTr = 'Hem enflasyon (%' + Number(st.inflation || 0).toFixed(1) + ') hem işsizlik (%' + Number(st.unemployment || 0).toFixed(1) + ') yüksek (stagflasyon). Önümüzdeki iki çeyrekte önceliğin fiyat istikrarı mı yoksa istihdam mı olacak?';
     } else if (Number(st.inflation || 0) > 10) {
-      questionTr = 'Enflasyonu kalıcı olarak indirmek için kısa vadeli büyüme kaybına ne kadar katlanmaya hazırsın? Maliye politikasını (harcama/vergi) para politikasıyla aynı yöne çekebilir misin?';
+      questionTr = 'Enflasyonu (%' + Number(st.inflation || 0).toFixed(1) + ') kalıcı olarak indirmek için kısa vadeli büyüme kaybına ne kadar katlanmaya hazırsın? Maliye politikasını aynı yöne çekebilir misin?';
     } else if (Number(st.unemployment || 0) > 10 || Number(st.gdpGrowth || 0) < 0.5) {
-      questionTr = 'Ekonomi soğuyor ve işsizlik artıyor. Enflasyon beklentilerini yeniden bozmadan büyümeyi canlandırmak için hangi aracı (faiz, kredi desteği veya kamu harcaması) seçmelisin?';
+      questionTr = 'Ekonomi soğuyor (büyüme %' + Number(st.gdpGrowth || 0).toFixed(1) + ') ve işsizlik artıyor. Enflasyon beklentilerini yeniden bozmadan üretimi hangi araçla destekleyeceksin?';
     } else {
-      questionTr = 'Mevcut istikrarı korumak için bir sonraki çeyrekte erken gevşeme tuzağına düşmeden beklentileri nasıl yöneteceksin?';
+      questionTr = 'Mevcut istikrarı (güven ' + trustNow + '/100) korumak için bir sonraki çeyrekte erken gevşeme tuzağına düşmeden beklentileri nasıl yöneteceksin?';
     }
 
     var mpcVoices = isEn ? [
@@ -1345,9 +1430,12 @@
     return validCount >= 4 ? out : null;
   }
 
+  var _lastBriefingDRate = 0;
+  var _lastBriefingHeadline = '';
+
   async function generateUnifiedQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, prevPolicy, lang, aiMode, households, prevAgents, projectId) {
     var mode = (aiMode === 'fast' || aiMode === 'deep' || aiMode === 'smart') ? aiMode : 'smart';
-    var fallback = buildDeterministicQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, lang, mode);
+    var fallback = buildDeterministicQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, lang, mode, prevPolicy);
 
     // 1. Pure Fast Mode: strictly 0 API quota, instant deterministic structured briefing
     if (mode === 'fast') return fallback;
@@ -1413,19 +1501,36 @@
       },
       shock: shock ? (shock.name || shock.nameEn || 'Macro Shock') : null,
       guidanceBreach: !!(guidanceEval && guidanceEval.breach),
+      whipsawAlert: (function () {
+        var dr = prevPolicy ? (Number(pol.policyRate || 0) - Number(prevPolicy.policyRate || 0)) : 0;
+        var reversed = (_lastBriefingDRate * dr < 0) && Math.abs(_lastBriefingDRate) >= 12 && Math.abs(dr) >= 12;
+        return {
+          dRate: Number(dr.toFixed(1)),
+          isExtremeSwing: Math.abs(dr) >= 15,
+          isWhipsawReversal: reversed,
+          prevQuarterDRate: Number(_lastBriefingDRate.toFixed(1)),
+          prevHeadlineAvoidRepeat: _lastBriefingHeadline.slice(0, 140)
+        };
+      })(),
       cohorts1000: cohortPayload
     };
 
     var sysPrompt = isEn
-      ? 'You are the Gökbörü Economics Tutor & 1,000-Agent Voice Synthesizer inside EconChess. Return ONLY valid JSON (no markdown fences) matching: {"equationAutopsy":"2-3 crisp causal sentences citing exact numbers","mpcVoices":[{"role":"Market & Expectations Impact","stance":"dove","comment":"1-2 crisp sentences"},{"role":"What Awaits in 2–3 Quarters?","stance":"stability","comment":"1-2 crisp sentences"},{"role":"Question to Ask Yourself","stance":"hawk","comment":"1 crisp Socratic question"}],"riskNote":"1 crisp forward risk sentence","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. STRICT VOICE RULES: (1) Every agent reaction MUST reflect that cohort\'s live stress, trust, incPct, dsti, and this quarter\'s policy levers. (2) NEVER repeat prevQuote. (3) A01 (Minimum-Wage Worker), A07 (Retiree), A08 (Farmer) MUST speak in plain everyday/worker/farmer language (groceries, rent, pension, diesel, fertilizer, harvest) and NEVER use words like quarter, basis points, output gap, UIP, Taylor, CDS, DSTI, REER. (4) A05 (Bank CEO), A06 (Foreign Investor), A11 (Academic), A12 (Wealthy Asset Holder) speak in their own professional/wealth register. (5) NEVER invert delta directions or claim tight policy when realRate < 0.'
-      : 'Sen EconChess içindeki Gökbörü İktisat Hocası ve 1.000 Ajan Sentezleyicisisin. YALNIZCA geçerli JSON döndür (markdown çiti yok): {"equationAutopsy":"ham sayılarla 2-3 net nedensellik cümlesi","mpcVoices":[{"role":"Piyasa ve Beklenti Etkisi","stance":"dove","comment":"1-2 net cümle"},{"role":"2–3 Çeyrek Sonra Ne Olabilir?","stance":"stability","comment":"1-2 net cümle"},{"role":"Kendine Sorman Gereken Soru","stance":"hawk","comment":"1 net Sokratik soru"}],"riskNote":"1 net izleme/risk notu","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. KESİN SES VE GERÇEKLİK KURALLARI: (1) Her kesimin yorumu cohorts1000 içindeki kendi canlı stres, güven, incPct, dsti, mutfakEnflasyonu ve bu dönemdeki politika hamlelerine göre özgün 1-2 cümle olmalı. (2) prevQuote cümlesini ASLA tekrarlama. (3) A01 (Asgari Ücretli İşçi), A07 (Emekli) ve A08 (Tarım Üreticisi/Çiftçi) KESİNLİKLE günlük halk/işçi/çiftçi diliyle (pazar filesi, kira, fatura, emekli maaşı, mazot, gübre, tarla, hasat) konuşmalı; bu 3 kesimde ASLA "çeyrek", "çeyrektir", "baz puan", "output gap", "UIP", "Taylor", "CDS", "DSTI", "REER" geçmemeli. (4) A04 (İhracatçı), A05 (Banka Müdürü), A06 (Yabancı Yatırımcı), A11 (Akademisyen), A12 (Üst Gelir & Varlık Sahibi) kendi mesleki/servet dilinde konuşmalı. (5) Değişim yönlerinin tersini ASLA yazma; realRate < 0 iken "sıkı para politikası" deme.';
+      ? 'You are the Gökbörü Economics Tutor & 1,000-Agent Voice Synthesizer inside EconChess. Return ONLY valid JSON (no markdown fences) matching: {"equationAutopsy":"2-3 crisp causal sentences citing exact numbers","mpcVoices":[{"role":"Market & Expectations Impact","stance":"dove","comment":"1-2 crisp sentences"},{"role":"What Awaits in 2–3 Quarters?","stance":"stability","comment":"1-2 crisp sentences"},{"role":"Question to Ask Yourself","stance":"hawk","comment":"1 crisp Socratic question"}],"riskNote":"1 crisp forward risk sentence","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. STRICT REALISM & VOICE RULES: (1) If whipsawAlert.isExtremeSwing or isWhipsawReversal is true (e.g. |dRate| >= 15pp or 65%->0%->65%), IMMEDIATELY confront the reckless policy whipsaw with blunt shock/alarm in equationAutopsy, all 3 mpcVoices, AND the 12 agentReactions—NEVER write calm textbook boilerplate! (2) Every agent reaction MUST reflect that cohort\'s live stress, trust, incPct, dsti, and this quarter\'s policy levers. (3) NEVER repeat prevQuote or prevHeadlineAvoidRepeat. (4) A01 (Minimum-Wage Worker), A07 (Retiree), A08 (Farmer) MUST speak in plain everyday/worker/farmer language (groceries, rent, pension, diesel, fertilizer, harvest) and NEVER use words like quarter, basis points, output gap, UIP, Taylor, CDS, DSTI, REER. (5) A05 (Bank CEO), A06 (Foreign Investor), A11 (Economist), A12 (Wealthy Asset Holder) speak in their own professional/wealth register. (6) NEVER invert delta directions or claim tight policy when realRate < 0.'
+      : 'Sen EconChess içindeki Gökbörü İktisat Hocası ve 1.000 Ajan Sentezleyicisisin. YALNIZCA geçerli JSON döndür (markdown çiti yok): {"equationAutopsy":"ham sayılarla 2-3 net nedensellik cümlesi","mpcVoices":[{"role":"Piyasa ve Beklenti Etkisi","stance":"dove","comment":"1-2 net cümle"},{"role":"2–3 Çeyrek Sonra Ne Olabilir?","stance":"stability","comment":"1-2 net cümle"},{"role":"Kendine Sorman Gereken Soru","stance":"hawk","comment":"1 net Sokratik soru"}],"riskNote":"1 net izleme/risk notu","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. KESİN GERÇEKLİK VE SES KURALLARI: (1) whipsawAlert.isExtremeSwing veya isWhipsawReversal true ise (ör. |dRate| >= 15 puan veya 65%->0%->65% savrulması), equationAutopsy, 3 mpcVoices kutusu VE 12 kesim tepkisinde bu olağanüstü politika savrulmasını ve piyasa şokunu DOĞRUDAN, SERT VE GERÇEKÇİ biçimde yüzüne vur — ASLA sakin ders kitabı klişesi yazma! (2) Her kesimin yorumu cohorts1000 içindeki kendi canlı stres, güven, incPct, dsti, mutfakEnflasyonu ve bu dönemdeki faiz/politika hamlelerine göre özgün 1-2 cümle olmalı. (3) prevQuote ve prevHeadlineAvoidRepeat cümlelerini ASLA tekrarlama. (4) A01 (Asgari Ücretli İşçi), A07 (Emekli) ve A08 (Tarım Üreticisi/Çiftçi) KESİNLİKLE günlük halk/işçi/çiftçi diliyle (pazar filesi, kira, fatura, emekli maaşı, mazot, gübre, tarla, hasat) konuşmalı; bu 3 kesimde ASLA "çeyrek", "çeyrektir", "baz puan", "output gap", "UIP", "Taylor", "CDS", "DSTI", "REER" geçmemeli. (5) A04 (İhracatçı), A05 (Banka Müdürü), A06 (Yabancı Yatırımcı), A11 (Ekonomist), A12 (Üst Gelir & Varlık Sahibi) kendi mesleki/servet dilinde konuşmalı. (6) Değişim yönlerinin tersini ASLA yazma; realRate < 0 iken "sıkı para politikası" deme.';
 
     try {
-      var llm = await callMultiLlm(
-        sysPrompt,
-        JSON.stringify(payloadData),
-        { temperature: 0.35, maxTokens: 1600, timeoutMs: 14000, jsonMode: true }
-      );
+      var llm = await Promise.race([
+        callMultiLlm(
+          sysPrompt,
+          JSON.stringify(payloadData),
+          { temperature: 0.42, maxTokens: 2400, timeoutMs: 12000, jsonMode: true }
+        ),
+        new Promise(function (resolve) {
+          setTimeout(function () { resolve({ ok: false, isLive: false, text: '', attempts: [{ tier: 'deadline', status: 'TIMEOUT' }] }); }, 14500);
+        })
+      ]);
+      _lastBriefingDRate = payloadData.deltas.dRate || 0;
 
       if (llm && llm.text) {
         var cleanTxt = String(llm.text).trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '');
@@ -1461,6 +1566,7 @@
           try {
             if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(cacheKey, JSON.stringify(liveBrief));
           } catch (_) {}
+          _lastBriefingHeadline = liveBrief.equationAutopsy || '';
           return liveBrief;
         } else {
           fallback.sanityPassed = false;

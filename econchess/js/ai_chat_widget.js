@@ -723,6 +723,53 @@
       var dRes = prev ? (Number(st.fxReserves || 0) - Number(prev.fxReserves || 0)) : 0;
       var topStressed = (app.latestAgents || []).slice().sort(function (a, b) { return (b.stress || 0) - (a.stress || 0); })[0];
 
+      // 0. PRIORITY-0 (v2.1.0): Policy Whipsaw / Extreme Shock Detector (fires immediately!)
+      var histArr = Array.isArray(app.history) ? app.history : [];
+      var prevDRate = 0;
+      if (histArr.length >= 3) {
+        var hPrev = histArr[histArr.length - 2];
+        var hPrev2 = histArr[histArr.length - 3];
+        if (hPrev && hPrev2 && hPrev.policy && hPrev2.policy) {
+          prevDRate = Number(hPrev.policy.policyRate || 0) - Number(hPrev2.policy.policyRate || 0);
+        }
+      }
+      var isWhipsawRev = (prevDRate * dRate < 0) && Math.abs(prevDRate) >= 12 && Math.abs(dRate) >= 12;
+      if (isWhipsawRev) {
+        var revTopic = 'whipsaw_rev_q' + app.quarter;
+        showNudge(
+          app,
+          revTopic,
+          'Ne yaptığının farkında mısın? Politika faizini ardışık çeyreklerde tersine savurdun (%' + Number(prev.policyRate || 0).toFixed(1) + ' → %' + Number(pol.policyRate || 0).toFixed(1) + ', ' + (dRate > 0 ? '+' : '') + dRate.toFixed(1) + ' puan). Bu ölçekte savrulma güveni sıfırlar ve piyasayı kilitler!',
+          'Are you aware of what you just did? Reversing the policy rate wildly (' + Number(prev.policyRate || 0).toFixed(1) + '% → ' + Number(pol.policyRate || 0).toFixed(1) + '%, ' + (dRate > 0 ? '+' : '') + dRate.toFixed(1) + ' pp) destroys central bank credibility and locks up market transmission!',
+          'Faizi ardışık çeyreklerde ' + (dRate > 0 ? '+' : '') + dRate.toFixed(1) + ' puan tersine savurmamın (policy whipsaw) kur, CDS, güven ve bankacılık bilançosuna yıkıcı etkisini açıklar mısın?',
+          'Explain the destructive impact of my policy rate whipsaw (' + (dRate > 0 ? '+' : '') + dRate.toFixed(1) + ' pp reversal) on FX, CDS, credibility, and banking balance sheets.'
+        );
+        return;
+      }
+      if (Math.abs(dRate) >= 15) {
+        var shockTopic = 'extreme_rate_q' + app.quarter;
+        if (dRate <= -15) {
+          showNudge(
+            app,
+            shockTopic,
+            'Dur bir saniye! Enflasyon %' + Number(st.inflation || 0).toFixed(1) + ' iken faizi tek çeyrekte ' + dRate.toFixed(1) + ' puan indirip %' + Number(pol.policyRate || 0).toFixed(1) + ' yaptın. Reel faiz ' + realRate.toFixed(1) + ' puana gömüldü; kur ve CDS krizi kapıda!',
+            'Hold on! Cutting the rate by ' + dRate.toFixed(1) + ' pp in one quarter down to ' + Number(pol.policyRate || 0).toFixed(1) + '% with CPI at ' + Number(st.inflation || 0).toFixed(1) + '% buries real rates at ' + realRate.toFixed(1) + ' pp—an FX and CDS crisis is imminent!',
+            'Enflasyon %' + Number(st.inflation || 0).toFixed(1) + ' iken faizi tek çeyrekte ' + dRate.toFixed(1) + ' puan indirmemin yaratacağı kur şoku ve sermaye kaçışını canlı rakamlarımla analiz et.',
+            'Analyze the FX shock and capital flight triggered by slashing rates ' + dRate.toFixed(1) + ' pp in a single quarter with ' + Number(st.inflation || 0).toFixed(1) + '% inflation.'
+          );
+        } else {
+          showNudge(
+            app,
+            shockTopic,
+            'Dikkat! Faizi tek çeyrekte +' + dRate.toFixed(1) + ' puan sıçratıp %' + Number(pol.policyRate || 0).toFixed(1) + ' yaptın. Bu ölçekte ani şok kredi piyasasını dondurur, KOBİ ve bankalarda takipteki kredileri patlatır!',
+            'Warning! Hiking rates by +' + dRate.toFixed(1) + ' pp in one quarter to ' + Number(pol.policyRate || 0).toFixed(1) + '% freezes credit markets and triggers a surge in SME defaults and bank NPLs!',
+            'Faizi tek çeyrekte +' + dRate.toFixed(1) + ' puan artırmamın kredi piyasası, işsizlik ve takipteki krediler (NPL) üzerindeki şok etkisini analiz et.',
+            'Analyze the shock impact of hiking rates +' + dRate.toFixed(1) + ' pp in a single quarter on credit markets, unemployment, and bank NPLs.'
+          );
+        }
+        return;
+      }
+
       // 1. 2-Quarter Monetary Transmission Lag (especially Q1-Q3 rate hike)
       if ((app.quarter === 1 || app.quarter === 2) && dRate >= 1.0 && !shownNudgeTopics.transmission_lag) {
         showNudge(
