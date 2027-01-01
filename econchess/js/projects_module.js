@@ -229,6 +229,7 @@
     if (app.households && (!Array.isArray(app.households.agents) || !app.households.agents.length) && root.EconChessAgents && root.EconChessAgents.createHouseholdPopulation) {
       var rebuilt = root.EconChessAgents.createHouseholdPopulation(app.households.gini || (app.currentState && app.currentState.gini) || 0.36, app.currentState, app.households.seed);
       rebuilt.repTraces = app.households.repTraces || rebuilt.repTraces;
+      if (app.households.cohortSummaries) rebuilt.cohortSummaries = app.households.cohortSummaries;
       app.households = rebuilt;
     }
     app.preHistory = cloneSafe(s.preHistory || []);

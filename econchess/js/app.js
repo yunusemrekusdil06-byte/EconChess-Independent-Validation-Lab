@@ -553,11 +553,31 @@
       } else {
         app.aiPulseLoading = true;
         if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
-        root.EconChessAI.generateUnifiedQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, prevPolicy, app.lang, activeAiMode).then(function (briefRes) {
+        root.EconChessAI.generateUnifiedQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, prevPolicy, app.lang, activeAiMode, app.households, app.latestAgents).then(function (briefRes) {
           if (app.quarter !== targetQ) return;
           app.aiPulseLoading = false;
           app.aiBriefing = briefRes;
           app.aiQuarterPulse = briefRes;
+          if (briefRes && briefRes.agentReactions && Array.isArray(app.latestAgents)) {
+            var rxMap = briefRes.agentReactions;
+            var updatedAny = false;
+            for (var ri = 0; ri < app.latestAgents.length; ri++) {
+              var agItem = app.latestAgents[ri];
+              if (agItem && agItem.code && rxMap[agItem.code]) {
+                agItem.quote = rxMap[agItem.code];
+                agItem.aiVoiced = true;
+                updatedAny = true;
+              }
+            }
+            if (updatedAny && root.EconChessCockpit) {
+              if (typeof root.EconChessCockpit.renderPersonas === 'function') {
+                root.EconChessCockpit.renderPersonas(app, app.latestAgents);
+              }
+              if (typeof root.EconChessCockpit.syncOpenAgentXrayModal === 'function') {
+                root.EconChessCockpit.syncOpenAgentXrayModal(app);
+              }
+            }
+          }
           if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
         }).catch(function () {
           if (app.quarter === targetQ) {

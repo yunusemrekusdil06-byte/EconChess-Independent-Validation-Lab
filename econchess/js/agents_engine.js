@@ -1,8 +1,9 @@
 /* === agents_engine.js === */
 /**
- * EconChess Platform v1.4 — 1,000 Heterogeneous Monte Carlo Households + 12 Dynamic Memory-Driven Societal Profiles
- * Seeded reproducible PRNG, idiosyncratic employment/debt/default transitions, 21-point Lorenz & Palma ratio.
- * Deterministic numeric-to-prose consistency guard (auditAgentConsistency). Zero Emojis.
+ * EconChess Platform v1.9.0 — 1,000 Heterogeneous Monte Carlo Micro-Agents Partitioned Across 12 Authentic Societal Cohorts
+ * Single Source of Truth (SSOT): card stress/trust/income === modal header === balance-sheet trace history (zero divergence).
+ * Seeded reproducible PRNG, stratum-authentic economic channels, 21-point Lorenz & Palma ratio, AI Cohort Payload Bridge,
+ * and Persona-Voice Consistency Guard (zero economist jargon for workers, retirees, or farmers). Zero Emojis.
  */
 (function (root) {
   'use strict';
@@ -18,7 +19,7 @@
     return Math.round(v * p) / p;
   }
 
-  // Deterministic seeded PRNG (Mulberry32) for reproducible Monte Carlo household transitions
+  // Deterministic seeded PRNG (Mulberry32) for reproducible Monte Carlo micro-agent transitions
   function mulberry32(seed) {
     var a = (seed >>> 0) || 133791;
     return function () {
@@ -69,21 +70,34 @@
     return TIER_MAP[tierKey] || TIERS[2];
   }
 
-  // 12 Societal Groups (A01-A12) mapped proportionally via hhPct across N=1000 (or legacy N=20)
+  // 12 Societal Cohorts (A01-A12): contiguous, non-overlapping partition of all 1,000 micro-agents (sum === 1000)
+  // Ordered in display order A01..A12; startIdx..endIdx map to income-sorted indices [0..999]
   var TEN_AGENT_SPECS = [
-    { id: 'A01', hhPct: 0.06, hhIdx: 60,  roleTr: 'Asgari Ücretli İşçi',            roleEn: 'Minimum-Wage Worker',        sectorTr: 'Hanehalkı / Emek',       sectorEn: 'Household / Labor' },
-    { id: 'A02', hhPct: 0.36, hhIdx: 360, roleTr: 'Orta Gelirli Borçlu',            roleEn: 'Indebted Middle-Income',     sectorTr: 'Tüketici Kredisi',       sectorEn: 'Consumer Credit' },
-    { id: 'A03', hhPct: 0.62, hhIdx: 620, roleTr: 'KOBİ Sahibi',                    roleEn: 'SME Business Owner',         sectorTr: 'İç Pazar / İmalat',      sectorEn: 'Domestic SME' },
-    { id: 'A04', hhPct: 0.76, hhIdx: 760, roleTr: 'İhracatçı Sanayici',             roleEn: 'Exporting Industrialist',    sectorTr: 'Dış Ticaret / Sanayi',   sectorEn: 'Export / Industry' },
-    { id: 'A05', hhPct: 0.90, hhIdx: 900, roleTr: 'Ticari Banka Genel Müdürü',      roleEn: 'Commercial Bank CEO',        sectorTr: 'Bankacılık Sektörü',     sectorEn: 'Banking Sector' },
-    { id: 'A06', hhPct: 0.95, hhIdx: 950, roleTr: 'Yabancı Portföy Yatırımcısı',    roleEn: 'Foreign Portfolio Investor', sectorTr: 'Küresel Sermaye',        sectorEn: 'Global Capital' },
-    { id: 'A07', hhPct: 0.12, hhIdx: 120, roleTr: 'Sabit Gelirli Emekli',           roleEn: 'Fixed-Income Retiree',       sectorTr: 'Sosyal Güvenlik',        sectorEn: 'Pension / Fixed' },
-    { id: 'A08', hhPct: 0.26, hhIdx: 260, roleTr: 'Tarım Üreticisi',                roleEn: 'Agricultural Producer',      sectorTr: 'Gıda ve Girdi Zinciri',  sectorEn: 'Agri / Food Chain' },
-    { id: 'A09', hhPct: 0.56, hhIdx: 560, roleTr: 'Teknoloji Girişimcisi',          roleEn: 'Tech Startup Founder',       sectorTr: 'Girişim ve İnovasyon',   sectorEn: 'Tech & Venture' },
-    { id: 'A10', hhPct: 0.82, hhIdx: 820, roleTr: 'İnşaat ve Konut Müteahhidi',     roleEn: 'Real Estate Developer',      sectorTr: 'Konut Kredisi Kanalı',   sectorEn: 'Housing Credit' },
-    { id: 'A11', hhPct: 0.68, hhIdx: 680, roleTr: 'Ekonomist',                      roleEn: 'Market Economist',           sectorTr: 'Makro Analiz & Yorum',   sectorEn: 'Macro Analysis & Commentary', isAcademic: true },
-    { id: 'A12', hhPct: 0.96, hhIdx: 960, roleTr: 'Yerli Üst Gelir & Varlık Sahibi', roleEn: 'High-Income Asset Holder',  sectorTr: 'Servet & Mevduat',       sectorEn: 'Wealth & Deposits' }
+    { id: 'A01', startIdx: 0,   endIdx: 179, count: 180, hhPct: 0.09,  hhIdx: 90,  foodBase: 0.62, omegaB: 0.55, omegaW: 0.22, everydayVoice: true,  roleTr: 'Asgari Ücretli İşçi',            roleEn: 'Minimum-Wage Worker',        sectorTr: 'Hanehalkı / Emek',       sectorEn: 'Household / Labor' },
+    { id: 'A02', startIdx: 420, endIdx: 569, count: 150, hhPct: 0.495, hhIdx: 495, foodBase: 0.42, omegaB: 1.55, omegaW: 0.85, everydayVoice: false, roleTr: 'Orta Gelirli Borçlu',            roleEn: 'Indebted Middle-Income',     sectorTr: 'Tüketici Kredisi',       sectorEn: 'Consumer Credit' },
+    { id: 'A03', startIdx: 610, endIdx: 729, count: 120, hhPct: 0.67,  hhIdx: 670, foodBase: 0.31, omegaB: 1.30, omegaW: 1.85, everydayVoice: false, roleTr: 'KOBİ Sahibi',                    roleEn: 'SME Business Owner',         sectorTr: 'İç Pazar / İmalat',      sectorEn: 'Domestic SME' },
+    { id: 'A04', startIdx: 760, endIdx: 829, count: 70,  hhPct: 0.795, hhIdx: 795, foodBase: 0.22, omegaB: 1.15, omegaW: 2.55, everydayVoice: false, roleTr: 'İhracatçı Sanayici',             roleEn: 'Exporting Industrialist',    sectorTr: 'Dış Ticaret / Sanayi',   sectorEn: 'Export / Industry' },
+    { id: 'A05', startIdx: 880, endIdx: 919, count: 40,  hhPct: 0.90,  hhIdx: 900, foodBase: 0.16, omegaB: 0.45, omegaW: 3.30, everydayVoice: false, roleTr: 'Ticari Banka Genel Müdürü',      roleEn: 'Commercial Bank CEO',        sectorTr: 'Bankacılık Sektörü',     sectorEn: 'Banking Sector' },
+    { id: 'A06', startIdx: 920, endIdx: 949, count: 30,  hhPct: 0.935, hhIdx: 935, foodBase: 0.14, omegaB: 0.25, omegaW: 3.90, everydayVoice: false, roleTr: 'Yabancı Portföy Yatırımcısı',    roleEn: 'Foreign Portfolio Investor', sectorTr: 'Küresel Sermaye',        sectorEn: 'Global Capital' },
+    { id: 'A07', startIdx: 180, endIdx: 319, count: 140, hhPct: 0.25,  hhIdx: 250, foodBase: 0.56, omegaB: 0.40, omegaW: 0.45, everydayVoice: true,  roleTr: 'Sabit Gelirli Emekli',           roleEn: 'Fixed-Income Retiree',       sectorTr: 'Sosyal Güvenlik',        sectorEn: 'Pension / Fixed' },
+    { id: 'A08', startIdx: 320, endIdx: 419, count: 100, hhPct: 0.37,  hhIdx: 370, foodBase: 0.48, omegaB: 1.25, omegaW: 0.70, everydayVoice: true,  roleTr: 'Tarım Üreticisi',                roleEn: 'Agricultural Producer',      sectorTr: 'Gıda ve Girdi Zinciri',  sectorEn: 'Agri / Food Chain' },
+    { id: 'A09', startIdx: 570, endIdx: 609, count: 40,  hhPct: 0.59,  hhIdx: 590, foodBase: 0.26, omegaB: 0.90, omegaW: 1.60, everydayVoice: false, roleTr: 'Teknoloji Girişimcisi',          roleEn: 'Tech Startup Founder',       sectorTr: 'Girişim ve İnovasyon',   sectorEn: 'Tech & Venture' },
+    { id: 'A10', startIdx: 830, endIdx: 879, count: 50,  hhPct: 0.855, hhIdx: 855, foodBase: 0.20, omegaB: 1.45, omegaW: 2.80, everydayVoice: false, roleTr: 'İnşaat ve Konut Müteahhidi',     roleEn: 'Real Estate Developer',      sectorTr: 'Konut Kredisi Kanalı',   sectorEn: 'Housing Credit' },
+    { id: 'A11', startIdx: 730, endIdx: 759, count: 30,  hhPct: 0.745, hhIdx: 745, foodBase: 0.24, omegaB: 0.55, omegaW: 2.10, everydayVoice: false, roleTr: 'Ekonomist',                      roleEn: 'Market Economist',           sectorTr: 'Makro Analiz & Yorum',   sectorEn: 'Macro Analysis & Commentary', isAcademic: true },
+    { id: 'A12', startIdx: 950, endIdx: 999, count: 50,  hhPct: 0.975, hhIdx: 975, foodBase: 0.15, omegaB: 0.30, omegaW: 4.10, everydayVoice: false, roleTr: 'Yerli Üst Gelir & Varlık Sahibi', roleEn: 'High-Income Asset Holder',  sectorTr: 'Servet & Mevduat',       sectorEn: 'Wealth & Deposits' }
   ];
+
+  var SPEC_BY_ID = {};
+  for (var sp = 0; sp < TEN_AGENT_SPECS.length; sp++) { SPEC_BY_ID[TEN_AGENT_SPECS[sp].id] = TEN_AGENT_SPECS[sp]; }
+
+  function findSpecForIndex(i, n) {
+    var scaled = (n === HOUSEHOLD_COUNT) ? i : Math.min(HOUSEHOLD_COUNT - 1, Math.floor((i / Math.max(1, n)) * HOUSEHOLD_COUNT));
+    for (var s = 0; s < TEN_AGENT_SPECS.length; s++) {
+      var spObj = TEN_AGENT_SPECS[s];
+      if (scaled >= spObj.startIdx && scaled <= spObj.endIdx) return spObj;
+    }
+    return TEN_AGENT_SPECS[0];
+  }
 
   function resolveHousehold(agents, spec) {
     if (!agents || !agents.length) return null;
@@ -105,24 +119,170 @@
     return fallback !== undefined ? fallback : 66;
   }
 
+  // Single Source of Truth: compute exact cohort-level summaries across all 1,000 agents
+  function computeCohortSummaries(agents) {
+    var buckets = {};
+    for (var s = 0; s < TEN_AGENT_SPECS.length; s++) {
+      var spObj = TEN_AGENT_SPECS[s];
+      buckets[spObj.id] = {
+        id: spObj.id,
+        count: 0,
+        startIdx: spObj.startIdx,
+        endIdx: spObj.endIdx,
+        sumStress: 0,
+        sumTrust: 0,
+        sumInc: 0,
+        sumPrevInc: 0,
+        sumDsti: 0,
+        sumDebt: 0,
+        sumWealth: 0,
+        sumMutfak: 0,
+        sumHs: 0,
+        unempCount: 0,
+        defCount: 0
+      };
+    }
+
+    var n = (agents && agents.length) ? agents.length : 0;
+    for (var i = 0; i < n; i++) {
+      var a = agents[i];
+      if (!a) continue;
+      var cid = a.cohortId && buckets[a.cohortId] ? a.cohortId : findSpecForIndex(i, n).id;
+      a.cohortId = cid;
+      var b = buckets[cid];
+      b.count += 1;
+      b.sumStress += Number(a.stress || 40);
+      b.sumTrust += Number(getAgentTrust(a, 65));
+      b.sumInc += Number(a.realIncome || 100);
+      b.sumPrevInc += Number(a.prevRealIncome || a.realIncome || 100);
+      b.sumDsti += Number(a.dsti || 25);
+      b.sumDebt += Number(a.debtStock || 0);
+      b.sumWealth += Number(a.liquidWealth || 50);
+      b.sumMutfak += Number(a.mutfakEnflasyonu || 0);
+      b.sumHs += Number(getAgentHighStress(a));
+      if (a.emp === 0) b.unempCount += 1;
+      if (a.def === 1) b.defCount += 1;
+    }
+
+    var out = {};
+    for (var k = 0; k < TEN_AGENT_SPECS.length; k++) {
+      var id = TEN_AGENT_SPECS[k].id;
+      var bk = buckets[id];
+      var cnt = Math.max(1, bk.count);
+      var meanInc = bk.sumInc / cnt;
+      var meanPrevInc = bk.sumPrevInc / cnt;
+      out[id] = {
+        id: id,
+        count: bk.count,
+        startIdx: bk.startIdx,
+        endIdx: bk.endIdx,
+        stress: Math.round(clamp(bk.sumStress / cnt, 5, 98)),
+        trust: Math.round(clamp(bk.sumTrust / cnt, 5, 98)),
+        realIncome: roundTo(meanInc, 1),
+        incPct: roundTo(((meanInc - meanPrevInc) / Math.max(1, meanPrevInc)) * 100, 1),
+        dsti: roundTo(bk.sumDsti / cnt, 1),
+        debtStock: roundTo(bk.sumDebt / cnt, 1),
+        liquidWealth: roundTo(bk.sumWealth / cnt, 1),
+        mutfakEnflasyonu: roundTo(bk.sumMutfak / cnt, 1),
+        highStressStreak: Math.round(bk.sumHs / cnt),
+        unempRate: roundTo((bk.unempCount / cnt) * 100, 1),
+        defaultRate: roundTo((bk.defCount / cnt) * 100, 1)
+      };
+    }
+    return out;
+  }
+
+  function computeCohortTargetStress(cid, a, ctx) {
+    var pi = ctx.pi, growth = ctx.growth, fxPct = ctx.fxPct, realRate = ctx.realRate, realDepRate = ctx.realDepRate;
+    var loanRate = ctx.loanRate, unemp = ctx.unemp, cds = ctx.cds, reer = ctx.reer, npl = ctx.npl, car = ctx.car;
+    var nim = ctx.nim, pmi = ctx.pmi, capFlow = ctx.capFlow, cred = ctx.cred, macroTrust = ctx.macroTrust;
+    var pol = ctx.policy || {};
+    var breach = !!ctx.breach;
+    var transmissionBroken = !!ctx.transmissionBroken;
+    var rqRaw = isFinite(Number(pol.rediscountQuota)) ? Number(pol.rediscountQuota) : 4.0;
+    var rqEff = rqRaw > 20 ? (rqRaw / 15.0) : rqRaw;
+    var taxW = Number(pol.taxWedge !== undefined ? pol.taxWedge : 30);
+    var corpT = Number(pol.corpTaxRate !== undefined ? pol.corpTaxRate : 22);
+    var govS = Number(pol.govSpending !== undefined ? pol.govSpending : 26);
+    var rr = Number(pol.tlReserveReq !== undefined ? pol.tlReserveReq : 10);
+    var ltv = Number(pol.ltvLimit !== undefined ? pol.ltvLimit : 70);
+    var dstiLim = Number(pol.dstiLimit !== undefined ? pol.dstiLimit : 42);
+    var tar = Number(pol.tariffRate !== undefined ? pol.tariffRate : 6);
+    var sub = Number(pol.exportSubsidy !== undefined ? pol.exportSubsidy : 2);
+    var bondOp = Number(pol.bondOperation || 0);
+
+    switch (cid) {
+      case 'A01': // Minimum-Wage Worker
+        return 22 + a.mutfakEnflasyonu * 1.16 + a.dsti * 0.48 + Math.max(0, unemp - 5) * 2.3 + (a.emp === 0 ? 14 : 0) + Math.max(0, taxW - 30) * 0.85;
+      case 'A02': // Indebted Middle-Income
+        return 18 + a.mutfakEnflasyonu * 0.68 + a.dsti * 0.78 + Math.max(0, loanRate - 14) * 0.55 + Math.max(0, unemp - 5) * 1.1 + (a.emp === 0 ? 11 : 0);
+      case 'A03': // SME Business Owner
+        return 20 + a.mutfakEnflasyonu * 0.32 + a.dsti * 0.38 + (loanRate - 14) * 0.95 + (corpT - 22) * 1.55 - (pmi - 50) * 1.75 - bondOp * 0.45;
+      case 'A04': // Exporting Industrialist
+        return 38 - fxPct * 1.9 + (reer - 95) * 0.85 - (rqEff - 4) * 1.05 + Math.max(0, tar - 10) * 1.10 - (sub - 2) * 1.55 + cds * 0.03;
+      case 'A05': // Commercial Bank CEO
+        return 24 + npl * 4.3 + (rr - 10) * 1.35 - (car - 12) * 2.1 + Math.max(0, 2.5 - nim) * 9.5 - bondOp * 0.35;
+      case 'A06': // Foreign Portfolio Investor
+        return 22 + cds * 0.08 - realRate * 2.35 + (breach ? 20 : 0) - (cred - 50) * 0.38 + Math.max(0, bondOp) * 0.6;
+      case 'A07': // Fixed-Income Retiree
+        return 24 + a.mutfakEnflasyonu * 1.12 + a.dsti * 0.30 + Math.max(0, pi - 12) * 0.45 - Math.max(0, govS - 26) * 0.8;
+      case 'A08': // Agricultural Producer
+        return 30 + Math.max(0, fxPct) * 3.1 + (loanRate - 12) * 0.95 + a.mutfakEnflasyonu * 0.38 - (govS - 24) * 1.15;
+      case 'A09': // Tech Startup Founder
+        return 28 + cds * 0.06 + (corpT - 20) * 1.45 - capFlow * 2.4 - growth * 1.9 - bondOp * 0.35;
+      case 'A10': // Real Estate Developer
+        return 32 + (75 - ltv) * 1.25 + (loanRate - 12) * 1.35 + (45 - dstiLim) * 0.85 - growth * 1.7;
+      case 'A11': // Market Economist
+        return 18 + (100 - macroTrust) * 0.62 + (transmissionBroken ? 12 : 0) + (breach ? 8 : 0) + Math.abs(realRate - 2.0) * 0.55;
+      case 'A12': // High-Income Asset Holder
+        return 22 - realDepRate * 2.15 + Math.max(0, fxPct) * 1.35 + cds * 0.04 + Math.max(0, corpT - 24) * 1.15 + (breach ? 8 : 0) + Math.max(0, bondOp) * 0.45;
+      default:
+        return 20 + a.mutfakEnflasyonu * 0.8 + a.dsti * 0.5;
+    }
+  }
+
   function createHouseholdPopulation(initialGini, initialState, customSeed) {
     var n = HOUSEHOLD_COUNT;
     var g0 = clamp(initialGini || 0.34, 0.20, 0.68);
     var sigmaY = Math.SQRT2 * invNormCDF((g0 + 1.0) / 2.0);
     var muY = Math.log(100.0) - 0.5 * sigmaY * sigmaY;
-    var dep0 = initialState && typeof initialState.depositRate === 'number' ? initialState.depositRate : 9.0;
-    var inf0 = initialState && typeof initialState.inflation === 'number' ? initialState.inflation : 8.5;
-    var unemp0 = clamp(initialState && typeof initialState.unemployment === 'number' ? initialState.unemployment : 8.0, 2.0, 35.0) / 100.0;
-    var cred0 = initialState && typeof initialState.credibility === 'number' ? initialState.credibility : 66;
-    var r0 = Math.max(0.04, (dep0 + 3.0) / 100.0);
+    var st0 = initialState || {};
+    var dep0 = typeof st0.depositRate === 'number' ? st0.depositRate : 9.0;
+    var inf0 = typeof st0.inflation === 'number' ? st0.inflation : 8.5;
+    var unemp0 = clamp(typeof st0.unemployment === 'number' ? st0.unemployment : 8.0, 2.0, 35.0) / 100.0;
+    var cred0 = typeof st0.trustIndex === 'number' ? st0.trustIndex : (typeof st0.credibility === 'number' ? st0.credibility : 66);
+    var loan0 = typeof st0.commercialLoanRate === 'number' ? st0.commercialLoanRate : (dep0 + 3.2 + (Number(st0.cds || 150) / 220));
+    var r0 = Math.max(0.04, loan0 / 100.0);
 
     var seed = typeof customSeed === 'number'
       ? (customSeed >>> 0)
-      : (Math.round(g0 * 10000) * 31 + Math.round(inf0 * 100) * 17 + Math.round((initialState && initialState.gdp ? initialState.gdp : 800) * 7) + 2026) >>> 0;
+      : (Math.round(g0 * 10000) * 31 + Math.round(inf0 * 100) * 17 + Math.round((st0.gdp ? st0.gdp : 800) * 7) + 2026) >>> 0;
     var rng = mulberry32(seed);
 
     var agents = new Array(n);
     var tierSize = n / 5;
+
+    var ctx0 = {
+      pi: inf0,
+      growth: typeof st0.gdpGrowth === 'number' ? st0.gdpGrowth : 2.5,
+      fxPct: 0,
+      realRate: (typeof st0.policyRate === 'number' ? st0.policyRate : dep0) - inf0,
+      realDepRate: dep0 - inf0,
+      loanRate: loan0,
+      unemp: unemp0 * 100,
+      cds: typeof st0.cds === 'number' ? st0.cds : 180,
+      reer: typeof st0.reer === 'number' ? st0.reer : 95,
+      npl: typeof st0.npl === 'number' ? st0.npl : 3.0,
+      car: typeof st0.car === 'number' ? st0.car : 15.5,
+      nim: typeof st0.nim === 'number' ? st0.nim : 3.8,
+      pmi: typeof st0.pmi === 'number' ? st0.pmi : 50.0,
+      capFlow: typeof st0.capitalFlow === 'number' ? st0.capitalFlow : 1.0,
+      cred: cred0,
+      macroTrust: cred0,
+      policy: {},
+      breach: false,
+      transmissionBroken: cred0 < 45
+    };
 
     for (var i = 0; i < n; i++) {
       var uStrat = (i + 0.5) / n;
@@ -130,26 +290,32 @@
       var idioJitter = (rng() - 0.5) * 0.10;
       var yd0 = Math.exp(muY + sigmaY * z + idioJitter);
       var tIdx = Math.min(4, Math.floor(i / tierSize));
+      var spec = findSpecForIndex(i, n);
 
-      var omegaBBase = tIdx === 0 ? 0.55 : (tIdx === 1 ? 1.15 : (tIdx === 2 ? 1.35 : (tIdx === 3 ? 0.80 : 0.35)));
-      var omegaB = omegaBBase * (0.78 + rng() * 0.44);
-      var omegaW = (0.22 + tIdx * 0.78) * (0.80 + rng() * 0.40);
-      var debt0 = omegaB * yd0 * (1 + g0);
-      var wealth0 = omegaW * yd0 / Math.max(0.25, 1 - g0);
+      var omegaB = spec.omegaB * (0.78 + rng() * 0.44);
+      var omegaW = spec.omegaW * (0.80 + rng() * 0.40);
+      var debt0 = omegaB * yd0 * (1 + g0 * 0.65);
+      var wealth0 = omegaW * yd0 / Math.max(0.25, 1 - g0 * 0.8);
       var mpc = Math.round(clamp(0.96 - 0.11 * Math.log(Math.max(10, yd0)) + (rng() - 0.5) * 0.04, 0.28, 0.95) * 100) / 100;
       var dsti0 = Math.round(clamp(((r0 + 0.08) * debt0 / Math.max(10, yd0)) * 100, 3.0, 74.0) * 10) / 10;
-      var foodShare = roundTo(clamp(0.62 - tIdx * 0.11 + (rng() - 0.5) * 0.04, 0.14, 0.68), 3);
+      var foodShare = roundTo(clamp(spec.foodBase + (rng() - 0.5) * 0.04, 0.12, 0.68), 3);
 
-      // Idiosyncratic employment status calibrated to macro unemployment (skewed toward lower tiers)
       var tierUnempWeight = tIdx === 0 ? 1.75 : (tIdx === 1 ? 1.25 : (tIdx === 2 ? 0.95 : (tIdx === 3 ? 0.65 : 0.40)));
-      var isEmp = rng() < clamp(unemp0 * tierUnempWeight, 0.01, 0.55) ? 0 : 1;
+      var isEmp = (spec.id === 'A07') ? 1 : (rng() < clamp(unemp0 * tierUnempWeight, 0.01, 0.55) ? 0 : 1);
       var isDef = (dsti0 > 68 && isEmp === 0) ? 1 : 0;
+      var mutfak0 = roundTo(inf0 * (0.82 + foodShare * 0.68), 1);
 
-      var mutfak0 = roundTo(inf0 * (0.85 + foodShare * 0.65), 1);
-      var stress0 = Math.round(clamp(18 + (4 - tIdx) * 9 + inf0 * 0.45 + (isEmp === 0 ? 14 : 0) + (rng() - 0.5) * 6, 8, 94));
+      var tmpAgent = {
+        mutfakEnflasyonu: mutfak0,
+        dsti: dsti0,
+        emp: isEmp
+      };
+      var stress0 = Math.round(clamp(computeCohortTargetStress(spec.id, tmpAgent, ctx0) + (rng() - 0.5) * 6, 5, 96));
+      var trust0 = Math.round(clamp(0.55 * cred0 + 0.45 * (98 - stress0) + (rng() - 0.5) * 5, 10, 95));
 
       agents[i] = {
         id: i + 1,
+        cohortId: spec.id,
         tier: TIERS[tIdx].tier,
         baseIncome: roundTo(yd0, 1),
         realIncome: roundTo(yd0, 1),
@@ -161,19 +327,22 @@
         foodEnergyShare: foodShare,
         mutfakEnflasyonu: mutfak0,
         stress: stress0,
-        consumptionIdx: 1.0,
+        consumptionIdx: roundTo(clamp(1.06 - (stress0 / 180.0), 0.55, 1.22), 3),
         emp: isEmp,
         def: isDef,
-        hs: 0,
-        tr: Math.round(clamp(cred0 + (rng() - 0.5) * 8, 12, 95))
+        hs: stress0 > 68 ? 1 : 0,
+        tr: trust0
       };
     }
 
+    var cohortSummaries = computeCohortSummaries(agents);
     var repTraces = {};
     for (var s = 0; s < TEN_AGENT_SPECS.length; s++) {
-      repTraces[TEN_AGENT_SPECS[s].id] = [];
+      var sid = TEN_AGENT_SPECS[s].id;
+      var cs = cohortSummaries[sid];
+      repTraces[sid] = [{ q: 0, stress: cs.stress, incPct: 0.0, dsti: cs.dsti, trust: cs.trust }];
     }
-    return summarizePopulation(agents, repTraces, seed);
+    return summarizePopulation(agents, repTraces, seed, cohortSummaries);
   }
 
   function computeLorenzAndGini(agents) {
@@ -193,7 +362,6 @@
     var gini = total > 0 ? ((2 * weighted) / (n * total) - (n + 1) / n) : 0.34;
     gini = Math.round(clamp(gini, 0.18, 0.72) * 1000) / 1000;
 
-    // Palma Ratio: Top 10% income share / Bottom 40% income share
     var bot40End = Math.max(1, Math.floor(n * 0.4));
     var top10Start = Math.min(n - 1, Math.floor(n * 0.9));
     var bot40Sum = 0, top10Sum = 0;
@@ -201,7 +369,6 @@
     for (var t = top10Start; t < n; t++) top10Sum += inc[t];
     var palmaRatio = roundTo(top10Sum / Math.max(1, bot40Sum), 2);
 
-    // Downsampled 21-point Lorenz curve (0%, 5%, 10%, ..., 100%) for fast smooth Chart.js rendering
     var pts = [{ x: 0, y: 0 }];
     var cum = 0;
     var nextStep = 1;
@@ -218,10 +385,41 @@
     return { gini: gini, palmaRatio: palmaRatio, points: pts };
   }
 
-  function summarizePopulation(agents, repTraces, seed) {
+  function computeQuintiles(agents) {
+    var n = agents.length || 1;
+    var sorted = agents.slice().sort(function (a, b) { return (a.realIncome || 0) - (b.realIncome || 0); });
+    var totalInc = 0;
+    for (var i = 0; i < sorted.length; i++) totalInc += Math.max(1, sorted[i].realIncome || 1);
+    var qSize = Math.max(1, Math.floor(sorted.length / 5));
+    var out = [];
+    for (var q = 0; q < 5; q++) {
+      var st = q * qSize;
+      var en = q === 4 ? sorted.length : (q + 1) * qSize;
+      var slice = sorted.slice(st, en);
+      var cnt = Math.max(1, slice.length);
+      var incSum = 0, strSum = 0, foodSum = 0;
+      for (var j = 0; j < slice.length; j++) {
+        incSum += Math.max(1, slice[j].realIncome || 1);
+        strSum += Number(slice[j].stress || 40);
+        foodSum += Number(slice[j].mutfakEnflasyonu || 0);
+      }
+      out.push({
+        q: q + 1,
+        label: 'Q' + (q + 1),
+        sharePct: roundTo((incSum / Math.max(1, totalInc)) * 100, 1),
+        avgStress: roundTo(strSum / cnt, 1),
+        avgFood: roundTo(foodSum / cnt, 1)
+      });
+    }
+    return out;
+  }
+
+  function summarizePopulation(agents, repTraces, seed, precomputedCohorts) {
     var lorenz = computeLorenzAndGini(agents);
+    var cohortSummaries = precomputedCohorts || computeCohortSummaries(agents);
+    var quintiles = computeQuintiles(agents);
     var sStress = 0, sCons = 0, sMutfak = 0, sDsti = 0;
-    var fragileCount = 0, defaultCount = 0, unemployedCount = 0;
+    var fragileCount = 0, defaultCount = 0, unemployedCount = 0, distressedCount = 0;
     var n = agents.length || 1;
     for (var i = 0; i < agents.length; i++) {
       var a = agents[i];
@@ -232,6 +430,7 @@
       if (a.dsti > 50) fragileCount++;
       if (a.def === 1) defaultCount++;
       if (a.emp === 0) unemployedCount++;
+      if (a.stress >= 70 || a.dsti > 50 || a.def === 1) distressedCount++;
     }
     return {
       agents: agents,
@@ -239,7 +438,10 @@
       gini: lorenz.gini,
       palmaRatio: lorenz.palmaRatio,
       lorenzPoints: lorenz.points,
+      quintiles: quintiles,
+      cohortSummaries: cohortSummaries,
       fragileCount: fragileCount,
+      distressedCount: distressedCount,
       defaultCount: defaultCount,
       defaultRate: roundTo((defaultCount / n) * 100, 1),
       unemployedCount: unemployedCount,
@@ -252,107 +454,170 @@
     };
   }
 
-  function stepHouseholds(pop, prevState, nextState, policy, quarter) {
-    var agents = pop.agents || [];
+  function stepHouseholds(pop, prevState, nextState, policy, quarter, guidanceResult) {
+    var agents = (pop && Array.isArray(pop.agents)) ? pop.agents : [];
     var n = agents.length;
-    var pi = nextState.inflation;
-    var growth = nextState.gdpGrowth;
-    var uDelta = nextState.unemployment - prevState.unemployment;
-    var targetUnemp = clamp(nextState.unemployment, 1.5, 45.0) / 100.0;
-    var fxPct = ((nextState.fxRate - prevState.fxRate) / Math.max(1, prevState.fxRate)) * 100;
-    var realRate = nextState.depositRate - pi;
-    var loanRate = Math.max(1.5, nextState.depositRate + 3.2);
+    var pSt = prevState || nextState || {};
+    var nSt = nextState || prevState || {};
+    var pol = policy || {};
+    var pi = Number(nSt.inflation || 0);
+    var growth = Number(nSt.gdpGrowth || 0);
+    var uDelta = Number(nSt.unemployment || 0) - Number(pSt.unemployment || 0);
+    var targetUnemp = clamp(Number(nSt.unemployment || 6), 1.5, 45.0) / 100.0;
+    var fxPct = ((Number(nSt.fxRate || 1) - Number(pSt.fxRate || 1)) / Math.max(0.5, Number(pSt.fxRate || 1))) * 100;
+    var realDepRate = Number(nSt.depositRate !== undefined ? nSt.depositRate : (nSt.policyRate || 0)) - pi;
+    var realRate = Number(nSt.policyRate || 0) - pi;
+    var loanRate = Math.max(1.5, Number(nSt.commercialLoanRate || (Number(nSt.depositRate || 0) + 3.2 + Number(nSt.cds || 0) / 220)));
+    var macroTrust = clamp(Number(nSt.trustIndex !== undefined ? nSt.trustIndex : (nSt.credibility || 65)), 5, 98);
     var qNum = Number(quarter || 1);
-    var rng = mulberry32(((pop.seed || 2026) + qNum * 7919) >>> 0);
+    var rng = mulberry32((((pop && pop.seed) || 2026) + qNum * 7919) >>> 0);
+
+    var ctx = {
+      pi: pi,
+      growth: growth,
+      fxPct: fxPct,
+      realRate: realRate,
+      realDepRate: realDepRate,
+      loanRate: loanRate,
+      unemp: Number(nSt.unemployment || 6),
+      cds: Number(nSt.cds || 150),
+      reer: Number(nSt.reer || 95),
+      npl: Number(nSt.npl || 3),
+      car: Number(nSt.car || 15),
+      nim: Number(nSt.nim || 3.5),
+      pmi: Number(nSt.pmi || 50),
+      capFlow: Number(nSt.capitalFlow || 0),
+      cred: Number(nSt.credibility || macroTrust),
+      macroTrust: macroTrust,
+      policy: pol,
+      breach: !!(guidanceResult && guidanceResult.breach),
+      transmissionBroken: !!(nSt.transmissionBroken || macroTrust < 45)
+    };
+
+    var taxW = Number(pol.taxWedge !== undefined ? pol.taxWedge : 30);
+    var corpT = Number(pol.corpTaxRate !== undefined ? pol.corpTaxRate : 22);
+    var govS = Number(pol.govSpending !== undefined ? pol.govSpending : 26);
+    var tar = Number(pol.tariffRate !== undefined ? pol.tariffRate : 6);
+    var sub = Number(pol.exportSubsidy !== undefined ? pol.exportSubsidy : 2);
+    var ltv = Number(pol.ltvLimit !== undefined ? pol.ltvLimit : 70);
+    var dstiLim = Number(pol.dstiLimit !== undefined ? pol.dstiLimit : 42);
 
     for (var i = 0; i < n; i++) {
       var a = agents[i];
+      if (!a.cohortId) a.cohortId = findSpecForIndex(i, n).id;
+      var cid = a.cohortId;
       a.prevRealIncome = a.realIncome;
-      var isLow = a.tier === 'low' || a.tier === 'mid_low';
-      var isHigh = a.tier === 'high' || a.tier === 'mid_hi';
-      var empState = typeof a.emp === 'number' ? a.emp : 1;
 
-      // Idiosyncratic labor-market Markov transition calibrated to macro unemployment & tier vulnerability
-      var tierRisk = a.tier === 'low' ? 1.55 : (a.tier === 'mid_low' ? 1.20 : (a.tier === 'mid' ? 0.95 : (a.tier === 'mid_hi' ? 0.65 : 0.35)));
-      var sepProb = clamp((0.025 + Math.max(0, uDelta) * 0.018 + Math.max(0, targetUnemp - 0.06) * 0.14) * tierRisk, 0.004, 0.35);
-      var findProb = clamp((0.24 - Math.max(0, uDelta) * 0.03 + Math.max(0, growth) * 0.012) / Math.max(0.6, tierRisk * 0.85), 0.05, 0.55);
+      var isLow = cid === 'A01' || cid === 'A07' || a.tier === 'low';
+      var isHigh = cid === 'A12' || cid === 'A06' || cid === 'A05' || a.tier === 'high';
+      var empState = typeof a.emp === 'number' ? a.emp : 1;
       var prevEmp = empState;
-      if (empState === 1 && rng() < sepProb) empState = 0;
-      else if (empState === 0 && rng() < findProb) empState = 1;
+
+      // Retirees (A07) are not subject to labor-market layoff transitions
+      if (cid === 'A07') {
+        empState = 1;
+      } else {
+        var tierRisk = cid === 'A01' ? 1.60 : (cid === 'A08' ? 1.10 : (cid === 'A02' ? 1.05 : (isHigh ? 0.35 : 0.72)));
+        var sepProb = clamp((0.025 + Math.max(0, uDelta) * 0.018 + Math.max(0, targetUnemp - 0.06) * 0.14) * tierRisk, 0.004, 0.35);
+        var findProb = clamp((0.24 - Math.max(0, uDelta) * 0.03 + Math.max(0, growth) * 0.012) / Math.max(0.6, tierRisk * 0.85), 0.05, 0.55);
+        if (empState === 1 && rng() < sepProb) empState = 0;
+        else if (empState === 0 && rng() < findProb) empState = 1;
+      }
       a.emp = empState;
 
-      // v1.8.0-rc2 (E2): 4-channel Kitchen CPI (asymmetric FX pass-through, trust-loss hoarding wedge, agro-energy cycle & essentials inertia)
-      var idioPriceNoise = (rng() - 0.5) * 2.4;
+      // 4-channel Kitchen / Essential Input CPI
+      var idioPriceNoise = (rng() - 0.5) * 2.2;
       var fxAsym = fxPct >= 0 ? (fxPct * 1.65) : (fxPct * 0.35);
-      var foodFxPush = fxAsym * a.foodEnergyShare + Math.max(0, (policy.tariffRate || 6) - 6) * a.foodEnergyShare * 0.55;
-      var trustNow = (nextState.trustIndex !== undefined ? nextState.trustIndex : (nextState.credibility || 65));
-      var trustWedge = Math.max(0, 55 - trustNow) * 0.34 * a.foodEnergyShare;
-      var macroFoodShock = (Math.sin(qNum * 1.15 + ((pop.seed || 2026) % 17) * 0.7) * 5.2 + Math.cos(qNum * 0.65) * 3.1) * a.foodEnergyShare;
+      var foodFxPush = fxAsym * a.foodEnergyShare + Math.max(0, tar - 6) * a.foodEnergyShare * 0.55;
+      var trustWedge = Math.max(0, 55 - macroTrust) * 0.34 * a.foodEnergyShare;
+      var macroFoodShock = (Math.sin(qNum * 1.15 + (((pop && pop.seed) || 2026) % 17) * 0.7) * 4.5 + Math.cos(qNum * 0.65) * 2.6) * a.foodEnergyShare;
       var targetMutfak = pi * (0.68 + a.foodEnergyShare * 0.78) + foodFxPush + trustWedge + macroFoodShock + idioPriceNoise;
       var prevMutfak = (typeof a.mutfakEnflasyonu === 'number' && isFinite(a.mutfakEnflasyonu)) ? a.mutfakEnflasyonu : pi;
       a.mutfakEnflasyonu = roundTo(clamp(0.32 * prevMutfak + 0.68 * targetMutfak, -4.0, 175.0), 1);
 
-      var wageG = (growth / 4.0) * (isLow ? 0.55 : (isHigh ? 1.15 : 0.85));
-      var inflErode = -(a.mutfakEnflasyonu - pi * 0.65) / 100.0 * (isLow ? 0.40 : 0.14);
+      // Stratum-authentic real income transition
+      var incMultDelta = 0;
       var jobShock = -uDelta * (isLow ? 0.022 : (isHigh ? 0.004 : 0.012));
       if (prevEmp === 1 && empState === 0) jobShock -= (isLow ? 0.11 : 0.07);
       else if (prevEmp === 0 && empState === 1) jobShock += (isLow ? 0.09 : 0.06);
 
-      var taxDrag = -(policy.taxWedge - 30) * (isLow ? 0.0014 : 0.0008);
-      var transfer = isLow ? Math.max(0, policy.govSpending - 26) * 0.0022 : 0;
-      var capYield = isHigh ? Math.max(-0.02, (realRate / 400.0) * 0.45) : 0;
-      var idioIncShock = (rng() - 0.5) * 0.028;
+      if (cid === 'A01') {
+        incMultDelta = (growth / 400.0) * 0.45 - ((a.mutfakEnflasyonu - pi * 0.65) / 100.0) * 0.45 + jobShock - (taxW - 30) * 0.0018 + Math.max(0, govS - 26) * 0.0025;
+      } else if (cid === 'A07') {
+        incMultDelta = -((a.mutfakEnflasyonu - pi * 0.55) / 100.0) * 0.42 + Math.max(0, govS - 26) * 0.0022;
+      } else if (cid === 'A08') {
+        incMultDelta = (growth / 400.0) * 0.65 - Math.max(0, fxPct) * 0.0042 - Math.max(0, loanRate - 18) * 0.0014 + Math.max(0, govS - 24) * 0.0030;
+      } else if (cid === 'A02') {
+        incMultDelta = (growth / 400.0) * 0.82 - ((a.mutfakEnflasyonu - pi * 0.65) / 100.0) * 0.24 + jobShock - (taxW - 30) * 0.0010;
+      } else if (cid === 'A03') {
+        incMultDelta = (growth / 400.0) * 1.05 + (ctx.pmi - 50) * 0.0055 - (corpT - 22) * 0.0028 - Math.max(0, loanRate - 20) * 0.0012;
+      } else if (cid === 'A04') {
+        incMultDelta = (growth / 400.0) * 0.95 + fxPct * 0.0032 - (ctx.reer - 95) * 0.0018 + (sub - 2) * 0.0055 - Math.max(0, tar - 10) * 0.0025;
+      } else if (cid === 'A05') {
+        incMultDelta = (growth / 400.0) * 1.00 + (ctx.nim - 2.5) * 0.008 - Math.max(0, ctx.npl - 4) * 0.006;
+      } else if (cid === 'A06') {
+        incMultDelta = (realRate / 400.0) * 0.85 - Math.max(0, ctx.cds - 250) * 0.00018 + ctx.capFlow * 0.003;
+      } else if (cid === 'A09') {
+        incMultDelta = (growth / 400.0) * 1.35 + ctx.capFlow * 0.006 - (corpT - 20) * 0.0022 - Math.max(0, realRate) * 0.0015;
+      } else if (cid === 'A10') {
+        incMultDelta = (growth / 400.0) * 1.20 + (ltv - 70) * 0.0018 - Math.max(0, loanRate - 18) * 0.0016;
+      } else if (cid === 'A11') {
+        incMultDelta = (growth / 400.0) * 0.90 + (realDepRate / 400.0) * 0.30;
+      } else { // A12 High-Income Asset Holder
+        incMultDelta = (growth / 400.0) * 0.95 + Math.max(-0.025, (realDepRate / 400.0) * 0.75) + (fxPct > 2 ? fxPct * 0.0015 : 0) - Math.max(0, corpT - 24) * 0.0012;
+      }
 
-      a.realIncome = roundTo(Math.max(8.0, a.realIncome * clamp(1 + wageG / 100.0 + inflErode + jobShock + taxDrag + transfer + capYield + idioIncShock, 0.82, 1.16)), 1);
-      a.liquidWealth = roundTo(Math.max(1.0, a.liquidWealth * (1 + (nextState.depositRate - pi) / 400.0 + (isHigh && fxPct > 2 ? fxPct * 0.0015 : 0))), 1);
+      var idioIncShock = (rng() - 0.5) * 0.024;
+      a.realIncome = roundTo(Math.max(8.0, a.realIncome * clamp(1 + incMultDelta + idioIncShock, 0.82, 1.16)), 1);
+      a.liquidWealth = roundTo(Math.max(1.0, a.liquidWealth * clamp(1 + (realDepRate / 400.0) + (isHigh && fxPct > 2 ? fxPct * 0.0015 : 0), 0.80, 1.20)), 1);
 
       var annService = a.debtStock * (loanRate / 100.0 + 0.08);
       a.dsti = roundTo(clamp((annService / Math.max(10, a.realIncome)) * 100, 2.0, 92.0), 1);
 
       var subsistence = a.baseIncome * 0.68;
-      if (a.realIncome < subsistence && a.dsti < policy.dstiLimit + 12) {
+      if (a.realIncome < subsistence && a.dsti < dstiLim + 12) {
         var gap = Math.min(subsistence - a.realIncome, a.realIncome * 0.12);
         a.debtStock = roundTo(Math.min(a.realIncome * 1.12 * 1.4, a.debtStock + gap), 1);
       } else {
-        a.debtStock = roundTo(Math.max(0, a.debtStock * (realRate > 3 ? 0.96 : 0.99)), 1);
+        a.debtStock = roundTo(Math.max(0, a.debtStock * (realDepRate > 3 ? 0.96 : 0.99)), 1);
       }
 
-      var targetStress = 18 + a.mutfakEnflasyonu * (isLow ? 1.12 : 0.40) + a.dsti * 0.56 + Math.max(0, nextState.unemployment - 5) * (isLow ? 2.2 : 0.75) + (empState === 0 ? 12 : 0) - (isHigh ? Math.max(0, realRate) * 1.15 : 0);
+      // Stratum-authentic target stress & trust (SSOT: no override in getTenAgentReactions!)
+      var targetStress = computeCohortTargetStress(cid, a, ctx) + (rng() - 0.5) * 4.0;
       a.stress = Math.round(clamp(0.55 * a.stress + 0.45 * targetStress, 5, 98));
-
-      // Individual household debt default / delinquency flag
       a.def = (a.dsti > 78 || (a.dsti > 68 && a.stress > 80)) ? 1 : 0;
 
       var hs = getAgentHighStress(a);
-      var tr = getAgentTrust(a, nextState.credibility || 65);
-      if (a.stress > 68) { hs += 1; tr = Math.max(10, tr - 5); }
-      else if (a.stress < 42) { hs = Math.max(0, hs - 1); tr = Math.min(95, tr + 3); }
+      if (a.stress > 68) hs += 1;
+      else if (a.stress < 44) hs = Math.max(0, hs - 1);
       a.hs = hs;
-      a.tr = tr;
+
+      var targetTrust = clamp(0.55 * macroTrust + 0.45 * (98 - a.stress) - (hs >= 2 ? 4 : 0), 5, 98);
+      var prevTr = getAgentTrust(a, macroTrust);
+      a.tr = Math.round(clamp(0.45 * prevTr + 0.55 * targetTrust, 5, 98));
 
       var cIdx = clamp(1.06 - (a.stress / 180.0) - (hs * 0.015) - (a.def ? 0.06 : 0), 0.55, 1.22);
       a.consumptionIdx = Math.round(cIdx * 1000) / 1000;
       if (a.memory) {
         a.memory.highStressQuarters = hs;
-        a.memory.trustInPolicy = tr;
+        a.memory.trustInPolicy = a.tr;
         a.memory.lastConsumptionCut = Math.round((1.0 - cIdx) * 100);
       }
     }
 
-    // Record compact 4-quarter memory traces only for the 12 representative societal profiles
-    var repTraces = pop.repTraces ? Object.assign({}, pop.repTraces) : {};
+    // SSOT: compute cohortSummaries ONCE, then write identical numbers to repTraces!
+    var cohortSummaries = computeCohortSummaries(agents);
+    var repTraces = (pop && pop.repTraces) ? Object.assign({}, pop.repTraces) : {};
     for (var s = 0; s < TEN_AGENT_SPECS.length; s++) {
-      var spec = TEN_AGENT_SPECS[s];
-      var rep = resolveHousehold(agents, spec);
-      if (!rep) continue;
-      var incPct = roundTo(((rep.realIncome - (rep.prevRealIncome || rep.realIncome)) / Math.max(1, rep.prevRealIncome || rep.realIncome)) * 100, 1);
-      var arr = Array.isArray(repTraces[spec.id]) ? repTraces[spec.id].slice() : [];
-      arr.push({ q: qNum, stress: rep.stress, incPct: incPct, dsti: rep.dsti, trust: getAgentTrust(rep, 65) });
+      var sid = TEN_AGENT_SPECS[s].id;
+      var cs = cohortSummaries[sid];
+      var arr = Array.isArray(repTraces[sid]) ? repTraces[sid].slice() : [];
+      arr.push({ q: qNum, stress: cs.stress, incPct: cs.incPct, dsti: cs.dsti, trust: cs.trust });
       if (arr.length > 4) arr.shift();
-      repTraces[spec.id] = arr;
+      repTraces[sid] = arr;
     }
 
-    return summarizePopulation(agents, repTraces, pop.seed);
+    return summarizePopulation(agents, repTraces, (pop && pop.seed) || 2026, cohortSummaries);
   }
 
   function fmtSigned(v, dec, suffix) {
@@ -361,19 +626,43 @@
   }
 
   /**
-   * Deterministic Numeric-to-Prose Consistency Guard
-   * Ensures zero contradictions between macro/micro numbers and agent commentary.
+   * Persona-Voice & Numeric-to-Prose Consistency Guard
+   * Ensures zero contradictions between numbers and prose AND strips economist jargon from everyday strata (A01, A07, A08).
    */
   function auditAgentConsistency(list, state, policy, lang) {
     if (!Array.isArray(list) || !state) return list;
     var isEn = lang === 'en';
     var realRate = roundTo((state.policyRate || 0) - (state.inflation || 0), 1);
+    var realDepRate = roundTo((state.depositRate !== undefined ? state.depositRate : (state.policyRate || 0)) - (state.inflation || 0), 1);
+
     return list.map(function (ag) {
       var q = String(ag.quote || '');
       q = q.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
-      if (realRate >= 0) {
+
+      // Everyday voice guard for A01 (Worker), A07 (Retiree), A08 (Farmer)
+      if (ag.id === 'A01' || ag.id === 'A07' || ag.id === 'A08') {
+        if (!isEn) {
+          var durWord = ag.id === 'A08' ? 'sezonlardır' : 'aylardır';
+          var unitWord = ag.id === 'A08' ? 'sezon' : 'ay';
+          q = q.replace(/\b\d+\s+çeyrektir\b/gi, durWord);
+          q = q.replace(/\bçeyrektir\b/gi, durWord);
+          q = q.replace(/\bçeyrek\w*\b/gi, unitWord);
+          q = q.replace(/\bbaz\s+puan\w*\b/gi, 'faiz artışı');
+          q = q.replace(/\b(output\s+gap|çıktı\s+açığı|uip|taylor|ltv|dsti|reer|npl|cds|car|nim)\b/gi, 'ekonomi dengesi');
+        } else {
+          var durEn = ag.id === 'A08' ? 'seasons' : 'months';
+          var unitEn = ag.id === 'A08' ? 'season' : 'month';
+          q = q.replace(/\bstraight\s+quarters\b/gi, 'straight ' + durEn);
+          q = q.replace(/\bquarters\b/gi, durEn);
+          q = q.replace(/\bquarter\b/gi, unitEn);
+          q = q.replace(/\bbasis\s+points?\b/gi, 'rate moves');
+          q = q.replace(/\b(output\s+gap|uip|taylor|ltv|dsti|reer|npl|cds|car|nim)\b/gi, 'economic conditions');
+        }
+      }
+
+      if (realRate >= 0 && realDepRate >= 0) {
         if (!isEn && /negatif reel (getiri|faiz)|reel faiz negatif/i.test(q)) {
-          q = q.replace(/negatif reel getiri/gi, 'pozitif reel getiri (+%' + realRate.toFixed(1) + ')');
+          q = q.replace(/negatif reel getiri/gi, 'pozitif reel getiri (+%' + realDepRate.toFixed(1) + ')');
           q = q.replace(/negatif reel faiz/gi, 'pozitif reel faiz (+%' + realRate.toFixed(1) + ')');
           q = q.replace(/reel faiz negatif/gi, 'reel faiz pozitif (+%' + realRate.toFixed(1) + ')');
         }
@@ -385,7 +674,7 @@
         if (ag.dsti >= 75 && /yaklaşık yarısı|roughly half/i.test(q)) {
           q = isEn
             ? ('Debt service (' + ag.dsti.toFixed(0) + '%) consumes nearly my entire income; facing acute refinancing pressure.')
-            : ('Gelirimin neredeyse tamamı (%' + ag.dsti.toFixed(0) + ') kredi taksitlerine gidiyor; akut yapılandırma baskısı altındayım.');
+            : ('Gelirimin neredeyse tamamı (%' + ag.dsti.toFixed(0) + ') kredi taksitlerine gidiyor; yapılandırma olmadan bu yük taşınmıyor.');
         } else if (ag.dsti < 40 && /neredeyse tamamı|yarısından fazlası|nearly my entire|more than half/i.test(q)) {
           q = isEn
             ? ('Debt service (' + ag.dsti.toFixed(0) + '%) remains manageable within household cash flow.')
@@ -397,326 +686,381 @@
     });
   }
 
+  // Builds the full 1,000-agent -> 12-cohort structured payload for Unified Live AI & Gökbörü
+  function getCohortPayloadForAI(pop, state, prevState, policy, prevPolicy, prevQuotesMap) {
+    var st = state || {};
+    var pSt = prevState || st;
+    var csMap = (pop && pop.cohortSummaries) ? pop.cohortSummaries : computeCohortSummaries((pop && pop.agents) || []);
+    var dFxPct = roundTo(((Number(st.fxRate || 1) - Number(pSt.fxRate || 1)) / Math.max(0.5, Number(pSt.fxRate || 1))) * 100, 1);
+    var qMap = prevQuotesMap || {};
+
+    return {
+      householdCount: (pop && pop.householdCount) || HOUSEHOLD_COUNT,
+      aggregates: {
+        avgStress: pop ? pop.avgStress : 50,
+        avgConsumptionIdx: pop ? pop.avgConsumptionIdx : 1.0,
+        defaultRate: pop ? pop.defaultRate : 0,
+        distressedCount: pop ? (pop.distressedCount || pop.fragileCount || 0) : 0,
+        gini: pop ? pop.gini : (st.gini || 0.35),
+        palmaRatio: pop ? pop.palmaRatio : 1.5,
+        avgMutfakEnflasyonu: pop ? pop.avgMutfakEnflasyonu : (st.inflation || 0),
+        avgDsti: pop ? pop.avgDsti : 30
+      },
+      dFxPct: dFxPct,
+      cohorts: TEN_AGENT_SPECS.map(function (spec) {
+        var cs = csMap[spec.id] || { id: spec.id, count: spec.count, stress: 45, trust: 60, realIncome: 100, incPct: 0, dsti: 25, debtStock: 40, liquidWealth: 60, mutfakEnflasyonu: st.inflation || 10, highStressStreak: 0, unempRate: 5, defaultRate: 0 };
+        var trace = (pop && pop.repTraces && pop.repTraces[spec.id]) ? pop.repTraces[spec.id].slice(-4) : [];
+        return {
+          code: spec.id,
+          roleTr: spec.roleTr,
+          roleEn: spec.roleEn,
+          count: cs.count,
+          everydayVoice: !!spec.everydayVoice,
+          stress: cs.stress,
+          trust: cs.trust,
+          realIncome: cs.realIncome,
+          incPct: cs.incPct,
+          dsti: cs.dsti,
+          liquidWealth: cs.liquidWealth,
+          mutfakEnflasyonu: cs.mutfakEnflasyonu,
+          unempRate: cs.unempRate,
+          defaultRate: cs.defaultRate,
+          highStressStreak: cs.highStressStreak,
+          prevQuote: qMap[spec.id] ? String(qMap[spec.id]).slice(0, 140) : '',
+          trace: trace
+        };
+      })
+    };
+  }
+
   function getTenAgentReactions(pop, state, prevState, policy, prevPolicy, lang, guidanceResult) {
     var isEn = lang === 'en';
     state = state || {};
     policy = policy || {};
     var ag = (pop && Array.isArray(pop.agents)) ? pop.agents : [];
+    var csMap = (pop && pop.cohortSummaries) ? pop.cohortSummaries : computeCohortSummaries(ag);
     var p0 = prevPolicy || policy;
     var s0 = prevState || state;
-    var fallbackHh = {
-      realIncome: 100,
-      prevRealIncome: 100,
-      debtStock: 0,
-      dsti: 25,
-      liquidWealth: 50,
-      mutfakEnflasyonu: Number(state.inflation || 0),
-      stress: 40,
-      memory: { trace: [] }
-    };
-    function safeHh(spec) {
-      return resolveHousehold(ag, spec) || ag[0] || fallbackHh;
-    }
 
     var dRate = roundTo(Number(policy.policyRate || 0) - Number(p0.policyRate || 0), 2);
     var dSpend = roundTo(Number(policy.govSpending || 0) - Number(p0.govSpending || 0), 1);
     var dLtv = Math.round(Number(policy.ltvLimit || 0) - Number(p0.ltvLimit || 0));
     var dTax = Math.round(Number(policy.taxWedge || 0) - Number(p0.taxWedge || 0));
     var dCorp = Math.round(Number(policy.corpTaxRate || 0) - Number(p0.corpTaxRate || 0));
+    var dBond = roundTo(Number(policy.bondOperation || 0) - Number(p0.bondOperation || 0), 1);
+    var bondOp = roundTo(Number(policy.bondOperation || 0), 1);
+    var dTariff = roundTo(Number(policy.tariffRate || 6) - Number(p0.tariffRate || 6), 1);
     var dFxPct = roundTo(((Number(state.fxRate || 1) - Number(s0.fxRate || 1)) / Math.max(0.5, Number(s0.fxRate || 1))) * 100, 1);
     var dCpi = roundTo(Number(state.inflation || 0) - Number(s0.inflation || 0), 1);
     var realRate = roundTo(Number(state.policyRate || 0) - Number(state.inflation || 0), 1);
     var realDepRate = roundTo(Number(state.depositRate !== undefined ? state.depositRate : (state.policyRate || 0)) - Number(state.inflation || 0), 1);
     var loanRate = roundTo(Number(state.commercialLoanRate || (Number(state.depositRate || 0) + 3.1 + Number(state.cds || 0) / 260.0)), 1);
-    var breach = guidanceResult && guidanceResult.breach;
+    var breach = !!(guidanceResult && guidanceResult.breach);
 
-    function buildEntry(spec, customStress, metricLabel, metricVal, quoteTr, quoteEn, driverTr, driverEn) {
-      var hh = safeHh(spec);
-      var incPct = roundTo(((hh.realIncome - (hh.prevRealIncome || hh.realIncome)) / Math.max(1, hh.prevRealIncome || hh.realIncome)) * 100, 1);
-      var stress = Math.round(clamp(customStress, 5, 98));
-      var memStreak = getAgentHighStress(hh);
-      var hhTrust = getAgentTrust(hh, state.credibility || 65);
-      var streakTr = memStreak >= 2 ? ' Üstelik bu baskı üst üste ' + memStreak + ' çeyrektir yakamızı bırakmıyor.' : '';
-      var streakEn = memStreak >= 2 ? ' Worse, this squeeze has now dragged on for ' + memStreak + ' straight quarters.' : '';
-      var trace = (pop && pop.repTraces && pop.repTraces[spec.id])
-        ? pop.repTraces[spec.id]
-        : ((hh.memory && hh.memory.trace) || []);
+    function buildEntry(spec, metricLabel, metricVal, quoteTr, quoteEn, driverTr, driverEn) {
+      var cs = csMap[spec.id] || { id: spec.id, count: spec.count, stress: 45, trust: 65, realIncome: 100, incPct: 0, dsti: 25, debtStock: 40, liquidWealth: 60, mutfakEnflasyonu: Number(state.inflation || 0), highStressStreak: 0 };
+      var trace = (pop && pop.repTraces && pop.repTraces[spec.id]) ? pop.repTraces[spec.id] : [];
+      var streak = cs.highStressStreak || 0;
+      var suffixTr = '';
+      var suffixEn = '';
+      if (streak >= 2) {
+        if (spec.id === 'A01') {
+          suffixTr = ' Aylardır mutfak ve kira bütçemizi iyice sıkıştırıyor.';
+          suffixEn = ' Months of rising grocery and rent bills keep squeezing us.';
+        } else if (spec.id === 'A07') {
+          suffixTr = ' Aylardır sabit emekli maaşıyla pazar filemizi küçültmek zorunda kalıyoruz.';
+          suffixEn = ' For months our fixed pension has meant smaller grocery bags.';
+        } else if (spec.id === 'A08') {
+          suffixTr = ' Geçen hasattan beri mazot ve gübre maliyeti tarladaki kazancı yiyor.';
+          suffixEn = ' Since the last harvest, fuel and fertilizer bills keep eating into farm margins.';
+        } else {
+          suffixTr = ' Üstelik bu baskı üst üste ' + streak + ' çeyrektir bilançomuzu zorluyor.';
+          suffixEn = ' Worse, this pressure has weighed on our balance sheet for ' + streak + ' straight quarters.';
+        }
+      }
+      var regKey = cs.trust >= 68 ? 'rational' : (cs.trust >= 45 ? 'mixed' : 'adaptive');
       return {
         id: spec.id,
         code: spec.id,
+        cohortCount: cs.count,
         roleTr: spec.roleTr,
         roleEn: spec.roleEn,
         sectorTr: spec.sectorTr,
         sectorEn: spec.sectorEn,
-        stress: stress,
-        trust: Math.round(clamp((hhTrust * 0.45) + ((state.trustIndex !== undefined ? state.trustIndex : (state.credibility || 65)) * 0.55), 5, 98)),
-        expectationRegime: state.expectationRegime || ((state.trustIndex !== undefined ? state.trustIndex : (state.credibility || 65)) >= 68 ? 'rational' : ((state.trustIndex !== undefined ? state.trustIndex : (state.credibility || 65)) >= 45 ? 'mixed' : 'adaptive')),
+        // SSOT: exact cohort values matching repTraces[spec.id] with 0 divergence
+        stress: cs.stress,
+        trust: cs.trust,
+        expectationRegime: regKey,
         isAcademic: !!spec.isAcademic,
-        realIncome: hh.realIncome,
-        incPct: incPct,
-        debtStock: hh.debtStock,
-        dsti: hh.dsti,
-        liquidWealth: hh.liquidWealth,
-        mutfakEnflasyonu: hh.mutfakEnflasyonu,
+        realIncome: cs.realIncome,
+        incPct: cs.incPct,
+        debtStock: cs.debtStock,
+        dsti: cs.dsti,
+        liquidWealth: cs.liquidWealth,
+        mutfakEnflasyonu: cs.mutfakEnflasyonu,
         trace: trace,
         metricLabel: metricLabel,
         metricVal: metricVal,
         driverTr: driverTr,
         driverEn: driverEn,
-        quote: (isEn ? quoteEn + streakEn : quoteTr + streakTr)
+        quote: (isEn ? quoteEn + suffixEn : quoteTr + suffixTr)
       };
     }
 
-    var h1 = safeHh(TEN_AGENT_SPECS[0]);
-    var h2 = safeHh(TEN_AGENT_SPECS[1]);
-    var h3 = safeHh(TEN_AGENT_SPECS[2]);
-    var h7 = safeHh(TEN_AGENT_SPECS[6]);
-    var h11 = safeHh(TEN_AGENT_SPECS[10]);
-    var h12 = safeHh(TEN_AGENT_SPECS[11]);
+    var c1 = csMap.A01, c2 = csMap.A02, c3 = csMap.A03, c4 = csMap.A04, c5 = csMap.A05, c6 = csMap.A06;
+    var c7 = csMap.A07, c8 = csMap.A08, c9 = csMap.A09, c10 = csMap.A10, c11 = csMap.A11, c12 = csMap.A12;
     var list = [];
 
-    // A01: Minimum-Wage Worker
+    // A01: Minimum-Wage Worker (everyday voice — zero economist jargon)
     var a1Tr = dTax > 0
-      ? 'Bordrodaki vergi kesintisi artınca elime geçen net maaş daha ayın ortasında eridi. Pazar filesini doldurmak zorlaştı; kira ve elektrik dışındaki her harcamayı kestik.'
-      : (h1.mutfakEnflasyonu > 24
-        ? 'Market etiketleri neredeyse her hafta değişiyor; maaş elimize geçmeden mutfak ve kira yutuyor. Çocukların okul ve ulaşım masrafı dışında tek kuruş harcayamıyoruz.'
-        : (dCpi <= -1.0
-          ? 'Pazardaki fiyat artışlarının yavaşlaması evde biraz nefes aldırdı, ama hâlâ ay sonunu kredi kartına yüklenmeden çıkarmak için ince hesap yapıyoruz.'
-          : (h1.mutfakEnflasyonu > 12
-            ? 'Temel gıda ve faturalar bütçemizi zorlamaya devam ediyor; iş güvencesini koruyup ek borca girmemeye çalışıyoruz.'
-            : 'Fiyatlar nispeten sakin seyrediyor; mutfak bütçemizi dengeleyip kenara ufak da olsa acil durum payı ayırabiliyoruz.')));
+      ? 'Bordrodaki vergi kesintisi artınca elimize geçen net maaş daha ayın ortasında eridi; kira ve elektrik dışındaki her harcamayı kestik.'
+      : (dBond <= -3.0
+        ? 'Piyasadan para çekilince işyerinde fazla mesailer azaldı; market fiyatları da hâlâ yüksek olduğu için ay sonunu zor getiriyoruz.'
+        : (dRate <= -3.0
+          ? 'Faizler sert düşünce çarşı pazarda etiketler bir anda kıpırdandı; maaş elimize geçmeden mutfak masrafı büyüdü.'
+          : (dRate >= 3.0
+            ? 'Faiz artışı yüzünden işyerinde işten çıkarma söylentileri dolaşıyor; kredi kartına dokunmadan sadece temel gıdaya harcama yapıyoruz.'
+            : (c1.mutfakEnflasyonu > 24
+              ? 'Market etiketleri neredeyse her hafta değişiyor; maaş elimize geçmeden mutfak ve kira yutuyor, çocukların okul masrafı dışında kuruş kalmıyor.'
+              : (dCpi <= -1.0
+                ? 'Pazardaki fiyat artışlarının yavaşlaması evde biraz nefes aldırdı, yine de ay sonunu borçsuz çıkarmak için ince hesap yapıyoruz.'
+                : 'Fiyatlar nispeten sakin seyrediyor; mutfak bütçemizi dengeleyip kenara ufak da olsa acil durum payı ayırabiliyoruz.')))));
     var a1En = dTax > 0
-      ? 'Higher payroll taxes shrank my take-home pay right away. Filling the grocery cart is tougher now, so we cut everything outside rent and utilities.'
-      : (h1.mutfakEnflasyonu > 24
-        ? 'Grocery prices keep jumping before payday even arrives. Between rent, bills, and commuting, there is zero room left for anything discretionary.'
-        : (dCpi <= -1.0
-          ? 'Slower price hikes at the supermarket finally gave our household a breather, though we still watch every receipt to stay off credit card debt.'
-          : 'Essentials remain manageable for now; we are keeping household spending disciplined and avoiding new borrowing.'));
-    list.push(buildEntry(TEN_AGENT_SPECS[0], h1.stress, isEn ? 'Kitchen CPI' : 'Mutfak Enf.', isEn ? (h1.mutfakEnflasyonu.toFixed(1) + '%') : ('%' + h1.mutfakEnflasyonu.toFixed(1)), a1Tr, a1En,
+      ? 'Higher payroll taxes shrank my take-home pay right away; we cut everything outside rent and utilities.'
+      : (dRate <= -3.0
+        ? 'After the sharp rate cut, supermarket tags started jumping again before payday even arrived.'
+        : (dRate >= 3.0
+          ? 'With borrowing costs jumping, overtime hours at work are drying up and we stick strictly to essentials.'
+          : (c1.mutfakEnflasyonu > 24
+            ? 'Grocery prices keep jumping every week; between rent, bills, and commuting, nothing is left over.'
+            : 'Essentials remain manageable for now; we are keeping household spending disciplined.')));
+    list.push(buildEntry(TEN_AGENT_SPECS[0], isEn ? 'Kitchen CPI' : 'Mutfak Enf.', isEn ? (c1.mutfakEnflasyonu.toFixed(1) + '%') : ('%' + c1.mutfakEnflasyonu.toFixed(1)), a1Tr, a1En,
       'Mutfak Enflasyonu ve Vergi Kesintisi', 'Food Prices & Labor Tax Wedge'));
 
     // A02: Indebted Middle-Income
-    var a2Tr = h2.dsti >= 70
-      ? 'Maaşın neredeyse tamamı kredi ve kart taksitlerine gidiyor; bir taksiti kapatmak için diğerini ötelemek zorunda kalıyoruz. Bankayla yapılandırma masasına oturmadan bu yük taşınmaz.'
-      : (h2.dsti >= 54
-        ? 'Gelirimizin yarısından fazlası taksitlere bağlandı; tatili, dışarıda yemeği ve tüm beyaz eşya planlarını rafa kaldırdık.' + (dRate >= 1.0 ? ' Son faiz artışı borç çevirmeyi iyice ağırlaştırdı.' : '')
-        : (dRate <= -1.0
-          ? 'Faizlerdeki gevşeme yeni taksit planlarımızı biraz rahatlattı; yine de mevcut borç stokunu eritmeden yeni krediye girmeyi düşünmüyoruz.'
-          : 'Taksit ödemelerimizi şimdilik aksatmadan çeviriyoruz ama kredi kartı limitlerine dokunmadan temkinli harcama dönemindeyiz.'));
-    var a2En = h2.dsti >= 70
-      ? 'Almost my entire paycheck disappears into loan and card installments. Without restructuring with the bank, keeping up with monthly payments is becoming unsustainable.'
-      : (h2.dsti >= 54
-        ? 'More than half of our household income is locked into debt service; we have frozen vacations, dining out, and major purchases.' + (dRate >= 1.0 ? ' The latest rate hike made refinancing even heavier.' : '')
-        : (dRate <= -1.0
-          ? 'Lower borrowing costs eased our refinancing pressure slightly, though we are focused on paying down existing balances first.'
-          : 'Monthly installments remain under control for now, and we are keeping credit card usage tightly capped.'));
-    list.push(buildEntry(TEN_AGENT_SPECS[1], h2.stress, 'DSTI', '%' + h2.dsti.toFixed(0), a2Tr, a2En,
+    var a2Tr = dRate >= 2.0
+      ? 'Faiz artışı kredi kartı ve taksit maliyetimizi anında yukarı çekti; gelirimizin %' + c2.dsti.toFixed(0) + ' kadarı borca gidiyor, yeni harcamaları dondurduk.'
+      : (dRate <= -2.0
+        ? 'Faizlerin inmesi yeni taksit planlarımızı biraz rahatlattı; borç yükümüz %' + c2.dsti.toFixed(0) + ' iken önce eski bakiyeleri kapatmaya çalışıyoruz.'
+        : (dTax > 0
+          ? 'Maaştaki vergi kesintisi artınca aylık taksitleri döndürmek zorlaştı; tatil ve beyaz eşya planlarını rafa kaldırdık.'
+          : (dBond <= -3.0
+            ? 'Bankalar nakit sıkışıklığı nedeniyle tüketici kredisi limitlerini kıstı; mevcut taksitleri aksatmamak için harcamaları frenledik.'
+            : (c2.dsti >= 65
+              ? 'Maaşın büyük kısmı kredi ve kart taksitlerine gidiyor; bankayla yapılandırma masasına oturmadan bu yük taşınmaz.'
+              : 'Taksit ödemelerimizi (%' + c2.dsti.toFixed(0) + ') şimdilik aksatmadan çeviriyoruz ama temkinli harcama dönemindeyiz.'))));
+    var a2En = dRate >= 2.0
+      ? 'The rate hike pushed up our loan and card installments right away; ' + c2.dsti.toFixed(0) + '% of income now goes to debt.'
+      : (dRate <= -2.0
+        ? 'Lower borrowing costs eased refinancing slightly, though we are focused on paying down existing balances first.'
+        : 'Monthly installments (' + c2.dsti.toFixed(0) + '%) remain under control for now with tight household budgeting.');
+    list.push(buildEntry(TEN_AGENT_SPECS[1], 'DSTI', '%' + c2.dsti.toFixed(0), a2Tr, a2En,
       'Tüketici Kredisi ve Borç Servisi', 'Consumer Credit & Debt Service'));
 
     // A03: SME Business Owner
-    var smeStress = clamp(h3.stress + (loanRate - 14) * 1.1 + (policy.corpTaxRate - 22) * 1.6 - (state.pmi - 50) * 1.8, 10, 96);
     var a3Tr = dCorp > 0
-      ? 'Kurumlar vergisindeki artış ve yüksek ticari kredi maliyeti elimizdeki nakit tamponu eritti. Yeni tezgâh yatırımını iptal edip sadece mevcut siparişleri çevirmeye odaklandık.'
-      : (loanRate > 35 || dRate >= 1.5
-        ? 'Ticari kredi maliyetleri işletme sermayesini ciddi biçimde sıkıştırıyor. Müşteri vadeleri uzarken tedarikçi çeklerini aksatmamak için stokları eritiyor, yeni işe alımı bekletiyoruz.'
-        : (state.pmi < 48.5
-          ? 'İç piyasada sipariş defteri zayıfladı; fazla mesaileri kaldırıp vardiya planını daralttık. Nakit akışını korumak şu an en büyük önceliğimiz.'
-          : 'Atölyede sipariş akışı dengeli; finansmana erişim öngörülebilir kaldıkça kapasite kullanımımızı ve istihdamı koruyoruz.'));
+      ? 'Kurumlar vergisindeki artış ve %' + loanRate.toFixed(1) + ' ticari kredi maliyeti nakit tamponumuzu eritti; yeni makine yatırımını iptal ettik.'
+      : (dBond <= -3.0 || bondOp <= -5.0
+        ? 'Merkez Bankasının tahvil satarak piyasadan nakit çekmesi bankaların ticari kredi musluğunu kıstı; işletme sermayesini çevirmekte zorlanıyoruz.'
+        : (dRate >= 2.0
+          ? 'Faiz artışı sonrası işletme kredileri %' + loanRate.toFixed(1) + ' bandına fırladı; stokları küçültüp sadece peşin siparişlere odaklandık.'
+          : (dRate <= -2.0
+            ? 'Kredi faizlerinin %' + loanRate.toFixed(1) + ' düzeyine gevşemesi nakit akışımıza nefes aldırdı, ancak hammadde fiyatlarındaki oynaklık temkinli olmamızı gerektiriyor.'
+            : (state.pmi >= 51
+              ? 'İç pazardaki siparişler ve PMI (' + Number(state.pmi || 50).toFixed(1) + ') üretim bandımızı canlı tutuyor; kademeli kapasite artışı planlıyoruz.'
+              : 'İç talepteki durgunluk ve %' + loanRate.toFixed(1) + ' finansman maliyeti yüzünden yeni istihdamı şimdilik askıya aldık.'))));
     var a3En = dCorp > 0
-      ? 'The corporate tax hike alongside steep commercial loan costs squeezed our cash buffer. We shelved new machinery orders and shifted strictly to protecting working capital.'
-      : (loanRate > 35 || dRate >= 1.5
-        ? 'Financing working capital has become genuinely expensive. With receivables stretching out, we are trimming inventory and pausing new hires to meet payroll cleanly.'
-        : (state.pmi < 48.5
-          ? 'Domestic order books have softened noticeably; we scaled back overtime shifts and are guarding cash flow tightly.'
-          : 'Order flow is steady on the shop floor; predictable credit access lets us maintain capacity and keep our workforce intact.'));
-    list.push(buildEntry(TEN_AGENT_SPECS[2], smeStress, 'PMI', Number(state.pmi != null ? state.pmi : 50).toFixed(1), a3Tr, a3En,
-      'İşletme Sermayesi ve İç Talep', 'Working Capital & Domestic Demand'));
+      ? 'Higher corporate taxes and ' + loanRate.toFixed(1) + '% commercial loan costs squeezed our cash buffer; new equipment plans are on hold.'
+      : (dBond <= -3.0
+        ? 'Central Bank bond sales drained market liquidity and tightened bank credit lines for working capital.'
+        : (dRate >= 2.0
+          ? 'Higher commercial loan rates (' + loanRate.toFixed(1) + '%) forced us to trim inventories and focus on cash orders.'
+          : 'We are managing working capital cautiously while monitoring order flow and financing costs.'));
+    list.push(buildEntry(TEN_AGENT_SPECS[2], isEn ? 'Loan Rate' : 'Ticari Kredi', isEn ? (loanRate.toFixed(1) + '%') : ('%' + loanRate.toFixed(1)), a3Tr, a3En,
+      'İşletme Kredisi, Vergi ve İç Talep', 'Working Capital, Taxes & Demand'));
 
     // A04: Exporting Industrialist
-    var tariffVal = Number(policy.tariffRate !== undefined ? policy.tariffRate : 6.0);
-    var subsidyVal = Number(policy.exportSubsidy !== undefined ? policy.exportSubsidy : 2.0);
-    var rqEff = (policy.rediscountQuota || 4) > 20 ? ((policy.rediscountQuota || 4) / 15.0) : (policy.rediscountQuota || 4);
-    var expStress = clamp(45 - dFxPct * 2.2 + (state.reer - 95) * 0.9 - (rqEff - 4) * 1.1 + Math.max(0, tariffVal - 10) * 1.15 - (subsidyVal - 2) * 1.6 + state.cds * 0.03, 12, 95);
-    var a4Tr = tariffVal >= 16
-      ? 'Yüksek gümrük tarifeleri ithal ara malı maliyetlerimizi artırdı; ayrıca ticaret ortaklarının misilleme riski Avrupa ihalelerindeki sipariş defterimizi baskılıyor.'
-      : (subsidyVal >= 6
-        ? 'İhracat teşvik ve vergi iadesindeki artış dış pazarlarda fiyat rekabetimizi güçlendirdi; yeni ihracat hatlarına kapasite ayırmaya başladık.'
-        : (state.reer > 103
-          ? 'Reel kurun aşırı değerli seyretmesi Avrupa pazarındaki fiyat tutturma gücümüzü zorluyor; alıcılar rakip ülkelere kaymadan kâr marjımızdan fedakârlık etmek zorunda kalıyoruz.'
-          : (dFxPct > 2.5
-            ? 'Kurdaki hızlı hareket ihracat gelirini kâğıt üzerinde büyütse de ithal hammadde ve enerji faturasını anında şişiriyor; uzun vadeli kontratlara fiyat vermekte zorlanıyoruz.'
-            : 'Kurun öngörülebilir bantta kalması, makul gümrük rejimi ve reeskont finansmanına erişim dış müşterilerle yıllık sözleşmeleri güvenle bağlamamızı sağlıyor.')));
-    var a4En = tariffVal >= 16
-      ? 'Steep import tariffs raised our intermediate input costs while partner retaliation risks are weighing on overseas tender volumes.'
-      : (subsidyVal >= 6
-        ? 'Stronger export rebates improved our landed pricing abroad, allowing us to allocate fresh capacity to overseas order books.'
-        : (state.reer > 103
-          ? 'An overly strong real exchange rate is squeezing our competitiveness in European tenders; we are trimming margins just to keep long-standing buyers.'
-          : (dFxPct > 2.5
-            ? 'Sharp currency swings inflate imported raw-material and energy bills overnight, making it hard to quote fixed prices on multi-quarter export contracts.'
-            : 'Predictable FX conditions, balanced trade policy, and steady rediscount credit let us lock in overseas contracts with stable margins.')));
-    list.push(buildEntry(TEN_AGENT_SPECS[3], expStress, 'REER', Number(state.reer != null ? state.reer : 100).toFixed(1), a4Tr, a4En,
-      'Döviz Öngörülebilirliği ve Dış Siparişler', 'FX Competitiveness & Export Orders'));
+    var a4Tr = dTariff >= 2.0
+      ? 'Gümrük tarifelerindeki artış ithal ara malı maliyetimizi yükseltti; Avrupa alıcılarına fiyat tutturmakta ve karşı misilleme riskini yönetmekte zorlanıyoruz.'
+      : (dFxPct >= 3.0
+        ? 'Döviz kurundaki %' + dFxPct.toFixed(1) + ' yükseliş ihracat fiyat rekabetimizi artırdı ama ithal girdi faturalarımız da aynı hızla kabardı.'
+        : (dBond <= -3.0
+          ? 'Piyasadaki likidite daralması ihracat finansmanı maliyetini yukarı çekti; vadeli dış siparişlerde nakit akışını sıkı yönetiyoruz.'
+          : (dRate <= -2.0
+            ? 'Faiz indiriminin kur üzerinde yarattığı hareketlilik dış sipariş marjımızı destekliyor, ancak kur oynaklığı fiyatlama öngörümüzü zorlaştırıyor.'
+            : (state.reer > 102
+              ? 'Reel kurun (' + Number(state.reer || 100).toFixed(1) + ') değerli seyretmesi dış pazardaki fiyat tutturma gücümüzü zorluyor; kâr marjımızdan fedakârlık ediyoruz.'
+              : 'Kur ve dış sipariş dengesi (' + Number(state.reer || 100).toFixed(1) + ') öngörülebilir; fabrika vardiyalarını planlı biçimde sürdürüyoruz.'))));
+    var a4En = dTariff >= 2.0
+      ? 'Higher import tariffs pushed up our intermediate input costs and raised retaliation risks with overseas buyers.'
+      : (dFxPct >= 3.0
+        ? 'The ' + dFxPct.toFixed(1) + '% currency move improved export competitiveness while lifting imported input bills.'
+        : 'FX predictability and export margins remain our main focus for overseas order books.');
+    list.push(buildEntry(TEN_AGENT_SPECS[3], 'REER', Number(state.reer || 95).toFixed(1), a4Tr, a4En,
+      'Döviz Öngörülebilirliği ve Dış Siparişler', 'FX Predictability & Export Orders'));
 
     // A05: Commercial Bank CEO
-    var bankStress = clamp(25 + state.npl * 4.5 + (policy.tlReserveReq - 10) * 1.4 - (state.car - 12) * 2.2 + Math.max(0, 2.5 - state.nim) * 10, 10, 96);
-    var a5Tr = state.npl > 6.5
-      ? 'Kredi komitesinde tahsilat riskleri gündemin ilk sırasında; takipteki alacakların yükselişi karşılık giderlerini büyüttü. Riskli sektörlere yeni limit açmıyor, teminat şartlarını sıkılaştırıyoruz.'
-      : (policy.tlReserveReq >= 18
-        ? 'Yüksek zorunlu karşılık oranları bilançodaki serbest likiditeyi daraltıyor. Fonlama maliyetini dengelemek için seçici kredi politikasına geçtik ve kredi standartlarını yükselttik.'
-        : 'Sermaye yeterliliğimiz ve net faiz marjımız güçlü bir tampon sunuyor; sağlıklı nakit akışına sahip reel sektör firmalarına seçici kredi desteğini sürdürüyoruz.');
-    var a5En = state.npl > 6.5
-      ? 'Asset quality is front and center at our credit committee; rising delinquencies forced higher loan-loss provisions and tighter collateral requirements across cyclical sectors.'
-      : (policy.tlReserveReq >= 18
-        ? 'Elevated reserve requirements are absorbing free liquidity on our balance sheet, leading us to tighten underwriting standards and prioritize prime borrowers.'
-        : 'Strong capital buffers and healthy net interest margins allow us to keep extending selective credit to resilient corporate borrowers.');
-    list.push(buildEntry(TEN_AGENT_SPECS[4], bankStress, 'NPL / CAR', Number(state.npl != null ? state.npl : 3.5).toFixed(1) + '% / ' + Number(state.car != null ? state.car : 16).toFixed(0) + '%', a5Tr, a5En,
-      'Likidite, Karşılıklar ve Kredi Kalitesi', 'Liquidity, Provisions & Asset Quality'));
+    var a5Tr = dBond <= -3.0 || bondOp <= -5.0
+      ? 'Açık piyasa tahvil satışlarıyla bankacılık sisteminden likidite çekildi; fonlama maliyetimiz yükseldiği için kredi tahsis kriterlerini sıkılaştırıyoruz.'
+      : (dRate >= 2.0
+        ? 'Faiz artışı mevduat maliyetlerini yukarı çekerken kredi portföyünde takipteki alacakları (%' + Number(state.npl || 0).toFixed(1) + ') yakından izliyoruz.'
+        : (dRate <= -2.0
+          ? 'Politika faizindeki indirim fonlama baskısını hafifletti, ancak sermaye yeterliliği (%' + Number(state.car || 0).toFixed(1) + ') ve kredi riskini gözeterek temkinli büyüyoruz.'
+          : (state.npl > 5.5
+            ? 'Kredi komitesinde tahsilat riskleri gündemin ilk sırasında; takipteki alacaklar (%' + Number(state.npl || 0).toFixed(1) + ') karşılık giderlerini büyüttü.'
+            : 'Bilanço rasyolarımız (%' + Number(state.car || 0).toFixed(1) + ' SYR, %' + Number(state.nim || 0).toFixed(1) + ' net faiz marjı) dengeli; seçici kredi akışını sürdürüyoruz.')));
+    var a5En = dBond <= -3.0
+      ? 'Central Bank bond sales drained interbank liquidity, raising funding costs and tightening credit underwriting.'
+      : (state.npl > 5.5
+        ? 'Asset quality is top of mind as bad loans (' + Number(state.npl || 0).toFixed(1) + '%) push up loan-loss provisions.'
+        : 'Capital adequacy (' + Number(state.car || 0).toFixed(1) + '%) and margins remain balanced for selective lending.');
+    list.push(buildEntry(TEN_AGENT_SPECS[4], 'NPL / CAR', '%' + Number(state.npl || 0).toFixed(1) + ' / ' + Number(state.car || 0).toFixed(0) + '%', a5Tr, a5En,
+      'Kredi Kalitesi ve Sermaye Tamponu', 'Loan Quality & Capital Buffer'));
 
     // A06: Foreign Portfolio Investor
-    var fpiStress = clamp(22 + state.cds * 0.08 - realRate * 2.4 + (breach ? 22 : 0) - (state.credibility - 50) * 0.4, 8, 98);
     var a6Tr = breach
-      ? 'Merkez Bankasının sözlü yönlendirmesiyle fiili faiz kararı çelişince piyasa güveni zedelendi. Yerel tahvil ağırlığını azaltıp kur korumalı defansif pozisyona geçtik.'
-      : (realRate > 2.0 && state.cds < 300
-        ? 'Pozitif reel getiri ve gerileyen ülke risk primi Londra ve New York masalarında yerel tahvillere ilgiyi artırdı; kademeli sermaye girişi sürüyor.'
-        : (realRate < -1.5
-          ? 'Enflasyonun gerisinde kalan politika faizi ve yüksek risk primi nedeniyle yerel para cinsi varlıklardan çıkış yapıp kısa vadeli nakde çekiliyoruz.'
-          : 'Para politikasındaki kararlılığı ve rezerv birikimini yakından izliyoruz; uzun vadeli tahvil alımı için enflasyonda kalıcı düşüş teyidi bekliyoruz.'));
+      ? 'Merkez Bankasının sözlü yönlendirmesiyle fiili kararı çelişti; güven kaybı nedeniyle tahvil pozisyonlarımızı azaltıp bekle-gör moduna geçtik.'
+      : (dRate <= -2.5 && realRate < 0
+        ? 'Sert faiz indirimi reel getiriyi negatife (' + fmtSigned(realRate, 1, ' puan') + ') itti; ' + Math.round(state.cds || 0) + ' bp CDS riskine karşı döviz pozisyonuna geçiyoruz.'
+        : (dBond <= -3.0
+          ? 'Likidite sıkılaştırması ve tahvil satışı kısa vadede devlet tahvili getirilerini yukarı çekti; CDS (' + Math.round(state.cds || 0) + ' bp) dengelenirse giriş artırabiliriz.'
+          : (dRate >= 2.0
+            ? 'Ortodoks faiz artışı ve ' + fmtSigned(realRate, 1, ' puan') + ' reel getiri yerel tahvil iştahımızı destekledi; ancak kalıcılığı izliyoruz.'
+            : (state.cds >= 420
+              ? 'Ülke risk primi (' + Math.round(state.cds || 0) + ' bp) risk limitlerimizin üstünde; kur ve rezerv tamponu güçlenmeden yeni fon sokmuyoruz.'
+              : 'Pozitif reel getiri (' + fmtSigned(realRate, 1, ' puan') + ') ve makul CDS (' + Math.round(state.cds || 0) + ' bp) uzun vadeli portföy girişlerini destekliyor.'))));
     var a6En = breach
-      ? 'The gap between central bank forward guidance and actual rate action dented institutional credibility; our desk trimmed local bond duration and added FX hedges.'
-      : (realRate > 2.0 && state.cds < 300
-        ? 'Positive real yields and tighter sovereign spreads are attracting steady foreign inflows into local-currency bonds.'
-        : (realRate < -1.5
-          ? 'With policy rates lagging inflation and spreads elevated, we are reducing local-currency exposure and rotating into defensive liquidity.'
-          : 'We are watching reserve adequacy and policy follow-through closely before extending duration in local sovereign paper.'));
-    list.push(buildEntry(TEN_AGENT_SPECS[5], fpiStress, 'CDS', state.cds + 'bp', a6Tr, a6En,
-      'Ülke Risk Primi ve Merkez Bankası Güvenilirliği', 'Sovereign Spread & CB Credibility'));
+      ? 'Policy actions contradicted forward guidance; we trimmed local bond exposure until credibility is restored.'
+      : (realRate < 0
+        ? 'Negative real returns (' + fmtSigned(realRate, 1, 'pp') + ') against ' + Math.round(state.cds || 0) + 'bp CDS push portfolio flows outward.'
+        : 'Real yields (' + fmtSigned(realRate, 1, 'pp') + ') and ' + Math.round(state.cds || 0) + 'bp CDS keep institutional inflows engaged.');
+    list.push(buildEntry(TEN_AGENT_SPECS[5], 'CDS / Reel', Math.round(state.cds || 0) + 'bp | ' + fmtSigned(realRate, 1, 'p'), a6Tr, a6En,
+      'Ülke Risk Primi (CDS) ve Reel Getiri', 'Sovereign CDS & Real Yield'));
 
-    // A07: Fixed-Income Retiree
-    var a7Tr = state.inflation > 25
-      ? 'Yıllarca çalışıp aldığımız emekli maaşı ayın ilk haftasında kira, doğalgaz ve eczane farkına gidiyor. Pazara akşam saatinde çıkıp fileyi yarı yarıya doldurabiliyoruz; bu pahalılıkla nefes almak çok zor.'
-      : (state.inflation > 14
-        ? 'Sabit maaşla geçinmek her ay biraz daha güçleşiyor; misafirlikten, sosyal hayattan çoktan vazgeçtik, sadece temel gıda ve ilaç masrafını denkleştirmeye uğraşıyoruz.'
-        : (dCpi < -0.5
-          ? 'Fiyat artışlarının hız kesmesi uzun zaman sonra içimizi biraz rahatlattı; maaşımızın alım gücü nihayet daha fazla erimiyor.'
-          : 'Fiyatlar kontrollü kaldığı sürece emekli maaşımızla kendi yağımızda kavrulup çocuklara yük olmadan geçinebiliyoruz.'));
-    var a7En = state.inflation > 25
-      ? 'My fixed pension disappears within the first week on rent, heating bills, and pharmacy co-pays. At the neighborhood market we cut our shopping list in half just to get through the month.'
-      : (state.inflation > 14
-        ? 'Living on a fixed pension feels tighter every month; we have given up small comforts and focus strictly on groceries and medicine.'
-        : (dCpi < -0.5
-          ? 'Seeing price increases finally slow down brings real relief—our monthly pension is no longer losing ground every week.'
-          : 'With prices holding steady, our fixed retirement income covers daily necessities comfortably and predictably.'));
-    list.push(buildEntry(TEN_AGENT_SPECS[6], h7.stress, isEn ? 'Trust' : 'Güven', getAgentTrust(h7, 65) + '/100', a7Tr, a7En,
+    // A07: Fixed-Income Retiree (everyday voice — zero economist jargon)
+    var a7Tr = dSpend <= -1.0
+      ? 'Kamu desteklerinin kısılmasıyla sağlık ve fatura yükümüz arttı; sabit emekli maaşıyla ay sonunu getirmek her geçen ay daha da zorlaşıyor.'
+      : (dSpend >= 1.0
+        ? 'Sosyal destek ve kamu harcamalarındaki artış faturalarda biraz nefes aldırdı, ama pazardaki fiyatlar sabit maaşımızı eritmeye devam ediyor.'
+        : (dRate <= -2.5
+          ? 'Faizler düşünce bankadaki ufak birikimimizin getirisi azaldı, üstüne çarşı pazardaki fiyatlar yeniden hızlandı.'
+          : (c7.mutfakEnflasyonu > 22
+            ? 'Sabit emekli aylığımızla temel gıda ve eczane masraflarını karşılamak artık çok güç; pazardan her hafta daha az şeyle dönüyoruz.'
+            : (dCpi <= -1.0
+              ? 'Market ve manav fiyatlarındaki artışın hız kesmesi sabit gelirli bütçemize bir nebze rahatlık verdi.'
+              : 'Fiyatların sakin kalması emekli maaşımızın alım gücünü korumamıza yardımcı oluyor; harcamaları ölçülü tutuyoruz.'))));
+    var a7En = dSpend <= -1.0
+      ? 'Tighter public spending added pressure to medical and utility bills on our fixed pension.'
+      : (c7.mutfakEnflasyonu > 22
+        ? 'Our fixed pension cannot keep pace with weekly grocery and pharmacy prices.'
+        : 'Steady prices help protect our pension purchasing power month to month.');
+    list.push(buildEntry(TEN_AGENT_SPECS[6], isEn ? 'Real Income' : 'Reel Gelir', fmtSigned(c7.incPct, 1, '%'), a7Tr, a7En,
       'Sabit Maaş Alım Gücü ve Gıda/İlaç Fiyatları', 'Fixed Pension Purchasing Power'));
 
-    // A08: Agricultural Producer
-    var agriStress = clamp(32 + Math.max(0, dFxPct) * 3.5 + (loanRate - 12) * 1.1 + state.inflation * 0.55 - (policy.govSpending - 24) * 1.2, 12, 95);
-    var a8Tr = dFxPct > 2.0
-      ? 'Mazot, gübre ve ilaç fiyatları dövizle birlikte anında tırmandı. Tarlayı sürmeden maliyet katlanınca gelecek sezon ekim alanını daraltmayı düşünen çiftçi sayısı artıyor.'
-      : (loanRate > 35
-        ? 'Zirai kredi faizleri hasat gelirini aşma noktasına geldi; yeni traktör ve sulama yatırımlarını durdurup sadece mevcut tarlayı döndürmeye çalışıyoruz.'
-        : (dSpend > 0.5
-          ? 'Tarımsal desteklerin ve bütçe katkısının artması gübre-mazot yükünü biraz hafifletti; yeni hasat sezonu için üretim planımız olumlu.'
-          : 'Girdi maliyetleri ve finansman koşulları dengede; tarladan sofraya gıda arzını aksatmadan sürdürebiliyoruz.'));
-    var a8En = dFxPct > 2.0
-      ? 'Diesel, fertilizer, and seed costs surged right alongside the currency. With planting costs jumping ahead of harvest, many farms are considering cutting acreage next season.'
-      : (loanRate > 35
-        ? 'Farm financing rates are eating deeply into harvest margins; we have paused irrigation and equipment upgrades to keep operating costs down.'
-        : 'Input costs and seasonal credit remain workable, allowing us to keep planting schedules and food supply on track.');
-    list.push(buildEntry(TEN_AGENT_SPECS[7], agriStress, isEn ? 'FX Cost' : 'Kur Etkisi', fmtSigned(dFxPct, 1, '%'), a8Tr, a8En,
+    // A08: Agricultural Producer (everyday voice — farmer vocabulary, ZERO "çeyrek" or economist terms!)
+    var a8Tr = dFxPct >= 2.5
+      ? 'Döviz yükseldikçe mazot, gübre ve ilaç fiyatları anında tırmandı; tarlayı sürmeden maliyet katlanınca gelecek sezon ekimi daraltmayı düşünen çiftçi artıyor.'
+      : (dRate >= 2.0
+        ? 'Faiz artınca zirai kredi taksitleri hasat gelirini aşma noktasına geldi; yeni traktör ve sulama yatırımını durdurup sadece tarlayı döndürüyoruz.'
+        : (dRate <= -2.0
+          ? 'Ziraat kredisi faizlerinin gevşemesi tohum ve gübre alımında elimizi biraz rahatlattı, yeter ki mazot fiyatları kur yüzünden yeniden fırlamasın.'
+          : (dSpend >= 1.0
+            ? 'Tarımsal desteklerin artması mazot ve gübre faturasında çiftçiye biraz nefes aldırdı; yeni ekim sezonuna daha umutlu hazırlanıyoruz.'
+            : (dBond <= -3.0
+              ? 'Bankalarda nakit daralınca tarım kredisine ulaşmak zorlaştı; hasat gelene kadar tüccar vadesine mecbur kalıyoruz.'
+              : 'Mazot, gübre ve sulama giderlerini dengede tutabilirsek bu sezon verimi koruyup borçsuz kapatabiliriz.'))));
+    var a8En = dFxPct >= 2.5
+      ? 'Currency depreciation pushed up diesel and fertilizer prices before planting even started.'
+      : (dRate >= 2.0
+        ? 'Higher farm loan rates put new tractor and irrigation upgrades on hold for the season.'
+        : 'Keeping fuel, seed, and farm credit manageable lets us protect this season’s harvest.');
+    list.push(buildEntry(TEN_AGENT_SPECS[7], isEn ? 'FX Impact' : 'Kur Etkisi', fmtSigned(dFxPct, 1, '%'), a8Tr, a8En,
       'Mazot/Gübre Maliyeti ve Zirai Finansman', 'Fuel/Fertilizer Costs & Farm Credit'));
 
     // A09: Tech Startup Founder
-    var techStress = clamp(30 + state.cds * 0.06 + (policy.corpTaxRate - 20) * 1.5 - state.capitalFlow * 2.5 - state.gdpGrowth * 2.0, 10, 94);
-    var a9Tr = state.cds > 320 || realRate < -3
-      ? 'Ülke risk priminin yüksekliği yabancı yatırım fonlarının yatırım turlarını ertelemesine yol açtı. Nakit ömrünü uzatmak için ürün gelirini hızla döviz bazlı yurt dışı SaaS müşterilerine kaydırıyoruz.'
-      : (dRate > 2.0
-        ? 'Yükselen faiz ortamı teknoloji değerlemelerini baskılıyor; agresif büyüme yerine kârlılık ve disiplinli nakit yönetimine geçtik.'
-        : 'Öngörülebilir makro zemin ve artan sermaye ilgisi yeni yazılım mühendisi istihdamı ile Ar-Ge yol haritamızı hızlandırıyor.');
-    var a9En = state.cds > 320 || realRate < -3
-      ? 'Elevated country risk has international venture funds delaying term sheets. We are extending runway by accelerating FX-denominated SaaS exports.'
-      : (dRate > 2.0
-        ? 'Higher interest rates are compressing startup valuations, so we pivoted from blitzscaling to unit profitability and leaner cash burn.'
-        : 'Predictable macro conditions and supportive capital flows let us expand R&D and hire senior engineering talent.');
-    list.push(buildEntry(TEN_AGENT_SPECS[8], techStress, isEn ? 'Cap. Flow' : 'Sermaye', fmtSigned(state.capitalFlow, 1, 'B'), a9Tr, a9En,
-      'Yatırım Fonları ve Ülke Risk Primi', 'Venture Funding & Sovereign Risk'));
+    var a9Tr = dCorp > 0
+      ? 'Kurumlar vergisindeki artış Ar-Ge ve mühendis istihdamı bütçemizi daralttı; yeni ürün lansmanını ötelemek zorunda kaldık.'
+      : (dRate >= 2.0 || dBond <= -3.0
+        ? 'Sıkılaşan finansal koşullar risk sermayesi iştahını soğuttu; nakit yakma hızını kısarak eldeki fonun ömrünü uzatıyoruz.'
+        : (state.cds >= 400
+          ? 'Ülke risk priminin (' + Math.round(state.cds || 0) + ' bp) yüksekliği yabancı fonların yatırım kararlarını geciktiriyor.'
+          : 'Sermaye akımları ve istikrarlı büyüme yeni yazılım yatırımlarımız ve mühendis alımlarımız için elverişli zemin sunuyor.'));
+    var a9En = dCorp > 0
+      ? 'Higher corporate taxes squeezed our R&D and engineering runway.'
+      : (state.cds >= 400
+        ? 'Elevated country risk (' + Math.round(state.cds || 0) + 'bp) delays international VC rounds.'
+        : 'Steady growth and capital inflows support our product expansion and hiring.');
+    list.push(buildEntry(TEN_AGENT_SPECS[8], isEn ? 'Cap. Flow' : 'Sermaye Akımı', fmtSigned(state.capitalFlow || 0, 1, ''), a9Tr, a9En,
+      'Risk Sermayesi ve Kurum Vergisi', 'Venture Funding & Corp. Tax'));
 
     // A10: Real Estate Developer
-    var reStress = clamp(35 + (75 - policy.ltvLimit) * 1.3 + (loanRate - 12) * 1.5 + (45 - policy.dstiLimit) * 0.9 - state.gdpGrowth * 1.8, 10, 96);
-    var a10Tr = dLtv <= -5 || loanRate > 28
-      ? 'Yüksek konut kredisi faizleri ve sıkı kredi/değer tavanı yüzünden satış ofislerinde ipotekli alıcı neredeyse durdu. Yeni şantiye ruhsatlarını ve kule vinç kurulumlarını ileri tarihe erteledik.'
-      : (dLtv >= 5
-        ? 'Konut kredisi limitlerinin esnetilmesi beklemedeki alıcıları yeniden satış ofislerine çekti; mevcut konut stokumuz hızla eriyor.'
-        : 'Demir-çimento maliyetleri ve kredi talebi dengeli ilerliyor; mevcut projeleri planlanan teslim takvimine uygun sürdürüyoruz.');
-    var a10En = dLtv <= -5 || loanRate > 28
-      ? 'Steep mortgage rates and tight LTV caps have brought financed homebuyer traffic to a near standstill; we postponed new groundbreakings and crane deployments.'
-      : (dLtv >= 5
-        ? 'Relaxed mortgage LTV limits brought sidelined buyers back to showrooms, accelerating inventory turnover.'
-        : 'Construction input costs and mortgage demand are balanced enough to keep ongoing deliveries on schedule.');
-    list.push(buildEntry(TEN_AGENT_SPECS[9], reStress, isEn ? 'Cap / Loan' : 'Limit / Kredi', policy.ltvLimit + '% / ' + loanRate + '%', a10Tr, a10En,
-      'İpotekli Konut Talebi ve Kredi Üst Limiti', 'Mortgage Demand & Loan Cap'));
+    var a10Tr = dLtv <= -5
+      ? 'Konut kredisi üst limitinin %' + Math.round(policy.ltvLimit || 70) + ' düzeyine çekilmesi alıcıların peşinat engelini büyüttü; yeni şantiyeleri askıya aldık.'
+      : (dLtv >= 5 || dRate <= -2.0
+        ? 'Konut finansmanı koşullarındaki gevşeme satış ofislerine yeniden talep getirdi; stoktaki daireleri eritmeye başladık.'
+        : (loanRate > 28
+          ? 'Yüksek konut kredisi faizleri (%' + loanRate.toFixed(1) + ') yüzünden kredili satışlar neredeyse durdu; sadece nakit alıcılara odaklanıyoruz.'
+          : 'Konut kredisi erişimi ve inşaat maliyetleri dengeli; mevcut projeleri planlanan takvimde sürdürüyoruz.'));
+    var a10En = dLtv <= -5
+      ? 'Lower mortgage LTV caps (' + Math.round(policy.ltvLimit || 70) + '%) raised down-payment hurdles and paused new starts.'
+      : (loanRate > 28
+        ? 'High mortgage rates (' + loanRate.toFixed(1) + '%) stalled financed home sales.'
+        : 'Balanced mortgage access keeps ongoing residential projects on schedule.');
+    list.push(buildEntry(TEN_AGENT_SPECS[9], 'LTV', '%' + Math.round(policy.ltvLimit || 70), a10Tr, a10En,
+      'Konut Kredisi (LTV) ve İnşaat Finansmanı', 'Mortgage LTV & Financing'));
 
-    // A11: University Economist
-    var gTrust = Math.round(clamp(state.trustIndex !== undefined ? state.trustIndex : (state.credibility || 65), 5, 98));
-    var regKey = state.expectationRegime || (gTrust >= 68 ? 'rational' : (gTrust >= 45 ? 'mixed' : 'adaptive'));
-    var regTr = regKey === 'rational' ? 'Rasyonel' : (regKey === 'mixed' ? 'Karma' : 'Uyarlayıcı');
-    var regEn = regKey === 'rational' ? 'Rational' : (regKey === 'mixed' ? 'Mixed' : 'Adaptive');
-    var spread = roundTo(loanRate - policy.policyRate, 1);
-    var broken = !!state.transmissionBroken || gTrust < 45;
-    var acadStress = Math.round(clamp(h11.stress * 0.55 + (100 - gTrust) * 0.45 + (broken ? 10 : 0), 8, 96));
-    var a11Tr = broken
-      ? 'Piyasada aktarım kanalı ciddi şekilde tıkanmış durumda: politika faizi ile ticari kredi faizi arasındaki makas ' + spread.toFixed(1) + ' puana çıktı. Küçük bir ipucu: sadece sözlü yönlendirme yetmez, reel faizi net pozitife çekip rezerv erimesini durdurmadan beklentiler düzelmez.'
-      : (breach
-        ? 'Merkez Bankasının söylediği ile yaptığı çelişince piyasa bunu anında fiyatlıyor. İpucu: önümüzdeki 1–2 çeyrekte sözlü yönlendirme ile faiz adımını aynı yönde tutarsan güven endeksini hızla toparlayabilirsin.'
-        : (regKey === 'rational'
-          ? 'Makro tablo şu an dengeli ve güven endeksi ' + gTrust + '/100 seviyesinde. Dikkat edilmesi gereken sürpriz: faizi erken indirirsen 2 çeyrek gecikmeyle enflasyon tekrar başını kaldırabilir; kademeli gitmek en güvenli yol.'
-          : 'Göstergeler ilk bakışta sakin görünse de beklentiler hâlâ kırılgan (' + gTrust + '/100). İpucu: kamu harcaması veya likidite tarafında gevşeme yaparsan faiz artışının etkisini kendi elinle törpülemiş olursun.'));
-    var a11En = broken
-      ? 'Monetary transmission is visibly impaired: the policy-to-loan spread widened to ' + spread.toFixed(1) + ' pp. Quick tip: verbal guidance alone will not fix this—positive real rates and stopping reserve burn are needed to re-anchor expectations.'
-      : (breach
-        ? 'Markets immediately price in contradictions between words and actions. Tip: aligning your forward guidance with actual rate moves over the next 1–2 quarters is the fastest way to rebuild credibility.'
-        : (regKey === 'rational'
-          ? 'Macro fundamentals look steady with trust at ' + gTrust + '/100. Watch out for a classic trap: cutting rates too early can reignite inflation two quarters later due to transmission lags.'
-          : 'Surface indicators look calm, yet expectations remain fragile (' + gTrust + '/100). Tip: loosening fiscal spending or bond liquidity now would offset your rate stance.'));
-    list.push(buildEntry(TEN_AGENT_SPECS[10], acadStress, isEn ? 'Regime' : 'Beklenti', isEn ? regEn : regTr, a11Tr, a11En,
-      'Makro Görünüm ve Politika İpucu', 'Macro Outlook & Policy Hint'));
+    // A11: Market Economist
+    var a11Tr = breach
+      ? 'Sözlü yönlendirmeyle fiili faiz kararı çelişince piyasa güveni ' + c11.trust + '/100 düzeyine indi; beklentileri yeniden çıpalamak için tutarlı adımlar şart.'
+      : (dRate <= -2.5 && realRate < 0
+        ? 'Politika faizindeki sert indirim reel faizi ' + fmtSigned(realRate, 1, ' puan') + ' bölgesine çekti; 2 çeyrek sonra kur geçişkenliği ve yapışkan enflasyon riski belirginleşiyor.'
+        : (dBond <= -3.0
+          ? 'Açık piyasa tahvil satışıyla likidite çekilmesi faiz kanalını destekliyor; ancak çıktı açığı üzerindeki gecikmeli soğuma yakından izlenmeli.'
+          : (dRate >= 2.0
+            ? 'Faiz artışı reel çıpayı güçlendirdi (' + fmtSigned(realRate, 1, ' puan') + '); dezenflasyon hızı ile büyüme fedakârlığı arasındaki denge önümüzdeki iki çeyrekte netleşecek.'
+            : (c11.trust < 45
+              ? 'Güven endeksi kritik eşiğin altında (' + c11.trust + '/100); düşük güven yüzünden faiz kararlarının piyasaya aktarımı zayıflamış durumda.'
+              : 'Reel faiz (' + fmtSigned(realRate, 1, ' puan') + ') ve güven dengesi (' + c11.trust + '/100) beklentileri çıpalı tutuyor; erken gevşeme tuzağından kaçınılmalı.'))));
+    var a11En = breach
+      ? 'Policy contradicted forward guidance, lowering trust to ' + c11.trust + '/100; consistent tightening is needed to re-anchor expectations.'
+      : (realRate < 0
+        ? 'Negative real policy rates (' + fmtSigned(realRate, 1, 'pp') + ') risk unanchoring expectations and fueling FX pass-through two quarters ahead.'
+        : 'Real rates (' + fmtSigned(realRate, 1, 'pp') + ') and trust (' + c11.trust + '/100) keep expectations anchored.');
+    list.push(buildEntry(TEN_AGENT_SPECS[10], isEn ? 'Real Rate' : 'Reel Faiz', fmtSigned(realRate, 1, 'p'), a11Tr, a11En,
+      'Makro Görünüm ve Politika Çıpası', 'Macro Outlook & Policy Anchor'));
 
-    // A12: Domestic High-Income Asset Holder (12th societal group — top-decile wealth, deposit yield & Palma balance)
-    var assetStress = Math.round(clamp(22 - realDepRate * 2.2 + Math.max(0, dFxPct) * 1.4 + state.cds * 0.04 + Math.max(0, policy.corpTaxRate - 24) * 1.2 + (breach ? 10 : 0), 8, 92));
-    var a12Tr = realDepRate >= 2.5
-      ? 'Pozitif reel mevduat getirisi (+%' + realDepRate.toFixed(1) + ') tasarruflarımızı yerel para cinsi vadeli mevduatta ve devlet tahvilinde tutmayı cazip kılıyor; dövize veya gayrimenkule kaçma ihtiyacımız azaldı.'
-      : (realDepRate < -2.0
-        ? 'Enflasyonun altında kalan mevduat getirisi birikimlerimizi hızla eritiyor; portföyümüzü enflasyona karşı korumak için döviz, altın ve gayrimenkul varlıklarına kaydırıyoruz.'
-        : (dFxPct > 2.5
-          ? 'Kurdaki oynaklık yerel finansal varlıkların reel değerini belirsizleştiriyor; yeni yatırım ve tüketim harcamalarını bekletip likit döviz tamponunu artırıyoruz.'
-          : 'Mevduat getirisi ile enflasyon arasındaki denge şimdilik servetimizi koruyor; vergi politikası ve risk primi öngörülebilir kaldıkça yerli sermaye piyasasında pozisyonumuzu sürdürüyoruz.'));
-    var a12En = realDepRate >= 2.5
-      ? 'Positive real deposit yields (+' + realDepRate.toFixed(1) + '%) make keeping savings in local-currency term deposits and sovereign paper attractive, reducing our urge to hedge into FX or property.'
-      : (realDepRate < -2.0
-        ? 'Deposit yields lagging inflation are eroding our liquid wealth; we are rotating savings out of local cash into FX, gold, and hard assets to preserve purchasing power.'
-        : (dFxPct > 2.5
-          ? 'Exchange-rate volatility is clouding real returns on domestic assets; we are holding off on new capital commitments and expanding our liquid FX buffer.'
-          : 'The balance between deposit returns and inflation is preserving our portfolio for now; as long as tax rules and risk spreads stay predictable, we remain invested domestically.'));
-    list.push(buildEntry(TEN_AGENT_SPECS[11], assetStress, isEn ? 'Real Yield' : 'Reel Getiri', fmtSigned(realDepRate, 1, '%'), a12Tr, a12En,
-      'Reel Mevduat Getirisi ve Servet Koruması', 'Real Deposit Yield & Wealth Preservation'));
+    // A12: High-Income Asset Holder
+    var a12Tr = realDepRate < -2.0
+      ? 'Enflasyonun altında kalan mevduat getirisi (' + fmtSigned(realDepRate, 1, '%') + ') birikimlerimizi hızla eritiyor; portföyü döviz, altın ve gayrimenkule kaydırıyoruz.'
+      : (dBond <= -3.0
+        ? 'Tahvil satışlarıyla devlet iç borçlanma getirileri yükseldi; nakdimizin bir kısmını kısa vadeli tahvil ve mevduata park ediyoruz.'
+        : (dCorp > 0
+          ? 'Vergi artışları sermaye gelirlerimizi törpüledi; yurt içi sabit getirili varlıklarda pozisyonumuzu yeniden dengeliyoruz.'
+          : (realDepRate >= 2.0
+            ? 'Pozitif reel mevduat getirisi (' + fmtSigned(realDepRate, 1, '%') + ') tasarruflarımızı yerel para mevduatta ve tahvilde tutmayı cazip kılıyor; dövize kaçma ihtiyacımız azaldı.'
+            : 'Mevduat getirisi enflasyonla başa baş (' + fmtSigned(realDepRate, 1, '%') + '); portföyü yerel mevduat ile döviz arasında dengeli bölüştürüyoruz.')));
+    var a12En = realDepRate < -2.0
+      ? 'Negative real deposit yields (' + fmtSigned(realDepRate, 1, '%') + ') are eroding savings; we are rotating into FX, gold, and real estate.'
+      : (realDepRate >= 2.0
+        ? 'Positive real deposit yields (' + fmtSigned(realDepRate, 1, '%') + ') make local-currency deposits and bonds attractive again.'
+        : 'Real deposit yields (' + fmtSigned(realDepRate, 1, '%') + ') are near break-even; we keep a balanced local/FX allocation.');
+    list.push(buildEntry(TEN_AGENT_SPECS[11], isEn ? 'Real Yield' : 'Reel Getiri', fmtSigned(realDepRate, 1, '%'), a12Tr, a12En,
+      'Reel Mevduat Getirisi ve Servet Koruması', 'Real Deposit Yield & Wealth Protection'));
 
     return auditAgentConsistency(list, state, policy, lang);
   }
 
-  function getPersonaReactions(pop, state, policy, lang, prevState, prevPolicy, guidanceResult) {
-    return getTenAgentReactions(pop, state, prevState, policy, prevPolicy, lang, guidanceResult);
-  }
-
-  async function enrichWithByokLLM(agents, state, policy, lang, prevState) {
+  async function enrichWithByokLLM(pop, state, prevState, policy, prevPolicy, lang, guidanceResult) {
+    var baseList = getTenAgentReactions(pop, state, prevState, policy, prevPolicy, lang, guidanceResult);
     if (root.EconChessAI && typeof root.EconChessAI.enrichTenAgentsBatch === 'function') {
-      var res = await root.EconChessAI.enrichTenAgentsBatch(agents, state, policy, prevState || null, lang);
-      if (res && Array.isArray(res.agents)) {
-        res.agents = auditAgentConsistency(res.agents, state, policy, lang);
-      }
-      return res;
+      try {
+        var aiResult = await root.EconChessAI.enrichTenAgentsBatch(baseList, state, policy, lang);
+        if (aiResult && Array.isArray(aiResult) && aiResult.length === baseList.length) {
+          return auditAgentConsistency(aiResult, state, policy, lang);
+        }
+      } catch (e) { /* deterministic fallback */ }
     }
-    return { used: false, agents: auditAgentConsistency(agents, state, policy, lang) };
+    return baseList;
   }
 
   var api = {
@@ -725,12 +1069,14 @@
     getTierMeta: getTierMeta,
     createHouseholdPopulation: createHouseholdPopulation,
     computeLorenzAndGini: computeLorenzAndGini,
+    computeCohortSummaries: computeCohortSummaries,
+    getCohortPayloadForAI: getCohortPayloadForAI,
     stepHouseholds: stepHouseholds,
     getTenAgentReactions: getTenAgentReactions,
-    getPersonaReactions: getPersonaReactions,
     auditAgentConsistency: auditAgentConsistency,
     enrichWithByokLLM: enrichWithByokLLM
   };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+
   root.EconChessAgents = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

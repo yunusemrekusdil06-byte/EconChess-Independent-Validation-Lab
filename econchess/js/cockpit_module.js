@@ -475,10 +475,13 @@
     }).join('');
   }
 
+  var _openXrayAgentCode = null;
+
   function openAgentXrayModal(agent, lang) {
     var modal = document.getElementById('agent-xray-modal');
     var body = document.getElementById('agent-xray-body');
     if (!modal || !body || !agent) return;
+    _openXrayAgentCode = agent.code || agent.id || null;
     var isEn = lang === 'en';
     var traceHtml = (agent.trace && agent.trace.length)
       ? agent.trace.map(function (t) {
@@ -505,6 +508,14 @@
       '<div class="mt-3"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">' + (isEn ? 'Balance-Sheet History' : 'Son Çeyrekler Bilanço Hafızası') + '</div>' + traceHtml + '</div>';
 
     modal.classList.remove('hidden');
+  }
+
+  function syncOpenAgentXrayModal(app) {
+    if (!_openXrayAgentCode || !app || !Array.isArray(app.latestAgents)) return;
+    var modal = document.getElementById('agent-xray-modal');
+    if (!modal || modal.classList.contains('hidden')) return;
+    var found = app.latestAgents.find(function (a) { return a && (a.code === _openXrayAgentCode || a.id === _openXrayAgentCode); });
+    if (found) openAgentXrayModal(found, app.lang);
   }
 
   // Faz 7: Redesigned Tab 3 "Hanehalkı ve Sektörler" Matrix + NPL/CAR/Flow (i) Popovers
@@ -1811,6 +1822,7 @@
     KPI_SPECS: KPI_SPECS,
     renderCockpit: renderCockpit,
     renderPersonas: renderPersonas,
+    syncOpenAgentXrayModal: syncOpenAgentXrayModal,
     renderAiPulseBanner: renderAiPulseBanner,
     updateCockpitCharts: updateCockpitCharts,
     resizeAllECharts: resizeAllECharts,

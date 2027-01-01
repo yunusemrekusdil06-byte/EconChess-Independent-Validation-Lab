@@ -370,13 +370,26 @@
 
     var topStressed = [];
     var calmestGroup = null;
+    var cohortPulse = [];
     if (app && Array.isArray(app.latestAgents) && app.latestAgents.length) {
       var sortedAg = app.latestAgents.slice().sort(function (a, b) { return (b.stress || 0) - (a.stress || 0); });
       topStressed = sortedAg.slice(0, 3).map(function (a) {
-        return { role: isEn ? a.roleEn : a.roleTr, stress: a.stress, metric: (a.metricLabel || '') + ' ' + (a.metricVal || '') };
+        return { code: a.code, role: isEn ? a.roleEn : a.roleTr, stress: a.stress, trust: a.trust, metric: (a.metricLabel || '') + ' ' + (a.metricVal || '') };
       });
       var lastAg = sortedAg[sortedAg.length - 1];
-      if (lastAg) calmestGroup = { role: isEn ? lastAg.roleEn : lastAg.roleTr, stress: lastAg.stress };
+      if (lastAg) calmestGroup = { code: lastAg.code, role: isEn ? lastAg.roleEn : lastAg.roleTr, stress: lastAg.stress, trust: lastAg.trust };
+      cohortPulse = app.latestAgents.map(function (a) {
+        return {
+          code: a.code,
+          role: isEn ? a.roleEn : a.roleTr,
+          count: a.cohortCount || 0,
+          stress: a.stress,
+          trust: a.trust,
+          incPct: a.incPct,
+          dsti: a.dsti,
+          quote: a.quote
+        };
+      });
     }
 
     var hh = app && app.households ? app.households : null;
@@ -470,7 +483,8 @@
       } : null,
       recentDelta: { policyRate: dRate, govSpending: dSpend },
       topStressed: topStressed,
-      calmestGroup: calmestGroup
+      calmestGroup: calmestGroup,
+      cohortPulse: cohortPulse
     };
   }
 

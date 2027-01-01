@@ -1071,12 +1071,15 @@
   function buildBriefingCacheKey(quarter, nextState, policy, aiMode, lang) {
     var st = nextState || {};
     var pol = policy || {};
-    return 'ec_brief_v182_' + [
+    return 'ec_brief_v190_' + [
       String(lang || 'tr'),
       String(aiMode || 'fast'),
       'Q' + String(quarter || 0),
       Number(pol.policyRate || 0).toFixed(2),
       Number(pol.govSpending || 0).toFixed(1),
+      Number(pol.taxWedge || 0).toFixed(0),
+      Number(pol.bondOperation || 0).toFixed(1),
+      Number(pol.tariffRate || 0).toFixed(1),
       Number(pol.dstiLimit || 0).toFixed(0),
       Number(st.inflation || 0).toFixed(2),
       Number(st.gdpGrowth || 0).toFixed(2),
@@ -1147,8 +1150,10 @@
         : 'Piyasa beklentileri henüz net bir kırılma göstermedi; hanehalkı ve şirketler bir sonraki hamlenin kalıcı olup olmayacağını izliyor.');
 
     var lagTr = '';
-    if (realR >= 5.0 || st.gdpGrowth < 1.0) {
+    if (realR >= 5.0) {
       lagTr = 'Sıkı para politikasının asıl etkisi 2–3 çeyrek gecikmeyle gelir: Bugünkü sıkılık ilerleyen çeyreklerde enflasyonu aşağı çekerken büyümede sert soğuma ve işsizlik artışı yaratabilir.';
+    } else if (realR < 0 && Number(st.gdpGrowth || 0) < 1.0) {
+      lagTr = 'Gevşek para politikasına rağmen büyüme zayıf ve enflasyon baskısı canlı (stagflasyon riski): Çıpalanmayan beklentiler 2–3 çeyrek içinde kur geçişkenliği ve kredi makası yoluyla ekonomik daralmayı derinleştirebilir.';
     } else if (realR < 0 || Number(st.inflation || 0) > 15) {
       lagTr = 'Gecikmeli aktarım burada aleyhine çalışabilir: Bugün yeterince çıpalanmayan beklentiler 2 çeyrek sonra kur geçişkenliği ve yapışkan enflasyon olarak geri dönebilir.';
     } else if (Number(st.currentAccount || 0) < -4.0 || Number(st.reserveMonths || 5) < 3.5) {
@@ -1179,9 +1184,11 @@
       {
         role: 'What Awaits in 2–3 Quarters?',
         stance: 'stability',
-        comment: (realR >= 5.0 || st.gdpGrowth < 1.0)
+        comment: (realR >= 5.0)
           ? 'Policy works with a 2–3 quarter lag: today’s tightness will cool inflation later, but watch for delayed output slowdown and rising unemployment.'
-          : 'Half of a policy shift hits in Quarter 2: unanchored expectations or reserve strain today can surface as FX pass-through two quarters ahead.'
+          : ((realR < 0 && Number(st.gdpGrowth || 0) < 1.0)
+            ? 'Growth is stalling despite loose monetary policy (stagflation risk): unanchored expectations can feed FX pass-through and wider credit spreads over the next 2–3 quarters.'
+            : 'Half of a policy shift hits in Quarter 2: unanchored expectations or reserve strain today can surface as FX pass-through two quarters ahead.')
       },
       {
         role: 'Question to Ask Yourself',
@@ -1269,20 +1276,38 @@
     return { ok: true, reason: 'verified' };
   }
 
-  async function generateUnifiedQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, prevPolicy, lang, aiMode) {
+  var EVERYDAY_JARGON_RE = /(çeyrek|çeyrektir|baz puan|output gap|çıktı açığı|uip|taylor|cds|dsti|reer|rezerv yeterliliği|aktarım mekanizması|parasal aktarım|makroekonomik|dezenflasyon|stagflasyon|basis point|quarter)/i;
+
+  function sanitizeLiveAgentReactions(rawReactions, lang) {
+    if (!rawReactions || typeof rawReactions !== 'object') return null;
+    var everydayIds = { A01: 1, A07: 1, A08: 1 };
+    var out = {};
+    var validCount = 0;
+    var codes = ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12'];
+    for (var i = 0; i < codes.length; i++) {
+      var code = codes[i];
+      var val = rawReactions[code];
+      if (typeof val !== 'string') continue;
+      var clean = sanitizeAiOutput(val).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (clean.length < 24 || clean.length > 360) continue;
+      if (everydayIds[code] && EVERYDAY_JARGON_RE.test(clean)) {
+        // Reject economist jargon for everyday/farmer/retiree strata so deterministic everyday voice holds
+        continue;
+      }
+      out[code] = clean;
+      validCount++;
+    }
+    return validCount >= 4 ? out : null;
+  }
+
+  async function generateUnifiedQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, prevPolicy, lang, aiMode, households, prevAgents) {
     var mode = (aiMode === 'fast' || aiMode === 'deep' || aiMode === 'smart') ? aiMode : 'smart';
     var fallback = buildDeterministicQuarterBriefing(quarter, prevState, nextState, policy, equations, shock, guidanceEval, lang, mode);
 
     // 1. Pure Fast Mode: strictly 0 API quota, instant deterministic structured briefing
     if (mode === 'fast') return fallback;
 
-    // 2. Smart Mode: trigger live LLM ONLY on shock, crisis, breach, or major policy/macro move
-    if (mode === 'smart' && !isCrisisOrMajorEvent(prevState, nextState, policy, prevPolicy, shock, guidanceEval, equations)) {
-      fallback.source = 'smart_deterministic_calm';
-      return fallback;
-    }
-
-    // 3. SessionStorage cache check (0 duplicate API calls on repeat/undo)
+    // 2. SessionStorage cache check (0 duplicate API calls on repeat/undo)
     var cacheKey = buildBriefingCacheKey(quarter, nextState, policy, mode, lang);
     try {
       if (typeof sessionStorage !== 'undefined') {
@@ -1307,17 +1332,24 @@
     var prev = prevState || st;
     var pol = policy || {};
     var eq = equations || {};
+
+    var cohortPayload = (root.EconChessAgents && typeof root.EconChessAgents.getCohortPayloadForAI === 'function' && households)
+      ? root.EconChessAgents.getCohortPayloadForAI(households, prevAgents, lang)
+      : [];
+
     var payloadData = {
       quarter: quarter,
       levers: {
         policyRate: pol.policyRate, govSpending: pol.govSpending, taxWedge: pol.taxWedge,
         corpTaxRate: pol.corpTaxRate, dstiLimit: pol.dstiLimit, ltvLimit: pol.ltvLimit,
         tlReserveReq: pol.tlReserveReq, corridorUpper: pol.corridorUpper, rediscountQuota: pol.rediscountQuota,
-        fxIntervention: pol.fxIntervention, tariffRate: pol.tariffRate, exportSubsidy: pol.exportSubsidy,
-        guidance: pol.guidance
+        bondOperation: pol.bondOperation, fxIntervention: pol.fxIntervention,
+        tariffRate: pol.tariffRate, exportSubsidy: pol.exportSubsidy, guidance: pol.guidance
       },
       deltas: {
         dRate: prevPolicy ? Number((Number(pol.policyRate || 0) - Number(prevPolicy.policyRate || 0)).toFixed(2)) : 0,
+        dSpend: prevPolicy ? Number((Number(pol.govSpending || 0) - Number(prevPolicy.govSpending || 0)).toFixed(1)) : 0,
+        dTax: prevPolicy ? Math.round(Number(pol.taxWedge || 0) - Number(prevPolicy.taxWedge || 0)) : 0,
         dCpi: Number((Number(st.inflation || 0) - Number(prev.inflation || 0)).toFixed(2)),
         dGdp: Number((Number(st.gdpGrowth || 0) - Number(prev.gdpGrowth || 0)).toFixed(2)),
         dCds: Math.round(Number(st.cds || 0) - Number(prev.cds || 0)),
@@ -1335,23 +1367,31 @@
         uipDepreciation: eq.uipDepreciation, mandateBreach: !!eq.mandateBreach
       },
       shock: shock ? (shock.name || shock.nameEn || 'Macro Shock') : null,
-      guidanceBreach: !!(guidanceEval && guidanceEval.breach)
+      guidanceBreach: !!(guidanceEval && guidanceEval.breach),
+      cohorts1000: cohortPayload
     };
 
     var sysPrompt = isEn
-      ? 'You are the Gökbörü Monetary Policy Committee (MPC) Chief Economist inside EconChess. Return ONLY valid JSON (no markdown fences) matching {"equationAutopsy":"2-3 crisp causal sentences citing exact numbers from equations/state","mpcVoices":[{"role":"Hawk Member","stance":"hawk","comment":"1 crisp sentence"},{"role":"Dove Member","stance":"dove","comment":"1 crisp sentence"},{"role":"Financial Stability","stance":"stability","comment":"1 crisp sentence"}],"riskNote":"1 crisp forward risk sentence"}. NEVER invert the direction of deltas.'
-      : 'Sen EconChess içindeki Gökbörü Para Politikası Kurulu (PPK) Baş Ekonomistisin. YALNIZCA geçerli JSON döndür (markdown çiti yok): {"equationAutopsy":"denklem terimleri ve ham sayılarla 2-3 net nedensellik cümlesi","mpcVoices":[{"role":"Şahin Üye","stance":"hawk","comment":"1 net cümle"},{"role":"Güvercin Üye","stance":"dove","comment":"1 net cümle"},{"role":"Finansal İstikrar","stance":"stability","comment":"1 net cümle"}],"riskNote":"1 net ileriye dönük risk notu"}. Sayıların ve değişim yönlerinin tersini ASLA yazma.';
+      ? 'You are the Gökbörü Economics Tutor & 1,000-Agent Voice Synthesizer inside EconChess. Return ONLY valid JSON (no markdown fences) matching: {"equationAutopsy":"2-3 crisp causal sentences citing exact numbers","mpcVoices":[{"role":"Market & Expectations Impact","stance":"dove","comment":"1-2 crisp sentences"},{"role":"What Awaits in 2–3 Quarters?","stance":"stability","comment":"1-2 crisp sentences"},{"role":"Question to Ask Yourself","stance":"hawk","comment":"1 crisp Socratic question"}],"riskNote":"1 crisp forward risk sentence","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. STRICT VOICE RULES: (1) Every agent reaction MUST reflect that cohort\'s live stress, trust, incPct, dsti, and this quarter\'s policy levers. (2) NEVER repeat prevQuote. (3) A01 (Minimum-Wage Worker), A07 (Retiree), A08 (Farmer) MUST speak in plain everyday/worker/farmer language (groceries, rent, pension, diesel, fertilizer, harvest) and NEVER use words like quarter, basis points, output gap, UIP, Taylor, CDS, DSTI, REER. (4) A05 (Bank CEO), A06 (Foreign Investor), A11 (Academic), A12 (Wealthy Asset Holder) speak in their own professional/wealth register. (5) NEVER invert delta directions or claim tight policy when realRate < 0.'
+      : 'Sen EconChess içindeki Gökbörü İktisat Hocası ve 1.000 Ajan Sentezleyicisisin. YALNIZCA geçerli JSON döndür (markdown çiti yok): {"equationAutopsy":"ham sayılarla 2-3 net nedensellik cümlesi","mpcVoices":[{"role":"Piyasa ve Beklenti Etkisi","stance":"dove","comment":"1-2 net cümle"},{"role":"2–3 Çeyrek Sonra Ne Olabilir?","stance":"stability","comment":"1-2 net cümle"},{"role":"Kendine Sorman Gereken Soru","stance":"hawk","comment":"1 net Sokratik soru"}],"riskNote":"1 net izleme/risk notu","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. KESİN SES VE GERÇEKLİK KURALLARI: (1) Her kesimin yorumu cohorts1000 içindeki kendi canlı stres, güven, incPct, dsti, mutfakEnflasyonu ve bu dönemdeki politika hamlelerine göre özgün 1-2 cümle olmalı. (2) prevQuote cümlesini ASLA tekrarlama. (3) A01 (Asgari Ücretli İşçi), A07 (Emekli) ve A08 (Tarım Üreticisi/Çiftçi) KESİNLİKLE günlük halk/işçi/çiftçi diliyle (pazar filesi, kira, fatura, emekli maaşı, mazot, gübre, tarla, hasat) konuşmalı; bu 3 kesimde ASLA "çeyrek", "çeyrektir", "baz puan", "output gap", "UIP", "Taylor", "CDS", "DSTI", "REER" geçmemeli. (4) A04 (İhracatçı), A05 (Banka Müdürü), A06 (Yabancı Yatırımcı), A11 (Akademisyen), A12 (Üst Gelir & Varlık Sahibi) kendi mesleki/servet dilinde konuşmalı. (5) Değişim yönlerinin tersini ASLA yazma; realRate < 0 iken "sıkı para politikası" deme.';
 
     try {
-      var llm = await callMultiLlm([
-        { role: 'system', content: sysPrompt },
-        { role: 'user', content: JSON.stringify(payloadData) }
-      ], { temperature: 0.25, maxTokens: 650, timeoutMs: 9500, jsonMode: true });
+      var llm = await callMultiLlm(
+        sysPrompt,
+        JSON.stringify(payloadData),
+        { temperature: 0.35, maxTokens: 1600, timeoutMs: 14000, jsonMode: true }
+      );
 
       if (llm && llm.text) {
         var cleanTxt = String(llm.text).trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '');
+        var firstBrace = cleanTxt.indexOf('{');
+        var lastBrace = cleanTxt.lastIndexOf('}');
+        if (firstBrace >= 0 && lastBrace > firstBrace) {
+          cleanTxt = cleanTxt.slice(firstBrace, lastBrace + 1);
+        }
         var parsed = JSON.parse(cleanTxt);
         var check = verifyBriefingConsistency(parsed, prevState, nextState, policy, prevPolicy);
+        var cleanReactions = sanitizeLiveAgentReactions(parsed.agentReactions, lang);
         if (check.ok) {
           var liveBrief = {
             mode: mode,
@@ -1359,10 +1399,18 @@
             source: llm.provider || 'live_llm',
             sanityPassed: true,
             quarter: quarter,
-            equationAutopsy: String(parsed.equationAutopsy).trim(),
-            mpcVoices: parsed.mpcVoices.slice(0, 3),
-            riskNote: String(parsed.riskNote).trim(),
-            text: String(parsed.equationAutopsy).trim(),
+            equationAutopsy: sanitizeAiOutput(String(parsed.equationAutopsy).trim()),
+            mpcVoices: parsed.mpcVoices.slice(0, 3).map(function (v, idx) {
+              var defVoice = fallback.mpcVoices[idx] || { role: '', stance: 'stability' };
+              return {
+                role: defVoice.role,
+                stance: defVoice.stance,
+                comment: sanitizeAiOutput(String((v && v.comment) || defVoice.comment || '').trim())
+              };
+            }),
+            riskNote: sanitizeAiOutput(String(parsed.riskNote).trim()),
+            text: sanitizeAiOutput(String(parsed.equationAutopsy).trim()),
+            agentReactions: cleanReactions,
             groundingMetrics: fallback.groundingMetrics
           };
           try {
@@ -1372,6 +1420,7 @@
         } else {
           fallback.sanityPassed = false;
           fallback.source = 'sanity_repaired:' + check.reason;
+          if (cleanReactions) fallback.agentReactions = cleanReactions;
           return fallback;
         }
       }
