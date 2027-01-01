@@ -80,65 +80,12 @@
         var zebra    = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
         var border   = { top: { style: 'thin', color: { argb: 'FFCBD5E1' } }, bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } }, left: { style: 'thin', color: { argb: 'FFCBD5E1' } }, right: { style: 'thin', color: { argb: 'FFCBD5E1' } } };
 
-        // Sheet 1: Executive Summary with LIVE FORMULAS referencing Sheet 2
-        var ws1 = wb.addWorksheet('1_Yonetici_Ozeti');
-        ws1.columns = [{ width: 32 }, { width: 22 }, { width: 22 }, { width: 24 }];
-        ws1.mergeCells('A1:D1');
-        ws1.getCell('A1').value = 'ECONCHESS — AKADEMİK POLİTİKA RAPORU VE ÖZET';
-        ws1.getCell('A1').fill = navyFill;
-        ws1.getCell('A1').font = { name: 'Calibri', size: 13, bold: true, color: { argb: 'FFF1D592' } };
-        ws1.getCell('A1').alignment = { vertical: 'middle', horizontal: 'center' };
-        ws1.getRow(1).height = 28;
-
-        var lastR = hist.length + 1;
-        var metaRows = [
-          ['Geliştirici / Kurum', 'Yunus Emre Kuşdil (Dokuz Eylül Üniv.)', 'DOI / Referans', '10.5281/zenodo.22960310'],
-          ['Öğrenci / Sınıf Kodu', ((app.classroom && (app.classroom.studentName || app.classroom.student)) || 'Serbest Oturum'), 'Doğrulama Özeti', rep.verifyHash || 'EC7-LOCAL'],
-          ['Bileşik Skor / Harf', sc.totalScore + ' / 100 (' + sc.letterGrade + ')', 'Fiyat İstikrarı / Büyüme', sc.priceStability + ' / ' + sc.growthJobs],
-          ['Fiyat İstikrarı (%35)', sc.priceStability, 'Büyüme & İstihdam (%25)', sc.growthJobs],
-          ['Mali Disiplin (%20)', sc.fiscalDiscipline, 'Gelir Adaleti (%20)', sc.incomeEquity]
-        ];
-        metaRows.forEach(function (r) {
-          var row = ws1.addRow(r);
-          row.eachCell(function (c) { c.border = border; });
-          row.getCell(1).font = { bold: true };
-          row.getCell(3).font = { bold: true };
-        });
-
-        ws1.addRow([]);
-        var fHdr = ws1.addRow(['Dinamik Zaman Serisi İstatistiği', 'Dönem Ortalaması (Formül)', 'En Yüksek (Formül)', 'En Düşük (Formül)']);
-        fHdr.eachCell(function (c) { c.fill = navyFill; c.font = hdrFont; c.border = border; });
-
-        var formulaMetrics = [
-          ['Enflasyon (TÜFE %)', 'E'],
-          ['Politika Faizi (%)', 'B'],
-          ['Reel GSYH Büyümesi (%)', 'F'],
-          ['İşsizlik Oranı (%)', 'G'],
-          ['CDS Risk Primi (bp)', 'H'],
-          ['Borç / GSYH (%)', 'I'],
-          ['Lorenz Gini Katsayısı', 'K']
-        ];
-        formulaMetrics.forEach(function (fm, idx) {
-          var col = fm[1];
-          var row = ws1.addRow([
-            fm[0],
-            { formula: 'AVERAGE(\'2_Makro_Zaman_Serisi\'!' + col + '2:' + col + lastR + ')' },
-            { formula: 'MAX(\'2_Makro_Zaman_Serisi\'!' + col + '2:' + col + lastR + ')' },
-            { formula: 'MIN(\'2_Makro_Zaman_Serisi\'!' + col + '2:' + col + lastR + ')' }
-          ]);
-          row.eachCell(function (c, ci) {
-            c.border = border;
-            if (idx % 2 === 1) c.fill = zebra;
-            if (ci > 1) c.numFmt = col === 'K' ? '0.000' : (col === 'H' ? '#,##0' : '0.00');
-          });
-        });
-
-        // Sheet 2: Macro Panel Time Series
-        var ws2 = wb.addWorksheet('2_Makro_Zaman_Serisi');
+        // Sheet 1: Clean Analysis-Ready Macro Panel Time Series (Row 1 = Headers, Row 2+ = Pure Data)
+        var wsData = wb.addWorksheet('1_Makro_Zaman_Serisi');
         var cols2 = ['Donem', 'Politika_Faizi', 'Kamu_Harcamasi', 'LTV_Limiti', 'Enflasyon', 'Reel_Buyume', 'Issizlik', 'CDS_bp', 'Borc_GSYH', 'Butce_Dengesi', 'Gini', 'Doviz_Kuru', 'MB_Rezerv_B', 'Kredibilite', 'Gumruk_Tarifesi', 'Ihracat_Tesviki', 'Dis_Ticaret_GSYH', 'Ticaret_Hadleri', 'Sok'];
-        ws2.addRow(cols2).eachCell(function (c) { c.fill = navyFill; c.font = hdrFont; c.border = border; });
+        wsData.addRow(cols2).eachCell(function (c) { c.fill = navyFill; c.font = hdrFont; c.border = border; });
         hist.forEach(function (h, i) {
-          var row = ws2.addRow([
+          var row = wsData.addRow([
             'Q' + h.quarter, h.policy.policyRate, h.policy.govSpending, h.policy.ltvLimit,
             h.state.inflation, h.state.gdpGrowth, h.state.unemployment, h.state.cds,
             h.state.debtGdp, h.state.budgetBalance, h.state.gini, h.state.fxRate,
@@ -146,7 +93,54 @@
           ]);
           row.eachCell(function (c) { c.border = border; if (i % 2 === 1) c.fill = zebra; });
         });
-        ws2.columns.forEach(function (col) { col.width = 16; });
+        wsData.columns.forEach(function (col) { col.width = 16; });
+
+        // Sheet 2: Clean Summary & Dynamic Formula Statistics (Zero developer vanity clutter)
+        var wsSum = wb.addWorksheet('2_Ozet_ve_Skor');
+        wsSum.columns = [{ width: 30 }, { width: 22 }, { width: 22 }, { width: 22 }];
+        var lastR = hist.length + 1;
+        var sumHdr = wsSum.addRow(['Gosterge', 'Deger', 'Alt_Eksen', 'Puan']);
+        sumHdr.eachCell(function (c) { c.fill = navyFill; c.font = hdrFont; c.border = border; });
+        var metaRows = [
+          ['Senaryo / Ulke', (app.setup && app.setup.archetypeName) || 'EconChess', 'Fiyat Istikrari (%35)', sc.priceStability],
+          ['Tamamlanan Ufuk', Math.max(0, hist.length - 1) + ' Ceyrek', 'Buyume ve Istihdam (%25)', sc.growthJobs],
+          ['Bilesik Skor / Harf', sc.totalScore + ' / 100 (' + sc.letterGrade + ')', 'Mali Disiplin (%20)', sc.fiscalDiscipline],
+          ['Dogrulama Kodu', rep.verifyHash || 'EC7-LOCAL', 'Gelir Adaleti (%20)', sc.incomeEquity]
+        ];
+        metaRows.forEach(function (r) {
+          var row = wsSum.addRow(r);
+          row.eachCell(function (c) { c.border = border; });
+          row.getCell(1).font = { bold: true };
+          row.getCell(3).font = { bold: true };
+        });
+
+        wsSum.addRow([]);
+        var fHdr = wsSum.addRow(['Dinamik Zaman Serisi Istatistigi', 'Donem Ortalamasi', 'En Yuksek', 'En Dusuk']);
+        fHdr.eachCell(function (c) { c.fill = navyFill; c.font = hdrFont; c.border = border; });
+
+        var formulaMetrics = [
+          ['Enflasyon (TUFE %)', 'E'],
+          ['Politika Faizi (%)', 'B'],
+          ['Reel GSYH Buyumesi (%)', 'F'],
+          ['Issizlik Orani (%)', 'G'],
+          ['CDS Risk Primi (bp)', 'H'],
+          ['Borc / GSYH (%)', 'I'],
+          ['Lorenz Gini Katsayisi', 'K']
+        ];
+        formulaMetrics.forEach(function (fm, idx) {
+          var col = fm[1];
+          var row = wsSum.addRow([
+            fm[0],
+            { formula: 'AVERAGE(\'1_Makro_Zaman_Serisi\'!' + col + '2:' + col + lastR + ')' },
+            { formula: 'MAX(\'1_Makro_Zaman_Serisi\'!' + col + '2:' + col + lastR + ')' },
+            { formula: 'MIN(\'1_Makro_Zaman_Serisi\'!' + col + '2:' + col + lastR + ')' }
+          ]);
+          row.eachCell(function (c, ci) {
+            c.border = border;
+            if (idx % 2 === 1) c.fill = zebra;
+            if (ci > 1) c.numFmt = col === 'K' ? '0.000' : (col === 'H' ? '#,##0' : '0.00');
+          });
+        });
 
         // Sheet 3: 12 Societal Groups Snapshot
         var ws3 = wb.addWorksheet('3_12_Toplumsal_Kesim');
@@ -199,21 +193,21 @@
     if (typeof root.XLSX !== 'undefined' && root.XLSX.utils) {
       try {
         var wb2 = root.XLSX.utils.book_new();
-        var s1Rows = [
-          ['EconChess Akademik Politika Raporu', ''],
-          ['Bileşik Skor', sc.totalScore + ' / 100 (' + sc.letterGrade + ')'],
-          ['Fiyat İstikrarı', sc.priceStability],
-          ['Büyüme ve İstihdam', sc.growthJobs],
-          ['Mali Disiplin', sc.fiscalDiscipline],
-          ['Gelir Adaleti', sc.incomeEquity]
-        ];
-        root.XLSX.utils.book_append_sheet(wb2, root.XLSX.utils.aoa_to_sheet(s1Rows), '1_Yonetici_Ozeti');
-        var s2Rows = [['Donem', 'Politika_Faizi', 'Kamu_Harcamasi', 'Enflasyon', 'Reel_Buyume', 'Issizlik', 'CDS_bp', 'Borc_GSYH', 'Gini', 'Doviz_Kuru', 'MB_Rezerv_B', 'Kredibilite']];
+        var s2Rows = [['Donem', 'Politika_Faizi', 'Kamu_Harcamasi', 'Enflasyon', 'Reel_Buyume', 'Issizlik', 'CDS_bp', 'Borc_GSYH', 'Butce_Dengesi', 'Gini', 'Doviz_Kuru', 'MB_Rezerv_B', 'Kredibilite']];
         hist.forEach(function (h) {
           var p = h.policy || {}, s = h.state || {};
-          s2Rows.push(['Q' + h.quarter, Number(p.policyRate || 0), Number(p.govSpending || 0), Number(s.inflation || 0), Number(s.gdpGrowth || 0), Number(s.unemployment || 0), Number(s.cds || 0), Number(s.debtGdp || 0), Number(s.gini || 0), Number(s.fxRate || 0), Number(s.fxReserves || 0), Number(s.credibility || 70)]);
+          s2Rows.push(['Q' + h.quarter, Number(p.policyRate || 0), Number(p.govSpending || 0), Number(s.inflation || 0), Number(s.gdpGrowth || 0), Number(s.unemployment || 0), Number(s.cds || 0), Number(s.debtGdp || 0), Number(s.budgetBalance || 0), Number(s.gini || 0), Number(s.fxRate || 0), Number(s.fxReserves || 0), Number(s.credibility || 70)]);
         });
-        root.XLSX.utils.book_append_sheet(wb2, root.XLSX.utils.aoa_to_sheet(s2Rows), '2_Makro_Zaman_Serisi');
+        root.XLSX.utils.book_append_sheet(wb2, root.XLSX.utils.aoa_to_sheet(s2Rows), '1_Makro_Zaman_Serisi');
+        var s1Rows = [
+          ['Gosterge', 'Deger'],
+          ['Bilesik_Skor', sc.totalScore + ' / 100 (' + sc.letterGrade + ')'],
+          ['Fiyat_Istikrari', sc.priceStability],
+          ['Buyume_Istihdam', sc.growthJobs],
+          ['Mali_Disiplin', sc.fiscalDiscipline],
+          ['Gelir_Adaleti', sc.incomeEquity]
+        ];
+        root.XLSX.utils.book_append_sheet(wb2, root.XLSX.utils.aoa_to_sheet(s1Rows), '2_Ozet_ve_Skor');
         var s3Rows = [['Kod', 'Rol', 'Sektor', 'Stres_100', 'Guven_100', 'Reel_Gelir', 'DSTI_%', 'Tepki_Metni']];
         (app.latestAgents || []).forEach(function (ag) {
           s3Rows.push([ag.code || '', ag.roleTr || '', ag.sectorTr || '', Number(ag.stress || 0), Number(ag.trust || 0), Number(ag.realIncome || 0), Number(ag.dsti || 0), ag.quote || '']);

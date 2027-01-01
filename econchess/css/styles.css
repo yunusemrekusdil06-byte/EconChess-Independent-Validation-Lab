@@ -2879,11 +2879,11 @@ html.ec-theme-light .ec-btn-gold span {
   }
   .ec-wm-arc-mask {
     animation:
-      ecWmArcMaskSweepRTL 1.20s cubic-bezier(0.25, 0.1, 0.25, 1) 1.30s forwards,
+      ecWmArcMaskSweepLTR 1.20s cubic-bezier(0.25, 0.1, 0.25, 1) 1.30s forwards,
       ecWmArcOuterNeonGlow 1.50s ease-in-out 2.50s forwards !important;
   }
   .ec-wm-arc-img {
-    animation: ecWmArcImgHoldRTL 1.20s cubic-bezier(0.25, 0.1, 0.25, 1) 1.30s forwards !important;
+    animation: ecWmArcImgHoldLTR 1.20s cubic-bezier(0.25, 0.1, 0.25, 1) 1.30s forwards !important;
   }
   .ec-wm-arc-neon-layer {
     animation: ecWmArcNeonLayerShow 1.50s ease-out 2.50s forwards !important;

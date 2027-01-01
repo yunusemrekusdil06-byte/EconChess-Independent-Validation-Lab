@@ -207,21 +207,27 @@
     if (!ulEl || typeof fetch !== 'function') return;
     if (window.location.protocol === 'file:') return; // Skip network on file:// local preview
 
+    var infVal = Number(st.inflation || 0);
+    var rateVal = Number(pol && pol.policyRate != null ? pol.policyRate : (st.policyRate || 0));
+    var realRateVal = rateVal - infVal;
+    var realRateSignTr = realRateVal >= 0 ? 'POZİTİF (+' + realRateVal.toFixed(1) + ' puan)' : 'NEGATİF (' + realRateVal.toFixed(1) + ' puan)';
+    var realRateSignEn = realRateVal >= 0 ? 'POSITIVE (+' + realRateVal.toFixed(1) + ' pp)' : 'NEGATIVE (' + realRateVal.toFixed(1) + ' pp)';
+
     var sys = isEn
-      ? 'You are EconChess Chief Macroeconomic Strategist. Write strictly in English. Output ONLY a JSON array of 4 or 5 concise, high-impact first-move policy action tips (each 1 sentence, max 24 words) tailored to this starting economy. Zero thinking process, zero markdown fences.'
-      : 'Sen EconChess Baş Makroekonomi Stratejistisin. KESİNLİKLE SADECE TÜRKÇE yaz. Hiçbir İngilizce kelime veya düşünce süreci (Thinking Process) yazma. Sadece bu başlangıç ekonomisi için ilk 2 çeyrekte yapılacak 4 veya 5 somut, profesyonel politika hamlesini içeren saf bir JSON dizisi (["...", "..."]) döndür. Her madde en fazla 22 kelime olsun.';
+      ? 'You are Gökbörü AI, EconChess Chief Macroeconomic Strategist. Write strictly in English. Output ONLY a raw JSON array of 4 concise, concrete opening policy moves (each 1 sentence, max 24 words) tailored to this starting balance sheet. Rules: NO markdown bold (**), NO greeting/intro paragraphs, NO meta phrases like "Run #" or "previous runs", and NEVER invert the sign of the given simple real rate.'
+      : 'Sen EconChess başekonomisti Gökbörü AI\u2019sın. KESİNLİKLE SADECE akıcı TÜRKÇE yaz. Yalnızca bu başlangıç ekonomisi için ilk 2 çeyrekte atılacak 4 somut, net politika adımını içeren saf bir JSON dizisi (["...", "...", "...", "..."]) döndür. Kurallar: (1) Her madde tek cümle ve en fazla 24 kelime olsun. (2) ASLA markdown yıldızı (**), selamlama/giriş cümlesi, "Run #" veya "önceki denemelerden farklı" gibi meta ifadeler yazma. (3) Verilen Basit Reel Faiz işaretini (POZİTİF/NEGATİF) ASLA tersine çevirme.';
 
     var usr = (isEn ? 'Economy: ' : 'Ekonomi: ') + econName +
-      ' | Run #' + runSeed +
-      ' | Inflation: ' + Number(st.inflation || 0).toFixed(1) + '%' +
-      ' | Unemployment: ' + Number(st.unemployment || 0).toFixed(1) + '%' +
-      ' | Growth: ' + Number(st.gdpGrowth != null ? st.gdpGrowth : (st.growth || 0)).toFixed(1) + '%' +
-      ' | Debt/GDP: ' + Number(st.debtGdp || 0).toFixed(1) + '%' +
-      ' | Reserves: ' + Number(st.reserveMonths != null ? st.reserveMonths : (st.reserves || 0)).toFixed(1) + ' mo' +
+      ' | ' + (isEn ? 'Inflation: ' : 'Enflasyon: %') + infVal.toFixed(1) + (isEn ? '%' : '') +
+      ' | ' + (isEn ? 'Policy Rate: ' : 'Politika Faizi: %') + rateVal.toFixed(2) + (isEn ? '%' : '') +
+      ' | ' + (isEn ? 'Simple Real Rate: ' : 'Basit Reel Faiz: ') + (isEn ? realRateSignEn : realRateSignTr) +
+      ' | ' + (isEn ? 'Unemployment: ' : 'İşsizlik: %') + Number(st.unemployment || 0).toFixed(1) + (isEn ? '%' : '') +
+      ' | ' + (isEn ? 'Growth: ' : 'Büyüme: %') + Number(st.gdpGrowth != null ? st.gdpGrowth : (st.growth || 0)).toFixed(1) + (isEn ? '%' : '') +
+      ' | ' + (isEn ? 'Budget Balance/GDP: ' : 'Bütçe Dengesi/GSYH: %') + Number(st.budgetBalance || 0).toFixed(1) + (isEn ? '%' : '') +
+      ' | ' + (isEn ? 'Debt/GDP: ' : 'Borç/GSYH: %') + Number(st.debtGdp || 0).toFixed(1) + (isEn ? '%' : '') +
+      ' | ' + (isEn ? 'Reserves: ' : 'Rezerv: ') + Number(st.reserveMonths != null ? st.reserveMonths : (st.reserves || 0)).toFixed(1) + (isEn ? ' mo' : ' ay') +
       ' | CDS: ' + Math.round(Number(st.cds || 0)) + ' bps' +
-      ' | Policy Rate: ' + Number(pol && pol.policyRate != null ? pol.policyRate : (st.policyRate || 0)).toFixed(2) + '%' +
-      ' | Credibility: ' + Math.round(Number(st.credibility || 0)) + '/100.' +
-      (isEn ? ' Give fresh varied tactical opening moves different from generic textbook advice.' : ' Önceki denemelerden farklı, bu bilançoya özgü taze ilk hamle sufleleri ver.');
+      ' | ' + (isEn ? 'Credibility: ' : 'Kredibilite: ') + Math.round(Number(st.credibility || 0)) + '/100.';
 
     fetch('/api/chat', {
       method: 'POST',
@@ -248,10 +254,23 @@
           if (lines.length >= 3) parsed = lines.slice(0, 5);
         }
         if (Array.isArray(parsed) && parsed.length >= 3 && document.body.contains(ulEl)) {
-          var clean = parsed.slice(0, 5).map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+          var clean = parsed.map(function (x) {
+            return String(x || '')
+              .replace(/\*\*/g, '')
+              .replace(/__/g, '')
+              .replace(/^[-*•\d.)\s]+/, '')
+              .replace(/\s+/g, ' ')
+              .trim();
+          }).filter(function (line) {
+            if (!line || line.length < 18) return false;
+            if (/\bRun\s*#/i.test(line)) return false;
+            if (/(önceki denemelerden|spesifik duruma özgü taze|aşağıda sunuyorum|merhaba,?\s*ben\s*gökbörü|verilen parametreler:|işte bu bilançoya özgü)/i.test(line)) return false;
+            if (realRateVal >= 0.5 && /(reel\s*faiz[^.]{0,30}(negatif|-\d)|real\s*rate[^.]{0,30}(negative|-\d))/i.test(line)) return false;
+            if (realRateVal <= -0.5 && /(reel\s*faiz[^.]{0,30}(pozitif|\+\d)|real\s*rate[^.]{0,30}(positive|\+\d))/i.test(line)) return false;
+            return true;
+          }).slice(0, 4);
           if (clean.length >= 3) {
             renderSufleList(ulEl, clean, true);
-
           }
         }
       }).catch(function () {});
@@ -317,7 +336,8 @@
       );
     }).join('');
 
-    // 9 Critical Macro Indicators (3x3 Grid — Faz 5)
+    var budgetBal = Number(st.budgetBalance != null ? st.budgetBalance : -3.0);
+    // 10 Critical Macro Indicators (5x2 Balanced Grid — Mobile 2x5, Desktop 5x2)
     var kpis = [
       { lbl: isEn ? 'Inflation (CPI)' : 'Enflasyon (TÜFE)', val: '%' + inf.toFixed(1), cls: inf >= 15 ? 'text-rose-400' : (inf >= 6 ? 'text-amber-300' : 'text-emerald-300') },
       { lbl: isEn ? 'Unemployment' : 'İşsizlik Oranı', val: '%' + unemp.toFixed(1), cls: unemp >= 11 ? 'text-rose-400' : (unemp >= 8 ? 'text-amber-300' : 'text-emerald-300') },
@@ -327,7 +347,8 @@
       { lbl: isEn ? 'CB Credibility' : 'MB Kredibilitesi', val: cred + '/100', cls: cred < 45 ? 'text-rose-400' : (cred < 65 ? 'text-amber-300' : 'text-emerald-300') },
       { lbl: isEn ? 'FX Reserves (Imports)' : 'MB Döviz Rezervleri', val: reserves.toFixed(1) + (isEn ? ' mo' : ' Ay') + fxResLabel, cls: reserves < 3.5 ? 'text-rose-400' : (reserves < 5.5 ? 'text-amber-300' : 'text-emerald-300') },
       { lbl: isEn ? 'Sovereign Risk (CDS)' : 'Ülke Risk Primi (CDS)', val: cds + ' bps', cls: cds >= 400 ? 'text-rose-400' : (cds >= 220 ? 'text-amber-300' : 'text-emerald-300') },
-      { lbl: isEn ? 'Policy / Real Rate' : 'Politika / Reel Faiz', val: '%' + rateStr + ' (' + (realRate >= 0 ? '+' : '') + realRate.toFixed(1) + ')', cls: realRate < -3 ? 'text-rose-400' : (realRate < 0 ? 'text-amber-300' : 'text-sky-300') }
+      { lbl: isEn ? 'Policy / Real Rate' : 'Politika / Reel Faiz', val: '%' + rateStr + ' (' + (realRate >= 0 ? '+' : '') + realRate.toFixed(1) + ')', cls: realRate < -3 ? 'text-rose-400' : (realRate < 0 ? 'text-amber-300' : 'text-sky-300') },
+      { lbl: isEn ? 'Budget Balance / GDP' : 'Bütçe Dengesi / GSYH', val: (budgetBal >= 0 ? '+%' : '-%') + Math.abs(budgetBal).toFixed(1), cls: budgetBal <= -5 ? 'text-rose-400' : (budgetBal < -2.5 ? 'text-amber-300' : 'text-emerald-300') }
     ];
 
     var kpiHtml = kpis.map(function (k) {
@@ -358,7 +379,7 @@
       '</div>' +
 
       // 9 Critical Macro Indicators (3x3)
-      '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5">' + kpiHtml + '</div>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">' + kpiHtml + '</div>' +
 
       // Streaming Executive Summary + Mandate Threshold Notice (Faz 7)
       '<div class="rounded-xl ec-subcard border border-[#D4AF37]/30 p-4 space-y-3">' +
@@ -381,6 +402,11 @@
       '</div>' +
 
       '</div>' +
+      '<p class="text-xs text-slate-200/95 leading-relaxed ec-br-summary">' +
+      (isEn
+        ? 'Hello, I am <strong>Gökbörü AI</strong>. Based on ' + escHtml(econName) + '\u2019s starting balance sheet, here are your key opening priorities:'
+        : 'Merhaba, ben <strong>Gökbörü AI</strong>. ' + escHtml(econName) + ' başlangıç bilançosuna göre ilk çeyreklerde öne çıkan stratejik öncelikleriniz:') +
+      '</p>' +
       '<ul id="ec-briefing-sufles-list" class="space-y-2"></ul>' +
       '</div>' +
 
