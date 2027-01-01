@@ -21,19 +21,20 @@
   var SVG_LOCK = '<svg class="w-3 h-3 inline-block ml-0.5 opacity-65" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
   var MAIN_LEVERS = [
-    { key: 'policyRate',     tr: 'Politika Faizi',                           en: 'Policy Rate (%)',                  min: 0,   max: 65, step: 0.5, unit: '%' },
-    { key: 'ltvLimit',       tr: 'Konut Kredisi Üst Limiti (% Değer)',       en: 'Mortgage Loan Cap (% Value)',      min: 30,  max: 95, step: 5,   unit: '%' },
-    { key: 'taxWedge',       tr: 'Ücret ve İstihdam Vergi Yükü',             en: 'Payroll & Employment Tax Burden',  min: 10,  max: 55, step: 1,   unit: '%' },
-    { key: 'tlReserveReq',   tr: 'TL Zorunlu Karşılık Oranı',                en: 'TL Reserve Requirement Ratio',     min: 1,   max: 35, step: 1,   unit: '%' },
-    { key: 'govSpending',    tr: 'Kamu Harcamaları (% GSYH)',                  en: 'Government Spending (% of GDP)', min: 14,  max: 45, step: 0.5, unit: '%' },
-    { key: 'dstiLimit',      tr: 'Hanehalkı Borç / Gelir Sınırı',            en: 'Household Debt-to-Income Cap',     min: 15,  max: 65, step: 1,   unit: '%' },
-    { key: 'corpTaxRate',    tr: 'Kurumlar Vergisi (Şirket Vergisi)',        en: 'Corporate Tax Rate (%)',           min: 10,  max: 40, step: 1,   unit: '%' },
-    { key: 'fxIntervention', tr: 'Döviz Müdahalesi ($ Milyar)',              en: 'FX Intervention ($B)',             min: -12, max: 12, step: 0.5, unit: 'B' }
+    { key: 'policyRate',     tr: 'Politika Faizi',                           en: 'Policy Rate (%)',                  min: 0,   max: 65, step: 0.5, unit: '%', hintTr: 'Artırmak enflasyonu düşürür, büyümeyi yavaşlatır', hintEn: 'Raising cools inflation and slows growth' },
+    { key: 'ltvLimit',       tr: 'Konut Kredisi Üst Limiti (% Değer)',       en: 'Mortgage Loan Cap (% Value)',      min: 30,  max: 95, step: 5,   unit: '%', hintTr: 'Düşürmek kredi büyümesini ve konut talebini frenler', hintEn: 'Lowering curbs mortgage credit and housing demand' },
+    { key: 'taxWedge',       tr: 'Ücret ve İstihdam Vergi Yükü',             en: 'Payroll & Employment Tax Burden',  min: 10,  max: 55, step: 1,   unit: '%', hintTr: 'Artırmak bütçeyi destekler ama ücretleri baskılar', hintEn: 'Raising improves budget but squeezes wages' },
+    { key: 'tlReserveReq',   tr: 'TL Zorunlu Karşılık Oranı',                en: 'TL Reserve Requirement Ratio',     min: 1,   max: 35, step: 1,   unit: '%', hintTr: 'Artırmak bankalardan likidite çeker, krediyi sıkılaştırır', hintEn: 'Raising drains bank liquidity and tightens credit' },
+    { key: 'govSpending',    tr: 'Kamu Harcamaları (% GSYH)',                en: 'Government Spending (% of GDP)',   min: 14,  max: 45, step: 0.5, unit: '%', hintTr: 'Artırmak büyümeyi destekler ama enflasyon ve açığı büyütür', hintEn: 'Raising boosts GDP but adds inflation and deficit' },
+    { key: 'dstiLimit',      tr: 'Ajan Borç / Gelir Sınırı',                 en: 'Debt-to-Income Cap',               min: 15,  max: 65, step: 1,   unit: '%', hintTr: 'Düşürmek borç yükünü ve batık kredi riskini azaltır', hintEn: 'Lowering reduces debt stress and default risk' },
+    { key: 'corpTaxRate',    tr: 'Kurumlar Vergisi (Şirket Vergisi)',        en: 'Corporate Tax Rate (%)',           min: 10,  max: 40, step: 1,   unit: '%', hintTr: 'Artırmak vergi gelirini artırır, yatırımı yavaşlatabilir', hintEn: 'Raising lifts tax revenue but can slow investment' },
+    { key: 'fxIntervention', tr: 'APİ: Döviz Alım / Satımı ($ Mr)',          en: 'OMO: FX Buy / Sell ($B)',          min: -12, max: 12, step: 0.5, unit: 'B', isOmo: true },
+    { key: 'bondOperation',  tr: 'APİ: Devlet Tahvili Al / Sat ($ Mr)',      en: 'OMO: Gov. Bond Buy / Sell ($B)',   min: -15, max: 15, step: 0.5, unit: 'B', isOmo: true }
   ];
 
   var ADV_LEVERS = [
-    { key: 'corridorUpper',   tr: 'Koridor Üst Bandı (+%)',   en: 'Corridor Upper Band (+%)', min: 0.5, max: 12.0, step: 0.25, unit: '%' },
-    { key: 'rediscountQuota', tr: 'Reeskont Kotası ($ Milyar)', en: 'Rediscount Quota ($B)',    min: 0,   max: 400,  step: 10,   unit: 'B' }
+    { key: 'corridorUpper',   tr: 'Koridor Üst Bandı (+%)',                    en: 'Corridor Upper Band (+%)',           min: 0.5, max: 12.0, step: 0.25, unit: '%', hintTr: 'Gecelik likidite sıkışıklığında üst faiz tavanı', hintEn: 'Upper overnight liquidity rate ceiling' },
+    { key: 'rediscountQuota', tr: 'İhracat & KOBİ Destek Kredisi ($ Mr)',      en: 'Export & SME Credit Line ($B)',      min: 0,   max: 20,   step: 0.5,  unit: 'B', hintTr: 'İhracatçı ve KOBİ’lere uygun faizli destek limiti', hintEn: 'Targeted low-cost credit line for exporters & SMEs' }
   ];
 
   var TRADE_LEVERS = [
@@ -74,16 +75,51 @@
   function leverHtml(lv, app, isEn) {
     var maxQ = app.maxQuarters || 8;
     if (app.policy[lv.key] === undefined) {
-      app.policy[lv.key] = lv.key === 'tariffRate' ? 6.0 : (lv.key === 'exportSubsidy' ? 2.0 : lv.min);
+      app.policy[lv.key] = lv.key === 'tariffRate' ? 6.0 : (lv.key === 'exportSubsidy' ? 2.0 : (lv.key === 'bondOperation' ? 0.0 : (lv.key === 'rediscountQuota' ? 4.0 : lv.min)));
+    }
+    if (lv.key === 'rediscountQuota' && Number(app.policy[lv.key]) > 20) {
+      app.policy[lv.key] = Math.min(20, Math.round((Number(app.policy[lv.key]) / 15) * 2) / 2);
     }
     var val = Number(app.policy[lv.key]);
     var prevRaw = app.history.length ? app.history[app.history.length - 1].policy[lv.key] : val;
     var prevVal = prevRaw !== undefined ? Number(prevRaw) : val;
+    if (lv.key === 'rediscountQuota' && prevVal > 20) prevVal = Math.min(20, Math.round((prevVal / 15) * 2) / 2);
     var diff = val - prevVal;
     var dec = lv.step < 1 ? (lv.step === 0.25 ? 2 : 1) : 0;
     var diffStr = Math.abs(diff) >= 0.05 ? (' (' + (diff > 0 ? '+' : '') + diff.toFixed(dec) + ')') : '';
-    var valStr = (lv.key === 'fxIntervention' && val > 0 ? '+' : '') + val.toFixed(dec) + (lv.unit === 'B' ? 'B' : lv.unit);
+    var unitLbl = lv.unit === 'B' ? (isEn ? 'B' : ' Mr') : lv.unit;
+    var valStr = ((lv.key === 'fxIntervention' || lv.key === 'bondOperation') && val > 0 ? '+' : '') + val.toFixed(dec) + unitLbl;
     var dis = app.quarter >= maxQ ? ' disabled' : '';
+    var omoStatusHtml = '';
+    if (lv.key === 'fxIntervention') {
+      var fxDir = val < -0.05
+        ? (isEn ? 'Sell FX · Pressures FX down (uses reserves)' : 'Döviz Sat · Kuru baskılar (rezerv azalır)')
+        : (val > 0.05
+          ? (isEn ? 'Buy FX · Builds CB reserves' : 'Döviz Al · MB rezervi biriktirir')
+          : (isEn ? 'No FX operation' : 'İşlem yok (0)'));
+      omoStatusHtml =
+        '<div id="omo-status-fxIntervention" class="mt-1 flex items-center justify-between gap-2 text-[9.5px] text-slate-400">' +
+        '<span class="truncate">' + fxDir + '</span>' +
+        (Math.abs(val) >= 0.05 ? '<button type="button" data-lever-reset="fxIntervention" class="shrink-0 px-1.5 py-0.5 rounded border border-slate-600/60 text-[9px] text-slate-300 hover:text-white">' + (isEn ? 'Reset' : 'Sıfırla') + '</button>' : '') +
+        '</div>' +
+        '<div id="fx-reserve-inline-badge" class="mt-1 flex items-center justify-between text-[10px] font-mono-ec px-2 py-1 rounded-lg bg-[#050B18]/75 border border-emerald-500/35">' +
+        '<span class="text-slate-300">' + (isEn ? 'Available CB Reserves' : 'Mevcut MB Rezervi') + '</span>' +
+        '<span class="' + (Number(app.currentState && app.currentState.fxReserves || 0) < 25 ? 'text-rose-400 font-bold' : 'text-emerald-300 font-bold') + '">' + root.EconChessMath.formatReserves(app.currentState && app.currentState.fxReserves || 0, isEn) + '</span>' +
+        '</div>';
+    } else if (lv.key === 'bondOperation') {
+      var bondDir = val < -0.05
+        ? (isEn ? 'Sell Bonds · Drains market liquidity (QT)' : 'Tahvil Sat · Piyasadan para çeker (sıkılaştırır)')
+        : (val > 0.05
+          ? (isEn ? 'Buy Bonds · Injects market liquidity (QE)' : 'Tahvil Al · Piyasaya para verir (gevşetir)')
+          : (isEn ? 'No bond operation' : 'İşlem yok (0)'));
+      omoStatusHtml =
+        '<div id="omo-status-bondOperation" class="mt-1 flex items-center justify-between gap-2 text-[9.5px] text-slate-400">' +
+        '<span class="truncate">' + bondDir + '</span>' +
+        (Math.abs(val) >= 0.05 ? '<button type="button" data-lever-reset="bondOperation" class="shrink-0 px-1.5 py-0.5 rounded border border-slate-600/60 text-[9px] text-slate-300 hover:text-white">' + (isEn ? 'Reset' : 'Sıfırla') + '</button>' : '') +
+        '</div>';
+    } else if (lv.hintTr) {
+      omoStatusHtml = '<div class="mt-0.5 text-[9.5px] text-slate-400 leading-tight">' + (isEn ? lv.hintEn : lv.hintTr) + '</div>';
+    }
     return (
       '<div class="py-1.5">' +
       '<div class="flex items-center justify-between gap-1.5 mb-1">' +
@@ -98,12 +134,7 @@
       '<input type="range" class="ec-slider flex-1 min-w-0" data-lever-key="' + lv.key + '" min="' + lv.min + '" max="' + lv.max + '" step="' + lv.step + '" value="' + val + '"' + dis + '>' +
       '<button type="button" class="ec-step-btn" data-lever-step="' + lv.key + '" data-dir="1" aria-label="Increase"' + dis + '>' + SVG_RIGHT_TRI + '</button>' +
       '</div>' +
-      (lv.key === 'fxIntervention' ? (
-        '<div id="fx-reserve-inline-badge" class="mt-1 flex items-center justify-between text-[10px] font-mono-ec px-2 py-1 rounded-lg bg-[#050B18]/75 border border-emerald-500/35">' +
-        '<span class="text-slate-300">' + (isEn ? 'Available CB Reserves' : 'Mevcut MB Rezervi') + '</span>' +
-        '<span class="' + (Number(app.currentState && app.currentState.fxReserves || 0) < 25 ? 'text-rose-400 font-bold' : 'text-emerald-300 font-bold') + '">' + root.EconChessMath.formatReserves(app.currentState && app.currentState.fxReserves || 0, isEn) + '</span>' +
-        '</div>'
-      ) : '') +
+      omoStatusHtml +
       '</div>'
     );
   }
@@ -126,7 +157,20 @@
       var prevVal = app.history.length ? Number(app.history[app.history.length - 1].policy[key]) : v;
       var diff = v - prevVal;
       var diffStr = Math.abs(diff) >= 0.05 ? (' (' + (diff > 0 ? '+' : '') + diff.toFixed(dec) + ')') : '';
-      out.innerHTML = ((key === 'fxIntervention' && v > 0 ? '+' : '') + v.toFixed(dec) + (lv.unit === 'B' ? 'B' : lv.unit)) + '<span class="text-[#58A6FF] text-[10px]">' + diffStr + '</span>';
+      var unitLbl = lv.unit === 'B' ? (app.lang === 'en' ? 'B' : ' Mr') : lv.unit;
+      out.innerHTML = (((key === 'fxIntervention' || key === 'bondOperation') && v > 0 ? '+' : '') + v.toFixed(dec) + unitLbl) + '<span class="text-[#58A6FF] text-[10px]">' + diffStr + '</span>';
+      if (key === 'fxIntervention' || key === 'bondOperation') {
+        var stEl = document.getElementById('omo-status-' + key);
+        if (stEl) {
+          var isEnS = app.lang === 'en';
+          var dirTxt = key === 'fxIntervention'
+            ? (v < -0.05 ? (isEnS ? 'Sell FX · Pressures FX down (uses reserves)' : 'Döviz Sat · Kuru baskılar (rezerv azalır)') : (v > 0.05 ? (isEnS ? 'Buy FX · Builds CB reserves' : 'Döviz Al · MB rezervi biriktirir') : (isEnS ? 'No FX operation' : 'İşlem yok (0)')))
+            : (v < -0.05 ? (isEnS ? 'Sell Bonds · Drains market liquidity (QT)' : 'Tahvil Sat · Piyasadan para çeker (sıkılaştırır)') : (v > 0.05 ? (isEnS ? 'Buy Bonds · Injects market liquidity (QE)' : 'Tahvil Al · Piyasaya para verir (gevşetir)') : (isEnS ? 'No bond operation' : 'İşlem yok (0)')));
+          stEl.innerHTML = '<span class="truncate">' + dirTxt + '</span>' + (Math.abs(v) >= 0.05 ? '<button type="button" data-lever-reset="' + key + '" class="shrink-0 px-1.5 py-0.5 rounded border border-slate-600/60 text-[9px] text-slate-300 hover:text-white">' + (isEnS ? 'Reset' : 'Sıfırla') + '</button>' : '');
+          var rBtn = stEl.querySelector('[data-lever-reset]');
+          if (rBtn) rBtn.onclick = function () { applyLeverChange(app, key, 0); };
+        }
+      }
     }
     renderLiveRiskCompassAndDissent(app);
     renderTransmissionLagBar(app);
@@ -177,24 +221,23 @@
           '</div>';
       };
       compassBox.innerHTML =
-        '<div class="flex items-center justify-between mb-1.5">' +
+        '<div class="flex items-center justify-between gap-2 mb-1.5">' +
         '<span class="text-[10px] font-bold uppercase tracking-wider text-[#F1D592]">' + (isEn ? 'Pre-Decision Risk Compass' : 'Karar Öncesi Risk Pusulası') + '</span>' +
-        '<span class="text-[9px] font-mono-ec text-[#58A6FF]">' + (isEn ? 'LIVE' : 'CANLI') + '</span></div>' +
+        '<button type="button" id="btn-precommit-consult" class="ec-consult-pill shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold transition-all flex items-center gap-1">' +
+        '<span>' + (isEn ? 'Ask Gökbörü' : 'Gökbörü’ye Danış') + '</span>' +
+        '</button></div>' +
         '<div class="space-y-1.5">' +
         bar(isEn ? 'Inflation Pressure' : 'Enflasyon Baskısı', rc.inflationPressure, false, infHint) +
         bar(isEn ? 'Recession Risk' : 'Resesyon Riski', rc.recessionRisk, false, recHint) +
         bar(isEn ? 'Financial Stability' : 'Finansal İstikrar', rc.financialStability, true, finHint) +
         '</div>';
-    }
-
-    var dissentBox = document.getElementById('mpc-dissent-box');
-    if (dissentBox && typeof M.generateDissentOpinion === 'function') {
-      var prevPol = app.history.length ? app.history[app.history.length - 1].policy : app.policy;
-      var txt = M.generateDissentOpinion(prevPol, app.policy, app.currentState, isEn);
-      dissentBox.innerHTML =
-        '<div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">' +
-        (isEn ? 'MPC Dissenting Opinion' : 'PPK Muhalif Üye İtiraz Şerhi') + '</div>' +
-        '<p class="text-[10.5px] text-slate-200 leading-snug">' + txt + '</p>';
+      var consultBtn = document.getElementById('btn-precommit-consult');
+      if (consultBtn) {
+        consultBtn.onclick = function (e) {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          if (typeof app.consultPreCommitAdvisor === 'function') app.consultPreCommitAdvisor();
+        };
+      }
     }
   }
 
@@ -330,6 +373,9 @@
     var maxQ = app.maxQuarters || 8;
 
     mainEl.innerHTML = MAIN_LEVERS.map(function (lv) { return leverHtml(lv, app, isEn); }).join('');
+    mainEl.querySelectorAll('[data-lever-reset]').forEach(function (rb) {
+      rb.addEventListener('click', function () { applyLeverChange(app, rb.getAttribute('data-lever-reset'), 0); });
+    });
     if (advEl) advEl.innerHTML = ADV_LEVERS.map(function (lv) { return leverHtml(lv, app, isEn); }).join('');
     var tradeEl = document.getElementById('cockpit-trade-levers');
     if (tradeEl) {
@@ -582,7 +628,7 @@
       app.taylorPrefs = {
         rStar: 2.0,
         piStar: q0Pi >= 10 ? 5.0 : 2.0,
-        mode: 'standard',
+        mode: 'inertial',
         expanded: false
       };
     }
@@ -624,14 +670,7 @@
       '</div></div>' +
       (tp.expanded ? (
         '<div class="pt-2 border-t border-slate-700/50 space-y-2 text-[10.5px]">' +
-        '<div class="grid grid-cols-2 gap-1.5">' +
-        '<div class="flex items-center gap-1">' +
-        '<button type="button" data-taylor-mode="standard" class="flex-1 py-1 px-2 rounded-lg border text-[10px] font-semibold ' + (tp.mode === 'standard' ? 'bg-[#D4AF37]/25 text-[#F5DC9B] border-[#D4AF37]/75' : 'bg-[#070E1F]/55 text-slate-300 border-slate-700/70') + '">' + (isEn ? 'Standard (1993)' : 'Standart (1993)') + '</button>' +
-        '<button type="button" class="ec-info-btn !w-4 !h-4 !text-[9px] shrink-0" data-info-key="taylorStandard" aria-label="Standard Taylor Info">i</button></div>' +
-        '<div class="flex items-center gap-1">' +
-        '<button type="button" data-taylor-mode="inertial" class="flex-1 py-1 px-2 rounded-lg border text-[10px] font-semibold ' + (tp.mode === 'inertial' ? 'bg-[#D4AF37]/25 text-[#F5DC9B] border-[#D4AF37]/75' : 'bg-[#070E1F]/55 text-slate-300 border-slate-700/70') + '">' + (isEn ? 'Inertial (ρ=0.7)' : 'Yumuşatılmış (ρ=0.7)') + '</button>' +
-        '<button type="button" class="ec-info-btn !w-4 !h-4 !text-[9px] shrink-0" data-info-key="taylorInertial" aria-label="Inertial Taylor Info">i</button></div>' +
-        '</div>' +
+        '<div class="text-[10px] text-slate-400 leading-snug">' + (isEn ? 'Smoothed Taylor benchmark (gradual rate adjustment, ρ=0.7).' : 'Yumuşatılmış Taylor referansı (ani faiz şokundan kaçınan kademeli kural).') + '</div>' +
         '<div class="grid grid-cols-2 gap-2 font-mono-ec">' +
         '<label class="block"><span class="text-[9.5px] text-slate-400 font-sans">' + (isEn ? 'Inflation Target (π*)' : 'Enflasyon Hedefi (π*)') + ': %' + tp.piStar.toFixed(1) + '</span>' +
         '<input type="range" id="taylor-pistar-inp" min="1" max="15" step="0.5" value="' + tp.piStar + '" class="w-full accent-[#D4AF37]"></label>' +

@@ -81,7 +81,7 @@
     { id: 'A08', hhPct: 0.26, hhIdx: 260, roleTr: 'Tarım Üreticisi',                roleEn: 'Agricultural Producer',      sectorTr: 'Gıda ve Girdi Zinciri',  sectorEn: 'Agri / Food Chain' },
     { id: 'A09', hhPct: 0.56, hhIdx: 560, roleTr: 'Teknoloji Girişimcisi',          roleEn: 'Tech Startup Founder',       sectorTr: 'Girişim ve İnovasyon',   sectorEn: 'Tech & Venture' },
     { id: 'A10', hhPct: 0.82, hhIdx: 820, roleTr: 'İnşaat ve Konut Müteahhidi',     roleEn: 'Real Estate Developer',      sectorTr: 'Konut Kredisi Kanalı',   sectorEn: 'Housing Credit' },
-    { id: 'A11', hhPct: 0.68, hhIdx: 680, roleTr: 'İktisat Akademisyeni',           roleEn: 'University Economist',       sectorTr: 'Üniversite / Araştırma', sectorEn: 'Academia / Research', isAcademic: true },
+    { id: 'A11', hhPct: 0.68, hhIdx: 680, roleTr: 'Ekonomist',                      roleEn: 'Market Economist',           sectorTr: 'Makro Analiz & Yorum',   sectorEn: 'Macro Analysis & Commentary', isAcademic: true },
     { id: 'A12', hhPct: 0.96, hhIdx: 960, roleTr: 'Yerli Üst Gelir & Varlık Sahibi', roleEn: 'High-Income Asset Holder',  sectorTr: 'Servet & Mevduat',       sectorEn: 'Wealth & Deposits' }
   ];
 
@@ -535,7 +535,8 @@
     // A04: Exporting Industrialist
     var tariffVal = Number(policy.tariffRate !== undefined ? policy.tariffRate : 6.0);
     var subsidyVal = Number(policy.exportSubsidy !== undefined ? policy.exportSubsidy : 2.0);
-    var expStress = clamp(45 - dFxPct * 2.2 + (state.reer - 95) * 0.9 - ((policy.rediscountQuota || 50) - 50) * 0.08 + Math.max(0, tariffVal - 10) * 1.15 - (subsidyVal - 2) * 1.6 + state.cds * 0.03, 12, 95);
+    var rqEff = (policy.rediscountQuota || 4) > 20 ? ((policy.rediscountQuota || 4) / 15.0) : (policy.rediscountQuota || 4);
+    var expStress = clamp(45 - dFxPct * 2.2 + (state.reer - 95) * 0.9 - (rqEff - 4) * 1.1 + Math.max(0, tariffVal - 10) * 1.15 - (subsidyVal - 2) * 1.6 + state.cds * 0.03, 12, 95);
     var a4Tr = tariffVal >= 16
       ? 'Yüksek gümrük tarifeleri ithal ara malı maliyetlerimizi artırdı; ayrıca ticaret ortaklarının misilleme riski Avrupa ihalelerindeki sipariş defterimizi baskılıyor.'
       : (subsidyVal >= 6
@@ -665,21 +666,21 @@
     var broken = !!state.transmissionBroken || gTrust < 45;
     var acadStress = Math.round(clamp(h11.stress * 0.55 + (100 - gTrust) * 0.45 + (broken ? 10 : 0), 8, 96));
     var a11Tr = broken
-      ? 'Sabit akademisyen maaşımızla geçim hesabı yaparken piyasadaki kopuşu da yakından görüyoruz; politika faiziyle kredi faizi arasındaki makas ' + spread.toFixed(1) + ' puana açıldı, güven zayıfladığı için herkes artık geçmiş enflasyona göre fiyatlama yapıyor.'
+      ? 'Piyasada aktarım kanalı ciddi şekilde tıkanmış durumda: politika faizi ile ticari kredi faizi arasındaki makas ' + spread.toFixed(1) + ' puana çıktı. Küçük bir ipucu: sadece sözlü yönlendirme yetmez, reel faizi net pozitife çekip rezerv erimesini durdurmadan beklentiler düzelmez.'
       : (breach
-        ? 'Sözlü yönlendirme ile fiili faiz kararının çelişmesi fakültede anlattığımız zaman tutarsızlığının canlı örneğine dönüştü; hane bütçemizi korurken beklentilerin yeniden çıpalanması için kararlı bir dönem bekliyoruz.'
+        ? 'Merkez Bankasının söylediği ile yaptığı çelişince piyasa bunu anında fiyatlıyor. İpucu: önümüzdeki 1–2 çeyrekte sözlü yönlendirme ile faiz adımını aynı yönde tutarsan güven endeksini hızla toparlayabilirsin.'
         : (regKey === 'rational'
-          ? 'Güven endeksinin ' + gTrust + '/100 bandında kalması ve kredi aktarımının sağlıklı işlemesiyle hem maaşımızın alım gücü korunuyor hem de enflasyon beklentileri rasyonel biçimde hedefe yakınsıyor.'
-          : 'Üniversite bütçemiz ve hane harcamalarımız şimdilik dengede ancak beklentiler hâlâ karma rejimde; mali disiplin ve tutarlı faiz adımları sürerse kalıcı istikrara geçilebilir.'));
+          ? 'Makro tablo şu an dengeli ve güven endeksi ' + gTrust + '/100 seviyesinde. Dikkat edilmesi gereken sürpriz: faizi erken indirirsen 2 çeyrek gecikmeyle enflasyon tekrar başını kaldırabilir; kademeli gitmek en güvenli yol.'
+          : 'Göstergeler ilk bakışta sakin görünse de beklentiler hâlâ kırılgan (' + gTrust + '/100). İpucu: kamu harcaması veya likidite tarafında gevşeme yaparsan faiz artışının etkisini kendi elinle törpülemiş olursun.'));
     var a11En = broken
-      ? 'While managing our salaried household budget, the breakdown in markets is unmistakable: the policy-to-loan spread widened to ' + spread.toFixed(1) + ' pp and low trust has pushed everyone into backward-looking pricing.'
+      ? 'Monetary transmission is visibly impaired: the policy-to-loan spread widened to ' + spread.toFixed(1) + ' pp. Quick tip: verbal guidance alone will not fix this—positive real rates and stopping reserve burn are needed to re-anchor expectations.'
       : (breach
-        ? 'The contradiction between forward guidance and rate action turned into a textbook time-inconsistency shock; we are watching household costs closely until policy credibility is rebuilt.'
+        ? 'Markets immediately price in contradictions between words and actions. Tip: aligning your forward guidance with actual rate moves over the next 1–2 quarters is the fastest way to rebuild credibility.'
         : (regKey === 'rational'
-          ? 'With trust anchored at ' + gTrust + '/100 and credit transmission functioning smoothly, our salaried purchasing power is holding up and expectations are converging toward target.'
-          : 'University research budgets and our household finances are manageable for now, though expectations remain mixed; consistent monetary and fiscal alignment is still needed.'));
+          ? 'Macro fundamentals look steady with trust at ' + gTrust + '/100. Watch out for a classic trap: cutting rates too early can reignite inflation two quarters later due to transmission lags.'
+          : 'Surface indicators look calm, yet expectations remain fragile (' + gTrust + '/100). Tip: loosening fiscal spending or bond liquidity now would offset your rate stance.'));
     list.push(buildEntry(TEN_AGENT_SPECS[10], acadStress, isEn ? 'Regime' : 'Beklenti', isEn ? regEn : regTr, a11Tr, a11En,
-      'Sabit Akademik Gelir ve Beklenti Çıpası', 'Academic Salary & Expectations Anchor'));
+      'Makro Görünüm ve Politika İpucu', 'Macro Outlook & Policy Hint'));
 
     // A12: Domestic High-Income Asset Holder (12th societal group — top-decile wealth, deposit yield & Palma balance)
     var assetStress = Math.round(clamp(22 - realDepRate * 2.2 + Math.max(0, dFxPct) * 1.4 + state.cds * 0.04 + Math.max(0, policy.corpTaxRate - 24) * 1.2 + (breach ? 10 : 0), 8, 92));

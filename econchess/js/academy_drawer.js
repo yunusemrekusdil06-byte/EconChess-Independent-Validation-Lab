@@ -1,6 +1,6 @@
 /* === academy_drawer.js === */
 /**
- * EconChess Platform v1.6.9 — 100% Bilingual (TR | EN) Academy Drawer,
+ * EconChess Platform v1.8.4 — 100% Bilingual (TR | EN) Academy Drawer,
  * 18 KaTeX Equations, 25-Variable Dictionary, Global i18n Switcher & Data Sources / Session Panel.
  * Strictly TR | EN only. Zero Emojis. Zero Monomorphism/Polymorphism/BYOK/Provider Leaks.
  */
@@ -19,14 +19,14 @@
     { eq: '(6)',  groupTr: 'I. Prosedürel Ülke ve Ekonometrik İmpütasyon', groupEn: 'I. Procedural Country & Econometric Imputation', titleTr: 'Altıgen Makro Sağlık Radarı — CDS ve Çıktı Açığı', titleEn: 'Hexagonal Macro Health Radar — CDS & Output Gap', tex: 'S_{\\text{CDS}}^{\\text{init}} = 100 - \\min(100,\\, \\text{CDS}_0/10), \\qquad S_Y^{\\text{init}} = \\text{clip}(50 + 10\\,\\tilde{Y}_0^{\\%},\\, 0,\\, 100)' },
 
     { eq: '(7)',  groupTr: 'II. Çekirdek Makroekonomik Denge Motoru', groupEn: 'II. Core Macroeconomic Equilibrium Engine', titleTr: 'Açık Ekonomi IS Eğrisi (2 Çeyrek Aktarım Gecikmeli)', titleEn: 'Open-Economy IS Curve (2-Quarter Transmission Lag)', tex: 'Y_t = C_t(Y_{d,t}, \\text{MPC}_j, \\text{DSTI}_{j,t}) + I_t(r_t^{\\text{eff}}, \\text{CDS}_t) + G_t + NX_t(e_t), \\quad r_t^{\\text{eff}} = 0.20 r_t + 0.50 r_{t-1} + 0.30 r_{t-2}' },
-    { eq: '(8)',  groupTr: 'II. Çekirdek Makroekonomik Denge Motoru', groupEn: 'II. Core Macroeconomic Equilibrium Engine', titleTr: '1.000 Heterojen Hanehalkı Toplam Tüketimi', titleEn: 'Aggregate Consumption of 1,000 Heterogeneous Households', tex: 'C_t = \\sum_{j=1}^{N} \\left(c_{0,j} + c_{1,j} Y_{d,j,t}(1 - \\text{DSTI}_{j,t})\\right)' },
+    { eq: '(8)',  groupTr: 'II. Çekirdek Makroekonomik Denge Motoru', groupEn: 'II. Core Macroeconomic Equilibrium Engine', titleTr: '1.000 Yapay Zekâ Ajanı Toplam Tüketimi', titleEn: 'Aggregate Consumption of 1,000 Heterogeneous Households', tex: 'C_t = \\sum_{j=1}^{N} \\left(c_{0,j} + c_{1,j} Y_{d,j,t}(1 - \\text{DSTI}_{j,t})\\right)' },
     { eq: '(9)',  groupTr: 'II. Çekirdek Makroekonomik Denge Motoru', groupEn: 'II. Core Macroeconomic Equilibrium Engine', titleTr: 'Beklenti Destekli Dinamik Phillips Eğrisi', titleEn: 'Expectations-Augmented Dynamic Phillips Curve', tex: '\\pi_t = \\beta \\mathbb{E}_t[\\pi_{t+1}] + \\kappa(Y_t - Y_t^p) + \\gamma \\Delta \\ln(E_t) + \\theta\\,\\text{CostShock}_t' },
     { eq: '(10)', groupTr: 'II. Çekirdek Makroekonomik Denge Motoru', groupEn: 'II. Core Macroeconomic Equilibrium Engine', titleTr: 'Açık Ekonomi Korunmasız Faiz Paritesi (UIP)', titleEn: 'Open-Economy Uncovered Interest Parity (UIP)', tex: '1 + i_t = (1 + i_t^*)\\frac{\\mathbb{E}_t[E_{t+1}]}{E_t} + \\frac{\\text{CDS}_t}{10000}' },
     { eq: '(11)', groupTr: 'II. Çekirdek Makroekonomik Denge Motoru', groupEn: 'II. Core Macroeconomic Equilibrium Engine', titleTr: 'Taylor Para Politikası Kuralı', titleEn: 'Taylor Monetary Policy Rule', tex: 'i_t = r_t^* + \\pi_t + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_y \\tilde{Y}_t' },
     { eq: '(12)', groupTr: 'II. Çekirdek Makroekonomik Denge Motoru', groupEn: 'II. Core Macroeconomic Equilibrium Engine', titleTr: 'Para ve Kredi Çarpanı Mekanizması', titleEn: 'Money & Credit Multiplier Mechanism', tex: 'k = \\frac{1 + c}{c + \\text{RRR}_t + e_{\\text{res}}}, \\qquad \\text{CreditSupply}_t = f(\\text{Corridor}_t, \\text{RRR}_t, \\text{NPL}_t)' },
     { eq: '(13)', groupTr: 'II. Çekirdek Makroekonomik Denge Motoru', groupEn: 'II. Core Macroeconomic Equilibrium Engine', titleTr: 'Kamu Borç Dinamiği ve Birincil Denge', titleEn: 'Public Debt Dynamics & Primary Balance', tex: 'd_t = \\left(\\frac{1 + r_t}{1 + g_t}\\right) d_{t-1} - pb_t, \\qquad pb_t = \\frac{T_t - G_t}{Y_t}' },
 
-    { eq: '(14)', groupTr: 'III. Heterojen Hanehalkı Türetimi (1.000 Hane)', groupEn: 'III. Heterogeneous Household Synthesis (1,000 Households)', titleTr: 'Gini Kalibreli Log-Normal Gelir Dağılımı', titleEn: 'Gini-Calibrated Log-Normal Income Distribution', tex: '\\sigma_y = \\sqrt{2}\\,\\Phi^{-1}\\!\\left(\\frac{G_0 + 1}{2}\\right), \\qquad Y_{d,j,0} = \\exp(\\mu_y + \\sigma_y Z_j), \\quad Z_j \\sim \\mathcal{N}(0,1)' },
+    { eq: '(14)', groupTr: 'III. Yapay Zekâ Ajanları Türetimi (1.000 Ajan)', groupEn: 'III. Heterogeneous Household Synthesis (1,000 Households)', titleTr: 'Gini Kalibreli Log-Normal Gelir Dağılımı', titleEn: 'Gini-Calibrated Log-Normal Income Distribution', tex: '\\sigma_y = \\sqrt{2}\\,\\Phi^{-1}\\!\\left(\\frac{G_0 + 1}{2}\\right), \\qquad Y_{d,j,0} = \\exp(\\mu_y + \\sigma_y Z_j), \\quad Z_j \\sim \\mathcal{N}(0,1)' },
 
     { eq: '(15)', groupTr: 'IV. 4 Eksenli Makro Performans Karnesi', groupEn: 'IV. 4-Axis Macro Performance Scorecard', titleTr: 'Fiyat İstikrarı Puanı (Ağırlık %35)', titleEn: 'Price Stability Score (Weight 35%)', tex: 'S_\\pi^{\\text{final}} = \\max\\!\\left(0,\\; 100 - \\frac{1.5}{T}\\sum_{t=1}^{T} |\\pi_t^{\\%} - \\pi^{*\\%}|\\right)' },
     { eq: '(16)', groupTr: 'IV. 4 Eksenli Makro Performans Karnesi', groupEn: 'IV. 4-Axis Macro Performance Scorecard', titleTr: 'Büyüme ve İstihdam Puanı (Ağırlık %25)', titleEn: 'Growth & Employment Score (Weight 25%)', tex: 'S_Y^{\\text{final}} = \\text{clip}\\!\\left(50 + 10\\,\\bar{g}_Y^{\\%} - 2\\,\\bar{u}_t^{\\%},\\; 0,\\; 100\\right)' },
@@ -52,7 +52,7 @@
   var DATA_DICTIONARY = [
     { id: 1, cat: 'macro', nameTr: 'Reel Gayrisafi Yurt İçi Hasıla (Y<sub>t</sub>)', nameEn: 'Real Gross Domestic Product (Y<sub>t</sub>)', defTr: 'Belirli bir dönemde üretilen nihai mal ve hizmetlerin baz yıl fiyatlarıyla toplam reel değeridir.', defEn: 'Total real value of final goods and services produced in a period at constant base-year prices.', tex: 'Y_t = \\sum_{i=1}^{n} P_{i,0}Q_{i,t} = C_t + I_t + G_t + (X_t - M_t)', roleTr: 'Potansiyel çıktının aşılması talep enflasyonunu, düşüşü resesyon ve işsizliği tetikler.', roleEn: 'Exceeding potential output fuels demand-pull inflation; shortfalls trigger recession and job losses.' },
     { id: 2, cat: 'macro', nameTr: 'Manşet Enflasyon (π<sub>t</sub>)', nameEn: 'Headline Inflation (π<sub>t</sub>)', defTr: 'Hanehalkı tüketim sepeti maliyetindeki dönemler arası yüzde değişim oranıdır.', defEn: 'Annualized percentage change in the household consumer basket cost.', tex: '\\pi_t = \\frac{\\text{CPI}_t - \\text{CPI}_{t-1}}{\\text{CPI}_{t-1}} \\times 100', roleTr: 'Reel satın alma gücünü eritir, alt gelir gruplarında tüketimi baskılar ve Merkez Bankasını sıkılaşmaya zorlar.', roleEn: 'Erodes real purchasing power, squeezes low-income households, and pressures the Central Bank to tighten.' },
-    { id: 3, cat: 'macro', nameTr: 'Gini Katsayısı ve Palma Oranı (G)', nameEn: 'Gini Coefficient & Palma Ratio (G)', defTr: 'Milli gelirin dağılım adaletini Lorenz eğrisi üzerinden ölçen 0 ile 1 arası eşitsizlik göstergesidir.', defEn: 'Income inequality index from 0 (perfect equality) to 1 (total inequality) derived from the Lorenz curve.', tex: 'G = \\frac{\\sum_{i=1}^{n}\\sum_{j=1}^{n}|y_i - y_j|}{2n^2\\bar{y}} = 1 - 2\\int_0^1 L(p)\\,dp', roleTr: 'Başlangıçtaki 1.000 hanehalkının gelir, borç ve varlık dağılım matrisini doğrudan belirler.', roleEn: 'Directly calibrates the initial income, debt, and wealth distribution across all 1,000 households.' },
+    { id: 3, cat: 'macro', nameTr: 'Gini Katsayısı ve Palma Oranı (G)', nameEn: 'Gini Coefficient & Palma Ratio (G)', defTr: 'Milli gelirin dağılım adaletini Lorenz eğrisi üzerinden ölçen 0 ile 1 arası eşitsizlik göstergesidir.', defEn: 'Income inequality index from 0 (perfect equality) to 1 (total inequality) derived from the Lorenz curve.', tex: 'G = \\frac{\\sum_{i=1}^{n}\\sum_{j=1}^{n}|y_i - y_j|}{2n^2\\bar{y}} = 1 - 2\\int_0^1 L(p)\\,dp', roleTr: 'Başlangıçtaki 1.000 yapay zekâ ajanının gelir, borç ve varlık dağılım matrisini doğrudan belirler.', roleEn: 'Directly calibrates the initial income, debt, and wealth distribution across all 1,000 households.' },
     { id: 4, cat: 'macro', nameTr: 'Dış Ticaret Dengesi ve Cari Açık (NX<sub>t</sub>)', nameEn: 'Trade Balance & Current Account (NX<sub>t</sub>)', defTr: 'İhracat ile ithalat arasındaki net reel fark ve dış denge göstergesidir.', defEn: 'Net real difference between exports and imports plus external income flows.', tex: 'NX_t = X(e_t, Y_t^*) - M(e_t, Y_t, \\text{MPC}), \\quad e_t = E_t \\cdot P_t^* / P_t', roleTr: 'İthalat bağımlısı sanayici sektörlerin maliyetlerini ve döviz talebini belirler; açık büyüdükçe CDS yükselir.', roleEn: 'Drives import-reliant industrial costs and FX demand; widening deficits lift sovereign CDS spreads.' },
     { id: 5, cat: 'macro', nameTr: 'İşsizlik Oranı ve NAIRU (u<sub>t</sub>)', nameEn: 'Unemployment Rate & NAIRU (u<sub>t</sub>)', defTr: 'İşgücünde iş bulamayanların oranı ile enflasyonu hızlandırmayan doğal işsizlik dengesidir.', defEn: 'Share of the labor force unemployed relative to the non-accelerating inflation rate (NAIRU).', tex: 'u_t = \\frac{U_t}{L_t}\\times 100 \\implies \\pi_t - \\pi_t^e = -\\alpha(u_t - u_t^n)', roleTr: 'Fiili işsizlik doğal oranın altına indiğinde ücret-fiyat sarmalını, yükseldiğinde hane stresini tetikler.', roleEn: 'Below NAIRU it sparks wage-price spirals; above NAIRU it deepens household distress and NPLs.' },
     { id: 6, cat: 'macro', nameTr: 'Potansiyel Çıktı ve Çıktı Açığı (Ỹ<sub>t</sub>)', nameEn: 'Potential Output & Output Gap (Ỹ<sub>t</sub>)', defTr: 'Enflasyon yaratmadan sürdürülebilen azami üretimden oransal sapmadır.', defEn: 'Percentage gap between actual GDP and sustainable non-inflationary potential output.', tex: '\\tilde{Y}_t = \\frac{Y_t - Y_t^p}{Y_t^p}, \\quad Y_t^p = A_t K_t^{\\alpha} L_t^{1-\\alpha}', roleTr: 'Pozitif çıktı açığı ısınmayı ve talep enflasyonunu, negatif çıktı açığı resesyonu gösterir.', roleEn: 'Positive gaps signal overheating and demand inflation; negative gaps indicate recessionary slack.' },
@@ -118,7 +118,7 @@
       landing_cta: 'SİMÜLASYONU BAŞLAT',
       vision_title: 'VİZYON',
       vision_p1: 'Yapay zekâ destekli dijital laboratuvarda soyut makroekonomik teoriler ile gerçek toplum dinamiklerini bir araya getirmek.',
-      vision_p2: 'İktisat bilimindeki teori ve pratik kopukluğunu gidererek akademik ve uluslararası ölçekte yaşayan bir simülasyon standardı kurmak.',
+      vision_p2: 'İktisat eğitimindeki teori ve pratik kopukluğunu gidererek akademik ve uluslararası ölçekte yaşayan bir simülasyon standardı kurmak.',
       mission_title: 'MİSYON',
       mission_p1: 'Tarafsız mimarisi ve otonom sektörel modelleriyle makro politikaların toplum üzerindeki kelebek etkilerini simüle etmek.',
       mission_p2: 'Akademiden finans dünyasına kadar tüm karar alıcılar için kriz senaryolarının test edilebileceği güvenilir bir karar destek laboratuvarı sunmak.',
@@ -179,7 +179,7 @@
       agents_sub: '1.000 Hane • 12 Kesim • Toplumsal Analiz',
       mob_tab_policy: '1. Kararlar',
       mob_tab_dash: '2. Göstergeler',
-      mob_tab_agents: '3. Hanehalkı ve Sektörler',
+      mob_tab_agents: '3. Ajanlar ve Sektörler',
       rep_radar_title: 'Politika Ödünleşim Analizi',
       rep_radar_sub: 'Dönem Sonu Performans vs. Başlangıç Dengesi',
       rep_summary_title: 'Makro Bilanço Kıyaslaması',
@@ -197,7 +197,7 @@
       th_shock: 'Şok',
       method_c_title: 'Değerlendirme Anketi',
       likert_1: '1. Para ve maliye politikası ödünleşimini somutlaştırdı.',
-      likert_2: '2. 1.000 hanehalkı ve Lorenz Gini toplumsal maliyeti net gösterdi.',
+      likert_2: '2. 1.000 yapay zekâ ajanı ve Lorenz Gini toplumsal maliyeti net gösterdi.',
       likert_3: '3. 2 çeyreklik aktarım gecikmesi ve Fan Projeksiyonu karar öncesi öngörü sağladı.',
       likert_4: '4. Çok eksenli performans karnesi ve ödünleşim radarı stratejimi net değerlendirdi.',
       btn_save_survey: 'Değerlendirmeyi Kaydet',
@@ -216,7 +216,7 @@
       drawer_settings: 'Ayarlar ve Tema',
       drawer_credits: 'Akademik Künye, DOI ve Yasal Haklar',
       ai_gokboru_credit: 'Gökbörü AI Çekirdeği ile Güçlendirilmiştir',
-      footer_legal: 'Geliştirici: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Sürüm: EconChess Platform v1.6.9 | &copy; 2026 EconChess. Tüm Hakları Saklıdır (5846 Sayılı FSEK Kapsamında Korumalıdır).'
+      footer_legal: 'Geliştirici: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Sürüm: EconChess Platform v1.8.4 | &copy; 2026 EconChess. Tüm Hakları Saklıdır (5846 Sayılı FSEK Kapsamında Korumalıdır).'
     },
     en: {
       landing_cta: 'START SIMULATION',
@@ -319,7 +319,7 @@
       drawer_dict: 'Smart Economic Data Dictionary',
       drawer_credits: 'Academic Credits, DOI & Legal Rights',
       ai_gokboru_credit: 'Powered by Gökbörü AI Core',
-      footer_legal: 'Developer: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Version: EconChess Platform v1.6.9 | &copy; 2026 EconChess. All Rights Reserved (Protected under Law No. 5846).'
+      footer_legal: 'Developer: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Version: EconChess Platform v1.8.4 | &copy; 2026 EconChess. All Rights Reserved (Protected under Law No. 5846).'
     }
   };
 
@@ -744,8 +744,8 @@
     }
     if (document) {
       document.title = isEn
-        ? 'EconChess Platform v1.6.9 — AI-Assisted Behavioral Macroeconomic Simulator'
-        : 'EconChess Platform v1.6.9 — Yapay Zekâ Destekli Davranışsal Makroekonomik Simülatör';
+        ? 'EconChess Platform v1.8.4 — AI-Assisted Behavioral Macroeconomic Simulator'
+        : 'EconChess Platform v1.8.4 — Yapay Zekâ Destekli Davranışsal Makroekonomik Simülatör';
     }
 
     // Invalidate cached audit report & stop active audio so language lock stays 100% strict

@@ -903,8 +903,12 @@
     var ltvFactor = (p.ltvLimit - 70) / 22;
     var dstiFactor = (p.dstiLimit - 42) / 20;
     var rrDrag = (p.tlReserveReq - 12) / 10;
-    var rediscountBoost = ((p.rediscountQuota || 50) - 50) / 60;
-    var creditImpulse = clamp(0.84 * ltvFactor + 0.68 * dstiFactor - 1.38 * rrDrag + 1.15 * rediscountBoost, -3.5, 3.5);
+    var rqVal = isFinite(Number(p.rediscountQuota)) ? Number(p.rediscountQuota) : 4.0;
+    var rqScaled = rqVal > 20 ? (rqVal / 15.0) : rqVal;
+    var rediscountBoost = (rqScaled - 4.0) / 6.0;
+    var bondOp = isFinite(Number(p.bondOperation)) ? clamp(Number(p.bondOperation), -15.0, 15.0) : 0.0;
+    var bondLiquidityImpulse = bondOp * 0.11;
+    var creditImpulse = clamp(0.84 * ltvFactor + 0.68 * dstiFactor - 1.38 * rrDrag + 0.95 * rediscountBoost + bondLiquidityImpulse, -3.5, 3.5);
     if (transmissionBroken && creditImpulse > 0) creditImpulse *= 0.45; // Broken transmission weakens credit easing
 
     // v1.8.2 (E4) + v1.8.3 (K3): Country-specific structural fiscal anchor with smooth high-inflation dampening
@@ -983,7 +987,7 @@
     }
 
     var fxIntUipCoef = (p.fxIntervention < 0 && realRate < 0) ? 0.10 : 0.30;
-    var uipDep = ((s.inflation - 2.5) / 4.0) * 0.52 - ((effectiveRate - 4.0) / 4.0) * 0.40 - rrDrag * 0.42 + ((nextCds - s.cds) / 100.0) * 1.7 + p.fxIntervention * fxIntUipCoef + (sh.fxShockPct || 0);
+    var uipDep = ((s.inflation - 2.5) / 4.0) * 0.52 - ((effectiveRate - 4.0) / 4.0) * 0.40 - rrDrag * 0.42 + ((nextCds - s.cds) / 100.0) * 1.7 + p.fxIntervention * fxIntUipCoef + bondOp * 0.13 + (sh.fxShockPct || 0);
     uipDep = clamp(uipDep, -8.5, 26.0);
     var nextFxRate = s.fxRate * (1 + uipDep / 100.0);
     var nextReer = clamp(s.reer * (1 + ((s.inflation - 2.5) / 400.0) - (uipDep / 100.0)), 48.0, 150.0);
@@ -1001,7 +1005,7 @@
     var rawBrake = -0.18 * clamp(laggedRealRate - rStar, -8, 16) * (0.60 + 0.40 * cbCred);
     var lowInfTaper = (rawBrake < 0) ? clamp((s.inflation - 2.2) / 5.0, 0.05, 1.0) : 1.0;
     var monetaryBrake = rawBrake * lowInfTaper;
-    var rawNextInf = expectedInflation + demandPull + fxPassThrough + costPush + monetaryBrake - structuralDividend * 0.25 + (sh.inflationShock || 0);
+    var rawNextInf = expectedInflation + demandPull + fxPassThrough + costPush + monetaryBrake + bondOp * 0.045 - structuralDividend * 0.25 + (sh.inflationShock || 0);
     if (rawNextInf < s.inflation && !(sh.inflationShock < -2.0)) {
       var drop = s.inflation - rawNextInf;
       if (s.inflation >= 12.0) {

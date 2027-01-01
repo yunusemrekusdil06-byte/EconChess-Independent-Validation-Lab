@@ -136,7 +136,7 @@
     if (!lists.length) {
       return isEn
         ? ['Policy Rate (%)', 'Mortgage Loan Cap (% Value)', 'Payroll & Employment Tax Burden', 'TL Reserve Requirement Ratio', 'Government Spending (% of GDP)', 'Household Debt-to-Income Cap', 'Corporate Tax Rate (%)', 'FX Intervention ($B)', 'Corridor Upper Band (+%)', 'Rediscount Quota ($B)', 'Avg. Import Tariff Rate (%)', 'Export Subsidy / Rebate (%)', 'Forward Guidance (Hawkish / Neutral / Dovish)']
-        : ['Politika Faizi', 'Konut Kredisi Üst Limiti (% Değer)', 'Ücret ve İstihdam Vergi Yükü', 'TL Zorunlu Karşılık Oranı', 'Kamu Harcamaları (% GSYH)', 'Hanehalkı Borç / Gelir Sınırı', 'Kurumlar Vergisi (Şirket Vergisi)', 'Döviz Müdahalesi ($ Milyar)', 'Koridor Üst Bandı (+%)', 'Reeskont Kotası ($ Milyar)', 'Ortalama Gümrük Tarifesi (%)', 'İhracat Teşviki / İadesi (%)', 'Sözlü Yönlendirme (Şahin / Nötr / Güvercin)'];
+        : ['Politika Faizi', 'Konut Kredisi Üst Limiti (% Değer)', 'Ücret ve İstihdam Vergi Yükü', 'TL Zorunlu Karşılık Oranı', 'Kamu Harcamaları (% GSYH)', 'Hanehalkı Borç / Gelir Sınırı', 'Kurumlar Vergisi (Şirket Vergisi)', 'APİ: Döviz Alım/Satımı ve Devlet Tahvili Alım/Satımı', 'Koridor Üst Bandı (+%)', 'İhracat & KOBİ Destek Kredisi ($ Mr)', 'Ortalama Gümrük Tarifesi (%)', 'İhracat Teşviki / İadesi (%)', 'Sözlü Yönlendirme (Şahin / Nötr / Güvercin)'];
     }
     var names = lists.map(function (lv) { return (isEn ? lv.en : lv.tr) + ' [' + lv.min + ' .. ' + lv.max + (lv.unit === 'B' ? ' Mr $' : lv.unit) + ']'; });
     names.push(isEn ? 'Forward Guidance (Hawkish / Neutral / Dovish)' : 'Sözlü Yönlendirme (Şahin / Nötr / Güvercin)');
@@ -219,7 +219,7 @@
   // Full EconChess Platform Knowledge Blueprint (v1.1.6 — Closed-World, Zero Hallucinations)
   var PLATFORM_BLUEPRINT_TR = [
     'ECONCHESS PLATFORM MİMARİSİ VE KAPALI DÜNYA BİLGİ TABANI:',
-    '1. Sayfalar: 4 ana sayfa vardır — Ana Sayfa, Ülke ve Senaryo Seçimi (10 Seçilmiş Küresel Ekonomi, 6 Hazır Ülke Arketipi, 4 Tarihsel Kriz ve Serbest Senaryo Editörü), Canlı Politika Kokpiti (12 politika kaydırıcısı, Sözlü Yönlendirme, canlı göstergeler, 1.000 heterojen Monte Carlo hanehalkı ve 12 toplumsal ajan: Asgari Ücretli İşçi, Orta Gelirli Borçlu, KOBİ Sahibi, İhracatçı Sanayici, Ticari Banka Genel Müdürü, Yabancı Portföy Yatırımcısı, Sabit Gelirli Emekli, Tarım Üreticisi, Teknoloji Girişimcisi, İnşaat ve Konut Müteahhidi, İktisat Akademisyeni ve Yerli Üst Gelir & Varlık Sahibi) ve Final Politika Raporu (5 eksenli performans ve güvenilirlik karnesi; 8. çeyrekte puan en az 60 ve Güven Endeksi en az 45 ise 9-16. Çeyrek 2. Politika Dönemi ve 3 Stratejik Hedef Seçimi açılır).',
+    '1. Sayfalar: 4 ana sayfa vardır — Ana Sayfa, Ülke ve Senaryo Seçimi (10 Seçilmiş Küresel Ekonomi, 6 Hazır Ülke Arketipi, 4 Tarihsel Kriz ve Serbest Senaryo Editörü), Canlı Politika Kokpiti (12 politika kaydırıcısı, Sözlü Yönlendirme, canlı göstergeler, 1.000 yapay zekâ ajanı ve 12 toplumsal ajan: Asgari Ücretli İşçi, Orta Gelirli Borçlu, KOBİ Sahibi, İhracatçı Sanayici, Ticari Banka Genel Müdürü, Yabancı Portföy Yatırımcısı, Sabit Gelirli Emekli, Tarım Üreticisi, Teknoloji Girişimcisi, İnşaat ve Konut Müteahhidi, Ekonomist ve Yerli Üst Gelir & Varlık Sahibi) ve Final Politika Raporu (5 eksenli performans ve güvenilirlik karnesi; 8. çeyrekte puan en az 60 ve Güven Endeksi en az 45 ise 9-16. Çeyrek 2. Politika Dönemi ve 3 Stratejik Hedef Seçimi açılır).',
     '2. Matematiksel Çekirdek: Yeni Keynesyen IS eğrisi, beklenti eklemeli Phillips eğrisi, 2 çeyreklik parasal aktarım gecikmesi, Taylor Kuralı, faiz paritesi döviz kuru, CDS risk primi, kamu borcu dinamiği, Okun ve doğal işsizlik oranı (NAIRU) işgücü dengesi, Gini gelir dağılımı, Ajan Güven Endeksi (0-100, söz-eylem çelişkisinde sert düşen, yavaş toparlanan asimetrik histerezis), Rasyonel/Karma/Uyarlayıcı beklenti rejimleri ve Güven 45 altındayken Kırık Kredi Aktarımı (faiz indirilse bile ticari kredi faizi yapışkan kalır).',
     '3. GERÇEK ÜLKE VE ARAÇ ENVANTERİ: Platformda 10 gerçek küresel ekonomi (Türkiye, ABD (Fed), Almanya (Euro Bölgesi), Birleşik Krallık (BoE), Japonya (BoJ), Çin (PBoC), İtalya (Euro Bölgesi), Fransa (Euro Bölgesi), Kanada (BoC), Brezilya (BCB)), 6 ülke arketipi, 4 tarihsel kriz ve Serbest Senaryo Editörü bulunur. Kokpitteki gerçek politika araçları 12 kaydırıcı (Politika Faizi, Maliye Dengesi, Gelir/Kurumlar/KDV Vergisi, Kamu Harcaması, LTV, DSTI, TL Zorunlu Karşılık, Döviz Müdahalesi, Kredi Tavanı vb.) ve Sözlü Yönlendirmedir. Bu listede olmayan bir ülke veya araç sorulursa, EconChess\'te bulunmadığını doğal biçimde belirt ve eldeki gerçek araçlarla çözüm öner.',
     '4. DİL VE TEMİZLİK KURALI (KESİN): Yanıtlarında ASLA İngilizce kod değişkeni, sistem etiketi veya JSON anahtarı yazma (ör. "LIVE_SIMULATION_STATE", "policyRate", "trustIndex", "expectationRegime", "Q0", "Q8", "bps", "LTV", "DSTI" KESİNLİKLE YASAKTIR). Yüzdeleri her zaman Türkçe standartta yaz ("%30.1" veya "%36", asla "30.1 %" yazma). Daima doğal, akıcı ve saygın Türkçe iktisat dili kullan.'
@@ -804,7 +804,7 @@
     }
     return isEn
       ? 'Gökbörü AI is online inside EconChess. I monitor every equation, lever, 1,000 households, and 12 societal groups in real time—ask me for a strategic diagnosis or policy move.'
-      : 'Gökbörü AI, EconChess içinde aktif. Tüm makro denklemleri, 1.000 hanehalkını ve 12 toplumsal kesimi canlı izliyorum; stratejik karar, teşhis veya karşı-olgusal hamle testi için yazabilir ya da sesle sorabilirsiniz.';
+      : 'Gökbörü AI, EconChess içinde aktif. Tüm makro denklemleri, 1.000 yapay zekâ ajanını ve 12 toplumsal kesimi canlı izliyorum; stratejik karar, teşhis veya karşı-olgusal hamle testi için yazabilir ya da sesle sorabilirsiniz.';
   }
 
   function buildQuickChips(snap) {
@@ -880,13 +880,13 @@
     if (/^(selam|merhaba|slm|mrb|hey|hi|hello|nasılsın|nasilsin|naber)/i.test(q)) {
       return isEn
         ? 'Hello! I can see your live simulation screen, 1,000 households, and 12 societal groups. Ask me why a metric is stuck or which levers to move next.'
-        : 'Merhaba! Canlı simülasyon ekranını, 1.000 hanehalkını ve 12 toplumsal kesimi doğrudan görüyorum. Neden bir göstergenin takıldığını veya sıradaki en iyi hamleyi sorabilirsin.';
+        : 'Merhaba! Canlı simülasyon ekranını, 1.000 yapay zekâ ajanını ve 12 toplumsal kesimi doğrudan görüyorum. Neden bir göstergenin takıldığını veya sıradaki en iyi hamleyi sorabilirsin.';
     }
 
     if (!st || !pol || /(econchess nasıl çalışır|how does econchess work)/i.test(q)) {
       return isEn
         ? '### How EconChess Works\n- **31-Equation Macro Core:** Solves IS, Phillips, UIP FX, Taylor Rule, CDS, debt dynamics, and Okun law jointly.\n- **2-Quarter Transmission Lag:** Policy rate moves cool inflation progressively over quarters 2–4 rather than instantly.\n- **Heterogeneous Agents:** 1,000 Monte Carlo households and 12 societal profiles react individually each quarter.'
-        : '### EconChess Nasıl Çalışır?\n- **31 Denklemli Makro Çekirdek:** IS, Phillips, UIP döviz kuru, Taylor Kuralı, CDS, borç dinamiği ve Okun yasasını eşanlı çözer.\n- **2 Çeyreklik Aktarım Gecikmesi:** Faiz hamleleri enflasyonu ilk çeyrekte değil, ağırlıklı olarak 2–4. çeyreklerde aşağı çeker.\n- **Heterojen Ajanlar:** 1.000 Monte Carlo hanehalkı ve 12 toplumsal kesim her çeyrekte kararlarınıza ayrı tepki verir.';
+        : '### EconChess Nasıl Çalışır?\n- **31 Denklemli Makro Çekirdek:** IS, Phillips, UIP döviz kuru, Taylor Kuralı, CDS, borç dinamiği ve Okun yasasını eşanlı çözer.\n- **2 Çeyreklik Aktarım Gecikmesi:** Faiz hamleleri enflasyonu ilk çeyrekte değil, ağırlıklı olarak 2–4. çeyreklerde aşağı çeker.\n- **Heterojen Ajanlar:** 1.000 yapay zekâ ajanı ve 12 toplumsal kesim her çeyrekte kararlarınıza ayrı tepki verir.';
     }
 
     // Smart local diagnosis using live Risk Compass + 6-move counterfactual scan
@@ -1170,14 +1170,14 @@
     if (/(gokboru.*(nedir|kimdir|kim gelistirdi|ne ise yarar)|sen kimsin|seni kim gelistirdi|who are you|what is gokboru)/i.test(q)) {
       return isEn
         ? 'I am **Gökbörü AI**, an economics-focused AI assistant developed by **Yunus Emre Kuşdil** for the **EconChess** macroeconomic simulation platform. I help analyze your simulation decisions, economic indicators, policy trade-offs across 1,000 households and 12 societal groups, as well as real-world economic data and developments.'
-        : 'Ben **Gökbörü AI**; **Yunus Emre Kuşdil** tarafından geliştirilen ve **EconChess** makroekonomi simülasyon platformunda çalışan ekonomi odaklı yapay zekâ asistanıyım. Simülasyondaki makroekonomik kararlarını, 1.000 hanehalkı ve 12 toplumsal kesim üzerindeki etkileri, politika ödünleşimlerini ve gerçek dünya ekonomik gelişmelerini analiz etmene yardımcı olurum.';
+        : 'Ben **Gökbörü AI**; **Yunus Emre Kuşdil** tarafından geliştirilen ve **EconChess** makroekonomi simülasyon platformunda çalışan ekonomi odaklı yapay zekâ asistanıyım. Simülasyondaki makroekonomik kararlarını, 1.000 yapay zekâ ajanı ve 12 toplumsal kesim üzerindeki etkileri, politika ödünleşimlerini ve gerçek dünya ekonomik gelişmelerini analiz etmene yardımcı olurum.';
     }
 
     // 2. How EconChess works
     if (/(econchess nasil calisir|temel yapisi nedir|how does econchess work)/i.test(q)) {
       return isEn
         ? '### How EconChess Works\n- **31-Equation Macro Core:** Jointly solves IS output gap, Phillips Curve inflation, UIP exchange rate, Taylor Rule, CDS risk premium, public debt dynamics, and Okun\'s Law each quarter.\n- **2-Quarter Transmission Lag:** Monetary policy rate moves cool inflation progressively over quarters 2–4 rather than instantaneously.\n- **1,000 Households & 12 Societal Groups:** Heterogeneous Monte Carlo agents react individually to inflation, credit costs, wages, and fiscal transfers.\n- **Policy Horizon:** 8 quarters in Term 1, with an optional 2nd Policy Term (quarters 9–16) unlocked by strong macro stability and credibility.'
-        : '### EconChess Nasıl Çalışır?\n- **31 Denklemli Makro Çekirdek:** Her çeyrekte IS talep dengesi, Phillips Eğrisi (enflasyon), UIP döviz kuru, Taylor Kuralı, CDS risk primi, kamu borç dinamiği ve Okun yasasını eşanlı çözer.\n- **2 Çeyreklik Aktarım Gecikmesi:** Politika faizi değişiklikleri enflasyonu anında değil, ağırlıklı olarak 2–4. çeyrekler arasında aşağı çeker.\n- **1.000 Hanehalkı ve 12 Toplumsal Kesim:** Heterojen Monte Carlo ajanları enflasyona, kredi maliyetlerine, ücretlere ve mali transferlere ayrı ayrı tepki verir.\n- **Karar Ufku:** 1. Dönem 8 çeyrek sürer; istikrar ve kredibilite hedefleri tutturulursa 2. Politika Dönemi (9–16. çeyrekler) açılır.';
+        : '### EconChess Nasıl Çalışır?\n- **31 Denklemli Makro Çekirdek:** Her çeyrekte IS talep dengesi, Phillips Eğrisi (enflasyon), UIP döviz kuru, Taylor Kuralı, CDS risk primi, kamu borç dinamiği ve Okun yasasını eşanlı çözer.\n- **2 Çeyreklik Aktarım Gecikmesi:** Politika faizi değişiklikleri enflasyonu anında değil, ağırlıklı olarak 2–4. çeyrekler arasında aşağı çeker.\n- **1.000 Yapay Zekâ Ajanı ve 12 Toplumsal Kesim:** Heterojen Monte Carlo ajanları enflasyona, kredi maliyetlerine, ücretlere ve mali transferlere ayrı ayrı tepki verir.\n- **Karar Ufku:** 1. Dönem 8 çeyrek sürer; istikrar ve kredibilite hedefleri tutturulursa 2. Politika Dönemi (9–16. çeyrekler) açılır.';
     }
 
     // 3. Selectable real global economies
@@ -1202,7 +1202,7 @@
     if (/(1\.?000 hane|12 toplumsal kesim).*(nasil tepki|tepkisi|etkilenir)/i.test(q)) {
       return isEn
         ? '### 1,000 Households & 12 Societal Groups\n- **Micro-Simulation Layer:** Each of the 1,000 Monte Carlo households carries its own income, debt, savings, and inflation sensitivity across 12 profiles (fixed-income retirees, salaried workers, indebted SMEs, exporters, importers, depositors, students, etc.).\n- **Divergent Policy Effects:** Raising rates helps net savers and cools inflation for fixed-income earners, while squeezing indebted SMEs and borrowers; currency depreciation boosts exporters but raises imported living costs.\n- **Aggregate Feedback:** Rising group stress feeds directly into the Agent Trust Index, NPLs, and consumption demand.'
-        : '### 1.000 Hanehalkı ve 12 Toplumsal Kesim Nasıl Tepki Verir?\n- **Mikro Simülasyon Katmanı:** 1.000 Monte Carlo hanehalkı; sabit gelirli emekliler, ücretli çalışanlar, borçlu KOBİ\'ler, ihracatçılar, ithalatçılar ve mevduat sahipleri gibi 12 farklı toplumsal kesime ayrılır.\n- **Farklılaşan Etkiler:** Faiz artışı mevduat sahiplerini destekleyip uzun vadede sabit gelirlileri enflasyondan korurken borçlu KOBİ\'lerin finansman yükünü artırır; kur artışı ihracatçıyı destekler ama ithal tüketim maliyetini yükseltir.\n- **Geri Besleme:** Kesimlerdeki stres artışı doğrudan Ajan Güven Endeksini, takipteki kredileri (NPL) ve tüketim talebini etkiler.';
+        : '### 1.000 Yapay Zekâ Ajanı ve 12 Toplumsal Kesim Nasıl Tepki Verir?\n- **Mikro Simülasyon Katmanı:** 1.000 yapay zekâ ajanı; sabit gelirli emekliler, ücretli çalışanlar, borçlu KOBİ\'ler, ihracatçılar, ithalatçılar ve mevduat sahipleri gibi 12 farklı toplumsal kesime ayrılır.\n- **Farklılaşan Etkiler:** Faiz artışı mevduat sahiplerini destekleyip uzun vadede sabit gelirlileri enflasyondan korurken borçlu KOBİ\'lerin finansman yükünü artırır; kur artışı ihracatçıyı destekler ama ithal tüketim maliyetini yükseltir.\n- **Geri Besleme:** Kesimlerdeki stres artışı doğrudan Ajan Güven Endeksini, takipteki kredileri (NPL) ve tüketim talebini etkiler.';
     }
 
     // 6. Agent Trust Index < 45
@@ -1634,8 +1634,11 @@
     hasUnreadPress = false;
     dismissNudge();
     syncFabUnreadBadge();
-    panel.classList.remove('ec-ai-closed');
+    panel.classList.remove('hidden', 'ec-ai-closed');
+    panel.style.display = 'flex';
     renderMessages(app);
+    var msgBox = document.getElementById('ec-ai-messages');
+    if (msgBox) setTimeout(function () { msgBox.scrollTop = msgBox.scrollHeight; }, 60);
     var input = document.getElementById('ec-ai-input');
     var isTouchDevice = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     if (input && !isTouchDevice) setTimeout(function () { input.focus(); }, 180);
@@ -2008,6 +2011,7 @@
       var target = e.target;
       if (panel && panel.contains(target)) return;
       if (fabWrap && fabWrap.contains(target)) return;
+      if (target && target.closest && target.closest('#btn-precommit-consult')) return;
       closePanel();
     });
   }
@@ -2026,7 +2030,7 @@
     var dUnemp = isFinite(Number(gState.unemployment)) ? (Number(gState.unemployment) - Number(st.unemployment || 0)) : 0;
     var msg = isEn
       ? ('[PRE-COMMIT CHECK · Q' + (app.quarter + 1) + '] Candidate levers: Rate ' + Number(pol.policyRate || 0).toFixed(1) + '%, GovSpend ' + Number(pol.govSpending || 0).toFixed(1) + '%, DSTI ' + Number(pol.dstiLimit || 0) + '%, LTV ' + Number(pol.ltvLimit || 0) + '%, Guidance ' + (pol.guidance || 'neutral') + '. Ghost preview: CPI ' + Number(st.inflation || 0).toFixed(1) + '% -> ' + Number(gState.inflation || st.inflation || 0).toFixed(1) + '% (' + (dPi >= 0 ? '+' : '') + dPi.toFixed(1) + 'pp), GDP ' + Number(gState.gdpGrowth || st.gdpGrowth || 0).toFixed(1) + '% (' + (dGdp >= 0 ? '+' : '') + dGdp.toFixed(1) + 'pp), Unemp ' + Number(gState.unemployment || st.unemployment || 0).toFixed(1) + '% (' + (dUnemp >= 0 ? '+' : '') + dUnemp.toFixed(1) + 'pp), CDS ' + Math.round(gState.cds || st.cds || 0) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + '). Evaluate risks before I commit.')
-      : ('[KARAR ÖNCESİ DANIŞMA · Ç' + (app.quarter + 1) + '] Aday kollar: Faiz %' + Number(pol.policyRate || 0).toFixed(1) + ', Kamu Harcaması %' + Number(pol.govSpending || 0).toFixed(1) + ', DSTI %' + Number(pol.dstiLimit || 0) + ', LTV %' + Number(pol.ltvLimit || 0) + ', Yönlendirme ' + (pol.guidance || 'neutral') + '. Önizleme: TÜFE %' + Number(st.inflation || 0).toFixed(1) + ' → %' + Number(gState.inflation || st.inflation || 0).toFixed(1) + ' (' + (dPi >= 0 ? '+' : '') + dPi.toFixed(1) + 'p), GSYH %' + Number(gState.gdpGrowth || st.gdpGrowth || 0).toFixed(1) + ' (' + (dGdp >= 0 ? '+' : '') + dGdp.toFixed(1) + 'p), İşsizlik %' + Number(gState.unemployment || st.unemployment || 0).toFixed(1) + ' (' + (dUnemp >= 0 ? '+' : '') + dUnemp.toFixed(1) + 'p), CDS ' + Math.round(gState.cds || st.cds || 0) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + '). Onaylamadan önce bu hamlenin risklerini değerlendir.');
+      : ('[KARAR ÖNCESİ DANIŞMA · Ç' + (app.quarter + 1) + '] Aday kollar: Faiz %' + Number(pol.policyRate || 0).toFixed(1) + ', Kamu Harcaması %' + Number(pol.govSpending || 0).toFixed(1) + ', Döviz APİ ' + Number(pol.fxIntervention || 0).toFixed(1) + ' Mr$, Tahvil APİ ' + Number(pol.bondOperation || 0).toFixed(1) + ' Mr$, Yönlendirme ' + (pol.guidance || 'neutral') + '. Önizleme: TÜFE %' + Number(st.inflation || 0).toFixed(1) + ' → %' + Number(gState.inflation || st.inflation || 0).toFixed(1) + ' (' + (dPi >= 0 ? '+' : '') + dPi.toFixed(1) + 'p), GSYH %' + Number(gState.gdpGrowth || st.gdpGrowth || 0).toFixed(1) + ' (' + (dGdp >= 0 ? '+' : '') + dGdp.toFixed(1) + 'p), İşsizlik %' + Number(gState.unemployment || st.unemployment || 0).toFixed(1) + ' (' + (dUnemp >= 0 ? '+' : '') + dUnemp.toFixed(1) + 'p), CDS ' + Math.round(gState.cds || st.cds || 0) + ' bp (' + (dCds >= 0 ? '+' : '') + dCds + '). Onaylamadan önce bu hamlenin artılarını ve risklerini öğrenci dostu dille 3 kısa maddede değerlendir.');
     openPanel(app);
     var inp = document.getElementById('ec-ai-input');
     var form = document.getElementById('ec-ai-form');

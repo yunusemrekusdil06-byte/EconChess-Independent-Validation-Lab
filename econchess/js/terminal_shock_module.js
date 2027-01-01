@@ -145,7 +145,7 @@
       layer: 'MICRO', q: qTag,
       text: isEn
         ? (hh.householdCount || 1000).toLocaleString('en-US') + ' Households & 12 Groups | Gini=' + hh.gini.toFixed(3) + ' | Avg Stress=' + hh.avgStress + '/100 | Kitchen CPI=' + hh.avgMutfakEnflasyonu + '% | Fragile=' + hh.fragileCount + (hh.defaultRate ? (' | Default=' + hh.defaultRate + '%') : '')
-        : (hh.householdCount || 1000).toLocaleString('tr-TR') + ' Hanehalkı ve 12 Kesim | Gini=' + hh.gini.toFixed(3) + ' | Ort. Stres=' + hh.avgStress + '/100 | Mutfak Enf.=' + hh.avgMutfakEnflasyonu + '% | Kırılgan=' + hh.fragileCount + ' Hane' + (hh.defaultRate ? (' | Temerrüt=%' + hh.defaultRate) : '')
+        : (hh.householdCount || 1000).toLocaleString('tr-TR') + ' Yapay Zekâ Ajanı ve 12 Kesim | Gini=' + hh.gini.toFixed(3) + ' | Ort. Stres=' + hh.avgStress + '/100 | Mutfak Enf.=' + hh.avgMutfakEnflasyonu + '% | Kırılgan=' + hh.fragileCount + ' Ajan' + (hh.defaultRate ? (' | Temerrüt=%' + hh.defaultRate) : '')
     });
     app.logs.push({
       layer: 'INST', q: qTag,

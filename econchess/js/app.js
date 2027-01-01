@@ -300,7 +300,7 @@
         q: app.lang === 'en' ? 'Base' : 'Başlangıç', layer: 'SYS',
         text: app.lang === 'en'
           ? ('EconChess v1.4 initialized | 8-Quarter Horizon, 2Q Transmission Lag, 31 Equations, 1,000 Households & 12 Sector Profiles' + classTag + '.')
-          : ('EconChess v1.4 çekirdeği başlatıldı | 8 Çeyrek Ufuk, 2 Çeyrek Aktarım Gecikmesi, 31 Denklem, 1.000 Hanehalkı ve 12 Sektör Profili' + classTag + '.')
+          : ('EconChess v1.4 çekirdeği başlatıldı | 8 Çeyrek Ufuk, 2 Çeyrek Aktarım Gecikmesi, 31 Denklem, 1.000 Yapay Zekâ Ajanı ve 12 Sektör Profili' + classTag + '.')
       },
       {
         q: app.lang === 'en' ? 'Base' : 'Başlangıç', layer: 'MATH',
@@ -663,10 +663,7 @@
     try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('ec_ai_mode', mode); } catch (_) {}
     document.querySelectorAll('[data-ai-mode]').forEach(function (btn) {
       var on = btn.getAttribute('data-ai-mode') === mode;
-      btn.classList.toggle('bg-[#D4AF37]/25', on);
-      btn.classList.toggle('border-[#D4AF37]/75', on);
-      btn.classList.toggle('text-[#F5DC9B]', on);
-      btn.classList.toggle('text-slate-300', !on);
+      btn.classList.toggle('ec-mode-btn-active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }

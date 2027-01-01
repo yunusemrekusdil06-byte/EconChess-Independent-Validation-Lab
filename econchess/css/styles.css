@@ -1487,23 +1487,30 @@ html.ec-theme-light .ec-export-btn:hover {
   border-color: #9E6B24 !important;
 }
 html.ec-theme-light .ec-export-btn-primary {
-  background: linear-gradient(135deg, #132238 0%, #1E3A5F 100%) !important;
-  border: 1.5px solid #B8862D !important;
-  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1.5px solid #334155 !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+}
+html.ec-theme-light .ec-export-btn-primary:hover {
+  background: rgba(241, 245, 249, 0.92) !important;
+  border-color: #0F172A !important;
 }
 html.ec-theme-light .ec-export-btn-primary *,
 html.ec-theme-light .ec-export-btn-primary span {
-  color: #FFFFFF !important;
+  color: #0F172A !important;
 }
 html.ec-theme-light .ec-export-ext {
-  background: #F4EFE6 !important;
-  border: 1px solid #D5CBB8 !important;
-  color: #7A4B0C !important;
+  background: rgba(241, 245, 249, 0.85) !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #334155 !important;
 }
 html.ec-theme-light .ec-export-btn-primary .ec-export-ext {
-  background: rgba(241, 213, 146, 0.22) !important;
-  border-color: rgba(241, 213, 146, 0.55) !important;
-  color: #F5DC9B !important;
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
 }
 
 /* Sleek Subtle Scrollbar Polish */
@@ -2931,3 +2938,150 @@ html.ec-theme-light .ec-btn-gold span {
 }
 
   
+/* === v1.8.4: Neutral Frosted Glass Drawer/Settings, Clean Buttons & High-Contrast Light Mode === */
+.ec-drawer-glass {
+  background: rgba(15, 18, 24, 0.82) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+html.ec-theme-light .ec-drawer-glass {
+  background: rgba(248, 250, 252, 0.88) !important;
+  border-left: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+.ec-settings-card,
+.ec-preset-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+.ec-settings-opt {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #CBD5E1 !important;
+}
+.ec-settings-opt:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+.ec-settings-opt-active {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #FFFFFF !important;
+}
+.ec-glass-modal {
+  background: rgba(15, 18, 24, 0.84) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+html.ec-theme-light .ec-glass-modal {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+html.ec-theme-light .ec-settings-card,
+html.ec-theme-light .ec-preset-card {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html.ec-theme-light .ec-settings-opt {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #334155 !important;
+}
+html.ec-theme-light .ec-settings-opt-active {
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* Mode Toggle & Secondary Action Buttons */
+.ec-mode-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #CBD5E1;
+}
+.ec-mode-btn-active {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #FFFFFF !important;
+}
+.ec-secondary-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #E2E8F0;
+}
+.ec-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+.ec-consult-pill {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  color: #E0F2FE;
+}
+.ec-consult-pill:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: rgba(125, 211, 252, 0.85);
+  color: #FFFFFF;
+}
+
+/* Light Mode Polished Buttons & Zero Unreadable Yellow Text */
+html.ec-theme-light button.ec-btn-gold,
+html.ec-theme-light #btn-execute-quarter,
+html.ec-theme-light .ec-btn-gold,
+html.ec-theme-light:not(.ec-matte-cards) .ec-btn-gold,
+html.ec-theme-light.ec-matte-cards .ec-btn-gold {
+  background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%) !important;
+  border: 1px solid #0F172A !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18) !important;
+}
+html.ec-theme-light .ec-btn-gold:hover,
+html.ec-theme-light:not(.ec-matte-cards) .ec-btn-gold:hover {
+  background: linear-gradient(180deg, #334155 0%, #1E293B 100%) !important;
+}
+html.ec-theme-light .ec-btn-gold *,
+html.ec-theme-light .ec-btn-gold span,
+html.ec-theme-light:not(.ec-matte-cards) .ec-btn-gold *,
+html.ec-theme-light:not(.ec-matte-cards) .ec-btn-gold span {
+  color: #FFFFFF !important;
+}
+html.ec-theme-light .ec-mode-btn {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #334155 !important;
+}
+html.ec-theme-light .ec-mode-btn-active {
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+html.ec-theme-light .ec-secondary-btn {
+  background: rgba(255, 255, 255, 0.76) !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  color: #0F172A !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+}
+html.ec-theme-light .ec-secondary-btn:hover {
+  background: rgba(241, 245, 249, 0.95) !important;
+  border-color: #0F172A !important;
+}
+html.ec-theme-light .ec-consult-pill {
+  background: #0F172A !important;
+  border: 1px solid #0F172A !important;
+  color: #FFFFFF !important;
+}
+html.ec-theme-light .ec-consult-pill:hover {
+  background: #1E293B !important;
+}
+html.ec-theme-light .text-\[\#F1D592\],
+html.ec-theme-light .text-\[\#F5DC9B\],
+html.ec-theme-light .text-amber-200,
+html.ec-theme-light .text-amber-300,
+html.ec-theme-light .text-amber-400,
+html.ec-theme-light [class*="text-amber-200"] {
+  color: #78350F !important;
+}
+html.ec-theme-light .bg-amber-400 {
+  background-color: #B45309 !important;
+}
