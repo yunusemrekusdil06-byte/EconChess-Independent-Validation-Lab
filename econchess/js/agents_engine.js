@@ -977,19 +977,37 @@
     list.push(buildEntry(TEN_AGENT_SPECS[7], isEn ? 'FX Impact' : 'Kur Etkisi', fmtSigned(dFxPct, 1, '%'), a8Tr, a8En,
       'Mazot/Gübre Maliyeti ve Zirai Finansman', 'Fuel/Fertilizer Costs & Farm Credit'));
 
-    // A09: Tech Startup Founder
+    // A09: Tech Startup Founder (v1.9.1: full venture, payroll-tax, hardware-tariff, liquidity & CDS channels)
     var a9Tr = dCorp > 0
       ? 'Kurumlar vergisindeki artış Ar-Ge ve mühendis istihdamı bütçemizi daralttı; yeni ürün lansmanını ötelemek zorunda kaldık.'
-      : (dRate >= 2.0 || dBond <= -3.0
-        ? 'Sıkılaşan finansal koşullar risk sermayesi iştahını soğuttu; nakit yakma hızını kısarak eldeki fonun ömrünü uzatıyoruz.'
-        : (state.cds >= 400
-          ? 'Ülke risk priminin (' + Math.round(state.cds || 0) + ' bp) yüksekliği yabancı fonların yatırım kararlarını geciktiriyor.'
-          : 'Sermaye akımları ve istikrarlı büyüme yeni yazılım yatırımlarımız ve mühendis alımlarımız için elverişli zemin sunuyor.'));
+      : (dTax > 0
+        ? 'Ücret ve istihdam vergisindeki yükseliş kıdemli yazılım mühendisi maliyetimizi kabarttı; yeni ekip alımlarını dondurup verimliliğe odaklanıyoruz.'
+        : (dTariff >= 3.0
+          ? 'Gümrük tarifelerindeki artış sunucu, çip ve donanım ithalat maliyetimizi yukarı çekti; altyapı büyümesini kademeli yayıyoruz.'
+          : (dRate >= 2.0 || dBond <= -3.0
+            ? 'Sıkılaşan finansal koşullar risk sermayesi iştahını soğuttu; nakit yakma hızını kısarak eldeki fonun ömrünü uzatıyoruz.'
+            : (dRate <= -2.5 || dBond >= 3.0
+              ? 'Likiditenin genişlemesi ve faizlerin gevşemesi erken aşama yatırım turlarına yeniden iştah getirdi; yeni ürün ve ihracat açılımını hızlandırıyoruz.'
+              : (dSpend >= 1.5
+                ? 'Kamu harcamalarındaki artış dijital dönüşüm ve teknoloji ihalelerinde yeni sipariş kapısı açtı; nakit akışımız güçlendi.'
+                : (state.cds >= 400
+                  ? 'Ülke risk priminin (' + Math.round(state.cds || 0) + ' bp) yüksekliği yabancı fonların yatırım kararlarını geciktiriyor; kurumsal satışla köprü finansman kuruyoruz.'
+                  : 'Sermaye akımları ve istikrarlı büyüme yeni yazılım yatırımlarımız ve mühendis alımlarımız için elverişli zemin sunuyor.'))))));
     var a9En = dCorp > 0
       ? 'Higher corporate taxes squeezed our R&D and engineering runway.'
-      : (state.cds >= 400
-        ? 'Elevated country risk (' + Math.round(state.cds || 0) + 'bp) delays international VC rounds.'
-        : 'Steady growth and capital inflows support our product expansion and hiring.');
+      : (dTax > 0
+        ? 'Higher payroll taxes raised senior engineering costs, forcing us to pause hiring.'
+        : (dTariff >= 3.0
+          ? 'Higher tariffs inflated our server and hardware import costs, slowing infrastructure rollout.'
+          : (dRate >= 2.0 || dBond <= -3.0
+            ? 'Tighter liquidity cooled VC appetite; we are cutting burn rate to extend runway.'
+            : (dRate <= -2.5 || dBond >= 3.0
+              ? 'Easier financing revived early-stage VC appetite, letting us accelerate product expansion.'
+              : (dSpend >= 1.5
+                ? 'Higher public spending opened new digital procurement contracts and strengthened cash flow.'
+                : (state.cds >= 400
+                  ? 'Elevated country risk (' + Math.round(state.cds || 0) + 'bp) delays international VC rounds.'
+                  : 'Steady growth and capital inflows support our product expansion and hiring.'))))));
     list.push(buildEntry(TEN_AGENT_SPECS[8], isEn ? 'Cap. Flow' : 'Sermaye Akımı', fmtSigned(state.capitalFlow || 0, 1, ''), a9Tr, a9En,
       'Risk Sermayesi ve Kurum Vergisi', 'Venture Funding & Corp. Tax'));
 
