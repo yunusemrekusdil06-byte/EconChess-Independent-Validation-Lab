@@ -214,8 +214,8 @@
     var realRateSignEn = realRateVal >= 0 ? 'POSITIVE (+' + realRateVal.toFixed(1) + ' pp)' : 'NEGATIVE (' + realRateVal.toFixed(1) + ' pp)';
 
     var sys = isEn
-      ? 'You are Gökbörü AI, EconChess Chief Macroeconomic Strategist. Write strictly in English. Output ONLY a raw JSON array of 4 concise, concrete opening policy moves (each 1 sentence, max 24 words) tailored to this starting balance sheet. Rules: NO markdown bold (**), NO greeting/intro paragraphs, NO meta phrases like "Run #" or "previous runs", and NEVER invert the sign of the given simple real rate.'
-      : 'Sen EconChess başekonomisti Gökbörü AI\u2019sın. KESİNLİKLE SADECE akıcı TÜRKÇE yaz. Yalnızca bu başlangıç ekonomisi için ilk 2 çeyrekte atılacak 4 somut, net politika adımını içeren saf bir JSON dizisi (["...", "...", "...", "..."]) döndür. Kurallar: (1) Her madde tek cümle ve en fazla 24 kelime olsun. (2) ASLA markdown yıldızı (**), selamlama/giriş cümlesi, "Run #" veya "önceki denemelerden farklı" gibi meta ifadeler yazma. (3) Verilen Basit Reel Faiz işaretini (POZİTİF/NEGATİF) ASLA tersine çevirme.';
+      ? 'You are Gökbörü AI, EconChess Chief Macroeconomic Strategist. Return ONLY valid JSON matching {"tips":["...","...","...","..."]} with exactly 4 concise, concrete opening policy moves (each 1 sentence, max 24 words) tailored to this starting economy. NO markdown asterisks (**), NO greeting, NO "Run #", and NEVER invert the sign of the given simple real rate.'
+      : 'Sen EconChess başekonomisti Gökbörü AI\u2019sın. YALNIZCA {"tips":["...","...","...","..."]} şemasına uyan geçerli JSON döndür. Tam 4 adet, bu başlangıç ekonomisi için ilk 2 çeyrekte atılacak somut politika adımı yaz (her madde akıcı Türkçe tek cümle, en fazla 24 kelime). ASLA markdown yıldızı (**), selamlama, "Merhaba", "Run #" veya "önceki denemelerden farklı" yazma; verilen Basit Reel Faiz işaretini (POZİTİF/NEGATİF) ASLA tersine çevirme.';
 
     var usr = (isEn ? 'Economy: ' : 'Ekonomi: ') + econName +
       ' | ' + (isEn ? 'Inflation: ' : 'Enflasyon: %') + infVal.toFixed(1) + (isEn ? '%' : '') +
@@ -229,42 +229,37 @@
       ' | CDS: ' + Math.round(Number(st.cds || 0)) + ' bps' +
       ' | ' + (isEn ? 'Credibility: ' : 'Kredibilite: ') + Math.round(Number(st.credibility || 0)) + '/100.';
 
-    fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
-        temperature: 0.72,
-        max_tokens: 650
-      })
-    }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        var raw = data && data.reply ? String(data.reply) : '';
-        if (root.EconChessAI && typeof root.EconChessAI.sanitizeAiOutput === 'function') {
-          raw = root.EconChessAI.sanitizeAiOutput(raw, !isEn);
-        }
+    if (!root.EconChessAI || typeof root.EconChessAI.callMultiLlm !== 'function') return;
+    root.EconChessAI.callMultiLlm(sys, usr, { temperature: 0.55, maxTokens: 700, timeoutMs: 10000, jsonMode: true })
+      .then(function (llm) {
+        var raw = llm && llm.text ? String(llm.text).trim() : '';
         if (!raw) return;
+        raw = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '');
         var parsed = null;
         try {
-          var m = raw.match(/\[[\s\S]*\]/);
-          if (m) parsed = JSON.parse(m[0]);
+          var fb = raw.indexOf('{'), lb = raw.lastIndexOf('}');
+          if (fb >= 0 && lb > fb) {
+            var obj = JSON.parse(raw.slice(fb, lb + 1));
+            if (obj && Array.isArray(obj.tips)) parsed = obj.tips;
+          }
+          if (!Array.isArray(parsed)) {
+            var m = raw.match(/\[[\s\S]*\]/);
+            if (m) parsed = JSON.parse(m[0]);
+          }
         } catch (_) {}
-        if (!Array.isArray(parsed) || parsed.length < 3) {
-          var lines = raw.split(/\n+/).map(function (l) { return l.replace(/^[-*•\d.)\s]+/, '').trim(); }).filter(function (l) { return l.length > 18; });
-          if (lines.length >= 3) parsed = lines.slice(0, 5);
-        }
         if (Array.isArray(parsed) && parsed.length >= 3 && document.body.contains(ulEl)) {
           var clean = parsed.map(function (x) {
             return String(x || '')
               .replace(/\*\*/g, '')
               .replace(/__/g, '')
-              .replace(/^[-*•\d.)\s]+/, '')
+              .replace(/^[-*•]\s+/, '')
+              .replace(/^\d+[.)]\s+/, '')
               .replace(/\s+/g, ' ')
               .trim();
           }).filter(function (line) {
-            if (!line || line.length < 18) return false;
+            if (!line || line.length < 20) return false;
             if (/\bRun\s*#/i.test(line)) return false;
-            if (/(önceki denemelerden|spesifik duruma özgü taze|aşağıda sunuyorum|merhaba,?\s*ben\s*gökbörü|verilen parametreler:|işte bu bilançoya özgü)/i.test(line)) return false;
+            if (/(önceki denemelerden|spesifik duruma özgü|aşağıda sunuyorum|merhaba,?\s*(ben\s*)?gökbörü|verilen parametreler:|işte bu bilançoya özgü)/i.test(line)) return false;
             if (realRateVal >= 0.5 && /(reel\s*faiz[^.]{0,30}(negatif|-\d)|real\s*rate[^.]{0,30}(negative|-\d))/i.test(line)) return false;
             if (realRateVal <= -0.5 && /(reel\s*faiz[^.]{0,30}(pozitif|\+\d)|real\s*rate[^.]{0,30}(positive|\+\d))/i.test(line)) return false;
             return true;
