@@ -20,7 +20,7 @@
         primaryBalance: -1.4, fxRate: 51.68, reer: 94.2, fxReserves: 140.2, reserveMonths: 5.1,
         depositRate: 43.3, commercialLoanRate: 47.9, currentAccount: -1.9, nim: 4.6, npl: 2.4, car: 17.6, pmi: 48.6, capitalFlow: 1.2, credibility: 66
       },
-      policy: { policyRate: 36.0, ltvLimit: 65, taxWedge: 34, tlReserveReq: 18, govSpending: 25.5, dstiLimit: 40, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 3.0, corridorLower: -1.5, rediscountQuota: 90, tariffRate: 8.5, exportSubsidy: 3.0, guidance: 'hawkish' },
+      policy: { policyRate: 36.0, ltvLimit: 65, taxWedge: 34, tlReserveReq: 18, govSpending: 25.5, dstiLimit: 40, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 3.0, corridorLower: -1.5, rediscountQuota: 6, tariffRate: 8.5, exportSubsidy: 3.0, guidance: 'hawkish' },
       institutional: { cbIndependence: 64, fiscalCredibility: 62, ruleOfLaw: 58 }
     },
     {
@@ -34,8 +34,8 @@
         primaryBalance: -3.1, fxRate: 1.0, reer: 112.0, fxReserves: 246.8, reserveMonths: 9.0,
         depositRate: 4.1, commercialLoanRate: 6.9, currentAccount: -3.3, nim: 3.2, npl: 1.4, car: 15.8, pmi: 51.2, capitalFlow: 4.5, credibility: 88
       },
-      policy: { policyRate: 4.25, ltvLimit: 80, taxWedge: 29, tlReserveReq: 4, govSpending: 35.5, dstiLimit: 43, corpTaxRate: 21, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.25, rediscountQuota: 120, tariffRate: 5.5, exportSubsidy: 1.5, guidance: 'neutral' },
-      institutional: { cbIndependence: 92, fiscalCredibility: 78, ruleOfLaw: 89 }
+      policy: { policyRate: 4.25, ltvLimit: 80, taxWedge: 29, tlReserveReq: 4, govSpending: 35.5, dstiLimit: 43, corpTaxRate: 21, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.25, rediscountQuota: 8, tariffRate: 5.5, exportSubsidy: 1.5, guidance: 'neutral' },
+      institutional: { cbIndependence: 92, fiscalCredibility: 78, ruleOfLaw: 89, isReserveCurrency: true }
     },
     {
       code: 'DE', iso3: 'DEU', currency: 'EUR', fredRate: 'ECBDFR', fredUnemp: 'LRHUTTTTDEM156S',
@@ -48,7 +48,7 @@
         primaryBalance: -1.1, fxRate: 0.95, reer: 101.0, fxReserves: 475.0, reserveMonths: 14.5,
         depositRate: 2.6, commercialLoanRate: 4.8, currentAccount: 6.1, nim: 1.9, npl: 1.3, car: 18.4, pmi: 46.8, capitalFlow: 1.8, credibility: 91
       },
-      policy: { policyRate: 2.75, ltvLimit: 80, taxWedge: 42, tlReserveReq: 3, govSpending: 44.0, dstiLimit: 40, corpTaxRate: 30, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 80, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
+      policy: { policyRate: 2.75, ltvLimit: 80, taxWedge: 42, tlReserveReq: 3, govSpending: 44.0, dstiLimit: 40, corpTaxRate: 30, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 5.5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
       institutional: { cbIndependence: 94, fiscalCredibility: 88, ruleOfLaw: 93 }
     },
     {
@@ -62,7 +62,7 @@
         primaryBalance: -1.8, fxRate: 0.79, reer: 103.5, fxReserves: 220.0, reserveMonths: 11.2,
         depositRate: 3.6, commercialLoanRate: 5.9, currentAccount: -2.4, nim: 2.5, npl: 1.6, car: 17.2, pmi: 51.5, capitalFlow: 2.1, credibility: 87
       },
-      policy: { policyRate: 4.0, ltvLimit: 80, taxWedge: 31, tlReserveReq: 4, govSpending: 42.5, dstiLimit: 42, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 90, tariffRate: 4.0, exportSubsidy: 1.5, guidance: 'neutral' },
+      policy: { policyRate: 4.0, ltvLimit: 80, taxWedge: 31, tlReserveReq: 4, govSpending: 42.5, dstiLimit: 42, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 6, tariffRate: 4.0, exportSubsidy: 1.5, guidance: 'neutral' },
       institutional: { cbIndependence: 90, fiscalCredibility: 80, ruleOfLaw: 91 }
     },
     {
@@ -76,7 +76,7 @@
         primaryBalance: -2.8, fxRate: 152.4, reer: 74.5, fxReserves: 1168.0, reserveMonths: 16.2,
         depositRate: 1.2, commercialLoanRate: 2.8, currentAccount: 3.8, nim: 1.3, npl: 1.2, car: 16.9, pmi: 50.1, capitalFlow: 0.5, credibility: 86
       },
-      policy: { policyRate: 1.5, ltvLimit: 85, taxWedge: 32, tlReserveReq: 3, govSpending: 40.5, dstiLimit: 45, corpTaxRate: 23, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.25, rediscountQuota: 140, tariffRate: 4.5, exportSubsidy: 2.5, guidance: 'neutral' },
+      policy: { policyRate: 1.5, ltvLimit: 85, taxWedge: 32, tlReserveReq: 3, govSpending: 40.5, dstiLimit: 45, corpTaxRate: 23, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.25, rediscountQuota: 9.5, tariffRate: 4.5, exportSubsidy: 2.5, guidance: 'neutral' },
       institutional: { cbIndependence: 88, fiscalCredibility: 74, ruleOfLaw: 92 }
     },
     {
@@ -90,7 +90,7 @@
         primaryBalance: -5.4, fxRate: 7.24, reer: 91.8, fxReserves: 3384.0, reserveMonths: 18.8,
         depositRate: 1.8, commercialLoanRate: 3.8, currentAccount: 1.9, nim: 1.8, npl: 2.2, car: 15.4, pmi: 50.3, capitalFlow: -0.8, credibility: 74
       },
-      policy: { policyRate: 3.0, ltvLimit: 80, taxWedge: 26, tlReserveReq: 7.5, govSpending: 33.0, dstiLimit: 48, corpTaxRate: 25, fxIntervention: 1.0, corridorUpper: 1.0, corridorLower: -0.5, rediscountQuota: 220, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish' },
+      policy: { policyRate: 3.0, ltvLimit: 80, taxWedge: 26, tlReserveReq: 7.5, govSpending: 33.0, dstiLimit: 48, corpTaxRate: 25, fxIntervention: 1.0, corridorUpper: 1.0, corridorLower: -0.5, rediscountQuota: 14.5, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish' },
       institutional: { cbIndependence: 55, fiscalCredibility: 72, ruleOfLaw: 56 }
     },
     {
@@ -104,7 +104,7 @@
         primaryBalance: 0.2, fxRate: 0.95, reer: 99.4, fxReserves: 369.0, reserveMonths: 12.8,
         depositRate: 2.6, commercialLoanRate: 5.1, currentAccount: 1.1, nim: 2.4, npl: 2.9, car: 17.5, pmi: 48.2, capitalFlow: 0.4, credibility: 82
       },
-      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 44, tlReserveReq: 3, govSpending: 44.5, dstiLimit: 38, corpTaxRate: 24, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 70, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
+      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 44, tlReserveReq: 3, govSpending: 44.5, dstiLimit: 38, corpTaxRate: 24, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 4.5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
       institutional: { cbIndependence: 90, fiscalCredibility: 68, ruleOfLaw: 76 }
     },
     {
@@ -118,7 +118,7 @@
         primaryBalance: -3.2, fxRate: 0.95, reer: 100.2, fxReserves: 364.0, reserveMonths: 13.0,
         depositRate: 2.6, commercialLoanRate: 4.9, currentAccount: -0.4, nim: 2.1, npl: 2.1, car: 17.8, pmi: 47.9, capitalFlow: 1.1, credibility: 86
       },
-      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 46, tlReserveReq: 3, govSpending: 45.0, dstiLimit: 36, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 75, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
+      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 46, tlReserveReq: 3, govSpending: 45.0, dstiLimit: 36, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
       institutional: { cbIndependence: 91, fiscalCredibility: 72, ruleOfLaw: 86 }
     },
     {
@@ -132,7 +132,7 @@
         primaryBalance: 0.4, fxRate: 1.39, reer: 96.5, fxReserves: 123.5, reserveMonths: 9.2,
         depositRate: 2.6, commercialLoanRate: 5.1, currentAccount: -0.8, nim: 2.6, npl: 1.1, car: 16.5, pmi: 50.8, capitalFlow: 1.5, credibility: 90
       },
-      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 31, tlReserveReq: 4, govSpending: 41.0, dstiLimit: 40, corpTaxRate: 26, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 70, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
+      policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 31, tlReserveReq: 4, govSpending: 41.0, dstiLimit: 40, corpTaxRate: 26, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 4.5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
       institutional: { cbIndependence: 92, fiscalCredibility: 84, ruleOfLaw: 92 }
     },
     {
@@ -146,7 +146,7 @@
         primaryBalance: -0.6, fxRate: 5.82, reer: 87.0, fxReserves: 359.8, reserveMonths: 13.4,
         depositRate: 13.5, commercialLoanRate: 19.6, currentAccount: -1.8, nim: 5.2, npl: 3.4, car: 16.8, pmi: 51.6, capitalFlow: 1.0, credibility: 74
       },
-      policy: { policyRate: 13.75, ltvLimit: 70, taxWedge: 33, tlReserveReq: 15, govSpending: 38.0, dstiLimit: 42, corpTaxRate: 34, fxIntervention: 0.0, corridorUpper: 1.5, corridorLower: -1.5, rediscountQuota: 80, tariffRate: 12.0, exportSubsidy: 2.5, guidance: 'hawkish' },
+      policy: { policyRate: 13.75, ltvLimit: 70, taxWedge: 33, tlReserveReq: 15, govSpending: 38.0, dstiLimit: 42, corpTaxRate: 34, fxIntervention: 0.0, corridorUpper: 1.5, corridorLower: -1.5, rediscountQuota: 5.5, tariffRate: 12.0, exportSubsidy: 2.5, guidance: 'hawkish' },
       institutional: { cbIndependence: 78, fiscalCredibility: 58, ruleOfLaw: 64 }
     }
   ];
@@ -167,7 +167,7 @@
       policy: {
         policyRate: 7.0, ltvLimit: 75, taxWedge: 31, tlReserveReq: 12,
         govSpending: 24.0, dstiLimit: 45, corpTaxRate: 22, fxIntervention: 0.0,
-        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 50, guidance: 'neutral'
+        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 3.5, guidance: 'neutral'
       },
       institutional: { cbIndependence: 72, fiscalCredibility: 76, ruleOfLaw: 68 }
     },
@@ -186,7 +186,7 @@
       policy: {
         policyRate: 38.0, ltvLimit: 65, taxWedge: 36, tlReserveReq: 20,
         govSpending: 31.0, dstiLimit: 40, corpTaxRate: 26, fxIntervention: -1.5,
-        corridorUpper: 4.5, corridorLower: -4.5, rediscountQuota: 40, guidance: 'neutral'
+        corridorUpper: 4.5, corridorLower: -4.5, rediscountQuota: 2.5, guidance: 'neutral'
       },
       institutional: { cbIndependence: 34, fiscalCredibility: 30, ruleOfLaw: 42 }
     },
@@ -205,7 +205,7 @@
       policy: {
         policyRate: 5.5, ltvLimit: 70, taxWedge: 38, tlReserveReq: 10,
         govSpending: 34.0, dstiLimit: 42, corpTaxRate: 25, fxIntervention: 0.0,
-        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 60, guidance: 'neutral'
+        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 4, guidance: 'neutral'
       },
       institutional: { cbIndependence: 64, fiscalCredibility: 41, ruleOfLaw: 62 }
     },
@@ -224,7 +224,7 @@
       policy: {
         policyRate: 12.0, ltvLimit: 75, taxWedge: 22, tlReserveReq: 14,
         govSpending: 28.0, dstiLimit: 48, corpTaxRate: 18, fxIntervention: 1.0,
-        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 30, guidance: 'neutral'
+        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 2, guidance: 'neutral'
       },
       institutional: { cbIndependence: 45, fiscalCredibility: 58, ruleOfLaw: 48 }
     },
@@ -243,7 +243,7 @@
       policy: {
         policyRate: 8.0, ltvLimit: 75, taxWedge: 33, tlReserveReq: 11,
         govSpending: 27.0, dstiLimit: 45, corpTaxRate: 20, fxIntervention: 0.0,
-        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 70, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral'
+        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 4.5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral'
       },
       institutional: { cbIndependence: 68, fiscalCredibility: 65, ruleOfLaw: 66 }
     },
@@ -262,7 +262,7 @@
       policy: {
         policyRate: 0.25, ltvLimit: 85, taxWedge: 29, tlReserveReq: 4,
         govSpending: 30.0, dstiLimit: 50, corpTaxRate: 23, fxIntervention: 0.0,
-        corridorUpper: 1.0, corridorLower: -0.25, rediscountQuota: 120, tariffRate: 5.5, exportSubsidy: 1.5, guidance: 'neutral'
+        corridorUpper: 1.0, corridorLower: -0.25, rediscountQuota: 8, tariffRate: 5.5, exportSubsidy: 1.5, guidance: 'neutral'
       },
       institutional: { cbIndependence: 88, fiscalCredibility: 82, ruleOfLaw: 91 }
     }
@@ -285,7 +285,7 @@
       policy: {
         policyRate: 58.0, ltvLimit: 55, taxWedge: 35, tlReserveReq: 18,
         govSpending: 29.0, dstiLimit: 35, corpTaxRate: 25, fxIntervention: -2.0,
-        corridorUpper: 5.0, corridorLower: -3.0, rediscountQuota: 30, guidance: 'hawkish'
+        corridorUpper: 5.0, corridorLower: -3.0, rediscountQuota: 2, guidance: 'hawkish'
       },
       institutional: { cbIndependence: 32, fiscalCredibility: 28, ruleOfLaw: 46 }
     },
@@ -304,7 +304,7 @@
       policy: {
         policyRate: 9.5, ltvLimit: 70, taxWedge: 32, tlReserveReq: 14,
         govSpending: 27.5, dstiLimit: 44, corpTaxRate: 28, fxIntervention: 0.0,
-        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 40, guidance: 'neutral'
+        corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 2.5, guidance: 'neutral'
       },
       institutional: { cbIndependence: 48, fiscalCredibility: 50, ruleOfLaw: 76 }
     },
@@ -323,7 +323,7 @@
       policy: {
         policyRate: 1.25, ltvLimit: 60, taxWedge: 28, tlReserveReq: 6,
         govSpending: 35.0, dstiLimit: 38, corpTaxRate: 24, fxIntervention: 0.0,
-        corridorUpper: 1.5, corridorLower: -1.0, rediscountQuota: 180, guidance: 'dovish'
+        corridorUpper: 1.5, corridorLower: -1.0, rediscountQuota: 12, guidance: 'dovish'
       },
       institutional: { cbIndependence: 82, fiscalCredibility: 68, ruleOfLaw: 84 }
     },
@@ -342,7 +342,7 @@
       policy: {
         policyRate: 5.5, ltvLimit: 72, taxWedge: 31, tlReserveReq: 12,
         govSpending: 30.0, dstiLimit: 44, corpTaxRate: 23, fxIntervention: 0.0,
-        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 60, guidance: 'hawkish'
+        corridorUpper: 2.5, corridorLower: -2.5, rediscountQuota: 4, guidance: 'hawkish'
       },
       institutional: { cbIndependence: 74, fiscalCredibility: 58, ruleOfLaw: 75 }
     }
@@ -356,7 +356,7 @@
           policyRate: clamp(Math.round((state.inflation + 4.5) * 2) / 2, 1.5, 65.0),
           ltvLimit: 55, taxWedge: 32, tlReserveReq: 22, govSpending: 22.0,
           dstiLimit: 32, corpTaxRate: 24, fxIntervention: 1.0,
-          corridorUpper: 4.5, corridorLower: -2.0, rediscountQuota: 40, guidance: 'hawkish'
+          corridorUpper: 4.5, corridorLower: -2.0, rediscountQuota: 2.5, guidance: 'hawkish'
         };
       }
     },
@@ -367,7 +367,7 @@
           policyRate: clamp(Math.round((state.inflation * 0.68) * 2) / 2, 0.5, 48.0),
           ltvLimit: 88, taxWedge: 26, tlReserveReq: 6, govSpending: 34.0,
           dstiLimit: 58, corpTaxRate: 18, fxIntervention: -3.0,
-          corridorUpper: 1.5, corridorLower: -3.5, rediscountQuota: 220, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish'
+          corridorUpper: 1.5, corridorLower: -3.5, rediscountQuota: 14.5, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish'
         };
       }
     },
@@ -378,7 +378,7 @@
           policyRate: clamp(Math.round((state.inflation + 1.5) * 2) / 2, 1.0, 58.0),
           ltvLimit: 70, taxWedge: 28, tlReserveReq: 14, govSpending: 24.5,
           dstiLimit: 42, corpTaxRate: 22, fxIntervention: 1.5,
-          corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 110, guidance: 'neutral'
+          corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 7.5, guidance: 'neutral'
         };
       }
     }
@@ -527,7 +527,7 @@
   function sanitizeState(s) {
     return {
       inflation:      roundTo(clamp(s.inflation, -4.0, 140.0), 2),
-      gdp:            roundTo(clamp(s.gdp, 80.0, 25000.0), 1),
+      gdp:            roundTo(clamp(s.gdp, 80.0, 50000.0), 1),
       gdpGrowth:      roundTo(clamp(s.gdpGrowth, -14.0, 13.0), 2),
       outputGap:      roundTo(clamp(s.outputGap, -11.0, 9.5), 2),
       policyRate:     roundTo(clamp(s.policyRate, 0.0, 75.0), 2),
@@ -903,11 +903,11 @@
     var ltvFactor = (p.ltvLimit - 70) / 22;
     var dstiFactor = (p.dstiLimit - 42) / 20;
     var rrDrag = (p.tlReserveReq - 12) / 10;
-    var rqVal = isFinite(Number(p.rediscountQuota)) ? Number(p.rediscountQuota) : 4.0;
-    var rqScaled = rqVal > 20 ? (rqVal / 15.0) : rqVal;
-    var rediscountBoost = (rqScaled - 4.0) / 6.0;
+    var rqVal = isFinite(Number(p.rediscountQuota)) ? clamp(Number(p.rediscountQuota), 0.0, 20.0) : 4.0;
+    var rediscountBoost = (rqVal - 4.0) / 6.0;
     var bondOp = isFinite(Number(p.bondOperation)) ? clamp(Number(p.bondOperation), -15.0, 15.0) : 0.0;
     var bondLiquidityImpulse = bondOp * 0.11;
+    var bondDemandImpulse = bondOp * 0.065;
     var creditImpulse = clamp(0.84 * ltvFactor + 0.68 * dstiFactor - 1.38 * rrDrag + 0.95 * rediscountBoost + bondLiquidityImpulse, -3.5, 3.5);
     if (transmissionBroken && creditImpulse > 0) creditImpulse *= 0.45; // Broken transmission weakens credit easing
 
@@ -943,7 +943,7 @@
     var activeDisinf = (realRate >= 0 && Number(s.prevInflationDelta || 0) <= 0.1);
     var inflMacroDrag = Math.min(2.1, Math.max(0, s.inflation - 15.0) * (activeDisinf ? 0.024 : 0.055)) + Math.min(1.4, Math.max(0, s.cds - 650) / 560.0);
     var effFiscalImpulse = fiscalImpulse * (s.inflation > 18.0 || s.cds > 700 ? 0.48 : 1.0);
-    var nextOutputGap = clamp(0.56 * s.outputGap - 0.16 * (laggedRealRate - rStar) + effFiscalImpulse + 0.46 * creditImpulse - corpTaxDrag + hhMod + trustCrisisDrag - inflMacroDrag + tariffDemandDrag * 0.45 + 0.16 * dSub * 0.24 + structuralDividend * 0.22 + (sh.growthShock || 0), -11.0, 9.0);
+    var nextOutputGap = clamp(0.56 * s.outputGap - 0.16 * (laggedRealRate - rStar) + effFiscalImpulse + 0.46 * creditImpulse + bondDemandImpulse - corpTaxDrag + hhMod + trustCrisisDrag - inflMacroDrag + tariffDemandDrag * 0.45 + 0.16 * dSub * 0.24 + structuralDividend * 0.22 + (sh.growthShock || 0), -11.0, 9.0);
     var fiscalCredBoost = (s.debtGdp > 75 && p.govSpending <= (inst && isFinite(Number(inst.initialGovSpending)) ? Number(inst.initialGovSpending) - 0.5 : 26.5) && realRate >= 0) ? 0.32 : 0;
     var potentialGrowth = 2.3 + 1.3 * lawCred - 0.012 * Math.max(0, s.debtGdp - 80) + structuralDividend * 0.38 + fiscalCredBoost;
     var nextGdpGrowth = clamp(potentialGrowth + 0.62 * (nextOutputGap - 0.35 * s.outputGap) + trustCrisisDrag * 0.65 - inflMacroDrag * 0.32 - 0.28 * taxWedgeDrag + (sh.growthShock || 0) * 0.55, -12.0, 11.0);
@@ -963,7 +963,10 @@
     var fxBurnAmt = p.fxIntervention < 0 ? Math.abs(p.fxIntervention) : 0;
     var fxBurnCdsPen = fxBurnAmt > 0 ? (fxBurnAmt * 22.0 * (1 + Math.max(0, 6.0 - s.reserveMonths) * 0.30) + (realRate < 0 ? fxBurnAmt * 10.0 : 0)) : 0;
     var effReserveBuffer = isReserveCcyStep ? (reserveBuffer * 0.15) : reserveBuffer;
-    var targetCds = clamp(95 + effDebtPressure + deficitPressure + effReserveBuffer + recessionRiskPen + Math.max(0, s.inflation - 6) * 5.8 - credRelief + (sh.cdsShock || 0) + fg.cdsPenalty + mandateCdsPen + fxBurnCdsPen, minCdsFloor, 2200);
+    var effDeficitPressure = isReserveCcyStep ? (deficitPressure * 0.35) : deficitPressure;
+    var effInflCds = Math.max(0, s.inflation - 6) * (isReserveCcyStep ? 2.6 : 5.8);
+    var tariffCdsPen = Math.max(0, dTariff) * 3.5 + retaliationDrag * 22.0;
+    var targetCds = clamp(95 + effDebtPressure + effDeficitPressure + effReserveBuffer + recessionRiskPen + effInflCds + tariffCdsPen - credRelief + (sh.cdsShock || 0) + fg.cdsPenalty + mandateCdsPen + fxBurnCdsPen, minCdsFloor, 2200);
     var nextCds = 0.65 * s.cds + 0.35 * targetCds + (sh.cdsShock || 0) * 0.45 + fg.cdsPenalty * 0.5 + mandateCdsPen * 0.5 + fxBurnCdsPen * 0.70;
     if (realRate < -4.0) nextCds += Math.abs(realRate + 4.0) * 6.5;
     if (taylorGap > 2.0 && taylorGap <= 14.0 && s.unemployment < 11.5) {
@@ -994,7 +997,7 @@
 
     var capitalFlow = clamp(0.16 * realRate - (nextCds - 200) / 290 + 1.6 * lawCred + structuralDividend * 0.35 - (sh.cdsShock || 0) / 95, -12.0, 12.0);
     var nextFxReserves = clamp(s.fxReserves + p.fxIntervention + capitalFlow * 0.8 + s.currentAccount * 0.42 + (sh.reserveShock || 0), 3.0, 5000.0);
-    var monthlyImports = Math.max(4.0, (s.gdp * 0.24) / 12.0);
+    var monthlyImports = isReserveCcyStep ? Math.max(4.0, (s.gdp * 0.01) / 12.0) : Math.max(4.0, (s.gdp * 0.24) / 12.0);
     var nextReserveMonths = clamp(nextFxReserves / monthlyImports, 0.2, 24.0);
 
     // Eq. (9) Dynamic Phillips Curve
@@ -1048,7 +1051,8 @@
     var lafferCorpDrag = (Math.pow(Math.max(0, p.corpTaxRate - 32.0), 1.35) - Math.pow(Math.max(0, initCorpT - 32.0), 1.35)) * 0.18;
     var dTaxRev = 0.22 * (p.taxWedge - initTaxW) + 0.19 * (p.corpTaxRate - initCorpT) - lafferWedgeDrag - lafferCorpDrag + 0.15 * nextOutputGap;
     var govSpendPassThrough = 0.68 - 0.10 * highInfFiscalW;
-    var nextPrimaryBalance = clamp(initPB + dTaxRev - govSpendPassThrough * (p.govSpending - initGovAnchor) - (exportSubsidy - 2.0) * 0.11 + (tariffRevGdp - 0.54) + (sh.budgetShock || 0), -14.0, 10.0);
+    var rqSubsidyCost = (rqVal - 4.0) * 0.035;
+    var nextPrimaryBalance = clamp(initPB + dTaxRev - govSpendPassThrough * (p.govSpending - initGovAnchor) - (exportSubsidy - 2.0) * 0.11 - rqSubsidyCost + (tariffRevGdp - 0.54) + (sh.budgetShock || 0), -14.0, 10.0);
     var rawInterestBill = (s.debtGdp * Math.max(1.0, (effectiveRate * 0.45 + nextCds / 100.0))) / 100.0 * 0.22;
     var initInterestBill = (isFinite(Number(initRef.budgetBalance)) && isFinite(Number(initPB)))
       ? clamp(initPB - Number(initRef.budgetBalance), 0.3, 12.0) : rawInterestBill;
@@ -1088,7 +1092,8 @@
     var crisisNplPush = (nextCds > 600 ? (nextCds - 600) / 480.0 : 0) * prudentialShield + (realLoanRate > 12.0 ? (realLoanRate - 12.0) * 0.035 * prudentialShield : 0);
     var hhDefaultPush = hhDefRate * 0.042 * prudentialShield;
     var disinfRelief = (s.inflation > 12.0 && nextInflation < s.inflation && realRate >= 0 && nextCds < 1150) ? 0.78 : 0;
-    var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (1.0 - 0.35 * shieldStrength) + 0.028 * Math.max(0, realRate - 5.0) * prudentialShield + 0.022 * Math.max(0, p.dstiLimit - 42) + 0.015 * Math.max(0, p.ltvLimit - 72) + crisisNplPush + hhDefaultPush - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - 0.08 * rediscountBoost - disinfRelief;
+    var rqMoralHazard = Math.max(0, rqVal - 10.0) * 0.025;
+    var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (1.0 - 0.35 * shieldStrength) + 0.028 * Math.max(0, realRate - 5.0) * prudentialShield + 0.022 * Math.max(0, p.dstiLimit - 42) + 0.015 * Math.max(0, p.ltvLimit - 72) + crisisNplPush + hhDefaultPush + rqMoralHazard - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - 0.08 * rediscountBoost - disinfRelief;
     var nextNpl = clamp(s.npl + nplDrift, 0.6, 32.0);
     var effectiveCarNim = (nextCds > 500 || nextNpl > 12.0) ? Math.min(nextNim, 4.8) : Math.min(nextNim, 6.2);
     var recapCushion = 1.22 * shieldStrength * sigFn((12.5 - s.car) / 1.5) * sigFn((1150.0 - nextCds) / 160.0);
@@ -1331,7 +1336,7 @@
         policyRate: clamp(roundTo(st.inflation + 4.0, 2), 1.5, 62.0),
         ltvLimit: 55, taxWedge: 34, tlReserveReq: 20, govSpending: 21.5,
         dstiLimit: 32, corpTaxRate: 25, fxIntervention: 0.5,
-        corridorUpper: 4.0, corridorLower: -2.0, rediscountQuota: 30, guidance: 'hawkish'
+        corridorUpper: 4.0, corridorLower: -2.0, rediscountQuota: 2, guidance: 'hawkish'
       };
       var sh = (shockHistory && shockHistory[q - 1]) ? shockHistory[q - 1] : null;
       var res = stepMacro(st, rigidPolicy, institutional, sh, null, 'hawkish');
@@ -1551,10 +1556,12 @@
       );
     }
 
-    if (Number(finalState.unemployment || 0) >= 16.0 && uDelta > 3.0) {
-      var uPenScale = (initInf >= 20.0 && progressRatio >= 0.35) ? 0.55 : 1.0;
+    if (Number(finalState.unemployment || 0) >= 13.0 && uDelta > 2.0) {
+      var uPenScale = (initInf >= 20.0 && progressRatio >= 0.35) ? 0.65 : 1.0;
+      var uCapScore = (uDelta >= 3.5) ? 58 : 68;
+      var uCapGrade = (uDelta >= 3.5) ? 'D' : 'C';
       applyPenalty(
-        'MASS_UNEMPLOYMENT', roundTo((6 + (Number(finalState.unemployment) - 16.0) * 1.2) * uPenScale, 1), 100, null,
+        'MASS_UNEMPLOYMENT', roundTo((8 + (Number(finalState.unemployment) - 13.0) * 1.6) * uPenScale, 1), uCapScore, uCapGrade,
         'Kitlesel İşsizlik Krizi', 'Mass Unemployment Crisis',
         'İşsizlik oranı %' + Number(finalState.unemployment).toFixed(1) + ' ile toplumsal dayanıklılık eşiğini aştı.',
         'Unemployment reached ' + Number(finalState.unemployment).toFixed(1) + '%, breaching social resilience limits.'

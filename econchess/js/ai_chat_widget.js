@@ -969,7 +969,7 @@
         '### 2. Ne Yapsaydınız Daha İyi Olurdu? (Karşı-Olgusal Teşhis)\n' +
         '- **Finansal İstikrar (' + (rc.financialStability || 60) + '/100):** ' + dragLine + '.\n' +
         '- **Politika Bileşimi:** Ani faiz sıçraması veya geç yönlendirme değişimi yerine Zorunlu Karşılık (ZK) ve mali disiplinle desteklenen kademeli reel faiz (+2 ile +4 puan bandı) 2 çeyreklik aktarım gecikmesinde istihdam kaybını ve NPL artışını belirgin biçimde sınırlar.\n' +
-        '### 3. 1.000 Hane ve 12 Toplumsal Kesim Dağılım Etkisi\n' +
+        '### 3. Hanehalkı ve 12 Toplumsal Kesim Dağılım Etkisi\n' +
         '- **En Çok Zorlanan Kesimler:** ' + (mostStressed.map(function (g) { return getGrpName(g) + ' (Stres ' + g.stress + '/100)'; }).join(', ') || 'Sabit gelirliler ve borçlu KOBİ kesimi') + '.\n' +
         '- **En Dayanıklı Kesimler:** ' + (mostResilient.map(function (g) { return getGrpName(g) + ' (Stres ' + g.stress + '/100)'; }).join(', ') || 'Döviz gelirli ihracatçılar') + '.\n' +
         '### 4. Bir Sonraki Deneme İçin Strateji Planı\n' +
@@ -1306,7 +1306,7 @@
         if (isDeepAutopsy) {
           extraCtx += isEn
             ? ' DEEP_AUTOPSY_DIRECTIVE: Deliver an exhaustive critique in 4 clear headings: (1) Quarter-by-Quarter Audit, (2) Counterfactual Alternatives, (3) 1,000 Households & 12 Groups, (4) Playbook for Next Run.'
-            : ' AYRINTILI_RAPOR_DIRECTIVE: 4 net başlıkla derin değerlendirme yaz: (1) Çeyrek Bazlı Karar-Sonuç Otopsisi, (2) Ne Yapsaydınız Daha İyi Olurdu?, (3) 1.000 Hane ve 12 Toplumsal Kesim Etkisi, (4) Bir Sonraki Deneme İçin Strateji Planı.';
+            : ' AYRINTILI_RAPOR_DIRECTIVE: 4 net başlıkla derin değerlendirme yaz: (1) Çeyrek Bazlı Karar-Sonuç Otopsisi, (2) Ne Yapsaydınız Daha İyi Olurdu?, (3) Hanehalkı ve 12 Toplumsal Kesim Etkisi, (4) Bir Sonraki Deneme İçin Strateji Planı.';
         }
       }
     }

@@ -334,16 +334,16 @@
       roleEn: 'Boosts fiscal revenues while dampening corporate investment appetite and manufacturing PMI.'
     },
     bondOperation: {
-      titleTr: 'APİ: Devlet Tahvili Al / Sat ($ Milyar)', titleEn: 'OMO: Gov. Bond Buy / Sell ($ Billion)', sym: '\text{OMO}_t',
-      tex: '\Delta M_t = +\text{Tahvil Alımı} - \text{Tahvil Satımı}',
+      titleTr: 'APİ: Devlet Tahvili Al / Sat ($ Milyar)', titleEn: 'OMO: Gov. Bond Buy / Sell ($ Billion)', sym: '\\text{OMO}_t',
+      tex: '\\Delta M_t = +\\text{Tahvil Alımı} - \\text{Tahvil Satımı}',
       defTr: 'Merkez Bankasının açık piyasa işlemleriyle devlet tahvili alarak piyasaya nakit vermesi (+) veya tahvil satarak piyasadan nakit çekmesi (-) aracıdır.',
       defEn: 'Open market operations where buying bonds (+) injects liquidity into banks and selling bonds (-) drains liquidity.',
       roleTr: 'Tahvil alımı kredi ve büyümeyi destekler ama enflasyon/kur baskısı yaratabilir; tahvil satımı piyasayı sıkılaştırıp enflasyonu frenler.',
       roleEn: 'Bond purchases ease liquidity and credit but can add inflation/FX pressure; bond sales tighten conditions and cool inflation.'
     },
     palmaRatio: {
-      titleTr: 'Palma Oranı (En Zengin %10 / En Yoksul %40)', titleEn: 'Palma Ratio (Top 10% / Bottom 40%)', sym: 'P = \frac{Y_{10\%}}{Y_{40\%}}',
-      tex: 'P_t = \frac{\text{En Zengin \%10 Gelir Payı}}{\text{En Yoksul \%40 Gelir Payı}}',
+      titleTr: 'Palma Oranı (En Zengin %10 / En Yoksul %40)', titleEn: 'Palma Ratio (Top 10% / Bottom 40%)', sym: 'P = \\frac{Y_{10\\%}}{Y_{40\\%}}',
+      tex: 'P_t = \\frac{\\text{En Zengin \\%10 Gelir Payı}}{\\text{En Yoksul \\%40 Gelir Payı}}',
       defTr: 'Toplumdaki en zengin %10’luk kesimin toplam gelirinin, en yoksul %40’lık kesimin toplam gelirine oranıdır.',
       defEn: 'Ratio of the richest 10% of the population’s share of income to the poorest 40%’s share.',
       roleTr: '1.0–1.5 arası dengeli kabul edilir; 2.0 üzerine çıkması gelir adaletsizliğinin belirginleştiğini gösterir.',
@@ -351,23 +351,23 @@
     },
     trustRegime: {
       titleTr: 'Güven Endeksi ve Beklenti Rejimi (0–100)', titleEn: 'Trust Index & Expectations Regime (0–100)', sym: 'T_t',
-      tex: 'T_t \in [0, 100]: \; \ge 68\;(\text{Rasyonel}),\; 45\text{–}67\;(\text{Karma}),\; <45\;(\text{Uyarlayıcı})',
+      tex: 'T_t \\in [0, 100]: \\; \\ge 68\\;(\\text{Rasyonel}),\\; 45\\text{–}67\\;(\\text{Karma}),\\; <45\\;(\\text{Uyarlayıcı})',
       defTr: 'Merkez Bankasının sözlü yönlendirmesiyle fiili kararlarının tutarlılığını, reel faiz çıpasını ve enflasyon kontrolünü 0–100 arasında puanlar.',
       defEn: 'Scores 0–100 how much markets and households trust the Central Bank based on guidance consistency, real rates, and inflation control.',
       roleTr: '68+ Rasyonel (piyasa sözüne güvenir, enflasyon hızlı düşer); 45–67 Karma; 45 altı Uyarlayıcı (güven kırılır, faiz kararlarının etkisi zayıflar).',
       roleEn: '68+ Rational (credible anchor); 45–67 Mixed; below 45 Adaptive (policy transmission weakens and inflation becomes sticky).'
     },
     rateSpread: {
-      titleTr: 'Politika Faizi – Kredi Faizi Makası', titleEn: 'Policy-to-Loan Rate Spread', sym: 'i^{\text{kredi}} - i^{\text{politika}}',
-      tex: '\text{Makas}_t = i_t^{\text{ticari kredi}} - i_t^{\text{politika}}',
+      titleTr: 'Politika Faizi – Kredi Faizi Makası', titleEn: 'Policy-to-Loan Rate Spread', sym: 'i^{\\text{kredi}} - i^{\\text{politika}}',
+      tex: '\\text{Makas}_t = i_t^{\\text{ticari kredi}} - i_t^{\\text{politika}}',
       defTr: 'Bankaların şirketlere ve hanelere verdiği kredi faizi ile Merkez Bankasının politika faizi arasındaki farktır.',
       defEn: 'Gap between commercial bank lending rates and the Central Bank policy rate.',
       roleTr: 'Risk primi (CDS), takipteki krediler veya düşük güven arttıkça bankalar kendilerini korumak için bu makası açar; kredi pahalılaşır.',
       roleEn: 'Higher country risk (CDS), bad loans, or weak credibility force banks to widen this spread, making credit more expensive.'
     },
     carNpl: {
-      titleTr: 'Bankacılık Sağlamlığı (Sermaye Yeterliliği & Takipteki Kredi)', titleEn: 'Banking Health (Capital Adequacy & NPL)', sym: '\text{SYR / NPL}',
-      tex: '\text{SYR} \ge \%12\;(\text{Güvenli}), \qquad \text{Takipteki Kredi} < \%5',
+      titleTr: 'Bankacılık Sağlamlığı (Sermaye Yeterliliği & Takipteki Kredi)', titleEn: 'Banking Health (Capital Adequacy & NPL)', sym: '\\text{SYR / NPL}',
+      tex: '\\text{SYR} \\ge \\%12\\;(\\text{Güvenli}), \\qquad \\text{Takipteki Kredi} < \\%5',
       defTr: 'Sermaye Yeterliliği bankaların krizlere karşı özkaynak tamponunu; Takipteki Kredi ise 90 günden uzun süre ödenmeyen sorunlu kredilerin oranını gösterir.',
       defEn: 'Capital Adequacy measures bank loss-absorption buffers; Non-Performing Loans measure overdue loans (>90 days).',
       roleTr: 'Sermaye yeterliliği %12 altına iner veya takipteki krediler yükselirse bankalar kredi musluğunu kısar ve finansal istikrar bozulur.',
@@ -390,7 +390,7 @@
       roleEn: 'Widening the upper band delivers stealth monetary tightening without changing the headline rate.'
     },
     rediscountQuota: {
-      titleTr: 'Reeskont Kredi Kotası', titleEn: 'Rediscount Credit Quota', sym: 'CR_s',
+      titleTr: 'İhracat & KOBİ Destek Kredisi ($ Mr)', titleEn: 'Export & SME Credit Line ($B)', sym: 'CR_s',
       tex: 'S_{t,\\text{sector}}^c = k_{\\text{sel}}(i_t^{\\text{market}} - i_{t,\\text{pref}}^{\\text{sector}})^{\\theta_{\\text{sel}}} \\mathbb{I}_{\\text{target}}',
       defTr: 'İhracatçı ve sanayici KOBİ kesimlerine yönelik hedefli düşük faizli likidite kotasıdır.',
       defEn: 'Targeted low-interest liquidity quota supporting exporters and industrial SMEs.',
