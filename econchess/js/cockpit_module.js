@@ -616,8 +616,10 @@
         (function () {
           var hh = app && app.households ? app.households : null;
           var trIdx = Math.round(s.trustIndex !== undefined ? s.trustIndex : (s.credibility || 65));
-          var socialTr = Math.round(s.socialTrust !== undefined ? s.socialTrust : ((hh && hh.socialTrust !== undefined) ? hh.socialTrust : trIdx));
-          var marketTr = Math.round(s.marketTrust !== undefined ? s.marketTrust : ((hh && hh.marketTrust !== undefined) ? hh.marketTrust : trIdx));
+          var liveDual = (hh && hh.cohortSummaries && hh.agents && root.EconChessAgents && root.EconChessAgents.computeDualTrust)
+            ? root.EconChessAgents.computeDualTrust(hh.cohortSummaries, hh.agents) : null;
+          var socialTr = Math.round(s.socialTrust !== undefined ? s.socialTrust : ((hh && hh.socialTrust !== undefined) ? hh.socialTrust : (liveDual ? liveDual.socialTrust : trIdx)));
+          var marketTr = Math.round(s.marketTrust !== undefined ? s.marketTrust : ((hh && hh.marketTrust !== undefined) ? hh.marketTrust : (liveDual ? liveDual.marketTrust : trIdx)));
           var spread = Number((Number(s.commercialLoanRate || 0) - Number(s.policyRate || 0))).toFixed(1);
           var broken = !!s.transmissionBroken || trIdx < 45;
           var expanded = !!(app && app._trustExpanded);

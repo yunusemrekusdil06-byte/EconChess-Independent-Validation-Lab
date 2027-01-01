@@ -255,7 +255,8 @@
     if (!initPolicy.guidance) initPolicy.guidance = 'neutral';
     var initInst = clone(app.setup.institutional);
 
-    var initG20 = (app.setup && app.setup.g20Code) ? String(app.setup.g20Code).toUpperCase() : null;
+    var archMatch = (app.setup && app.setup.archetypeId) ? String(app.setup.archetypeId).match(/^g20_([A-Za-z]{2})$/) : null;
+    var initG20 = (app.setup && app.setup.g20Code) ? String(app.setup.g20Code).toUpperCase() : (archMatch ? archMatch[1].toUpperCase() : (initState.countryCode ? String(initState.countryCode).toUpperCase() : null));
     var pop = A.createHouseholdPopulation(initState.gini || 0.34, initState, undefined, initG20);
     initState.gini = pop.gini;
     initState.socialTrust = pop.socialTrust;

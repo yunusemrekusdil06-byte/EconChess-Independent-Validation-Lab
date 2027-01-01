@@ -227,7 +227,9 @@
     app.policy = cloneSafe(s.policy);
     app.households = cloneSafe(s.households);
     if (app.households && (!Array.isArray(app.households.agents) || !app.households.agents.length) && root.EconChessAgents && root.EconChessAgents.createHouseholdPopulation) {
-      var rebuilt = root.EconChessAgents.createHouseholdPopulation(app.households.gini || (app.currentState && app.currentState.gini) || 0.36, app.currentState, app.households.seed, app.households.countryCode || (app.currentState && app.currentState.countryCode));
+      var restoredArchM = s.setupArchetypeId ? String(s.setupArchetypeId).match(/^g20_([A-Za-z]{2})$/) : null;
+      var restoredCode = app.households.countryCode || (app.currentState && app.currentState.countryCode) || (restoredArchM ? restoredArchM[1].toUpperCase() : null);
+      var rebuilt = root.EconChessAgents.createHouseholdPopulation(app.households.gini || (app.currentState && app.currentState.gini) || 0.36, app.currentState, app.households.seed, restoredCode);
       rebuilt.repTraces = app.households.repTraces || rebuilt.repTraces;
       if (app.households.cohortSummaries) rebuilt.cohortSummaries = app.households.cohortSummaries;
       app.households = rebuilt;
