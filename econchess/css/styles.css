@@ -284,7 +284,7 @@ html, body {
   display: none !important;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   #page-cockpit {
     height: auto;
     min-height: calc(100dvh - 70px);
@@ -312,7 +312,7 @@ html, body {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   body.ec-in-cockpit {
     overflow: hidden !important;
     height: 100dvh;
@@ -342,8 +342,8 @@ html, body {
   }
   #cockpit-unified-grid {
     display: grid;
-    grid-template-columns: minmax(250px, 25%) minmax(420px, 49%) minmax(250px, 26%);
-    gap: 12px;
+    grid-template-columns: minmax(210px, 27%) minmax(290px, 46%) minmax(210px, 27%);
+    gap: 10px;
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -369,6 +369,12 @@ html, body {
   }
   #cockpit-mobile-nav {
     display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  #cockpit-unified-grid {
+    grid-template-columns: minmax(250px, 25%) minmax(420px, 49%) minmax(250px, 26%);
+    gap: 12px;
   }
 }
 
@@ -552,7 +558,7 @@ html.ec-theme-light .ec-ai-brand-title {
 body.ec-has-mobile-nav #ec-ai-fab-wrap {
   bottom: 76px;
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   body.ec-has-mobile-nav #ec-ai-fab-wrap {
     bottom: 22px;
   }
@@ -636,7 +642,7 @@ body.ec-has-mobile-nav #ec-ai-panel {
   bottom: 152px;
   height: min(460px, calc(100dvh - 210px));
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   body.ec-has-mobile-nav #ec-ai-panel {
     bottom: 98px;
     height: min(500px, calc(100dvh - 150px));
@@ -859,7 +865,7 @@ footer {
   padding-bottom: 5.5rem !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   #view-landing,
   #view-setup,
   #view-cockpit,
@@ -2599,7 +2605,7 @@ body.ec-theme-light .ec-br-impression-title {
 }
 
 /* FAZ 7 (v1.3.1): Tight Left Control Panel, ~90% Translucent Glass & Refined Finish CTA */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   #cockpit-col-policy {
     align-self: start !important;
     height: auto !important;
@@ -2704,8 +2710,13 @@ html.ec-drawer-open #ec-ai-panel {
 }
 
 /* === v1.6.4 (EC-BUG-003): Non-Obstructive Page Clearance & Compact Floating Widget === */
-#page-setup, #page-cockpit, #page-report, #page-briefing {
+#page-setup, #page-report, #page-briefing {
   padding-bottom: 112px !important;
+}
+@media (max-width: 767px) {
+  #page-cockpit {
+    padding-bottom: 112px !important;
+  }
 }
 #ec-ai-fab-wrap {
   right: 14px;
@@ -2818,7 +2829,7 @@ html.ec-theme-light .ec-btn-gold span {
   color: #0F172A !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   /* 60 FPS Mobile Performance: remove GPU-heavy backdrop-filter blur on scrolling cards while KEEPING sleek translucent glass! */
   .ec-glass, .ec-glass-gold, .ec-glass-modal, .ec-subcard, .ec-kpi-card, .ec-sector-card, .ec-btn-glass, .ec-btn-gold, .ec-report-hero,
   html.ec-theme-light:not(.ec-matte-cards) [class*="bg-[#0"],

@@ -402,7 +402,7 @@
       pointerY = ((e.clientY / Math.max(1, H)) - 0.5) * 2;
     });
     // Mobile 60 FPS Performance: static architectural frame on mobile viewports by default (zero scroll lag)
-    var isMobileViewport = (typeof window !== 'undefined' && window.innerWidth <= 768);
+    var isMobileViewport = (typeof window !== 'undefined' && window.innerWidth < 768);
     if (isMobileViewport) {
       matrixMode = 'static';
       matrixEnabled = false;

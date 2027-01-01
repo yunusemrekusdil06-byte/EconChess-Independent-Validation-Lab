@@ -137,21 +137,28 @@
 
     if (presetTab === 'g20' && Array.isArray(M.G20_COUNTRIES)) {
       archContainer.innerHTML =
-        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+        '<div class="grid grid-cols-1 gap-2">' +
         M.G20_COUNTRIES.map(function (c) {
           var active = app.setup.archetypeId === ('g20_' + c.code);
+          var st = c.state || {};
           return (
-            '<button type="button" data-g20-code="' + c.code + '" class="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-all duration-150 ' +
+            '<button type="button" data-g20-code="' + c.code + '" class="w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl border transition-all duration-150 ' +
             (active
               ? 'bg-gradient-to-r from-[#D4AF37]/28 via-[#0B1222]/65 to-[#0B1222]/55 border-[#D4AF37]/85 shadow-[0_0_16px_rgba(212,175,55,0.22)]'
               : 'bg-[#080E1C]/48 border-slate-700/55 hover:border-[#D4AF37]/50 hover:bg-[#0D1628]/65') + '">' +
             '<div class="shrink-0 w-9 h-9 rounded-lg bg-[#050811]/70 border border-slate-700/70 flex items-center justify-center font-mono-ec text-xs font-bold text-[#F1D592]">' + c.code + '</div>' +
             '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-center justify-between gap-2">' +
             '<div class="text-xs font-semibold text-slate-100 truncate">' + (isEn ? c.nameEn : c.nameTr) + '</div>' +
-            '<div class="text-[10px] font-mono-ec text-slate-400 flex flex-wrap gap-x-2 mt-0.5">' +
-            '<span class="text-[#F1D592]">' + (isEn ? 'Inflation ' : 'Enflasyon ') + Number(c.state.inflation).toFixed(1) + '%</span>' +
-            '<span class="text-[#58A6FF]">' + (isEn ? 'Rate ' : 'Faiz ') + c.state.policyRate + '%</span>' +
-            '<span class="text-emerald-300">' + (isEn ? 'Res ' : 'Rezerv ') + root.EconChessMath.formatReserves(c.state.fxReserves || 0, isEn) + '</span>' +
+            '<span class="shrink-0 text-[10px] font-mono-ec text-purple-300">CDS ' + Math.round(Number(st.cds || 0)) + '</span>' +
+            '</div>' +
+            '<div class="text-[10px] font-mono-ec text-slate-400 flex flex-wrap gap-x-2.5 gap-y-0.5 mt-1">' +
+            '<span class="text-[#F1D592]">' + (isEn ? 'Inf ' : 'Enf ') + Number(st.inflation || 0).toFixed(1) + '%</span>' +
+            '<span class="text-[#58A6FF]">' + (isEn ? 'Rate ' : 'Faiz ') + Number(st.policyRate || 0) + '%</span>' +
+            '<span class="text-emerald-300">' + (isEn ? 'GDP ' : 'Büy ') + Number(st.gdpGrowth || 0).toFixed(1) + '%</span>' +
+            '<span class="text-rose-300">' + (isEn ? 'Unemp ' : 'İşsiz ') + Number(st.unemployment || 0).toFixed(1) + '%</span>' +
+            '<span class="text-slate-300">' + (isEn ? 'Debt ' : 'Borç ') + Number(st.debtGdp || 0).toFixed(0) + '%</span>' +
+            '<span class="text-cyan-300">' + (isEn ? 'Res ' : 'Rez ') + root.EconChessMath.formatReserves(st.fxReserves || 0, isEn) + '</span>' +
             '</div></div></button>'
           );
         }).join('') + '</div>';
