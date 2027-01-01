@@ -255,8 +255,12 @@
     if (!initPolicy.guidance) initPolicy.guidance = 'neutral';
     var initInst = clone(app.setup.institutional);
 
-    var pop = A.createHouseholdPopulation(initState.gini || 0.34, initState);
+    var initG20 = (app.setup && app.setup.g20Code) ? String(app.setup.g20Code).toUpperCase() : null;
+    var pop = A.createHouseholdPopulation(initState.gini || 0.34, initState, undefined, initG20);
     initState.gini = pop.gini;
+    initState.socialTrust = pop.socialTrust;
+    initState.marketTrust = pop.marketTrust;
+    if (pop.populationM) initState.populationM = pop.populationM;
 
     app.initialState = clone(initState);
     app.currentState = clone(initState);
@@ -450,6 +454,9 @@
     var nextPop = A.stepHouseholds(app.households, prevState, res.nextState, app.policy, app.quarter + 1);
     app.households = nextPop;
     res.nextState.gini = nextPop.gini;
+    res.nextState.socialTrust = nextPop.socialTrust;
+    res.nextState.marketTrust = nextPop.marketTrust;
+    if (nextPop.populationM) res.nextState.populationM = nextPop.populationM;
 
     app.quarter += 1;
     app.currentState = res.nextState;

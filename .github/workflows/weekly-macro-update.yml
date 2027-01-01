@@ -1,0 +1,40 @@
+name: Weekly Live Macro Data Update
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC (09:00 TR)
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-macro-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch weekly live macro data (TCMB EVDS3 + FRED + IMF + ECB FX)
+        env:
+          TCMB_EVDS_API_KEY: ${{ secrets.TCMB_EVDS_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python3 scripts/update_live_macro_data.py
+
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "EconChess Macro Bot"
+          git config user.email "bot@econchess.com.tr"
+          git add econchess/data/live_macro_snapshot.json
+          if git diff --staged --quiet; then
+            echo "No macro data changes this week."
+          else
+            git commit -m "data: weekly live macro snapshot ($(date -u +%Y-%m-%d))"
+            git push
+          fi

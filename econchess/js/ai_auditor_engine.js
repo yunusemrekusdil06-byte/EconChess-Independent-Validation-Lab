@@ -892,12 +892,31 @@
   }
 
   // Multi-Source Selected Global Economies Data Calibration (with granular Data Provenance per metric)
+  var _weeklyMacroSnapshotCache = null;
+
+  async function loadWeeklyMacroSnapshot() {
+    if (_weeklyMacroSnapshotCache) return _weeklyMacroSnapshotCache;
+    if (typeof fetch !== 'function') return null;
+    try {
+      var r = await fetchWithTimeout('data/live_macro_snapshot.json', { cache: 'no-cache' }, 4000);
+      if (r && r.ok) {
+        var j = await r.json();
+        if (j && j.countries) {
+          _weeklyMacroSnapshotCache = j;
+          return j;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
   async function fetchG20MacroData(countryCode) {
     var M = root.EconChessMath;
     var list = (M && M.G20_COUNTRIES) ? M.G20_COUNTRIES : [];
     var entry = list.find(function (c) { return c.code === countryCode; }) || list[0];
     if (!entry) return { ok: false };
     var merged = JSON.parse(JSON.stringify(entry.state));
+    merged.countryCode = entry.code;
     var liveSources = [];
     var provenance = {
       inflation: { type: 'baseline', sourceTr: 'Resmi Ulusal İstatistik Bazı', sourceEn: 'Official National Statistics Baseline', date: '2026-12' },
@@ -916,6 +935,31 @@
       provenance.unemployment = { type: 'baseline', sourceTr: 'TÜİK İşgücü İstatistikleri', sourceEn: 'TurkStat Labor Force', date: '2026-10' };
       provenance.gdpGrowth = { type: 'baseline', sourceTr: 'TÜİK Dönemsel GSYH', sourceEn: 'TurkStat Quarterly GDP', date: '2026-Q3' };
     }
+
+    // 0. Weekly Auto-Updated Official Snapshot (TCMB EVDS3 + FRED + IMF + ECB FX)
+    try {
+      var snap = await loadWeeklyMacroSnapshot();
+      var snapC = (snap && snap.countries && snap.countries[entry.code]) ? snap.countries[entry.code] : null;
+      if (snapC) {
+        var snapFields = ['populationM', 'fxRate', 'fxReserves', 'policyRate', 'inflation', 'unemployment', 'debtGdp', 'gdp', 'currentAccount'];
+        for (var sf = 0; sf < snapFields.length; sf++) {
+          var fkKey = snapFields[sf];
+          if (typeof snapC[fkKey] === 'number' && Number.isFinite(snapC[fkKey])) {
+            merged[fkKey] = snapC[fkKey];
+            var srcMeta = snapC.sources && snapC.sources[fkKey];
+            if (srcMeta && provenance[fkKey]) {
+              provenance[fkKey] = {
+                type: 'live',
+                sourceTr: srcMeta.source + ' (Haftalık)',
+                sourceEn: srcMeta.source + ' (Weekly)',
+                date: srcMeta.date || snap.updatedDate || '2027'
+              };
+            }
+          }
+        }
+        if (snap.updatedDate) liveSources.push('Haftalık Resmi Veri (' + snap.updatedDate + ')');
+      }
+    } catch (_) {}
 
     // 1. Live FX Rate via ECB Frankfurter
     if (entry.currency && entry.currency !== 'USD' && isHttpHosted()) {

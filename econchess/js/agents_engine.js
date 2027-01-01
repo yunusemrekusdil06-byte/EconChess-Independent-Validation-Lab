@@ -90,13 +90,75 @@
   var SPEC_BY_ID = {};
   for (var sp = 0; sp < TEN_AGENT_SPECS.length; sp++) { SPEC_BY_ID[TEN_AGENT_SPECS[sp].id] = TEN_AGENT_SPECS[sp]; }
 
-  function findSpecForIndex(i, n) {
+  // v2.0.0: Country-specific demographic profiles (exact 1,000-agent partition, every cohort >= 20)
+  // Ordered along income distribution: A01 -> A07 -> A08 -> A02 -> A09 -> A03 -> A11 -> A04 -> A10 -> A05 -> A06 -> A12
+  var INCOME_ORDER_IDS = ['A01', 'A07', 'A08', 'A02', 'A09', 'A03', 'A11', 'A04', 'A10', 'A05', 'A06', 'A12'];
+
+  var COUNTRY_DEMOGRAPHICS = {
+    TR: { populationM: 86.65, counts: { A01: 320, A07: 155, A08: 100, A02: 130, A09: 25, A03: 90, A11: 20, A04: 55, A10: 35, A05: 25, A06: 20, A12: 25 } },
+    US: { populationM: 343.70, counts: { A01: 130, A07: 175, A08: 20,  A02: 290, A09: 70, A03: 95, A11: 30, A04: 35, A10: 45, A05: 35, A06: 30, A12: 45 } },
+    DE: { populationM: 83.14, counts: { A01: 120, A07: 225, A08: 20,  A02: 270, A09: 45, A03: 105, A11: 30, A04: 65, A10: 35, A05: 30, A06: 25, A12: 30 } },
+    GB: { populationM: 70.11, counts: { A01: 135, A07: 195, A08: 20,  A02: 265, A09: 55, A03: 95, A11: 30, A04: 40, A10: 45, A05: 45, A06: 35, A12: 40 } },
+    JP: { populationM: 122.00, counts: { A01: 110, A07: 295, A08: 25,  A02: 245, A09: 40, A03: 95, A11: 25, A04: 55, A10: 30, A05: 30, A06: 20, A12: 30 } },
+    CN: { populationM: 1398.52, counts: { A01: 215, A07: 155, A08: 165, A02: 180, A09: 45, A03: 75, A11: 20, A04: 55, A10: 30, A05: 20, A06: 20, A12: 20 } },
+    IT: { populationM: 58.81, counts: { A01: 150, A07: 245, A08: 35,  A02: 225, A09: 30, A03: 120, A11: 25, A04: 55, A10: 35, A05: 30, A06: 25, A12: 25 } },
+    FR: { populationM: 69.27, counts: { A01: 135, A07: 220, A08: 25,  A02: 265, A09: 45, A03: 95, A11: 30, A04: 50, A10: 40, A05: 35, A06: 30, A12: 30 } },
+    CA: { populationM: 41.44, counts: { A01: 125, A07: 195, A08: 25,  A02: 280, A09: 50, A03: 95, A11: 30, A04: 50, A10: 45, A05: 35, A06: 30, A12: 40 } },
+    BR: { populationM: 214.82, counts: { A01: 300, A07: 125, A08: 110, A02: 160, A09: 30, A03: 90, A11: 20, A04: 55, A10: 35, A05: 25, A06: 25, A12: 25 } }
+  };
+
+  // Capital & financial-channel weights for Market Trust (Piyasa Guveni) — sum === 1.00
+  var MARKET_TRUST_WEIGHTS = {
+    A05: 0.22, A06: 0.22, A12: 0.18, A04: 0.12,
+    A03: 0.10, A11: 0.08, A09: 0.04, A10: 0.04
+  };
+
+  function buildDemographicRanges(countryCode) {
+    var code = countryCode ? String(countryCode).toUpperCase() : null;
+    var prof = (code && COUNTRY_DEMOGRAPHICS[code]) ? COUNTRY_DEMOGRAPHICS[code] : null;
+    var ranges = [];
+    var cursor = 0;
+    for (var k = 0; k < INCOME_ORDER_IDS.length; k++) {
+      var id = INCOME_ORDER_IDS[k];
+      var baseSpec = SPEC_BY_ID[id];
+      var cnt = prof ? prof.counts[id] : baseSpec.count;
+      ranges.push({ id: id, spec: baseSpec, startIdx: cursor, endIdx: cursor + cnt - 1, count: cnt });
+      cursor += cnt;
+    }
+    return ranges;
+  }
+
+  function findSpecForIndex(i, n, ranges) {
     var scaled = (n === HOUSEHOLD_COUNT) ? i : Math.min(HOUSEHOLD_COUNT - 1, Math.floor((i / Math.max(1, n)) * HOUSEHOLD_COUNT));
-    for (var s = 0; s < TEN_AGENT_SPECS.length; s++) {
-      var spObj = TEN_AGENT_SPECS[s];
-      if (scaled >= spObj.startIdx && scaled <= spObj.endIdx) return spObj;
+    var list = ranges || TEN_AGENT_SPECS;
+    for (var s = 0; s < list.length; s++) {
+      var r = list[s];
+      if (scaled >= r.startIdx && scaled <= r.endIdx) return r.spec || r;
     }
     return TEN_AGENT_SPECS[0];
+  }
+
+  function computeDualTrust(cohortSummaries, agents) {
+    var n = (agents && agents.length) ? agents.length : 1;
+    var sumTr = 0;
+    for (var i = 0; i < agents.length; i++) {
+      sumTr += Number(agents[i].tr !== undefined ? agents[i].tr : 65);
+    }
+    var socialTrust = Math.round(clamp(sumTr / n, 5, 98));
+    var mNum = 0, mDen = 0;
+    var keys = Object.keys(MARKET_TRUST_WEIGHTS);
+    for (var k = 0; k < keys.length; k++) {
+      var cid = keys[k];
+      var w = MARKET_TRUST_WEIGHTS[cid];
+      var cs = cohortSummaries && cohortSummaries[cid];
+      if (cs && typeof cs.trust === 'number') {
+        mNum += cs.trust * w;
+        mDen += w;
+      }
+    }
+    var marketTrust = mDen > 0 ? Math.round(clamp(mNum / mDen, 5, 98)) : socialTrust;
+    var compositeTrust = Math.round(clamp(0.60 * marketTrust + 0.40 * socialTrust, 5, 98));
+    return { socialTrust: socialTrust, marketTrust: marketTrust, compositeTrust: compositeTrust };
   }
 
   function resolveHousehold(agents, spec) {
@@ -241,7 +303,7 @@
     }
   }
 
-  function createHouseholdPopulation(initialGini, initialState, customSeed) {
+  function createHouseholdPopulation(initialGini, initialState, customSeed, countryCode) {
     var n = HOUSEHOLD_COUNT;
     var g0 = clamp(initialGini || 0.34, 0.20, 0.68);
     var sigmaY = Math.SQRT2 * invNormCDF((g0 + 1.0) / 2.0);
@@ -284,13 +346,20 @@
       transmissionBroken: cred0 < 45
     };
 
+    var resolvedCode = countryCode || (st0 && (st0.countryCode || st0.g20Code)) || null;
+    var demoRanges = buildDemographicRanges(resolvedCode);
+    var demoProfile = (resolvedCode && COUNTRY_DEMOGRAPHICS[String(resolvedCode).toUpperCase()]) ? COUNTRY_DEMOGRAPHICS[String(resolvedCode).toUpperCase()] : null;
+    var popM = (st0 && typeof st0.populationM === 'number' && st0.populationM > 0)
+      ? st0.populationM
+      : (demoProfile ? demoProfile.populationM : null);
+
     for (var i = 0; i < n; i++) {
       var uStrat = (i + 0.5) / n;
       var z = invNormCDF(uStrat);
       var idioJitter = (rng() - 0.5) * 0.10;
       var yd0 = Math.exp(muY + sigmaY * z + idioJitter);
       var tIdx = Math.min(4, Math.floor(i / tierSize));
-      var spec = findSpecForIndex(i, n);
+      var spec = findSpecForIndex(i, n, demoRanges);
 
       var omegaB = spec.omegaB * (0.78 + rng() * 0.44);
       var omegaW = spec.omegaW * (0.80 + rng() * 0.40);
@@ -342,7 +411,7 @@
       var cs = cohortSummaries[sid];
       repTraces[sid] = [{ q: 0, stress: cs.stress, incPct: 0.0, dsti: cs.dsti, trust: cs.trust }];
     }
-    return summarizePopulation(agents, repTraces, seed, cohortSummaries);
+    return summarizePopulation(agents, repTraces, seed, cohortSummaries, resolvedCode, popM);
   }
 
   function computeLorenzAndGini(agents) {
@@ -414,7 +483,7 @@
     return out;
   }
 
-  function summarizePopulation(agents, repTraces, seed, precomputedCohorts) {
+  function summarizePopulation(agents, repTraces, seed, precomputedCohorts, countryCode, populationM) {
     var lorenz = computeLorenzAndGini(agents);
     var cohortSummaries = precomputedCohorts || computeCohortSummaries(agents);
     var quintiles = computeQuintiles(agents);
@@ -449,6 +518,11 @@
       avgConsumptionIdx: Math.round((sCons / n) * 1000) / 1000,
       avgMutfakEnflasyonu: roundTo(sMutfak / n, 1),
       avgDsti: roundTo(sDsti / n, 1),
+      socialTrust: computeDualTrust(cohortSummaries, agents).socialTrust,
+      marketTrust: computeDualTrust(cohortSummaries, agents).marketTrust,
+      compositeTrust: computeDualTrust(cohortSummaries, agents).compositeTrust,
+      countryCode: countryCode || null,
+      populationM: (typeof populationM === 'number' && populationM > 0) ? roundTo(populationM, 2) : null,
       repTraces: repTraces || {},
       seed: seed || 2026
     };
@@ -617,7 +691,7 @@
       repTraces[sid] = arr;
     }
 
-    return summarizePopulation(agents, repTraces, (pop && pop.seed) || 2026, cohortSummaries);
+    return summarizePopulation(agents, repTraces, (pop && pop.seed) || 2026, cohortSummaries, (pop && pop.countryCode) || null, (pop && pop.populationM) || null);
   }
 
   function fmtSigned(v, dec, suffix) {
@@ -783,6 +857,7 @@
         id: spec.id,
         code: spec.id,
         cohortCount: cs.count,
+        representedPopM: (pop && typeof pop.populationM === 'number' && pop.populationM > 0) ? roundTo((cs.count / HOUSEHOLD_COUNT) * pop.populationM, 2) : null,
         roleTr: spec.roleTr,
         roleEn: spec.roleEn,
         sectorTr: spec.sectorTr,
@@ -1084,6 +1159,8 @@
   var api = {
     HOUSEHOLD_COUNT: HOUSEHOLD_COUNT,
     TEN_AGENT_SPECS: TEN_AGENT_SPECS,
+    COUNTRY_DEMOGRAPHICS: COUNTRY_DEMOGRAPHICS,
+    computeDualTrust: computeDualTrust,
     getTierMeta: getTierMeta,
     createHouseholdPopulation: createHouseholdPopulation,
     computeLorenzAndGini: computeLorenzAndGini,

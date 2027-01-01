@@ -568,7 +568,7 @@
         iconHtml +
         '<div class="min-w-0">' +
         '<div class="text-[13px] font-bold text-[#F5DC9B] leading-snug">' + (isEn ? p.roleEn : p.roleTr) + '</div>' +
-        '<div class="ec-sector-sub text-[11px] font-medium text-slate-300">' + (isEn ? p.sectorEn : p.sectorTr) + ' • <span class="' + sTxt + ' font-semibold">' + moodLbl + '</span></div>' +
+        '<div class="ec-sector-sub text-[11px] font-medium text-slate-300">' + (isEn ? p.sectorEn : p.sectorTr) + ' • <span class="' + sTxt + ' font-semibold">' + moodLbl + '</span>' + (p.cohortCount ? (' <span class="text-[10px] font-mono-ec text-slate-400">(' + p.cohortCount + (isEn ? ' agents' : ' ajan') + (p.representedPopM ? (' • ~' + p.representedPopM + 'M') : '') + ')</span>') : '') + '</div>' +
         '</div>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
@@ -614,19 +614,53 @@
         '<div class="flex items-center justify-center gap-1 text-[9.5px] text-slate-300 font-sans"><span>' + (isEn ? 'Capital Flow' : 'Sermaye Akımı') + '</span><button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="capitalFlow" aria-label="Capital Flow Info">i</button></div>' +
         '<div class="text-[12px] font-bold ' + (s.capitalFlow >= 0 ? 'text-emerald-400' : 'text-rose-400') + ' mt-0.5">' + (s.capitalFlow >= 0 ? '+' : '') + Number(s.capitalFlow).toFixed(1) + '</div></div>' +
         (function () {
+          var hh = app && app.households ? app.households : null;
           var trIdx = Math.round(s.trustIndex !== undefined ? s.trustIndex : (s.credibility || 65));
+          var socialTr = Math.round(s.socialTrust !== undefined ? s.socialTrust : ((hh && hh.socialTrust !== undefined) ? hh.socialTrust : trIdx));
+          var marketTr = Math.round(s.marketTrust !== undefined ? s.marketTrust : ((hh && hh.marketTrust !== undefined) ? hh.marketTrust : trIdx));
           var spread = Number((Number(s.commercialLoanRate || 0) - Number(s.policyRate || 0))).toFixed(1);
           var broken = !!s.transmissionBroken || trIdx < 45;
-          var regTxt = trIdx >= 68 ? (isEn ? 'Rational' : 'Rasyonel') : (trIdx >= 45 ? (isEn ? 'Mixed' : 'Karma') : (isEn ? 'Adaptive' : 'Uyarlayıcı'));
+          var expanded = !!(app && app._trustExpanded);
+          var trColor = trIdx >= 68 ? 'text-emerald-300' : (trIdx >= 45 ? 'text-amber-300' : 'text-rose-400');
+          var socColor = socialTr >= 68 ? 'text-emerald-300' : (socialTr >= 45 ? 'text-amber-300' : 'text-rose-400');
+          var mktColor = marketTr >= 68 ? 'text-emerald-300' : (marketTr >= 45 ? 'text-amber-300' : 'text-rose-400');
+          var socBar = socialTr >= 68 ? '#10B981' : (socialTr >= 45 ? '#F59E0B' : '#EF4444');
+          var mktBar = marketTr >= 68 ? '#10B981' : (marketTr >= 45 ? '#F59E0B' : '#EF4444');
+
           return '<div class="col-span-2 rounded-xl bg-white/5 border ' + (broken ? 'border-rose-500/55' : 'border-slate-600/50') + ' py-2.5 px-3 text-left space-y-1.5">' +
             '<div class="flex items-center justify-between gap-2 text-[11px] font-sans">' +
-            '<span class="flex items-center gap-1.5 font-semibold text-slate-200">' + (isEn ? 'Trust Index & Regime' : 'Güven Endeksi & Rejim') + '<button type="button" class="ec-info-btn !w-4 !h-4 !text-[9.5px]" data-info-key="trustRegime" aria-label="Trust Index Info">i</button></span>' +
-            '<span class="font-mono-ec text-[11.5px] font-bold ' + (trIdx >= 68 ? 'text-emerald-300' : (trIdx >= 45 ? 'text-amber-300' : 'text-rose-400')) + '">' + trIdx + '/100 • ' + regTxt + '</span></div>' +
+            '<span class="flex items-center gap-1.5 font-semibold text-slate-200">' + (isEn ? 'Trust Index' : 'Güven Endeksi') + '<button type="button" class="ec-info-btn !w-4 !h-4 !text-[9.5px]" data-info-key="trustRegime" aria-label="Trust Index Info">i</button></span>' +
+            '<div class="flex items-center gap-1.5">' +
+            '<span class="font-mono-ec text-[11.5px] font-bold ' + trColor + '">' + trIdx + '/100</span>' +
+            '<button type="button" id="btn-toggle-trust-split" aria-expanded="' + (expanded ? 'true' : 'false') + '" title="' + (isEn ? 'Show Social & Market Trust breakdown' : 'Toplumsal ve Piyasa Güveni kırılımını göster') + '" class="inline-flex items-center justify-center w-5 h-5 rounded-md border border-slate-600/70 bg-slate-800/70 hover:bg-slate-700/80 text-slate-200 transition-transform duration-200 ' + (expanded ? 'rotate-180' : '') + '">' +
+            '<svg class="w-3 h-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.2 4.1L6 8.3l3.8-4.2H2.2z"/></svg></button></div></div>' +
+            '<div id="trust-split-drawer" class="' + (expanded ? '' : 'hidden ') + 'pt-1.5 pb-1 space-y-2 border-t border-slate-700/40">' +
+            '<div class="space-y-1">' +
+            '<div class="flex items-center justify-between text-[10.5px] font-sans">' +
+            '<span class="text-slate-200 font-medium">' + (isEn ? 'Social Trust' : 'Toplumsal Güven') + ' <span class="text-[9.5px] text-slate-400">(' + (isEn ? 'population-weighted' : 'nüfus ağırlıklı') + ')</span></span>' +
+            '<span class="font-mono-ec font-bold ' + socColor + '">' + socialTr + '/100</span></div>' +
+            '<div class="w-full h-1.5 rounded-full bg-slate-800/90 overflow-hidden"><div class="h-full rounded-full transition-all duration-300" style="width:' + socialTr + '%;background:' + socBar + '"></div></div></div>' +
+            '<div class="space-y-1">' +
+            '<div class="flex items-center justify-between text-[10.5px] font-sans">' +
+            '<span class="text-slate-200 font-medium">' + (isEn ? 'Market Trust' : 'Piyasa Güveni') + ' <span class="text-[9.5px] text-slate-400">(' + (isEn ? 'capital & banks' : 'sermaye & banka') + ')</span></span>' +
+            '<span class="font-mono-ec font-bold ' + mktColor + '">' + marketTr + '/100</span></div>' +
+            '<div class="w-full h-1.5 rounded-full bg-slate-800/90 overflow-hidden"><div class="h-full rounded-full transition-all duration-300" style="width:' + marketTr + '%;background:' + mktBar + '"></div></div></div>' +
+            '</div>' +
             '<div class="flex items-center justify-between gap-2 text-[10.5px] font-sans pt-1 border-t border-slate-700/40">' +
             '<span class="flex items-center gap-1.5 text-slate-300">' + (isEn ? 'Policy-to-Loan Spread' : 'Politika – Kredi Faizi Makası') + '<button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="rateSpread" aria-label="Spread Info">i</button></span>' +
             '<span class="font-mono-ec font-bold ' + (broken ? 'text-rose-400' : 'text-[#67E8F9]') + '">+' + spread + (isEn ? ' pp' : ' puan') + (broken ? (isEn ? ' (WEAK)' : ' (ZAYIF AKTARIM)') : '') + '</span></div></div>';
         })() +
         '</div>';
+      var tBtn = bankBox.querySelector('#btn-toggle-trust-split');
+      var tDrawer = bankBox.querySelector('#trust-split-drawer');
+      if (tBtn && tDrawer) {
+        tBtn.addEventListener('click', function () {
+          app._trustExpanded = !app._trustExpanded;
+          tDrawer.classList.toggle('hidden', !app._trustExpanded);
+          tBtn.classList.toggle('rotate-180', !!app._trustExpanded);
+          tBtn.setAttribute('aria-expanded', app._trustExpanded ? 'true' : 'false');
+        });
+      }
     }
   }
 

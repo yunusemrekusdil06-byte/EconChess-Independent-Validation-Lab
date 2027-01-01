@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "2.0.0",
+  "updatedAt": "2027-01-01T17:11:13Z",
+  "updatedDate": "2027-01-01",
+  "pipeline": "TCMB EVDS3 + FRED + IMF DataMapper + ECB Frankfurter",
+  "countries": {
+    "TR": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "TCMB EVDS3",
+          "date": "31-12-2026"
+        },
+        "fxReserves": {
+          "source": "TCMB EVDS3 (TP.AB.TOPLAM)",
+          "date": "25-12-2026"
+        }
+      },
+      "populationM": 86.65,
+      "gdp": 1950.78,
+      "inflation": 26.5,
+      "unemployment": 8.3,
+      "debtGdp": 22.6,
+      "currentAccount": -2.4,
+      "fxRate": 51.61,
+      "fxReserves": 146.44
+    },
+    "US": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "USD Base",
+          "date": "2026-12-31"
+        },
+        "fxReserves": {
+          "source": "FRED / IMF Reserves",
+          "date": "2026-11-01"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2026-11-01"
+        }
+      },
+      "populationM": 343.7,
+      "gdp": 34441.61,
+      "inflation": 2.8,
+      "unemployment": 4.0,
+      "debtGdp": 128.7,
+      "currentAccount": -3.8,
+      "fxRate": 1.0,
+      "fxReserves": 239.34,
+      "policyRate": 3.88
+    },
+    "DE": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "ECB Frankfurter",
+          "date": "2026-12-31"
+        },
+        "fxReserves": {
+          "source": "FRED / IMF Reserves",
+          "date": "2026-11-01"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2026-12-30"
+        }
+      },
+      "populationM": 83.14,
+      "gdp": 5661.3,
+      "inflation": 3.1,
+      "unemployment": 3.7,
+      "debtGdp": 66.9,
+      "currentAccount": 4.2,
+      "fxRate": 0.94,
+      "fxReserves": 101.67,
+      "policyRate": 2.75
+    },
+    "GB": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "ECB Frankfurter",
+          "date": "2026-12-31"
+        },
+        "fxReserves": {
+          "source": "FRED / IMF Reserves",
+          "date": "2026-11-01"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2026-01-01"
+        }
+      },
+      "populationM": 70.11,
+      "gdp": 4488.95,
+      "inflation": 2.8,
+      "unemployment": 5.3,
+      "debtGdp": 102.5,
+      "currentAccount": -3.2,
+      "fxRate": 0.79,
+      "fxReserves": 168.1,
+      "policyRate": 3.71
+    },
+    "JP": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "ECB Frankfurter",
+          "date": "2026-12-31"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2026-11-01"
+        }
+      },
+      "populationM": 122.0,
+      "gdp": 4467.61,
+      "inflation": 2.6,
+      "unemployment": 2.5,
+      "debtGdp": 196.4,
+      "currentAccount": 4.3,
+      "fxRate": 162.6,
+      "policyRate": 1.23
+    },
+    "CN": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "ECB Frankfurter",
+          "date": "2026-12-31"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2025-06-01"
+        }
+      },
+      "populationM": 1398.52,
+      "gdp": 22939.13,
+      "inflation": 1.4,
+      "unemployment": 5.1,
+      "debtGdp": 109.1,
+      "currentAccount": 3.9,
+      "fxRate": 6.67,
+      "policyRate": 2.9
+    },
+    "IT": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "ECB Frankfurter",
+          "date": "2026-12-31"
+        },
+        "fxReserves": {
+          "source": "FRED / IMF Reserves",
+          "date": "2026-11-01"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2026-12-30"
+        }
+      },
+      "populationM": 58.81,
+      "gdp": 2772.41,
+      "inflation": 2.8,
+      "unemployment": 5.8,
+      "debtGdp": 137.6,
+      "currentAccount": 1.2,
+      "fxRate": 0.94,
+      "fxReserves": 95.35,
+      "policyRate": 2.75
+    },
+    "FR": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "ECB Frankfurter",
+          "date": "2026-12-31"
+        },
+        "fxReserves": {
+          "source": "FRED / IMF Reserves",
+          "date": "2026-11-01"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2026-12-30"
+        }
+      },
+      "populationM": 69.27,
+      "gdp": 3649.0,
+      "inflation": 2.2,
+      "unemployment": 8.3,
+      "debtGdp": 120.4,
+      "currentAccount": -0.2,
+      "fxRate": 0.94,
+      "fxReserves": 85.89,
+      "policyRate": 2.75
+    },
+    "CA": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "ECB Frankfurter",
+          "date": "2026-12-31"
+        },
+        "fxReserves": {
+          "source": "FRED / IMF Reserves",
+          "date": "2026-10-01"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2026-11-01"
+        }
+      },
+      "populationM": 41.44,
+      "gdp": 2625.47,
+      "inflation": 2.4,
+      "unemployment": 6.3,
+      "debtGdp": 113.4,
+      "currentAccount": -0.2,
+      "fxRate": 1.44,
+      "fxReserves": 123.94,
+      "policyRate": 2.52
+    },
+    "BR": {
+      "sources": {
+        "populationM": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "gdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "inflation": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "unemployment": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "debtGdp": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "currentAccount": {
+          "source": "IMF DataMapper",
+          "date": "2027"
+        },
+        "fxRate": {
+          "source": "ECB Frankfurter",
+          "date": "2026-12-31"
+        },
+        "fxReserves": {
+          "source": "FRED / IMF Reserves",
+          "date": "2026-11-01"
+        },
+        "policyRate": {
+          "source": "FRED Policy Rate",
+          "date": "2026-11-01"
+        }
+      },
+      "populationM": 214.82,
+      "gdp": 2796.14,
+      "inflation": 4.1,
+      "unemployment": 6.8,
+      "debtGdp": 99.3,
+      "currentAccount": -2.0,
+      "fxRate": 5.72,
+      "fxReserves": 339.9,
+      "policyRate": 13.75
+    }
+  }
+}
