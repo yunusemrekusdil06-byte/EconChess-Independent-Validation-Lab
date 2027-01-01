@@ -203,21 +203,21 @@
 
     var chain = [
       {
-        id: 'groq-oss-20b',
-        key: groqKey,
-        run: function (k) {
-          var eb = { max_tokens: maxTok, temperature: temp, reasoning_effort: 'low' };
-          if (jsonMode) eb.response_format = { type: 'json_object' };
-          return callOpenAICompatible(groqEp, k, 'openai/gpt-oss-20b', systemPrompt, userPrompt, null, Math.min(timeoutMs, 10000), eb);
-        }
-      },
-      {
         id: 'groq-oss-120b',
         key: groqKey,
         run: function (k) {
           var eb = { max_tokens: maxTok, temperature: temp, reasoning_effort: 'low' };
           if (jsonMode) eb.response_format = { type: 'json_object' };
-          return callOpenAICompatible(groqEp, k, 'openai/gpt-oss-120b', systemPrompt, userPrompt, null, Math.min(timeoutMs, 12000), eb);
+          return callOpenAICompatible(groqEp, k, 'openai/gpt-oss-120b', systemPrompt, userPrompt, null, Math.min(timeoutMs, 10000), eb);
+        }
+      },
+      {
+        id: 'groq-oss-20b',
+        key: groqKey,
+        run: function (k) {
+          var eb = { max_tokens: maxTok, temperature: temp, reasoning_effort: 'low' };
+          if (jsonMode) eb.response_format = { type: 'json_object' };
+          return callOpenAICompatible(groqEp, k, 'openai/gpt-oss-20b', systemPrompt, userPrompt, null, Math.min(timeoutMs, 9000), eb);
         }
       },
       {
@@ -1418,7 +1418,7 @@
       var code = codes[i];
       var val = rawReactions[code];
       if (typeof val !== 'string') continue;
-      var clean = sanitizeAiOutput(val).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+      var clean = sanitizeAiOutput(val, lang !== 'en').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
       if (clean.length < 24 || clean.length > 360) continue;
       if (everydayIds[code] && EVERYDAY_JARGON_RE.test(clean)) {
         // Reject economist jargon for everyday/farmer/retiree strata so deterministic everyday voice holds
@@ -1517,7 +1517,7 @@
 
     var sysPrompt = isEn
       ? 'You are the Gökbörü Economics Tutor & 1,000-Agent Voice Synthesizer inside EconChess. Return ONLY valid JSON (no markdown fences) matching: {"equationAutopsy":"2-3 crisp causal sentences citing exact numbers","mpcVoices":[{"role":"Market & Expectations Impact","stance":"dove","comment":"1-2 crisp sentences"},{"role":"What Awaits in 2–3 Quarters?","stance":"stability","comment":"1-2 crisp sentences"},{"role":"Question to Ask Yourself","stance":"hawk","comment":"1 crisp Socratic question"}],"riskNote":"1 crisp forward risk sentence","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. STRICT REALISM & VOICE RULES: (1) If whipsawAlert.isExtremeSwing or isWhipsawReversal is true (e.g. |dRate| >= 15pp or 65%->0%->65%), IMMEDIATELY confront the reckless policy whipsaw with blunt shock/alarm in equationAutopsy, all 3 mpcVoices, AND the 12 agentReactions—NEVER write calm textbook boilerplate! (2) Every agent reaction MUST reflect that cohort\'s live stress, trust, incPct, dsti, and this quarter\'s policy levers. (3) NEVER repeat prevQuote or prevHeadlineAvoidRepeat. (4) A01 (Minimum-Wage Worker), A07 (Retiree), A08 (Farmer) MUST speak in plain everyday/worker/farmer language (groceries, rent, pension, diesel, fertilizer, harvest) and NEVER use words like quarter, basis points, output gap, UIP, Taylor, CDS, DSTI, REER. (5) A05 (Bank CEO), A06 (Foreign Investor), A11 (Economist), A12 (Wealthy Asset Holder) speak in their own professional/wealth register. (6) NEVER invert delta directions or claim tight policy when realRate < 0.'
-      : 'Sen EconChess içindeki Gökbörü İktisat Hocası ve 1.000 Ajan Sentezleyicisisin. YALNIZCA geçerli JSON döndür (markdown çiti yok): {"equationAutopsy":"ham sayılarla 2-3 net nedensellik cümlesi","mpcVoices":[{"role":"Piyasa ve Beklenti Etkisi","stance":"dove","comment":"1-2 net cümle"},{"role":"2–3 Çeyrek Sonra Ne Olabilir?","stance":"stability","comment":"1-2 net cümle"},{"role":"Kendine Sorman Gereken Soru","stance":"hawk","comment":"1 net Sokratik soru"}],"riskNote":"1 net izleme/risk notu","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. KESİN GERÇEKLİK VE SES KURALLARI: (1) whipsawAlert.isExtremeSwing veya isWhipsawReversal true ise (ör. |dRate| >= 15 puan veya 65%->0%->65% savrulması), equationAutopsy, 3 mpcVoices kutusu VE 12 kesim tepkisinde bu olağanüstü politika savrulmasını ve piyasa şokunu DOĞRUDAN, SERT VE GERÇEKÇİ biçimde yüzüne vur — ASLA sakin ders kitabı klişesi yazma! (2) Her kesimin yorumu cohorts1000 içindeki kendi canlı stres, güven, incPct, dsti, mutfakEnflasyonu ve bu dönemdeki faiz/politika hamlelerine göre özgün 1-2 cümle olmalı. (3) prevQuote ve prevHeadlineAvoidRepeat cümlelerini ASLA tekrarlama. (4) A01 (Asgari Ücretli İşçi), A07 (Emekli) ve A08 (Tarım Üreticisi/Çiftçi) KESİNLİKLE günlük halk/işçi/çiftçi diliyle (pazar filesi, kira, fatura, emekli maaşı, mazot, gübre, tarla, hasat) konuşmalı; bu 3 kesimde ASLA "çeyrek", "çeyrektir", "baz puan", "output gap", "UIP", "Taylor", "CDS", "DSTI", "REER" geçmemeli. (5) A04 (İhracatçı), A05 (Banka Müdürü), A06 (Yabancı Yatırımcı), A11 (Ekonomist), A12 (Üst Gelir & Varlık Sahibi) kendi mesleki/servet dilinde konuşmalı. (6) Değişim yönlerinin tersini ASLA yazma; realRate < 0 iken "sıkı para politikası" deme.';
+      : 'Sen EconChess içindeki Gökbörü İktisat Hocası ve 1.000 Ajan Sentezleyicisisin. YALNIZCA geçerli JSON döndür (markdown çiti yok): {"equationAutopsy":"ham sayılarla 2-3 net nedensellik cümlesi","mpcVoices":[{"role":"Piyasa ve Beklenti Etkisi","stance":"dove","comment":"1-2 net cümle"},{"role":"2–3 Çeyrek Sonra Ne Olabilir?","stance":"stability","comment":"1-2 net cümle"},{"role":"Kendine Sorman Gereken Soru","stance":"hawk","comment":"1 net Sokratik soru"}],"riskNote":"1 net izleme/risk notu","agentReactions":{"A01":"...","A02":"...","A03":"...","A04":"...","A05":"...","A06":"...","A07":"...","A08":"...","A09":"...","A10":"...","A11":"...","A12":"..."}}. KESİN GERÇEKLİK VE SES KURALLARI: (1) whipsawAlert.isExtremeSwing veya isWhipsawReversal true ise (ör. |dRate| >= 15 puan veya 65%->0%->65% savrulması), equationAutopsy, 3 mpcVoices kutusu VE 12 kesim tepkisinde bu olağanüstü politika savrulmasını ve piyasa şokunu DOĞRUDAN, SERT VE GERÇEKÇİ biçimde yüzüne vur — ASLA sakin ders kitabı klişesi yazma! (2) Her kesimin yorumu cohorts1000 içindeki kendi canlı stres, güven, incPct, dsti, mutfakEnflasyonu ve bu dönemdeki faiz/politika hamlelerine göre özgün 1-2 cümle olmalı. (3) prevQuote ve prevHeadlineAvoidRepeat cümlelerini ASLA tekrarlama. (4) A01 (Asgari Ücretli İşçi), A07 (Emekli) ve A08 (Tarım Üreticisi/Çiftçi) KESİNLİKLE günlük halk/işçi/çiftçi diliyle (pazar filesi, kira, fatura, emekli maaşı, mazot, gübre, tarla, hasat) konuşmalı; bu 3 kesimde ASLA "çeyrek", "çeyrektir", "baz puan", "output gap", "UIP", "Taylor", "CDS", "DSTI", "REER" geçmemeli. (5) A04 (İhracatçı), A05 (Banka Müdürü), A06 (Yabancı Yatırımcı), A11 (Ekonomist), A12 (Üst Gelir & Varlık Sahibi) kendi mesleki/servet dilinde konuşmalı. (6) Değişim yönlerinin tersini ASLA yazma; realRate < 0 iken "sıkı para politikası" deme. (7) TÜM JSON alanları (equationAutopsy, mpcVoices, riskNote, agentReactions) %100 AKICI VE DÜZGÜN TÜRKÇE yazılmalı; tek bir İngilizce cümle veya kelime (plunged, rate hike, brutal vb.) ASLA kullanma.';
 
     try {
       var llm = await Promise.race([
@@ -1543,23 +1543,26 @@
         var check = verifyBriefingConsistency(parsed, prevState, nextState, policy, prevPolicy);
         var cleanReactions = sanitizeLiveAgentReactions(parsed.agentReactions, lang);
         if (check.ok) {
+          var cleanAutopsy = sanitizeAiOutput(String(parsed.equationAutopsy).trim(), !isEn) || fallback.equationAutopsy;
+          var cleanRisk = sanitizeAiOutput(String(parsed.riskNote).trim(), !isEn) || fallback.riskNote;
           var liveBrief = {
             mode: mode,
             isLive: true,
             source: llm.provider || 'live_llm',
             sanityPassed: true,
             quarter: quarter,
-            equationAutopsy: sanitizeAiOutput(String(parsed.equationAutopsy).trim()),
+            equationAutopsy: cleanAutopsy,
             mpcVoices: parsed.mpcVoices.slice(0, 3).map(function (v, idx) {
               var defVoice = fallback.mpcVoices[idx] || { role: '', stance: 'stability' };
+              var vc = sanitizeAiOutput(String((v && v.comment) || '').trim(), !isEn);
               return {
                 role: defVoice.role,
                 stance: defVoice.stance,
-                comment: sanitizeAiOutput(String((v && v.comment) || defVoice.comment || '').trim())
+                comment: (vc && vc.length >= 16) ? vc : (defVoice.comment || '')
               };
             }),
-            riskNote: sanitizeAiOutput(String(parsed.riskNote).trim()),
-            text: sanitizeAiOutput(String(parsed.equationAutopsy).trim()),
+            riskNote: cleanRisk,
+            text: cleanAutopsy,
             agentReactions: cleanReactions,
             groundingMetrics: fallback.groundingMetrics
           };
