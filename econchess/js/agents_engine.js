@@ -986,10 +986,10 @@
           ? 'Gümrük tarifelerindeki artış sunucu, çip ve donanım ithalat maliyetimizi yukarı çekti; altyapı büyümesini kademeli yayıyoruz.'
           : (dRate >= 2.0 || dBond <= -3.0
             ? 'Sıkılaşan finansal koşullar risk sermayesi iştahını soğuttu; nakit yakma hızını kısarak eldeki fonun ömrünü uzatıyoruz.'
-            : (dRate <= -2.5 || dBond >= 3.0
-              ? 'Likiditenin genişlemesi ve faizlerin gevşemesi erken aşama yatırım turlarına yeniden iştah getirdi; yeni ürün ve ihracat açılımını hızlandırıyoruz.'
-              : (dSpend >= 1.5
-                ? 'Kamu harcamalarındaki artış dijital dönüşüm ve teknoloji ihalelerinde yeni sipariş kapısı açtı; nakit akışımız güçlendi.'
+            : (dSpend >= 1.5
+              ? 'Kamu harcamalarındaki artış dijital dönüşüm ve teknoloji ihalelerinde yeni sipariş kapısı açtı; nakit akışımız güçlendi.'
+              : (dRate <= -2.5 || dBond >= 3.0
+                ? 'Likiditenin genişlemesi ve faizlerin gevşemesi erken aşama yatırım turlarına yeniden iştah getirdi; yeni ürün ve ihracat açılımını hızlandırıyoruz.'
                 : (state.cds >= 400
                   ? 'Ülke risk priminin (' + Math.round(state.cds || 0) + ' bp) yüksekliği yabancı fonların yatırım kararlarını geciktiriyor; kurumsal satışla köprü finansman kuruyoruz.'
                   : 'Sermaye akımları ve istikrarlı büyüme yeni yazılım yatırımlarımız ve mühendis alımlarımız için elverişli zemin sunuyor.'))))));
@@ -1001,10 +1001,10 @@
           ? 'Higher tariffs inflated our server and hardware import costs, slowing infrastructure rollout.'
           : (dRate >= 2.0 || dBond <= -3.0
             ? 'Tighter liquidity cooled VC appetite; we are cutting burn rate to extend runway.'
-            : (dRate <= -2.5 || dBond >= 3.0
-              ? 'Easier financing revived early-stage VC appetite, letting us accelerate product expansion.'
-              : (dSpend >= 1.5
-                ? 'Higher public spending opened new digital procurement contracts and strengthened cash flow.'
+            : (dSpend >= 1.5
+              ? 'Higher public spending opened new digital procurement contracts and strengthened cash flow.'
+              : (dRate <= -2.5 || dBond >= 3.0
+                ? 'Easier financing revived early-stage VC appetite, letting us accelerate product expansion.'
                 : (state.cds >= 400
                   ? 'Elevated country risk (' + Math.round(state.cds || 0) + 'bp) delays international VC rounds.'
                   : 'Steady growth and capital inflows support our product expansion and hiring.'))))));
