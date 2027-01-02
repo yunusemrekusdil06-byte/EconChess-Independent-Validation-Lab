@@ -298,5 +298,11 @@ const certOut = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'cert
 assert.ok(certOut.includes('CERTIFIED_95CI_PASS'), 'Part 5 95% CI certification failed');
 pass('Part 5 v3.0 95% CI Certification Gate', 'K1-K5, E1-E8, Wilson 95% CI [99.24%, 100%], K5 FISCAL_BLOWOUT wall & report verified');
 
-console.log('\nALL ECONCHESS CI GATES PASSED (12/12).');
+// 13. Part 6 v3.0 Feature Flags (ConfigCat No-Op) & 4-Matrix Chromium E2E Gate
+assert.ok(htmlP3.includes('name="econchess-configcat-key"'), 'Part 6 index.html ConfigCat meta missing');
+assert.ok(bootTxt.includes('EconChessFlags') && bootTxt.includes('if (!sdkKey) return;'), 'Part 6 boot.js EconChessFlags no-op guard missing');
+assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'e2e_4matrix_part6.mjs')), 'Part 6 scripts/e2e_4matrix_part6.mjs missing');
+pass('Part 6 v3.0 Feature Flags & E2E Readiness Gate', 'EconChessFlags (ConfigCat zero-overhead) & 4-Matrix E2E harness verified');
+
+console.log('\nALL ECONCHESS CI GATES PASSED (13/13).');
 

@@ -66,3 +66,49 @@
     });
   } catch (_) {}
 })(typeof window !== 'undefined' ? window : globalThis);
+
+(function (root) {
+  'use strict';
+  var DEFAULTS = {
+    part3FiscalTaxes: true,
+    policyCoordinationCard: true,
+    transmissionLagQueue: true,
+    bankDurationRisk: true,
+    fiscalBlowoutWall: true
+  };
+  var state = Object.assign({}, DEFAULTS);
+  try {
+    var saved = root.localStorage && root.localStorage.getItem('ec_feature_flags_v3');
+    if (saved) Object.assign(state, JSON.parse(saved));
+  } catch (_) {}
+  root.EconChessFlags = {
+    isEnabled: function (key, fallback) {
+      if (Object.prototype.hasOwnProperty.call(state, key)) return !!state[key];
+      return fallback !== undefined ? !!fallback : false;
+    },
+    getAll: function () { return Object.assign({}, state); },
+    setLocal: function (key, val) {
+      state[key] = !!val;
+      try { if (root.localStorage) root.localStorage.setItem('ec_feature_flags_v3', JSON.stringify(state)); } catch (_) {}
+    }
+  };
+  try {
+    if (typeof document === 'undefined' || !root.location || root.location.protocol === 'file:') return;
+    var meta = document.querySelector('meta[name="econchess-configcat-key"]');
+    var sdkKey = String(root.__ECONCHESS_CONFIGCAT_KEY__ || (meta && meta.content) || '').trim();
+    if (!sdkKey) return; // Empty SDK key: 0 network calls, 0 overhead
+    if (typeof root.fetch === 'function') {
+      root.fetch('https://cdn-global.configcat.com/configuration-files/' + encodeURIComponent(sdkKey) + '/config_v6.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (cfg) {
+          if (!cfg || !cfg.f) return;
+          Object.keys(DEFAULTS).forEach(function (k) {
+            if (cfg.f[k] && typeof cfg.f[k].v === 'object' && typeof cfg.f[k].v.b === 'boolean') {
+              state[k] = cfg.f[k].v.b;
+            }
+          });
+        })
+        .catch(function () {});
+    }
+  } catch (_) {}
+})(typeof window !== 'undefined' ? window : globalThis);
