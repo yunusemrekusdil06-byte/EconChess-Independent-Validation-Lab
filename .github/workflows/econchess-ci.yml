@@ -25,7 +25,15 @@ jobs:
       - name: Run Deterministic CI Suite with Coverage
         run: npx --yes c8 --reporter=lcov --reporter=text --include="econchess/js/**" node scripts/ci_verify.mjs
 
+      - name: Check Optional Reporting Secrets
+        id: secrets
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: |
+          echo "has_codecov=$([ -n "$CODECOV_TOKEN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
       - name: Upload Coverage to Codecov
+        if: steps.secrets.outputs.has_codecov == 'true'
         uses: codecov/codecov-action@v5
         with:
           files: ./coverage/lcov.info
@@ -33,3 +41,38 @@ jobs:
           fail_ci_if_error: false
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  percy:
+    name: BrowserStack Percy Visual Regression
+    needs: verify
+    runs-on: ubuntu-latest
+    env:
+      PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check PERCY_TOKEN
+        id: percy_gate
+        run: |
+          if [ -z "$PERCY_TOKEN" ]; then
+            echo "PERCY_TOKEN not set; skipping BrowserStack Percy visual regression cleanly."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Ephemeral Playwright & Percy CLI
+        if: steps.percy_gate.outputs.enabled == 'true'
+        run: |
+          npm install --no-save playwright @percy/cli @percy/playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run Percy Snapshots (Logo Arc, TR/EN, Dark/Light, 390/1440px)
+        if: steps.percy_gate.outputs.enabled == 'true'
+        run: npx percy exec -- node scripts/percy_snapshots.mjs

@@ -274,5 +274,20 @@ assert.ok(htmlP3.includes('id="monetary-fiscal-conflict-card"') && htmlP3.includ
 assert.ok(cockpitTxtP2.includes('FISCAL_EXTRA_LEVERS') && cockpitTxtP2.includes('data-agent-basket') && cockpitTxtP2.includes('transmission-lag-queue'), 'Part 3 cockpit_module.js hooks missing');
 pass('Part 3 v3.0 Deepening & 4-Matrix Gate', '3 fiscal taxes, coordination gauge, lag queue, SVB duration/FX risk, E7 metrics, 4-Matrix hooks verified');
 
-console.log('\nALL ECONCHESS CI GATES PASSED (10/10).');
+// 11. Part 4 v3.0 Export Parity, Final Report Strip, Percy/Codecov CI & Sentry No-Op Gate
+const expTxtP4 = fs.readFileSync(path.join(JS_DIR, 'export_engine.js'), 'utf8');
+for (const k of ['Excise_Tax_Pct', 'OTV_Orani', 'Wealth_Tax_Pct', 'FX_Deposit_Tax_Pct', 'Bond_Duration_Risk_pp', 'Dollarization_Pct', 'SFC_Leakage', 'excise_tax', 'bond_duration_risk', 'sfc_leakage']) {
+  assert.ok(expTxtP4.includes(k), `Part 4 export_engine.js missing ${k}`);
+}
+const finTxtP4 = fs.readFileSync(path.join(JS_DIR, 'final_report_module.js'), 'utf8');
+assert.ok(finTxtP4.includes('report-part3-summary-strip') && finTxtP4.includes('Bond Duration Risk') && finTxtP4.includes('4-Sector SFC Leakage'), 'Part 4 final_report_module.js summary strip missing');
+assert.ok(!htmlP3.includes('sentry-cdn.com') && htmlP3.includes('name="econchess-sentry-dsn"'), 'Part 4 index.html Sentry CDN must be replaced by empty meta');
+assert.ok(bootTxt.includes('__ECONCHESS_SENTRY_DSN__') && bootTxt.includes('if (!dsn) return;'), 'Part 4 boot.js Sentry no-op guard missing');
+const ciYmlP4 = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'econchess-ci.yml'), 'utf8');
+assert.ok(ciYmlP4.includes('has_codecov') && ciYmlP4.includes('percy_gate') && ciYmlP4.includes('scripts/percy_snapshots.mjs'), 'Part 4 CI workflow Percy/Codecov guards missing');
+const percyTxtP4 = fs.readFileSync(path.join(ROOT, 'scripts', 'percy_snapshots.mjs'), 'utf8');
+assert.ok(percyTxtP4.includes('if (!process.env.PERCY_TOKEN)') && percyTxtP4.includes('process.exit(0)'), 'Part 4 percy_snapshots.mjs missing safe skip');
+pass('Part 4 v3.0 Export, Report, Percy/Codecov & Sentry Gate', 'TR/EN export parity, final report strip, conditional Percy/Codecov CI, zero-overhead Sentry guard verified');
+
+console.log('\nALL ECONCHESS CI GATES PASSED (11/11).');
 

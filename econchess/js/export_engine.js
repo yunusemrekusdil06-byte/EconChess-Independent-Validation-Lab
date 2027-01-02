@@ -81,15 +81,31 @@
         var border   = { top: { style: 'thin', color: { argb: 'FFCBD5E1' } }, bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } }, left: { style: 'thin', color: { argb: 'FFCBD5E1' } }, right: { style: 'thin', color: { argb: 'FFCBD5E1' } } };
 
         // Sheet 1: Clean Analysis-Ready Macro Panel Time Series (Row 1 = Headers, Row 2+ = Pure Data)
+        var isEnXl = !!(app && app.lang === 'en');
         var wsData = wb.addWorksheet('1_Makro_Zaman_Serisi');
-        var cols2 = ['Donem', 'Politika_Faizi', 'Kamu_Harcamasi', 'LTV_Limiti', 'Enflasyon', 'Reel_Buyume', 'Issizlik', 'CDS_bp', 'Borc_GSYH', 'Butce_Dengesi', 'Gini', 'Doviz_Kuru', 'MB_Rezerv_B', 'Kredibilite', 'Gumruk_Tarifesi', 'Ihracat_Tesviki', 'Dis_Ticaret_GSYH', 'Ticaret_Hadleri', 'Sok'];
+        var cols2 = isEnXl
+          ? ['Quarter', 'Policy_Rate', 'Gov_Spending', 'LTV_Limit', 'Inflation', 'Real_Growth', 'Unemployment', 'CDS_bp', 'Debt_GDP', 'Budget_Balance', 'Gini', 'FX_Rate', 'CB_Reserves_B', 'Credibility', 'Tariff_Rate', 'Export_Subsidy', 'Trade_Balance_GDP', 'Terms_of_Trade', 'Shock', 'Excise_Tax_Pct', 'Wealth_Tax_Pct', 'FX_Deposit_Tax_Pct', 'Policy_Coordination', 'Bond_Duration_Risk_pp', 'FX_Open_Position_pp', 'Dollarization_Pct', 'Precautionary_Saving_Pct', 'SFC_Leakage']
+          : ['Donem', 'Politika_Faizi', 'Kamu_Harcamasi', 'LTV_Limiti', 'Enflasyon', 'Reel_Buyume', 'Issizlik', 'CDS_bp', 'Borc_GSYH', 'Butce_Dengesi', 'Gini', 'Doviz_Kuru', 'MB_Rezerv_B', 'Kredibilite', 'Gumruk_Tarifesi', 'Ihracat_Tesviki', 'Dis_Ticaret_GSYH', 'Ticaret_Hadleri', 'Sok', 'OTV_Orani', 'Servet_Ust_Dilim_Vergi', 'FX_Stopaj_Vergisi', 'Koordinasyon_Durumu', 'Tahvil_Vade_Riski', 'FX_Acik_Pozisyon', 'Dolarizasyon_Orani', 'Ihtiyati_Tasarruf', 'SFC_Sizinti'];
         wsData.addRow(cols2).eachCell(function (c) { c.fill = navyFill; c.font = hdrFont; c.border = border; });
         hist.forEach(function (h, i) {
+          var hp = h.policy || {}, hs = h.state || {};
+          var coordObj = (h.equations && h.equations.policyCoordination) ? h.equations.policyCoordination : (hs.policyCoordination || { status: 'aligned' });
+          var sfcLeak = (root.EconChessAccounting && typeof root.EconChessAccounting.computeAccounting === 'function')
+            ? Number(root.EconChessAccounting.computeAccounting({ currentState: hs, policy: hp, history: hist }).sfc.sfcLeakage || 0) : 0;
           var row = wsData.addRow([
-            'Q' + h.quarter, h.policy.policyRate, h.policy.govSpending, h.policy.ltvLimit,
-            h.state.inflation, h.state.gdpGrowth, h.state.unemployment, h.state.cds,
-            h.state.debtGdp, h.state.budgetBalance, h.state.gini, h.state.fxRate,
-            h.state.fxReserves, h.state.credibility || 70, (h.policy.tariffRate !== undefined ? h.policy.tariffRate : 6.0), (h.policy.exportSubsidy !== undefined ? h.policy.exportSubsidy : 2.0), (h.state.tradeBalance !== undefined ? h.state.tradeBalance : 0), (h.state.termsOfTrade !== undefined ? h.state.termsOfTrade : 100), h.shockName || '-'
+            'Q' + h.quarter, hp.policyRate, hp.govSpending, hp.ltvLimit,
+            hs.inflation, hs.gdpGrowth, hs.unemployment, hs.cds,
+            hs.debtGdp, hs.budgetBalance, hs.gini, hs.fxRate,
+            hs.fxReserves, hs.credibility || 70, (hp.tariffRate !== undefined ? hp.tariffRate : 6.0), (hp.exportSubsidy !== undefined ? hp.exportSubsidy : 2.0), (hs.tradeBalance !== undefined ? hs.tradeBalance : 0), (hs.termsOfTrade !== undefined ? hs.termsOfTrade : 100), h.shockName || '-',
+            Number(hp.exciseTaxRate !== undefined ? hp.exciseTaxRate : 18.0),
+            Number(hp.wealthTaxRate !== undefined ? hp.wealthTaxRate : 15.0),
+            Number(hp.fxDepositTaxRate !== undefined ? hp.fxDepositTaxRate : 5.0),
+            coordObj.status || 'aligned',
+            Number(hs.bondDurationRisk || 0),
+            Number(hs.fxOpenPosition || 0),
+            Number(((hs.dollarizationRate !== undefined ? hs.dollarizationRate : 0.25) * 100).toFixed(1)),
+            Number(((hs.precautionarySaving !== undefined ? hs.precautionarySaving : 0.12) * 100).toFixed(1)),
+            Number(sfcLeak.toFixed(4))
           ]);
           row.eachCell(function (c) { c.border = border; if (i % 2 === 1) c.fill = zebra; });
         });
@@ -194,10 +210,16 @@
     if (typeof root.XLSX !== 'undefined' && root.XLSX.utils) {
       try {
         var wb2 = root.XLSX.utils.book_new();
-        var s2Rows = [['Donem', 'Politika_Faizi', 'Kamu_Harcamasi', 'Enflasyon', 'Reel_Buyume', 'Issizlik', 'CDS_bp', 'Borc_GSYH', 'Butce_Dengesi', 'Gini', 'Doviz_Kuru', 'MB_Rezerv_B', 'Kredibilite']];
+        var isEnFb = !!(app && app.lang === 'en');
+        var s2Rows = [isEnFb
+          ? ['Quarter', 'Policy_Rate', 'Gov_Spending', 'Inflation', 'Real_Growth', 'Unemployment', 'CDS_bp', 'Debt_GDP', 'Budget_Balance', 'Gini', 'FX_Rate', 'CB_Reserves_B', 'Credibility', 'Excise_Tax_Pct', 'Wealth_Tax_Pct', 'FX_Deposit_Tax_Pct', 'Policy_Coordination', 'Bond_Duration_Risk_pp', 'FX_Open_Position_pp', 'Dollarization_Pct', 'Precautionary_Saving_Pct', 'SFC_Leakage']
+          : ['Donem', 'Politika_Faizi', 'Kamu_Harcamasi', 'Enflasyon', 'Reel_Buyume', 'Issizlik', 'CDS_bp', 'Borc_GSYH', 'Butce_Dengesi', 'Gini', 'Doviz_Kuru', 'MB_Rezerv_B', 'Kredibilite', 'OTV_Orani', 'Servet_Ust_Dilim_Vergi', 'FX_Stopaj_Vergisi', 'Koordinasyon_Durumu', 'Tahvil_Vade_Riski', 'FX_Acik_Pozisyon', 'Dolarizasyon_Orani', 'Ihtiyati_Tasarruf', 'SFC_Sizinti']];
         hist.forEach(function (h) {
           var p = h.policy || {}, s = h.state || {};
-          s2Rows.push(['Q' + h.quarter, Number(p.policyRate || 0), Number(p.govSpending || 0), Number(s.inflation || 0), Number(s.gdpGrowth || 0), Number(s.unemployment || 0), Number(s.cds || 0), Number(s.debtGdp || 0), Number(s.budgetBalance || 0), Number(s.gini || 0), Number(s.fxRate || 0), Number(s.fxReserves || 0), Number(s.credibility || 70)]);
+          var coordFb = (h.equations && h.equations.policyCoordination) ? h.equations.policyCoordination : (s.policyCoordination || { status: 'aligned' });
+          var leakFb = (root.EconChessAccounting && typeof root.EconChessAccounting.computeAccounting === 'function')
+            ? Number(root.EconChessAccounting.computeAccounting({ currentState: s, policy: p, history: hist }).sfc.sfcLeakage || 0) : 0;
+          s2Rows.push(['Q' + h.quarter, Number(p.policyRate || 0), Number(p.govSpending || 0), Number(s.inflation || 0), Number(s.gdpGrowth || 0), Number(s.unemployment || 0), Number(s.cds || 0), Number(s.debtGdp || 0), Number(s.budgetBalance || 0), Number(s.gini || 0), Number(s.fxRate || 0), Number(s.fxReserves || 0), Number(s.credibility || 70), Number(p.exciseTaxRate !== undefined ? p.exciseTaxRate : 18.0), Number(p.wealthTaxRate !== undefined ? p.wealthTaxRate : 15.0), Number(p.fxDepositTaxRate !== undefined ? p.fxDepositTaxRate : 5.0), coordFb.status || 'aligned', Number(s.bondDurationRisk || 0), Number(s.fxOpenPosition || 0), Number(((s.dollarizationRate !== undefined ? s.dollarizationRate : 0.25) * 100).toFixed(1)), Number(((s.precautionarySaving !== undefined ? s.precautionarySaving : 0.12) * 100).toFixed(1)), Number(leakFb.toFixed(4))]);
         });
         root.XLSX.utils.book_append_sheet(wb2, root.XLSX.utils.aoa_to_sheet(s2Rows), '1_Makro_Zaman_Serisi');
         var s1Rows = [
@@ -224,13 +246,26 @@
 
   // 2. Clean UTF-8 BOM Econometric CSV
   function exportStataCsv(app) {
-    var hdr = ['quarter', 'policy_rate', 'gov_spending', 'ltv_limit', 'dsti_limit', 'tax_wedge', 'corp_tax', 'tl_rrr', 'fx_interv', 'tariff_rate', 'export_subsidy', 'guidance', 'inflation', 'gdp', 'gdp_growth', 'output_gap', 'unemployment', 'cds', 'debt_gdp', 'budget_balance', 'trade_balance', 'terms_of_trade', 'fx_rate', 'fx_reserves', 'gini', 'npl', 'credibility'];
+    var hdr = ['quarter', 'policy_rate', 'gov_spending', 'ltv_limit', 'dsti_limit', 'tax_wedge', 'corp_tax', 'tl_rrr', 'fx_interv', 'tariff_rate', 'export_subsidy', 'guidance', 'inflation', 'gdp', 'gdp_growth', 'output_gap', 'unemployment', 'cds', 'debt_gdp', 'budget_balance', 'trade_balance', 'terms_of_trade', 'fx_rate', 'fx_reserves', 'gini', 'npl', 'credibility', 'excise_tax', 'wealth_tax', 'fx_deposit_tax', 'policy_coordination', 'coord_score', 'bond_duration_risk', 'fx_open_position', 'dollarization_rate', 'precautionary_saving', 'sfc_leakage'];
     var rows = [hdr.join(',')];
     (app.history || []).forEach(function (h) {
-      var p = h.policy, s = h.state;
+      var p = h.policy || {}, s = h.state || {};
+      var coordC = (h.equations && h.equations.policyCoordination) ? h.equations.policyCoordination : (s.policyCoordination || { status: 'aligned', score: 100 });
+      var leakC = (root.EconChessAccounting && typeof root.EconChessAccounting.computeAccounting === 'function')
+        ? Number(root.EconChessAccounting.computeAccounting({ currentState: s, policy: p, history: app.history || [] }).sfc.sfcLeakage || 0) : 0;
       rows.push([
         h.quarter, p.policyRate, p.govSpending, p.ltvLimit, p.dstiLimit, p.taxWedge, p.corpTaxRate, p.tlReserveReq, p.fxIntervention, (p.tariffRate !== undefined ? p.tariffRate : 6.0), (p.exportSubsidy !== undefined ? p.exportSubsidy : 2.0), p.guidance || 'neutral',
-        s.inflation, s.gdp, s.gdpGrowth, s.outputGap, s.unemployment, s.cds, s.debtGdp, s.budgetBalance, (s.tradeBalance !== undefined ? s.tradeBalance : 0), (s.termsOfTrade !== undefined ? s.termsOfTrade : 100), s.fxRate, s.fxReserves, s.gini, s.npl, s.credibility || 70
+        s.inflation, s.gdp, s.gdpGrowth, s.outputGap, s.unemployment, s.cds, s.debtGdp, s.budgetBalance, (s.tradeBalance !== undefined ? s.tradeBalance : 0), (s.termsOfTrade !== undefined ? s.termsOfTrade : 100), s.fxRate, s.fxReserves, s.gini, s.npl, s.credibility || 70,
+        Number(p.exciseTaxRate !== undefined ? p.exciseTaxRate : 18.0),
+        Number(p.wealthTaxRate !== undefined ? p.wealthTaxRate : 15.0),
+        Number(p.fxDepositTaxRate !== undefined ? p.fxDepositTaxRate : 5.0),
+        coordC.status || 'aligned',
+        Number(coordC.score !== undefined ? coordC.score : 100),
+        Number(s.bondDurationRisk || 0),
+        Number(s.fxOpenPosition || 0),
+        Number(s.dollarizationRate !== undefined ? s.dollarizationRate : 0.25),
+        Number(s.precautionarySaving !== undefined ? s.precautionarySaving : 0.12),
+        Number(leakC.toFixed(4))
       ].join(','));
     });
     triggerBlobDownload(new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' }), makeUniqueFilename(app, 'EconChess_Panel', 'csv'));

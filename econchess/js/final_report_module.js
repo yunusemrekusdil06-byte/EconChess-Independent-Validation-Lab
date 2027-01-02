@@ -201,7 +201,11 @@
         { tr: 'Borç / GSYH',         en: 'Debt / GDP',      s0: fmtPctVal(init.debtGdp, isEn),       s1: fmtPctVal(fin.debtGdp, isEn),       d: fin.debtGdp - init.debtGdp,             u: 'pp', dec: 1, better: 'low'  },
         { tr: 'MB Rezervleri',       en: 'FX Reserves',     s0: M.formatReserves(init.fxReserves, isEn), s1: M.formatReserves(fin.fxReserves, isEn), d: fin.fxReserves - init.fxReserves, u: '$B', dec: 1, better: 'high' },
         { tr: 'Rezerv Yeterliliği',  en: 'Reserve Months',  s0: Number(init.reserveMonths || 0).toFixed(1) + (isEn ? ' mo' : ' ay'), s1: Number(fin.reserveMonths || 0).toFixed(1) + (isEn ? ' mo' : ' ay'), d: Number(fin.reserveMonths || 0) - Number(init.reserveMonths || 0), u: isEn ? ' mo' : ' ay', dec: 1, better: 'high' },
-        { tr: 'Gini Katsayısı',      en: 'Gini Index',      s0: Number(init.gini).toFixed(3),        s1: Number(fin.gini).toFixed(3),        d: fin.gini - init.gini,                   u: '',   dec: 3, better: 'low'  }
+        { tr: 'Gini Katsayısı',      en: 'Gini Index',      s0: Number(init.gini).toFixed(3),        s1: Number(fin.gini).toFixed(3),        d: fin.gini - init.gini,                   u: '',   dec: 3, better: 'low'  },
+        { tr: 'Tahvil Faiz Riski',   en: 'Bond Duration Risk', s0: Number(init.bondDurationRisk || 0).toFixed(2) + (isEn ? 'pp' : 'p'), s1: Number(fin.bondDurationRisk || 0).toFixed(2) + (isEn ? 'pp' : 'p'), d: Number(fin.bondDurationRisk || 0) - Number(init.bondDurationRisk || 0), u: isEn ? 'pp' : 'p', dec: 2, better: 'low' },
+        { tr: 'Kur Uyumsuzluğu',     en: 'FX Mismatch',     s0: Number(init.fxOpenPosition || 0).toFixed(2) + (isEn ? 'pp' : 'p'), s1: Number(fin.fxOpenPosition || 0).toFixed(2) + (isEn ? 'pp' : 'p'), d: Number(fin.fxOpenPosition || 0) - Number(init.fxOpenPosition || 0), u: isEn ? 'pp' : 'p', dec: 2, better: 'low' },
+        { tr: 'Dolarizasyon (E7)',   en: 'Dollarization (E7)', s0: fmtPctVal(Number(init.dollarizationRate !== undefined ? init.dollarizationRate : 0.25) * 100, isEn), s1: fmtPctVal(Number(fin.dollarizationRate !== undefined ? fin.dollarizationRate : 0.25) * 100, isEn), d: (Number(fin.dollarizationRate !== undefined ? fin.dollarizationRate : 0.25) - Number(init.dollarizationRate !== undefined ? init.dollarizationRate : 0.25)) * 100, u: isEn ? 'pp' : 'p', dec: 1, better: 'low' },
+        { tr: 'İhtiyati Tasarruf',   en: 'Precautionary Sav.', s0: fmtPctVal(Number(init.precautionarySaving !== undefined ? init.precautionarySaving : 0.12) * 100, isEn), s1: fmtPctVal(Number(fin.precautionarySaving !== undefined ? fin.precautionarySaving : 0.12) * 100, isEn), d: (Number(fin.precautionarySaving !== undefined ? fin.precautionarySaving : 0.12) - Number(init.precautionarySaving !== undefined ? init.precautionarySaving : 0.12)) * 100, u: isEn ? 'pp' : 'p', dec: 1, better: 'none' }
       ];
       sumEl.innerHTML =
         '<div class="overflow-x-auto"><table class="w-full text-left border-collapse">' +
@@ -277,7 +281,26 @@
         (isEn
           ? ('Guidance Breaches: ' + audit.guidanceBreaches + ' • Mandate Breaches: ' + audit.mandateBreaches)
           : ('Yönlendirme İhlali: ' + audit.guidanceBreaches + ' • Hedef Sapması: ' + audit.mandateBreaches)) +
-        '</span></div>';
+        '</span></div>' +
+        (function () {
+          var coordEnd = (M && typeof M.computePolicyCoordination === 'function')
+            ? M.computePolicyCoordination(fin, app.policy || {}, app.baselinePolicy || init)
+            : { status: 'aligned', score: 100 };
+          var cLbl = coordEnd.status === 'fiscal_dominance'
+            ? (isEn ? 'Fiscal Dominance' : 'Mali Baskınlık')
+            : (coordEnd.status === 'friction' ? (isEn ? 'Friction' : 'Sürtünme') : (isEn ? 'Aligned' : 'Uyumlu'));
+          var cClr = coordEnd.status === 'fiscal_dominance' ? 'text-rose-400' : (coordEnd.status === 'friction' ? 'text-amber-300' : 'text-emerald-400');
+          var sfcEnd = (root.EconChessAccounting && typeof root.EconChessAccounting.computeAccounting === 'function')
+            ? root.EconChessAccounting.computeAccounting(app).sfc.sfcLeakage : 0;
+          var dolEnd = (Number(fin.dollarizationRate !== undefined ? fin.dollarizationRate : 0.25) * 100).toFixed(1);
+          var savEnd = (Number(fin.precautionarySaving !== undefined ? fin.precautionarySaving : 0.12) * 100).toFixed(1);
+          return '<div id="report-part3-summary-strip" class="mt-3 pt-3 border-t border-slate-700/40 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px] font-mono-ec min-w-0">' +
+            '<div class="rounded-lg ec-subcard p-2 min-w-0"><div class="text-[9px] text-slate-400 font-sans truncate">' + (isEn ? 'Monetary–Fiscal Coord.' : 'Para–Maliye Koordinasyonu') + '</div><div class="font-bold ' + cClr + ' truncate">' + cLbl + ' (' + coordEnd.score + ')</div></div>' +
+            '<div class="rounded-lg ec-subcard p-2 min-w-0"><div class="text-[9px] text-slate-400 font-sans truncate">' + (isEn ? 'Bank Duration / FX Risk' : 'Banka Vade / Kur Riski') + '</div><div class="font-bold text-amber-300">-' + Number(fin.bondDurationRisk || 0).toFixed(2) + ' / -' + Number(fin.fxOpenPosition || 0).toFixed(2) + '</div></div>' +
+            '<div class="rounded-lg ec-subcard p-2 min-w-0"><div class="text-[9px] text-slate-400 font-sans truncate">' + (isEn ? 'E7 Dollariz. / Saving' : 'E7 Dolariz. / Tasarruf') + '</div><div class="font-bold text-sky-300">' + dolEnd + '% / ' + savEnd + '%</div></div>' +
+            '<div class="rounded-lg ec-subcard p-2 min-w-0"><div class="text-[9px] text-slate-400 font-sans truncate">' + (isEn ? '4-Sector SFC Leakage' : '4-Sektör SFC Sızıntısı') + '</div><div class="font-bold text-emerald-400">' + Number(sfcEnd || 0).toFixed(2) + '</div></div>' +
+            '</div>';
+        })();
     }
 
     // v1.1.0: 2nd Policy Mandate (Quarters 9-16) Unlock Gate & Strategic Priority Selector
