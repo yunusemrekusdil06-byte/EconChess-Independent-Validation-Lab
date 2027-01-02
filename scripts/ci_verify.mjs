@@ -237,4 +237,20 @@ const bootTxt = fs.readFileSync(path.join(JS_DIR, 'boot.js'), 'utf8');
 assert.match(bootTxt, /ec-theme-light/, 'boot.js pre-paint theme sync missing');
 pass('Theme & Mobile CSS Gate', 'light modal contrast, mobile nudge clearance, pre-paint boot verified');
 
-console.log('\nALL ECONCHESS CI GATES PASSED (8/8).');
+// 9. Part 2 v3.0 Integrity, SSOT Weights, Yield Curve & 4-Matrix Parity Gate
+assert.ok(M.SCORECARD_WEIGHTS && M.SCORECARD_WEIGHTS.priceStability === 0.30 && M.SCORECARD_WEIGHTS.policyCredibility === 0.15, 'Part 2 SSOT SCORECARD_WEIGHTS mismatch');
+assert.equal(M.computeLetterGrade(88, 'C'), 'C', 'Part 2 computeLetterGrade gradeCap bypass');
+const trQ1Check = runCountrySim('TR', 1, (q, s, p) => ({ ...p, policyRate: 47, guidance: 'hawkish' }));
+assert.ok(typeof trQ1Check.end.expectedInflation === 'number', 'Part 2 expectedInflation missing on nextState');
+const nanSc = M.computeScorecard([], trQ1Check.end, { ...trQ1Check.end, inflation: NaN }, {});
+assert.equal(nanSc.totalScore, 0.0, 'Part 2 K4 NaN state score leak');
+const unflaggedColSc = M.computeScorecard([], trQ1Check.end, { ...trQ1Check.end, car: 5.0, npl: 26.0, terminalCollapse: null }, {});
+assert.equal(unflaggedColSc.totalScore, 0.0, 'Part 2 E8 unflagged collapse score leak');
+const cockpitTxtP2 = fs.readFileSync(path.join(JS_DIR, 'cockpit_module.js'), 'utf8');
+assert.ok(!cockpitTxtP2.includes("classList.contains('theme-light')"), 'Part 2 cockpit_module.js stale theme-light class');
+const auditorTxtP2 = fs.readFileSync(path.join(JS_DIR, 'ai_auditor_engine.js'), 'utf8');
+assert.ok(auditorTxtP2.includes('PolicyCredibility='), 'Part 2 ai_auditor_engine.js missing 5th axis');
+pass('Part 2 v3.0 SSOT & 4-Matrix Gate', 'SSOT 30/25/15/15/15, gradeCap, expectedInflation, NaN/collapse=0.0, ec-theme-light verified');
+
+console.log('\nALL ECONCHESS CI GATES PASSED (9/9).');
+

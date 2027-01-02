@@ -1,3 +1,13 @@
+<!-- ZORUNLU ARAÇ ENVANTERİ — HER PART VE HER AJAN BAŞLANGICINDA OKUNUR -->
+> **ZORUNLU KURUMSAL ARAÇ ENVANTERİ VE OTOMASYON KİLİDİ (ASLA UNUTULMAYACAK)**
+> - **Görsel Regresyon & Gerçek Cihaz (4-Matris Kilidi):** **BrowserStack Percy** (aylık 5.000 ekran görüntüsü — logo kavisi, renk, açık/koyu tema, TR/EN, mobil/masaüstü piksel kaybını anında yakalar) + **BrowserStack Automate & Live** (2 Ocak 2028'e kadar gerçek iOS/Android/Masaüstü testleri).
+> - **Merkezi API ve Gizli Anahtar Güvenliği:** **Doppler Team** (0$/ay, 250 proje → GitHub Actions Secrets senkronu) + **1Password** (kişisel kasa). API anahtarı asla koda, GitHub dosyasına veya loglara yazılmaz.
+> - **Otomatik Mekanik CI & Kod Kapsamı:** **GitHub Actions** (`.github/workflows/econchess-ci.yml` — `v3-dev` dahil) + **Codecov Developer** (250 yükleme/30 gün, `lcov.info`).
+> - **Özellik Bayrağı (Sıfır Riskli Geçiş):** **ConfigCat Student** (1.000 feature flag — yeni vergiler, 2. Dönem, MB vs. Hazine ve Amfi Modu kontrollü aç/kapa).
+> - **Canlı Hata & Oturum İzleme:** **Sentry Sponsored Team** (50K hata, 500 session replay, `observability.js`) + **Sentry Seer** ($5 kredi).
+> - **Ağır Bilimsel Hesaplama & Bulut:** **Camber Student** (40 CPU saat/ay — Part 4/7 Monte Carlo, `N=8.000` panel, Sobol, Bootstrap %95 CI) + **Microsoft Azure for Students** ($100 kredi — yalnız Part 5+ ihtiyaç halinde; harcama şu an $0).
+> - **Kural:** Hesap açılması ≠ teknik entegrasyon; her aracın çalıştığı mekanik testle kanıtlanır.
+
 # EconChess v3.0 — Yetkili Master Devir ve Mimari Protokolü
 
 > **Sürüm:** `v3.0-blueprint` | **Tarih:** 2 Ocak 2027 | **Kaynak Dal:** `v3-dev` (Canlı `main` ve `econchess.com.tr` **ZERO-TOUCH** koruma altındadır)  

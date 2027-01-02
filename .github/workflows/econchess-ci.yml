@@ -2,9 +2,9 @@ name: EconChess Deterministic CI & Coverage
 
 on:
   push:
-    branches: ["main", "dev", "feat/**"]
+    branches: ["main", "dev", "v3-dev", "feat/**"]
   pull_request:
-    branches: ["main", "dev"]
+    branches: ["main", "dev", "v3-dev"]
 
 permissions:
   contents: read
