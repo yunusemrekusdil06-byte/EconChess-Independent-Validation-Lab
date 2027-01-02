@@ -17,10 +17,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check Doppler Team Sync Secret
+        id: doppler_gate
+        env:
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+        run: |
+          echo "enabled=$([ -n "$DOPPLER_TOKEN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch Secrets from Doppler Team (In-Memory)
+        if: steps.doppler_gate.outputs.enabled == 'true'
+        uses: dopplerhq/secrets-fetch-action@v1.3.1
+        with:
+          doppler-token: ${{ secrets.DOPPLER_TOKEN }}
+          inject-env-vars: true
+
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      - name: Verify Doppler Loader Syntax
+        run: python3 scripts/doppler_secrets.py
 
       - name: Run Deterministic CI Suite with Coverage
         run: npx --yes c8 --reporter=lcov --reporter=text --include="econchess/js/**" node scripts/ci_verify.mjs
@@ -51,6 +68,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Fetch Secrets from Doppler Team (In-Memory)
+        if: ${{ secrets.DOPPLER_TOKEN != '' }}
+        uses: dopplerhq/secrets-fetch-action@v1.3.1
+        with:
+          doppler-token: ${{ secrets.DOPPLER_TOKEN }}
+          inject-env-vars: true
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
