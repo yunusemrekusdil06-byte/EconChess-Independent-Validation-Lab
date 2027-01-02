@@ -180,3 +180,21 @@ math_and_audit_locks:
 3. **Katman 3 (Paralel Yapıcı Ajanlar):** Motor/İktisat, Arayüz/UX, Ekonometri/Dışa Aktarım ve Çok Oyunculu/Senkronizasyon kollarını dosya kilidi (File-Scope Lock) ile paralel yürütür.
 4. **Katman 4 (İç Denetmenler):** Alfa (A1–A5), Beta (B0–B4) ve İktisadi Gerçeklik (E1–E8) denetimleri.
 5. **Katman 5 (Bağımsız Laboratuvar):** `EconChess-Independent-Validation-Lab` (48+ test, K1–K5 kör jüri, GitHub Actions CI/CD, Chromium E2E).
+
+## BÖLÜM 5 — PROJE SAHİBİ ONAYLI EK KURALLAR VE PART 3 KAPSAM GÜNCELLEMESİ (02 OCAK 2027)
+
+### 5.1. Yerinde Revize ve 4-Matris Parite Kilidi
+- **Yerinde Revize Zorunluluğu:** Mevcut ~19.000 satırlık çalışan `econchess/` kod tabanı asla baştan yazılmaz; tüm Partlar `v3-dev` dalında mevcut dosyalar üzerinde yerinde revize ve düzeltme ile yürütülür (`main` = `4ae59ea` dokunulmaz).
+- **Adanmış Ajan 3 — 4-Matris Parite Denetmeni:** Her Part'ta yalnızca şu matrisi denetleyen bağımsız bir alt-ajan çalışır: **TR ↔ EN**, **Koyu ↔ Açık Tema**, **Mobil (`390×844`) ↔ Masaüstü (`1440×900`)**. Herhangi bir hücrede eksik çeviri, okunmayan renk/kontrast veya bozuk yerleşim varsa Part kapatılmaz.
+- **CEO Özeti Protokolü:** Her Part başlamadan önce ve tamamlandığında proje sahibine tek sayfalık net CEO Özeti sunulur.
+
+### 5.2. Part 3 Onaylı Maliye Vergi Araçları (+3 Yeni Vergi)
+1. **Özel Tüketim Vergisi — Akaryakıt ve Enerji (ÖTV):** Hızlı bütçe geliri + maliyet itişli enflasyon ve Q1–Q2 gerileyici yük ödünleşimi.
+2. **Artan Oranlı Gelir ve Sermaye Kazancı Vergisi (Üst Dilim Odaklı):** Gini/Palma iyileştirmesi + yatırım/CDS ve kayıt dışılık ödünleşimi.
+3. **Finansal İşlem ve Mevduat/Kambiyo Stopajı:** TL mevduat net reel getirisi ve dolarizasyon kanalı.
+
+### 5.3. Part 3 Onaylı Yeni Alan Özellikleri (4/5 Onaylandı; Laffer/Vergi Esnekliği Şeridi Hariç)
+1. **Para ve Maliye Çatışma Göstergesi** (Sol panel altı, Siyasi Ekonomi Sürtünmesi yanında: *Uyumlu / Sürtünmeli / Mali Baskınlık*).
+2. **Hanehalkı Somut Sepet Etkisi** (Hanehalkı 12×1 satır içi gerçek bütçe/fatura etkisi).
+3. **Gecikmeli Aktarım Kuyruğu** (Sağ panel 2 çeyrek bandında geçmiş çeyrek kararlarının Ç+1/Ç+2 taşınan etkileri).
+4. **Banka Tahvil Portföyü Faiz Riski ve Kur Uyumsuzluğu** (Bankacılık Göstergeleri ekranında vade/kur uyumsuzluğu stres çubuğu).
