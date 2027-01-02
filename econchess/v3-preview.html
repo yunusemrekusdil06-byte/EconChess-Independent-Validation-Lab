@@ -134,29 +134,31 @@
     color: var(--ec-gold-hi); border-color: var(--ec-border-gold);
   }
 
-  /* Row 3: Sleek Thin-Rectangle Quarter Ribbon (8 centered -> 16 single-row) */
+  /* Row 3: Enlarged Sleek Rectangle Quarter Ribbon (8 centered -> 16 single-row) */
   .quarter-ribbon-bar {
-    max-width: 1540px; margin: 0 auto; padding: 6px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    max-width: 1540px; margin: 0 auto; padding: 8px 16px;
+    display: flex; align-items: center; justify-content: center;
   }
   .q-ribbon-track {
-    flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
     overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .q-ribbon-track::-webkit-scrollbar { display: none; }
-  .q-ribbon-track.mode-16 { justify-content: space-between; gap: 4px; }
+  .q-ribbon-track.mode-16 { justify-content: space-between; gap: 5px; }
 
   .q-rect {
-    flex: 0 1 82px; min-width: 48px; height: 26px;
-    border-radius: 6px; padding: 0 6px;
+    flex: 0 1 118px; min-width: 88px; height: 34px;
+    border-radius: 8px; padding: 0 12px; gap: 6px;
     background: var(--ec-sub); color: var(--ec-dim);
     border: 1px solid var(--ec-border);
-    font-size: 11px; font-weight: 700; cursor: pointer;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center;
     transition: all 0.15s; white-space: nowrap;
   }
-  .q-ribbon-track.mode-16 .q-rect { flex: 1 1 0; min-width: 34px; font-size: 10.5px; padding: 0 3px; }
-  .q-rect:hover { border-color: var(--ec-border-gold); color: var(--ec-text); }
+  .q-ribbon-track.mode-16 .q-rect {
+    flex: 1 1 0; min-width: 46px; height: 32px; font-size: 11.5px; padding: 0 5px; gap: 4px;
+  }
+  .q-rect:hover:not(.locked) { border-color: var(--ec-border-gold); color: var(--ec-text); }
   .q-rect.done {
     background: rgba(34, 197, 94, 0.14); color: var(--ec-green);
     border-color: rgba(34, 197, 94, 0.36);
@@ -164,15 +166,75 @@
   .q-rect.now {
     background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.10));
     color: var(--ec-gold-hi); border-color: var(--ec-gold);
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.22);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.24);
+  }
+  .q-rect.locked {
+    opacity: 0.68; cursor: not-allowed;
+    background: rgba(15, 23, 42, 0.32);
+    border-color: rgba(148, 163, 184, 0.16);
+    color: var(--ec-dim);
+  }
+  body.light-theme .q-rect.locked {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(100, 116, 139, 0.20);
+  }
+  .q-lock-icon {
+    width: 11px; height: 11px; flex-shrink: 0; opacity: 0.56;
+    display: inline-block; vertical-align: middle;
   }
   .q-rect.inspected { outline: 2px solid var(--ec-blue); outline-offset: 1px; }
   .q-term-divider {
-    width: 2px; height: 20px; border-radius: 2px; flex-shrink: 0;
+    width: 2px; height: 24px; border-radius: 2px; flex-shrink: 0;
     background: linear-gradient(180deg, transparent, var(--ec-gold), transparent);
-    margin: 0 3px;
+    margin: 0 4px;
   }
-  .q-ribbon-action { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+
+  /* Compact Anchored (i) Info Popover (matching econchess.com.tr) */
+  .ec-info-popover {
+    position: fixed; z-index: 260; width: 310px; max-width: calc(100vw - 24px);
+    padding: 11px 13px; border-radius: 11px;
+    background: rgba(9, 15, 28, 0.96);
+    border: 1px solid rgba(212, 175, 55, 0.44);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.04) inset;
+    backdrop-filter: blur(14px);
+    color: var(--ec-text);
+    opacity: 0; pointer-events: none; transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+  .ec-info-popover.open {
+    opacity: 1; pointer-events: auto; transform: translateY(0);
+  }
+  body.light-theme .ec-info-popover {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(184, 134, 45, 0.45);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+    color: #132238;
+  }
+  .ec-pop-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ec-pop-title {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.03em; color: var(--ec-gold-hi);
+  }
+  body.light-theme .ec-pop-title { color: #8A6112; }
+  .ec-pop-close {
+    background: transparent; border: none; color: var(--ec-dim);
+    font-size: 14px; line-height: 1; cursor: pointer; padding: 2px 4px; border-radius: 5px;
+  }
+  .ec-pop-close:hover { color: var(--ec-text); background: rgba(148,163,184,0.14); }
+  .ec-pop-eq {
+    font-size: 11px; color: var(--ec-cyan); background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 7px;
+    padding: 6px 8px; margin-bottom: 7px; line-height: 1.45; word-break: break-word;
+  }
+  body.light-theme .ec-pop-eq {
+    color: #0369A1; background: rgba(241, 245, 249, 0.9); border-color: rgba(14, 116, 144, 0.22);
+  }
+  .ec-pop-desc {
+    font-size: 11.5px; line-height: 1.48; color: var(--ec-muted);
+  }
+  body.light-theme .ec-pop-desc { color: #334155; }
 
   /* Mobile Pane Toggle (<740px) */
   .mobile-pane-switch { display: none; padding: 8px 12px 0; gap: 8px; }
@@ -597,7 +659,6 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="ec-btn-ghost" id="btn-preview-setup-modes" onclick="openModal('modal-setup-modes')">Kurulum Modları</button>
       <button class="ec-btn-ghost" id="btn-toggle-theme" onclick="document.body.classList.toggle('light-theme')">Açık / Koyu Tema</button>
       <button class="ec-btn-ghost font-mono-ec">TR | EN</button>
     </div>
@@ -616,11 +677,6 @@
   <!-- Row 3: Dedicated Thin-Rectangle Quarter Strip (8 Centered -> 16 Single Row) -->
   <div class="quarter-ribbon-bar" id="quarter-ribbon-bar">
     <div class="q-ribbon-track" id="q-ribbon-track"></div>
-    <div class="q-ribbon-action">
-      <button class="ec-btn-ghost" id="btn-term2-trigger" onclick="openModal('modal-term2-briefing')" style="border-color:var(--ec-border-gold);color:var(--ec-gold-hi);">
-        2. Döneme Geç (9.–16. Çeyrek)
-      </button>
-    </div>
   </div>
 </header>
 
@@ -678,7 +734,7 @@
 
           <div class="lever-card">
             <div class="lever-top">
-              <span class="lever-name">Politika Faizi (1 Hafta Vadeli Repo) <button class="ec-info-btn" onclick="openFormula('1 Hafta Vadeli Repo Faizi', 'r_t = i_t - π_t^e', 'Merkez bankasının temel fonlama oranıdır. Beklenen reel faiz üzerinden talep, kur ve beklentileri yönlendirir.')">i</button></span>
+              <span class="lever-name">Politika Faizi (1 Hafta Vadeli Repo) <button class="ec-info-btn" onclick=\"openFormula('1 Hafta Vadeli Repo Faizi', 'r_t = i_t - π_t^e', 'Merkez bankasının temel fonlama oranıdır. Beklenen reel faiz üzerinden talep, kur ve beklentileri yönlendirir.', event)\">i</button></span>
               <span class="lever-val font-mono-ec" id="val-repo">%47,0</span>
             </div>
             <input type="range" min="0" max="65" step="0.5" value="47" oninput="document.getElementById('val-repo').textContent='%'+Number(this.value).toFixed(1).replace('.',',')">
@@ -687,7 +743,7 @@
 
           <div class="lever-card">
             <div class="lever-top">
-              <span class="lever-name">Faiz Koridoru (Gecelik Borç Alma–Verme ve Geç Likidite) <button class="ec-info-btn" onclick="openFormula('Faiz Koridoru ve Geç Likidite Penceresi', 'Geç Likidite = Politika Faizi + Üst Bant + 300 baz puan', 'Gecelik likidite sıkışıklığında bankaların marjinal fonlama tavanını belirler.')">i</button></span>
+              <span class="lever-name">Faiz Koridoru (Gecelik Borç Alma–Verme ve Geç Likidite) <button class="ec-info-btn" onclick=\"openFormula('Faiz Koridoru ve Geç Likidite Penceresi', 'Geç Likidite = Politika Faizi + Üst Bant + 300 baz puan', 'Gecelik likidite sıkışıklığında bankaların marjinal fonlama tavanını belirler.', event)\">i</button></span>
               <span class="lever-val font-mono-ec" id="val-corridor">+%3,00</span>
             </div>
             <input type="range" min="0.5" max="12" step="0.25" value="3" oninput="updateCorridor(this.value)">
@@ -696,7 +752,7 @@
 
           <div class="lever-card" style="border-color:rgba(56,189,248,0.28);">
             <div class="lever-top">
-              <span class="lever-name">İhracat ve KOBİ Reeskont Kredisi Limiti ($ Mr) <button class="ec-info-btn" onclick="openFormula('Reeskont Kredisi Kanalı', 'ΔRezerv_reeskont = Limit · Tahsilat Oranı', 'İhracatçı ve KOBİ kesimine seçici kredi desteği sağlarken döviz tahsilatı üzerinden brüt rezervi güçlendirir.')">i</button></span>
+              <span class="lever-name">İhracat ve KOBİ Reeskont Kredisi Limiti ($ Mr) <button class="ec-info-btn" onclick=\"openFormula('Reeskont Kredisi Kanalı', 'ΔRezerv_reeskont = Limit · Tahsilat Oranı', 'İhracatçı ve KOBİ kesimine seçici kredi desteği sağlarken döviz tahsilatı üzerinden brüt rezervi güçlendirir.', event)\">i</button></span>
               <span class="lever-val font-mono-ec c-blu" id="val-reeskont">$3,5 Mr · %34,5</span>
             </div>
             <input type="range" min="0" max="20" step="0.5" value="3.5" oninput="document.getElementById('val-reeskont').textContent='$'+Number(this.value).toFixed(1).replace('.',',')+' Mr · %34,5'">
@@ -907,18 +963,18 @@
         </div>
 
         <div class="kpi-grid-12">
-          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Enflasyon</span><button class="ec-info-btn" onclick="openFormula('Yıllık TÜFE Enflasyonu', 'π_t = π_t^e + κ·y_gap + γ·ΔKur + ε_t', 'Yıllık tüketici fiyat artışı. Beklenti, çıktı açığı ve kur geçişkenliğinden beslenir.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%26,6</span><span class="kpi-chg font-mono-ec c-pos">-3,5</span></div></div>
-          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Reel GSYH</span><button class="ec-info-btn" onclick="openFormula('Reel GSYH', 'Y_t = C_t + I_t + G_t + NX_t', '1.000 hanehalkının toplu tüketimi, yatırım, kamu harcaması ve net ihracat toplamı.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">$1.124 Mr</span><span class="kpi-chg font-mono-ec c-neg">-10,2</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Enflasyon</span><button class="ec-info-btn" onclick=\"openFormula('Yıllık TÜFE Enflasyonu', 'π_t = π_t^e + κ·y_gap + γ·ΔKur + ε_t', 'Yıllık tüketici fiyat artışı. Beklenti, çıktı açığı ve kur geçişkenliğinden beslenir.', event)\">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%26,6</span><span class="kpi-chg font-mono-ec c-pos">-3,5</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Reel GSYH</span><button class="ec-info-btn" onclick=\"openFormula('Reel GSYH', 'Y_t = C_t + I_t + G_t + NX_t', '1.000 hanehalkının toplu tüketimi, yatırım, kamu harcaması ve net ihracat toplamı.', event)\">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">$1.124 Mr</span><span class="kpi-chg font-mono-ec c-neg">-10,2</span></div></div>
           <div class="ec-kpi-card"><div class="kpi-lbl"><span>Çıktı Açığı</span><button class="ec-info-btn" onclick="openFormula('Çıktı Açığı', 'y_gap = (Y_t - Y*_t) / Y*_t', 'Gerçekleşen GSYH ile potansiyel GSYH arasındaki yüzdesel fark.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%-0,9</span><span class="kpi-chg font-mono-ec c-neg">-4,1</span></div></div>
-          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Ticari Kredi F.</span><button class="ec-info-btn" onclick="openFormula('Ticari Kredi Faizi', 'i_kredi = i_fonlama + Risk Primi + Takipteki Kredi Primi', 'Bankaların reel sektöre sunduğu yıllık ticari kredi faiz oranı.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%51,2</span><span class="kpi-chg font-mono-ec c-neg">+9,4</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Ticari Kredi F.</span><button class="ec-info-btn" onclick=\"openFormula('Ticari Kredi Faizi', 'i_kredi = i_fonlama + Risk Primi + Takipteki Kredi Primi', 'Bankaların reel sektöre sunduğu yıllık ticari kredi faiz oranı.', event)\">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%51,2</span><span class="kpi-chg font-mono-ec c-neg">+9,4</span></div></div>
           <div class="ec-kpi-card"><div class="kpi-lbl"><span>Borç / GSYH</span><button class="ec-info-btn" onclick="openFormula('Kamu Borcu / GSYH', 'b_t = b_{t-1}·(1+r)/(1+g) - Faiz Dışı Denge', 'Merkezi yönetim brüt borç stokunun GSYH’ye oranı.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%30,4</span><span class="kpi-chg font-mono-ec c-neg">+0,6</span></div></div>
           <div class="ec-kpi-card"><div class="kpi-lbl"><span>Gini Katsayısı</span><button class="ec-info-btn" onclick="openFormula('Gini Katsayısı', 'G = A / (A + B)', '1.000 hanehalkı gelir dağılımı eşitsizlik ölçütü.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">0,433</span><span class="kpi-chg font-mono-ec c-neu">+0,01</span></div></div>
           <div class="ec-kpi-card"><div class="kpi-lbl"><span>CDS Risk Primi</span><button class="ec-info-btn" onclick="openFormula('5 Yıllık Ülke Risk Primi (CDS)', 'Risk Primi = CDS_t / 10000', 'Ülke temerrüt risk primi (baz puan). Tüm denklemlerde /10000 ölçeği kullanılır.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">257bp</span><span class="kpi-chg font-mono-ec c-pos">-27</span></div></div>
           <div class="ec-kpi-card"><div class="kpi-lbl"><span>İşsizlik Oranı</span><button class="ec-info-btn" onclick="openFormula('İşsizlik Oranı (Okun Yasası)', 'u_t = u* - β·y_gap', 'Çıktı açığına bağlı işgücü piyasası işsizlik oranı.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%9,4</span><span class="kpi-chg font-mono-ec c-neg">+0,5</span></div></div>
           <div class="ec-kpi-card"><div class="kpi-lbl"><span>Bütçe Dengesi</span><button class="ec-info-btn" onclick="openFormula('Bütçe Dengesi (% GSYH)', 'Bütçe Dengesi = Vergi Gelirleri - Kamu Harcamaları - Faiz Gideri', 'Merkezi yönetim bütçe açığı veya fazlası.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%-3,4</span><span class="kpi-chg font-mono-ec c-pos">+0,4</span></div></div>
           <div class="ec-kpi-card"><div class="kpi-lbl"><span>Döviz Kuru</span><button class="ec-info-btn" onclick="openFormula('Döviz Kuru (Faiz Paritesi)', 'ΔKur = Yabancı Faiz + CDS/10000 - Politika Faizi + Şok', 'Nominal USD/TRY döviz kuru.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">50,90</span><span class="kpi-chg font-mono-ec c-pos">-0,8</span></div></div>
-          <div class="ec-kpi-card"><div class="kpi-lbl"><span>MB Rezervi</span><button class="ec-info-btn" onclick="openFormula('Brüt Döviz Rezervleri', 'ΔRezerv = Cari Denge + Sermaye Akımı + Döviz Müdahalesi', 'Merkez Bankası brüt uluslararası rezerv stoku.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">$151,2 Mr</span><span class="kpi-chg font-mono-ec c-pos">+3,2</span></div></div>
-          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Kredibilite</span><button class="ec-info-btn" onclick="openFormula('Merkez Bankası Kredibilitesi', 'Kredibilite ∈ [0, 100]', 'Sözlü yönlendirme tutarlılığı ve enflasyon hedef yakınsamasına göre güncellenir.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">78/100</span><span class="kpi-chg font-mono-ec c-pos">+8</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>MB Rezervi</span><button class="ec-info-btn" onclick=\"openFormula('Brüt Döviz Rezervleri', 'ΔRezerv = Cari Denge + Sermaye Akımı + Döviz Müdahalesi', 'Merkez Bankası brüt uluslararası rezerv stoku.', event)\">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">$151,2 Mr</span><span class="kpi-chg font-mono-ec c-pos">+3,2</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Kredibilite</span><button class="ec-info-btn" onclick=\"openFormula('Merkez Bankası Kredibilitesi', 'Kredibilite ∈ [0, 100]', 'Sözlü yönlendirme tutarlılığı ve enflasyon hedef yakınsamasına göre güncellenir.', event)\">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">78/100</span><span class="kpi-chg font-mono-ec c-pos">+8</span></div></div>
         </div>
 
         <div style="margin-top:9px;padding-top:8px;border-top:1px solid var(--ec-border);">
@@ -1317,15 +1373,15 @@
 
     <!-- 2. 5x2 Simetrik 10 Delta Kartı (80664.jpg) -->
     <div class="delta-grid-10">
-      <div class="delta-card"><div class="kpi-lbl"><span>Enflasyon Değişimi</span><button class="ec-info-btn" onclick="openFormula('Enflasyon Değişimi','Δπ = π_son - π_başlangıç','Dönem başından bu yana yıllık enflasyondaki toplam değişim.')">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">-3,5 puan</div></div>
-      <div class="delta-card"><div class="kpi-lbl"><span>Reel Büyüme Değişimi</span><button class="ec-info-btn" onclick="openFormula('Reel Büyüme Değişimi','Δg = g_son - g_başlangıç','Dönem başından bu yana reel büyüme farkı.')">i</button></div><div class="font-mono-ec c-neg" style="font-size:15px;font-weight:800;margin-top:5px;">-4,1 puan</div></div>
+      <div class="delta-card"><div class="kpi-lbl"><span>Enflasyon Değişimi</span><button class="ec-info-btn" onclick=\"openFormula('Enflasyon Değişimi','Δπ = π_son - π_başlangıç','Dönem başından bu yana yıllık enflasyondaki toplam değişim.', event)\">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">-3,5 puan</div></div>
+      <div class="delta-card"><div class="kpi-lbl"><span>Reel Büyüme Değişimi</span><button class="ec-info-btn" onclick=\"openFormula('Reel Büyüme Değişimi','Δg = g_son - g_başlangıç','Dönem başından bu yana reel büyüme farkı.', event)\">i</button></div><div class="font-mono-ec c-neg" style="font-size:15px;font-weight:800;margin-top:5px;">-4,1 puan</div></div>
       <div class="delta-card"><div class="kpi-lbl"><span>CDS Risk Primi</span><button class="ec-info-btn" onclick="openFormula('CDS Risk Primi','ΔCDS = CDS_son - CDS_başlangıç','5 yıllık ülke risk primi değişimi (baz puan).')">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">-27 bp</div></div>
-      <div class="delta-card"><div class="kpi-lbl"><span>Bütçe Dengesi</span><button class="ec-info-btn" onclick="openFormula('Bütçe Dengesi Değişimi','ΔBD = BD_son - BD_başlangıç','Merkezi yönetim bütçe dengesi değişimi.')">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">+0,4 puan</div></div>
+      <div class="delta-card"><div class="kpi-lbl"><span>Bütçe Dengesi</span><button class="ec-info-btn" onclick=\"openFormula('Bütçe Dengesi Değişimi','ΔBD = BD_son - BD_başlangıç','Merkezi yönetim bütçe dengesi değişimi.', event)\">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">+0,4 puan</div></div>
       <div class="delta-card"><div class="kpi-lbl"><span>Cari Denge</span><button class="ec-info-btn" onclick="openFormula('Cari Denge Değişimi','ΔCA = CA_son - CA_başlangıç','Cari işlemler dengesi (% GSYH) değişimi.')">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">+0,3 puan</div></div>
-      <div class="delta-card"><div class="kpi-lbl"><span>Borç / GSYH</span><button class="ec-info-btn" onclick="openFormula('Kamu Borcu / GSYH','Δb = b_son - b_başlangıç','Kamu borç stokunun GSYH’ye oranı değişimi.')">i</button></div><div class="font-mono-ec c-neg" style="font-size:15px;font-weight:800;margin-top:5px;">+0,6 puan</div></div>
-      <div class="delta-card"><div class="kpi-lbl"><span>Gini Katsayısı</span><button class="ec-info-btn" onclick="openFormula('Gini Katsayısı','ΔGini = Gini_son - Gini_başlangıç','Gelir dağılımı eşitsizliği değişimi.')">i</button></div><div class="font-mono-ec c-neu" style="font-size:15px;font-weight:800;margin-top:5px;">+0,018</div></div>
-      <div class="delta-card"><div class="kpi-lbl"><span>Merkez Bankası Rezervi</span><button class="ec-info-btn" onclick="openFormula('Rezerv Değişimi','ΔR = R_son - R_başlangıç','Brüt döviz rezervlerindeki net değişim.')">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">+$3,2 Mr</div></div>
-      <div class="delta-card"><div class="kpi-lbl"><span>İşsizlik Oranı</span><button class="ec-info-btn" onclick="openFormula('İşsizlik Değişimi','Δu = u_son - u_başlangıç','İşsizlik oranındaki değişim.')">i</button></div><div class="font-mono-ec c-neg" style="font-size:15px;font-weight:800;margin-top:5px;">+0,5 puan</div></div>
+      <div class="delta-card"><div class="kpi-lbl"><span>Borç / GSYH</span><button class="ec-info-btn" onclick=\"openFormula('Kamu Borcu / GSYH','Δb = b_son - b_başlangıç','Kamu borç stokunun GSYH’ye oranı değişimi.', event)\">i</button></div><div class="font-mono-ec c-neg" style="font-size:15px;font-weight:800;margin-top:5px;">+0,6 puan</div></div>
+      <div class="delta-card"><div class="kpi-lbl"><span>Gini Katsayısı</span><button class="ec-info-btn" onclick=\"openFormula('Gini Katsayısı','ΔGini = Gini_son - Gini_başlangıç','Gelir dağılımı eşitsizliği değişimi.', event)\">i</button></div><div class="font-mono-ec c-neu" style="font-size:15px;font-weight:800;margin-top:5px;">+0,018</div></div>
+      <div class="delta-card"><div class="kpi-lbl"><span>Merkez Bankası Rezervi</span><button class="ec-info-btn" onclick=\"openFormula('Rezerv Değişimi','ΔR = R_son - R_başlangıç','Brüt döviz rezervlerindeki net değişim.', event)\">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">+$3,2 Mr</div></div>
+      <div class="delta-card"><div class="kpi-lbl"><span>İşsizlik Oranı</span><button class="ec-info-btn" onclick=\"openFormula('İşsizlik Değişimi','Δu = u_son - u_başlangıç','İşsizlik oranındaki değişim.', event)\">i</button></div><div class="font-mono-ec c-neg" style="font-size:15px;font-weight:800;margin-top:5px;">+0,5 puan</div></div>
       <div class="delta-card"><div class="kpi-lbl"><span>Döviz Kuru Değişimi</span><button class="ec-info-btn" onclick="openFormula('Döviz Kuru Değişimi','%ΔKur = (Kur_son / Kur_başlangıç - 1)·100','Nominal döviz kurundaki yüzdesel değişim.')">i</button></div><div class="font-mono-ec c-pos" style="font-size:15px;font-weight:800;margin-top:5px;">-%1,6</div></div>
     </div>
 
@@ -1804,11 +1860,14 @@
   <div class="sec-meta font-mono-ec" style="margin-top:4px;">econchess.com.tr/katil/ECON-304</div>
 </div>
 
-<!-- 5. ÇAKIŞMASIZ YAN ÇEKMECE: (i) FORMÜL VE TANIM PENCERESİ -->
-<div class="slide-drawer" id="drawer-formula">
-  <div class="sec-head"><span class="sec-title" id="f-title">FORMÜL VE TANIM</span><button class="ec-btn-ghost" onclick="closeAllOverlays()">Kapat</button></div>
-  <div class="ec-subcard font-mono-ec" id="f-eq" style="color:var(--ec-cyan);font-size:12px;line-height:1.6;"></div>
-  <div class="ec-subcard sec-meta" id="f-desc" style="font-size:12px;line-height:1.55;"></div>
+<!-- 5. KOMPAKT YÜZEN (i) BİLGİ KUTUCUĞU (ECONCHESS.COM.TR TARZI) -->
+<div class="ec-info-popover" id="ec-info-popover" role="tooltip" aria-hidden="true">
+  <div class="ec-pop-head">
+    <span class="ec-pop-title" id="f-title">FORMÜL VE TANIM</span>
+    <button type="button" class="ec-pop-close" onclick="closeInfoPopover()" aria-label="Kapat">&times;</button>
+  </div>
+  <div class="ec-pop-eq font-mono-ec" id="f-eq"></div>
+  <div class="ec-pop-desc" id="f-desc"></div>
 </div>
 
 <!-- 6. AJAN RÖNTGENİ ÇEKMECESİ -->
@@ -1826,10 +1885,11 @@
 </div>
 
 <script>
-  // ===== QUARTER RIBBON STATE (8 CENTERED -> 16 SINGLE ROW) =====
+  // ===== QUARTER RIBBON STATE (8 CENTERED -> 16 SINGLE ROW, LOCKED QUARTERS WITH TRANSLUCENT LOCK) =====
   let totalQuarters = 8;
   let currentQuarter = 2;
   let inspectedQuarter = null;
+  const LOCK_SVG = '<svg class="q-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
   function renderQuarterRibbon() {
     const track = document.getElementById('q-ribbon-track');
@@ -1842,14 +1902,21 @@
         div.title = '2. Dönem Başlangıcı';
         track.appendChild(div);
       }
+      const isLocked = q > currentQuarter;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'q-rect font-mono-ec' +
-        (q < currentQuarter ? ' done' : (q === currentQuarter ? ' now' : '')) +
+        (q < currentQuarter ? ' done' : (q === currentQuarter ? ' now' : ' locked')) +
         (inspectedQuarter === q ? ' inspected' : '');
-      btn.textContent = totalQuarters === 16 ? ('Ç' + q) : (q + '. Çeyrek');
+      const label = totalQuarters === 16 ? ('Ç' + q) : (q + '. Çeyrek');
+      btn.innerHTML = isLocked ? (LOCK_SVG + '<span>' + label + '</span>') : ('<span>' + label + '</span>');
       btn.dataset.quarter = q;
+      if (isLocked) {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.title = label + ' henüz açılmadı';
+      }
       btn.onclick = () => {
+        if (isLocked) return;
         inspectedQuarter = q;
         renderQuarterRibbon();
         const st = document.getElementById('inspected-q-status');
@@ -1866,9 +1933,6 @@
     renderQuarterRibbon();
     document.getElementById('console-term-label').textContent = '2. Dönem (9.–16. Çeyrek)';
     document.getElementById('btn-run-quarter').textContent = '9. ÇEYREĞİ HESAPLA';
-    const t2btn = document.getElementById('btn-term2-trigger');
-    t2btn.textContent = '1. Dönem Görünümü (8 Çeyrek)';
-    t2btn.onclick = resetTerm1Preview;
     closeAllOverlays();
     goPage('page-cockpit');
   }
@@ -1880,9 +1944,6 @@
     renderQuarterRibbon();
     document.getElementById('console-term-label').textContent = '1. Dönem · 4 Sekme';
     document.getElementById('btn-run-quarter').textContent = '2. ÇEYREĞİ HESAPLA';
-    const t2btn = document.getElementById('btn-term2-trigger');
-    t2btn.textContent = '2. Döneme Geç (9.–16. Çeyrek)';
-    t2btn.onclick = () => openModal('modal-term2-briefing');
   }
 
   renderQuarterRibbon();
@@ -1953,6 +2014,7 @@
   function closeAllOverlays() {
     document.getElementById('modal-backdrop').classList.remove('open');
     document.querySelectorAll('.briefing-modal, .slide-drawer').forEach(el => el.classList.remove('open'));
+    closeInfoPopover();
   }
   function openModal(id) {
     closeAllOverlays();
@@ -1964,12 +2026,61 @@
     document.getElementById('modal-backdrop').classList.add('open');
     document.getElementById(id).classList.add('open');
   }
-  function openFormula(title, eq, desc) {
+  let activeInfoAnchor = null;
+  function closeInfoPopover() {
+    const pop = document.getElementById('ec-info-popover');
+    if (pop) {
+      pop.classList.remove('open');
+      pop.setAttribute('aria-hidden', 'true');
+    }
+    activeInfoAnchor = null;
+  }
+  function openFormula(title, eq, desc, ev) {
+    const e = ev || window.event;
+    const anchor = e && (e.currentTarget || e.target) ? (e.currentTarget || e.target).closest('button') || e.target : null;
+    if (e && e.stopPropagation) e.stopPropagation();
+    const pop = document.getElementById('ec-info-popover');
+    if (activeInfoAnchor && anchor === activeInfoAnchor && pop.classList.contains('open')) {
+      closeInfoPopover();
+      return;
+    }
+    activeInfoAnchor = anchor;
     document.getElementById('f-title').textContent = title;
     document.getElementById('f-eq').textContent = eq;
     document.getElementById('f-desc').textContent = desc;
-    openDrawer('drawer-formula');
+    pop.classList.add('open');
+    pop.setAttribute('aria-hidden', 'false');
+
+    // Position sleek popover directly above the clicked (i) button (flip below if near top)
+    const popRect = pop.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let left = Math.round((vw - popRect.width) / 2);
+    let top = 72;
+    if (anchor && anchor.getBoundingClientRect) {
+      const r = anchor.getBoundingClientRect();
+      left = Math.round(r.left + r.width / 2 - popRect.width / 2);
+      left = Math.max(12, Math.min(left, vw - popRect.width - 12));
+      top = Math.round(r.top - popRect.height - 10);
+      if (top < 12) {
+        top = Math.round(r.bottom + 10);
+      }
+      if (top + popRect.height > vh - 12) {
+        top = Math.max(12, vh - popRect.height - 12);
+      }
+    }
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
   }
+  document.addEventListener('click', (e) => {
+    const pop = document.getElementById('ec-info-popover');
+    if (!pop || !pop.classList.contains('open')) return;
+    if (!pop.contains(e.target) && !(activeInfoAnchor && activeInfoAnchor.contains(e.target))) {
+      closeInfoPopover();
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeInfoPopover(); closeAllOverlays(); } });
+  window.addEventListener('scroll', () => closeInfoPopover(), true);
   function openXray(group, code) {
     document.getElementById('x-title').textContent = 'AJAN RÖNTGENİ · ' + group.toUpperCase();
     document.getElementById('x-body').innerHTML =
