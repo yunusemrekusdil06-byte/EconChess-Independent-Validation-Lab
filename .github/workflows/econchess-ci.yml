@@ -1,0 +1,35 @@
+name: EconChess Deterministic CI & Coverage
+
+on:
+  push:
+    branches: ["main", "dev", "feat/**"]
+  pull_request:
+    branches: ["main", "dev"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Syntax, Secret & Macro Invariant Gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Deterministic CI Suite with Coverage
+        run: npx --yes c8 --reporter=lcov --reporter=text --include="econchess/js/**" node scripts/ci_verify.mjs
+
+      - name: Upload Coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: ./coverage/lcov.info
+          flags: deterministic-ci
+          fail_ci_if_error: false
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
