@@ -20,7 +20,7 @@
         primaryBalance: -1.4, fxRate: 51.68, reer: 94.2, fxReserves: 140.2, reserveMonths: 5.1,
         depositRate: 43.3, commercialLoanRate: 47.9, currentAccount: -1.9, nim: 4.6, npl: 2.4, car: 17.6, pmi: 48.6, capitalFlow: 1.2, credibility: 66
       },
-      policy: { policyRate: 36.0, ltvLimit: 65, taxWedge: 34, tlReserveReq: 18, govSpending: 25.5, dstiLimit: 40, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 3.0, corridorLower: -1.5, rediscountQuota: 6, tariffRate: 8.5, exportSubsidy: 3.0, guidance: 'hawkish' },
+      policy: { policyRate: 36.0, ltvLimit: 65, taxWedge: 34, tlReserveReq: 18, govSpending: 25.5, dstiLimit: 40, corpTaxRate: 25, exciseTaxRate: 22.0, wealthTaxRate: 15.0, fxDepositTaxRate: 10.0, fxIntervention: 0.0, corridorUpper: 3.0, corridorLower: -1.5, rediscountQuota: 6, tariffRate: 8.5, exportSubsidy: 3.0, guidance: 'hawkish' },
       institutional: { cbIndependence: 64, fiscalCredibility: 62, ruleOfLaw: 58 }
     },
     {
@@ -361,7 +361,7 @@
           policyRate: clamp(Math.round(taylorRate * 2) / 2, 0.5, 65.0),
           ltvLimit: 65, taxWedge: 32, tlReserveReq: infNow > 10 ? 18 : 10, govSpending: clamp(roundTo(baseGov - 1.0, 1), 18.0, 48.0),
           dstiLimit: 36, corpTaxRate: 24, fxIntervention: 0.5,
-          corridorUpper: 3.5, corridorLower: -1.5, rediscountQuota: 2.5, guidance: infNow > piT + 1.5 ? 'hawkish' : 'neutral'
+          exciseTaxRate: 20.0, wealthTaxRate: 16.0, fxDepositTaxRate: 7.5, corridorUpper: 3.5, corridorLower: -1.5, rediscountQuota: 2.5, guidance: infNow > piT + 1.5 ? 'hawkish' : 'neutral'
         };
       }
     },
@@ -372,7 +372,7 @@
           policyRate: clamp(Math.round((state.inflation * 0.68) * 2) / 2, 0.5, 48.0),
           ltvLimit: 88, taxWedge: 26, tlReserveReq: 6, govSpending: 34.0,
           dstiLimit: 58, corpTaxRate: 18, fxIntervention: -3.0,
-          corridorUpper: 1.5, corridorLower: -3.5, rediscountQuota: 14.5, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish'
+          exciseTaxRate: 14.0, wealthTaxRate: 10.0, fxDepositTaxRate: 15.0, corridorUpper: 1.5, corridorLower: -3.5, rediscountQuota: 14.5, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish'
         };
       }
     },
@@ -383,7 +383,7 @@
           policyRate: clamp(Math.round((state.inflation + 1.5) * 2) / 2, 1.0, 58.0),
           ltvLimit: 70, taxWedge: 28, tlReserveReq: 14, govSpending: 24.5,
           dstiLimit: 42, corpTaxRate: 22, fxIntervention: 1.5,
-          corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 7.5, guidance: 'neutral'
+          exciseTaxRate: 22.0, wealthTaxRate: 20.0, fxDepositTaxRate: 5.0, corridorUpper: 3.0, corridorLower: -3.0, rediscountQuota: 7.5, guidance: 'neutral'
         };
       }
     }
@@ -573,8 +573,23 @@
       effectiveRate: s.effectiveRate !== undefined && isFinite(Number(s.effectiveRate)) ? roundTo(Number(s.effectiveRate), 2) : roundTo(clamp(s.policyRate, 0.0, 75.0), 2),
       expectedInflation: (s.expectedInflation !== undefined && isFinite(Number(s.expectedInflation))) ? roundTo(clamp(Number(s.expectedInflation), -5.0, 180.0), 2) : roundTo(clamp(s.inflation, -5.0, 180.0), 2),
       isReserveCurrency: !!s.isReserveCurrency,
+      bondDurationRisk: roundTo(clamp(s.bondDurationRisk !== undefined && isFinite(Number(s.bondDurationRisk)) ? Number(s.bondDurationRisk) : 0.0, 0.0, 6.0), 2),
+      fxOpenPosition: roundTo(clamp(s.fxOpenPosition !== undefined && isFinite(Number(s.fxOpenPosition)) ? Number(s.fxOpenPosition) : 0.0, 0.0, 5.0), 2),
+      dollarizationRate: roundTo(clamp(s.dollarizationRate !== undefined && isFinite(Number(s.dollarizationRate)) ? Number(s.dollarizationRate) : (s.isReserveCurrency ? 0.04 : 0.28), 0.02, 0.85), 3),
+      precautionarySaving: roundTo(clamp(s.precautionarySaving !== undefined && isFinite(Number(s.precautionarySaving)) ? Number(s.precautionarySaving) : 0.12, 0.02, 0.45), 3),
+      capitalFlowFriction: roundTo(clamp(s.capitalFlowFriction !== undefined && isFinite(Number(s.capitalFlowFriction)) ? Number(s.capitalFlowFriction) : 0.0, 0.0, 1.0), 3),
+      netDepositRate: roundTo(clamp(s.netDepositRate !== undefined && isFinite(Number(s.netDepositRate)) ? Number(s.netDepositRate) : Number(s.depositRate || 0), 0.0, 80.0), 2),
       terminalCollapse: s.terminalCollapse || null
     };
+  }
+
+  function sanitizePolicy(pol) {
+    var srcPol = pol || {};
+    return Object.assign({}, srcPol, {
+      exciseTaxRate: roundTo(clamp(srcPol.exciseTaxRate !== undefined && isFinite(Number(srcPol.exciseTaxRate)) ? Number(srcPol.exciseTaxRate) : 18.0, 0.0, 45.0), 1),
+      wealthTaxRate: roundTo(clamp(srcPol.wealthTaxRate !== undefined && isFinite(Number(srcPol.wealthTaxRate)) ? Number(srcPol.wealthTaxRate) : 15.0, 0.0, 50.0), 1),
+      fxDepositTaxRate: roundTo(clamp(srcPol.fxDepositTaxRate !== undefined && isFinite(Number(srcPol.fxDepositTaxRate)) ? Number(srcPol.fxDepositTaxRate) : 5.0, 0.0, 40.0), 1)
+    });
   }
 
   // Generate 3 smooth historical pre-quarters (Q-3, Q-2, Q-1) leading into Q0 so charts are rich from turn 0
@@ -771,15 +786,85 @@
     };
   }
 
-  // Policy Transmission Lag Estimator (1Q / 2Q / 4Q channels)
-  function computeTransmissionLags(prevPolicy, currPolicy) {
-    var dRate = currPolicy.policyRate - (prevPolicy ? prevPolicy.policyRate : currPolicy.policyRate);
-    var dSpend = currPolicy.govSpending - (prevPolicy ? prevPolicy.govSpending : currPolicy.govSpending);
-    var dLtv = currPolicy.ltvLimit - (prevPolicy ? prevPolicy.ltvLimit : currPolicy.ltvLimit);
+  // Part 3: Monetary-Fiscal Coordination Detector (aligned / friction / fiscal_dominance)
+  function computePolicyCoordination(state, policy, initialPolicy) {
+    var st = state || {};
+    var pol = sanitizePolicy(policy || {});
+    var initPol = initialPolicy || {};
+    var piT = Number(st.inflation || 0) <= 8.0 ? 2.0 : 5.0;
+    var rStar = st.isReserveCurrency ? 0.75 : 2.0;
+    var effRate = isFinite(Number(st.effectiveRate)) ? Number(st.effectiveRate) : Number(pol.policyRate || st.policyRate || 0);
+    var expInf = isFinite(Number(st.expectedInflation)) ? Number(st.expectedInflation) : Number(st.inflation || 0);
+    var dRate = Number(pol.policyRate || 0) - Number(initPol.policyRate !== undefined ? initPol.policyRate : (st.policyRate || pol.policyRate || 0));
+    var monetaryStance = roundTo((effRate - expInf) - rStar, 1);
+    var baseGov = isFinite(Number(initPol.govSpending)) ? Number(initPol.govSpending) : 25.5;
+    var fiscalStance = roundTo(Number(pol.govSpending || baseGov) - baseGov, 1);
+    var primaryDeficit = -Number(st.primaryBalance !== undefined ? st.primaryBalance : 0);
+
+    var status = 'aligned';
+    if ((fiscalStance >= 4.5 || primaryDeficit >= 3.5) && (monetaryStance < 0 || (Number(st.debtGdp || 0) >= 70 && dRate <= 0 && Number(st.inflation || 0) > piT + 2.0))) {
+      status = 'fiscal_dominance';
+    } else if ((fiscalStance >= 2.0 && (monetaryStance >= 1.0 || dRate >= 2.0)) || (monetaryStance <= -1.0 && fiscalStance <= -1.5)) {
+      status = 'friction';
+    } else if (fiscalStance >= 5.0 && Number(st.inflation || 0) > piT + 3.0) {
+      status = 'fiscal_dominance';
+    }
+
+    var score = Math.round(clamp(100 - Math.abs(monetaryStance * 4.5 + fiscalStance * 6.5) - (status === 'fiscal_dominance' ? 32 : (status === 'friction' ? 16 : 0)), 0, 100));
+    var descTr = status === 'fiscal_dominance'
+      ? 'Mali baskınlık riski: yüksek kamu harcaması/açığı, para politikasının dezenflasyon gücünü zayıflatıyor ve risk primini besliyor.'
+      : (status === 'friction'
+        ? 'Politika bileşiminde sürtünme var: para politikası fren yaparken maliye gaza basıyor; reel faiz maliyeti artıyor.'
+        : 'Para ve maliye politikaları uyumlu ilerliyor; aktarım kanalı ve beklenti çıpası korunuyor.');
+    var descEn = status === 'fiscal_dominance'
+      ? 'Fiscal dominance risk: elevated public spending/deficits overwhelm monetary disinflation and lift sovereign CDS.'
+      : (status === 'friction'
+        ? 'Policy mix friction: monetary tightening clashes with fiscal stimulus, raising real-rate costs.'
+        : 'Monetary and fiscal stances are aligned; transmission and expectation anchoring remain intact.');
+
+    return {
+      status: status,
+      score: score,
+      monetaryStance: monetaryStance,
+      fiscalStance: fiscalStance,
+      descTr: descTr,
+      descEn: descEn
+    };
+  }
+
+  // Policy Transmission Lag Estimator (1Q / 2Q / 4Q channels + Part 3 T & T+1 Lag Queue)
+  function computeTransmissionLags(prevPolicy, currPolicy, stateOrNextState, equations) {
+    var cp = currPolicy || {};
+    var pp = prevPolicy || cp;
+    var dRate = Number(cp.policyRate || 0) - Number(pp.policyRate !== undefined ? pp.policyRate : (cp.policyRate || 0));
+    var dSpend = Number(cp.govSpending || 0) - Number(pp.govSpending !== undefined ? pp.govSpending : (cp.govSpending || 0));
+    var dLtv = Number(cp.ltvLimit || 0) - Number(pp.ltvLimit !== undefined ? pp.ltvLimit : (cp.ltvLimit || 0));
+    var st = stateOrNextState || {};
+    var rStar = st.isReserveCurrency ? 0.75 : 2.0;
+    var rLag1 = isFinite(Number(st.lagRealRate1)) ? Number(st.lagRealRate1) : 0;
+    var rLag2 = isFinite(Number(st.lagRealRate2)) ? Number(st.lagRealRate2) : 0;
+    var rT = (equations && isFinite(Number(equations.realRate))) ? Number(equations.realRate) : rLag1;
+    var qTImpulse = 0.45 * (rLag1 - rStar) + 0.30 * (rLag2 - rStar);
+    var qT1Impulse = 0.45 * (rT - rStar) + 0.30 * (rLag1 - rStar);
+    var qTCreditGap = roundTo(-0.16 * qTImpulse, 2);
+    var qTInflation = roundTo(-0.18 * qTImpulse, 2);
+    var qT1CreditGap = roundTo(-0.16 * qT1Impulse, 2);
+    var qT1Inflation = roundTo(-0.18 * qT1Impulse, 2);
+    var depth = (Math.abs(qTInflation) > 0.01 ? 1 : 0) + (Math.abs(qT1Inflation) > 0.01 ? 1 : 0);
     return {
       q1FxCds: roundTo(-dRate * 0.42 + dSpend * 0.18, 2),
       q2CreditGap: roundTo(-dRate * 0.24 + dSpend * 0.28 + dLtv * 0.03, 2),
-      q4CoreCpi: roundTo(-dRate * 0.31 + dSpend * 0.16 + dLtv * 0.015, 2)
+      q4CoreCpi: roundTo(-dRate * 0.31 + dSpend * 0.16 + dLtv * 0.015, 2),
+      queue: {
+        rT: roundTo(rT, 2),
+        rLag1: roundTo(rLag1, 2),
+        rLag2: roundTo(rLag2, 2),
+        qTCreditGap: qTCreditGap,
+        qTInflation: qTInflation,
+        qT1CreditGap: qT1CreditGap,
+        qT1Inflation: qT1Inflation,
+        depth: Math.max(1, depth)
+      }
     };
   }
 
@@ -788,7 +873,7 @@
    */
   function stepMacro(prevState, policy, institutional, shockEffect, householdSummary, prevGuidance) {
     var s = sanitizeState(prevState);
-    var p = policy;
+    var p = sanitizePolicy(policy);
     var inst = institutional || { cbIndependence: 65, fiscalCredibility: 65, ruleOfLaw: 65 };
     var sh = shockEffect || { inflationShock: 0, growthShock: 0, fxShockPct: 0, cdsShock: 0, reserveShock: 0, budgetShock: 0 };
 
@@ -935,6 +1020,15 @@
     var baseTaxWedge = (inst && isFinite(Number(inst.initialTaxWedge))) ? Number(inst.initialTaxWedge) : ((initPolRef && isFinite(Number(initPolRef.taxWedge))) ? Number(initPolRef.taxWedge) : 30.0);
     var corpTaxDrag = (p.corpTaxRate - baseCorpTax) * 0.115;
     var taxWedgeDrag = (p.taxWedge - baseTaxWedge) * 0.045;
+    var baseExcise = (inst && isFinite(Number(inst.initialExciseTaxRate))) ? Number(inst.initialExciseTaxRate) : ((initPolRef && isFinite(Number(initPolRef.exciseTaxRate))) ? Number(initPolRef.exciseTaxRate) : 18.0);
+    var baseWealth = (inst && isFinite(Number(inst.initialWealthTaxRate))) ? Number(inst.initialWealthTaxRate) : ((initPolRef && isFinite(Number(initPolRef.wealthTaxRate))) ? Number(initPolRef.wealthTaxRate) : 15.0);
+    var baseFxDepTax = (inst && isFinite(Number(inst.initialFxDepositTaxRate))) ? Number(inst.initialFxDepositTaxRate) : ((initPolRef && isFinite(Number(initPolRef.fxDepositTaxRate))) ? Number(initPolRef.fxDepositTaxRate) : 5.0);
+    var dExcise = p.exciseTaxRate - baseExcise;
+    var dWealth = p.wealthTaxRate - baseWealth;
+    var dFxDepTax = p.fxDepositTaxRate - baseFxDepTax;
+    var exciseDrag = dExcise * 0.055;
+    var wealthInvDrag = dWealth * 0.065 + Math.pow(Math.max(0, p.wealthTaxRate - 30.0), 1.25) * 0.055;
+    var capitalFlowFriction = roundTo(clamp(Math.max(0, p.fxDepositTaxRate - 15.0) * 0.018 + Math.max(0, p.wealthTaxRate - 30.0) * 0.012, 0.0, 1.0), 3);
     // v1.8.1 (E2) + v1.8.3 (K3): Smooth continuous HANK stress & macro-prudential credit-consumption channel
     var hhStressDrag = (householdSummary && isFinite(Number(householdSummary.avgStress)))
       ? -((Number(householdSummary.avgStress) - 24.0) / 42.0) * 2.15 : 0;
@@ -960,7 +1054,7 @@
     var activeDisinf = (realRate >= 0 && Number(s.prevInflationDelta || 0) <= 0.1);
     var inflMacroDrag = Math.min(2.1, Math.max(0, s.inflation - 15.0) * (activeDisinf ? 0.024 : 0.055)) + Math.min(1.4, Math.max(0, s.cds - 650) / 560.0);
     var effFiscalImpulse = fiscalImpulse * (s.inflation > 18.0 || s.cds > 700 ? 0.48 : 1.0);
-    var nextOutputGap = clamp(0.56 * s.outputGap - 0.16 * (laggedRealRate - rStar) + effFiscalImpulse + 0.46 * creditImpulse + bondDemandImpulse - corpTaxDrag + hhMod + trustCrisisDrag - inflMacroDrag + tariffDemandDrag * 0.45 + 0.16 * dSub * 0.24 + structuralDividend * 0.22 + (sh.growthShock || 0), -11.0, 9.0);
+    var nextOutputGap = clamp(0.56 * s.outputGap - 0.16 * (laggedRealRate - rStar) + effFiscalImpulse + 0.46 * creditImpulse + bondDemandImpulse - corpTaxDrag - exciseDrag - wealthInvDrag + hhMod + trustCrisisDrag - inflMacroDrag + tariffDemandDrag * 0.45 + 0.16 * dSub * 0.24 + structuralDividend * 0.22 + (sh.growthShock || 0), -11.0, 9.0);
     var fiscalCredBoost = (s.debtGdp > 75 && p.govSpending <= (inst && isFinite(Number(inst.initialGovSpending)) ? Number(inst.initialGovSpending) - 0.5 : 26.5) && realRate >= 0) ? 0.32 : 0;
     var potentialGrowth = 2.3 + 1.3 * lawCred - 0.012 * Math.max(0, s.debtGdp - 80) + structuralDividend * 0.38 + fiscalCredBoost;
     var nextGdpGrowth = clamp(potentialGrowth + 0.62 * (nextOutputGap - 0.35 * s.outputGap) + trustCrisisDrag * 0.65 - inflMacroDrag * 0.32 - 0.28 * taxWedgeDrag + (sh.growthShock || 0) * 0.55, -12.0, 11.0);
@@ -984,7 +1078,8 @@
     var effDeficitPressure = isReserveCcyStep ? (deficitPressure * 0.35) : deficitPressure;
     var effInflCds = Math.max(0, s.inflation - 6) * (isReserveCcyStep ? 2.6 : 5.8);
     var tariffCdsPen = Math.max(0, dTariff) * 3.5 + retaliationDrag * 22.0;
-    var targetCds = clamp(95 + effDebtPressure + effDeficitPressure + effReserveBuffer + recessionRiskPen + effInflCds + tariffCdsPen - credRelief + (sh.cdsShock || 0) + fg.cdsPenalty + mandateCdsPen + fxBurnCdsPen, minCdsFloor, 2200);
+    var fiscalTaxCdsPen = Math.max(0, p.wealthTaxRate - 28.0) * 4.5 + Math.max(0, p.fxDepositTaxRate - 18.0) * 3.8;
+    var targetCds = clamp(95 + effDebtPressure + effDeficitPressure + effReserveBuffer + recessionRiskPen + effInflCds + tariffCdsPen + fiscalTaxCdsPen - credRelief + (sh.cdsShock || 0) + fg.cdsPenalty + mandateCdsPen + fxBurnCdsPen, minCdsFloor, 2200);
     var nextCds = 0.65 * s.cds + 0.35 * targetCds + (sh.cdsShock || 0) * 0.45 + fg.cdsPenalty * 0.5 + mandateCdsPen * 0.5 + fxBurnCdsPen * 0.70;
     if (realRate < -4.0) nextCds += Math.abs(realRate + 4.0) * 6.5;
     if (taylorGap > 2.0 && taylorGap <= 14.0 && s.unemployment < 11.5) {
@@ -1011,12 +1106,13 @@
     var uipInfAnchor = isReserveCcyStep ? Math.max(2.0, Number(initRefTop.inflation || piTarget)) : 2.5;
     var uipRateAnchor = isReserveCcyStep ? Math.max(0.5, Number(initRefTop.policyRate || (piTarget + rStar))) : 4.0;
     var uipExpInf = 0.55 * expectedInflation + 0.45 * s.inflation;
-    var uipDep = ((uipExpInf - uipInfAnchor) / 4.0) * 0.52 - ((effectiveRate - uipRateAnchor) / 4.0) * 0.40 - rrDrag * 0.28 + ((nextCds - s.cds) / 100.0) * (isReserveCcyStep ? 0.85 : 1.7) + p.fxIntervention * fxIntUipCoef + bondOp * 0.13 + (sh.fxShockPct || 0);
+    var fxStopajUipAdj = (isReserveCcyStep ? 0.15 : 1.0) * (-clamp(dFxDepTax, -10.0, 14.0) * 0.09 + Math.max(0, p.fxDepositTaxRate - 22.0) * 0.08);
+    var uipDep = ((uipExpInf - uipInfAnchor) / 4.0) * 0.52 - ((effectiveRate - uipRateAnchor) / 4.0) * 0.40 - rrDrag * 0.28 + ((nextCds - s.cds) / 100.0) * (isReserveCcyStep ? 0.85 : 1.7) + p.fxIntervention * fxIntUipCoef + bondOp * 0.13 + fxStopajUipAdj + (sh.fxShockPct || 0);
     uipDep = clamp(uipDep, -8.5, 26.0);
     var nextFxRate = s.fxRate * (1 + uipDep / 100.0);
     var nextReer = clamp(s.reer * (1 + ((s.inflation - uipInfAnchor) / 400.0) - (uipDep / 100.0)), 48.0, 150.0);
 
-    var capitalFlow = clamp(0.16 * realRate - (nextCds - 200) / 290 + 1.6 * lawCred + structuralDividend * 0.35 - (sh.cdsShock || 0) / 95, -12.0, 12.0);
+    var capitalFlow = clamp(0.16 * realRate - (nextCds - 200) / 290 + 1.6 * lawCred + structuralDividend * 0.35 - Math.max(0, p.wealthTaxRate - 28.0) * 0.12 - capitalFlowFriction * 3.5 - (sh.cdsShock || 0) / 95, -12.0, 12.0);
     var initFxResVal = Number(initRefTop.fxReserves || s.fxReserves || 100.0);
     var resFloor = isReserveCcyStep ? Math.max(40.0, initFxResVal * 0.35) : 3.0;
     var nextFxReserves = clamp(s.fxReserves + (isReserveCcyStep ? p.fxIntervention * 0.35 : p.fxIntervention) + capitalFlow * 0.8 + s.currentAccount * (isReserveCcyStep ? 0.15 : 0.42) + (sh.reserveShock || 0), resFloor, 5000.0);
@@ -1027,7 +1123,8 @@
     var fxPassThrough = Math.max(-1.8, uipDep) * (0.26 + 0.14 * (1 - cbCred));
     var demandPull = 0.32 * nextOutputGap;
     var tariffCostPush = Math.max(0, dTariff) * 0.14 - Math.max(0, -dTariff) * 0.05;
-    var costPush = 0.045 * (p.taxWedge - baseTaxWedge) + 0.035 * (p.corpTaxRate - baseCorpTax) + tariffCostPush;
+    var exciseCostPush = dExcise * 0.19;
+    var costPush = 0.045 * (p.taxWedge - baseTaxWedge) + 0.035 * (p.corpTaxRate - baseCorpTax) + tariffCostPush + exciseCostPush;
     var rawBrake = -0.18 * clamp(laggedRealRate - rStar, -8, 16) * (0.60 + 0.40 * cbCred);
     var lowInfTaper = (rawBrake < 0) ? clamp((s.inflation - (piTarget - 0.5)) / 3.5, 0.28, 1.0) : 1.0;
     var monetaryBrake = rawBrake * lowInfTaper;
@@ -1075,7 +1172,11 @@
     var initCorpT = (inst && isFinite(Number(inst.initialCorpTaxRate))) ? Number(inst.initialCorpTaxRate) : p.corpTaxRate;
     var lafferWedgeDrag = (Math.pow(Math.max(0, p.taxWedge - 42.0), 1.35) - Math.pow(Math.max(0, initTaxW - 42.0), 1.35)) * 0.16;
     var lafferCorpDrag = (Math.pow(Math.max(0, p.corpTaxRate - 32.0), 1.35) - Math.pow(Math.max(0, initCorpT - 32.0), 1.35)) * 0.18;
-    var dTaxRev = 0.22 * (p.taxWedge - initTaxW) + 0.19 * (p.corpTaxRate - initCorpT) - lafferWedgeDrag - lafferCorpDrag + 0.15 * nextOutputGap;
+    var lafferWealthDrag = (Math.pow(Math.max(0, p.wealthTaxRate - 32.0), 1.30) - Math.pow(Math.max(0, baseWealth - 32.0), 1.30)) * 0.10;
+    var exciseRev = 0.14 * dExcise;
+    var wealthRev = 0.12 * dWealth - lafferWealthDrag;
+    var fxDepTaxRev = 0.055 * dFxDepTax;
+    var dTaxRev = 0.22 * (p.taxWedge - initTaxW) + 0.19 * (p.corpTaxRate - initCorpT) + exciseRev + wealthRev + fxDepTaxRev - lafferWedgeDrag - lafferCorpDrag + 0.15 * nextOutputGap;
     var govSpendPassThrough = 0.68 - 0.10 * highInfFiscalW;
     var rqSubsidyCost = (rqVal - 4.0) * 0.035;
     var nextPrimaryBalance = clamp(initPB + dTaxRev - govSpendPassThrough * (p.govSpending - initGovAnchor) - (exportSubsidy - 2.0) * 0.11 - rqSubsidyCost + (tariffRevGdp - 0.54) + (sh.budgetShock || 0), -14.0, 10.0);
@@ -1124,8 +1225,24 @@
     var nextNpl = clamp(s.npl + nplDrift, 0.6, 32.0);
     var effectiveCarNim = (nextCds > 350 || nextNpl > 6.0) ? Math.min(nextNim, 3.1) : Math.min(nextNim, 5.4);
     var recapCushion = (nextNpl > s.npl + 0.5) ? 0 : (1.22 * shieldStrength * sigFn((12.5 - s.car) / 1.5) * sigFn((1150.0 - nextCds) / 160.0));
+    var netDepositRate = roundTo(clamp(nextDepositRate * (1.0 - p.fxDepositTaxRate / 100.0), 0.05, 75.0), 2);
+    var netRealDepRate = roundTo(netDepositRate - expectedInflation, 2);
+    var dRateJump = Math.max(0, effectiveRate - prevEffRate);
+    var bondDurationYrs = clamp(3.2 + Math.max(0, s.debtGdp - 45.0) * 0.025 + Math.max(0, Number(p.bondOperation || 0)) * 0.08, 2.0, 6.5);
+    var bondDurationRisk = roundTo(clamp(dRateJump * bondDurationYrs * 0.085, 0.0, 4.8), 2);
+    var fxOpenShare = isReserveCcyStep ? 0.04 : clamp(0.08 + Number(s.dollarizationRate || 0.25) * 0.28 + Math.max(0, 6.0 - s.reserveMonths) * 0.015, 0.05, 0.35);
+    var fxOpenPosition = roundTo(clamp(Math.max(0, uipDep) * fxOpenShare * 0.42, 0.0, 4.0), 2);
     var nplStockProvisionDrag = Math.max(0, nextNpl - 6.0) * (0.20 - 0.11 * shieldStrength);
-    var nextCar = clamp(s.car + (effectiveCarNim - 2.4) * 0.11 + recapCushion - Math.max(0, nextNpl - s.npl) * (0.52 - 0.12 * shieldStrength) - nplStockProvisionDrag, 4.5, 22.0);
+    var nextCar = clamp(s.car + (effectiveCarNim - 2.4) * 0.11 + recapCushion - Math.max(0, nextNpl - s.npl) * (0.52 - 0.12 * shieldStrength) - nplStockProvisionDrag - bondDurationRisk - fxOpenPosition, 4.5, 22.0);
+    var stopajDolEffect = (isReserveCcyStep ? 0.15 : 1.0) * (-clamp(dFxDepTax, -10.0, 15.0) * 0.0065 + Math.max(0, p.fxDepositTaxRate - 25.0) * 0.003);
+    var targetDollar = isReserveCcyStep
+      ? clamp(0.04 + stopajDolEffect * 0.2, 0.02, 0.15)
+      : clamp(0.24 + Math.max(0, -realRate) * 0.009 + Math.max(0, 62 - nextTrustIndex) * 0.005 + Math.max(0, uipDep) * 0.010 + stopajDolEffect, 0.05, 0.85);
+    var nextDollarization = roundTo(clamp(0.65 * Number(s.dollarizationRate || (isReserveCcyStep ? 0.04 : 0.28)) + 0.35 * targetDollar, 0.02, 0.85), 3);
+    var hhStressNow = (householdSummary && isFinite(Number(householdSummary.avgStress))) ? Number(householdSummary.avgStress) : (100 - nextTrustIndex);
+    var targetPrecSav = clamp(0.08 + Math.max(0, nextUnemployment - 5.0) * 0.012 + Math.max(0, hhStressNow - 40.0) * 0.0022 + Math.max(0, 58 - nextTrustIndex) * 0.0018, 0.04, 0.42);
+    var nextPrecSaving = roundTo(clamp(0.65 * Number(s.precautionarySaving || 0.12) + 0.35 * targetPrecSav, 0.02, 0.45), 3);
+    var nextGini = roundTo(clamp(s.gini + dExcise * 0.0012 - dWealth * 0.0022 + Math.max(0, nextInflation - s.inflation) * 0.0005, 0.20, 0.70), 3);
     var nextPmi = clamp(50.0 + nextOutputGap * 1.4 - 0.11 * (p.corpTaxRate - 22) + 0.45 * creditImpulse, 30.0, 66.0);
 
     // FAZ 5 (v1.0): Optional Political Economy & Feasibility Layer (active only when toggled ON)
@@ -1167,7 +1284,7 @@
 
     var nextState = sanitizeState({
       inflation: nextInflation, gdp: nextGdp, gdpGrowth: nextGdpGrowth, outputGap: nextOutputGap,
-      policyRate: p.policyRate, debtGdp: nextDebtGdp, gini: s.gini, cds: nextCds,
+      policyRate: p.policyRate, debtGdp: nextDebtGdp, gini: nextGini, cds: nextCds,
       unemployment: nextUnemployment, budgetBalance: nextBudgetBalance, primaryBalance: nextPrimaryBalance,
       fxRate: nextFxRate, reer: nextReer, fxReserves: nextFxReserves, reserveMonths: nextReserveMonths,
       depositRate: nextDepositRate, currentAccount: nextCA, nim: nextNim, npl: nextNpl, car: nextCar,
@@ -1186,7 +1303,13 @@
       transmissionBroken: transmissionBroken,
       effectiveRate: roundTo(effectiveRate, 2),
       expectedInflation: roundTo(expectedInflation, 2),
-      isReserveCurrency: isReserveCcyStep
+      isReserveCurrency: isReserveCcyStep,
+      bondDurationRisk: bondDurationRisk,
+      fxOpenPosition: fxOpenPosition,
+      dollarizationRate: nextDollarization,
+      precautionarySaving: nextPrecSaving,
+      capitalFlowFriction: capitalFlowFriction,
+      netDepositRate: netDepositRate
     });
     nextState.prevInflationDelta = roundTo(nextInflation - s.inflation, 2);
     var terminalCollapse = evaluateTerminalCollapse(nextState, inst && inst.initialState ? inst.initialState : null, inst);
@@ -1231,7 +1354,19 @@
         structuralDividend: structuralDividend,
         mandateBreach: mandateBreach,
         mandateNoteTr: mandateNoteTr,
-        mandateNoteEn: mandateNoteEn
+        mandateNoteEn: mandateNoteEn,
+        exciseCostPush: roundTo(exciseCostPush, 2),
+        netDepositRate: netDepositRate,
+        netRealDepRate: netRealDepRate,
+        bondDurationRisk: bondDurationRisk,
+        bondDurationYrs: roundTo(bondDurationYrs, 2),
+        fxOpenPosition: fxOpenPosition,
+        dollarizationRate: nextDollarization,
+        precautionarySaving: nextPrecSaving,
+        capitalFlowFriction: capitalFlowFriction,
+        laggedRealRate: roundTo(laggedRealRate, 2),
+        transmissionQueue: computeTransmissionLags(null, p, nextState, { realRate: realRate }).queue,
+        policyCoordination: computePolicyCoordination(nextState, p, initPolRef || { govSpending: initGovAnchor, policyRate: s.policyRate })
       }
     };
   }
@@ -1911,6 +2046,8 @@
     generateProceduralCountry: generateProceduralCountry,
     computeInitialHealthRadar: computeInitialHealthRadar,
     sanitizeState: sanitizeState,
+    sanitizePolicy: sanitizePolicy,
+    computePolicyCoordination: computePolicyCoordination,
     generatePreHistory: generatePreHistory,
     checkPolicyGuards: checkPolicyGuards,
     evaluateForwardGuidance: evaluateForwardGuidance,

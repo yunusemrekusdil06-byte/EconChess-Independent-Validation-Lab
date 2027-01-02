@@ -42,6 +42,12 @@
     { key: 'exportSubsidy',   tr: 'İhracat Teşviki / İadesi (%)', en: 'Export Subsidy / Rebate (%)',  min: 0, max: 15, step: 0.5, unit: '%' }
   ];
 
+  var FISCAL_EXTRA_LEVERS = [
+    { key: 'exciseTaxRate',    tr: 'ÖTV — Akaryakıt ve Enerji (%)',                    en: 'Excise Tax — Fuel & Energy (%)',           min: 0, max: 45, step: 1, unit: '%', hintTr: 'Artırmak bütçeyi destekler ama mutfak ve enerji enflasyonunu yükseltir', hintEn: 'Raising lifts fiscal revenue but adds fuel & food cost-push inflation' },
+    { key: 'wealthTaxRate',    tr: 'Üst Dilim Gelir & Sermaye Kazancı Vergisi (%)',    en: 'Top-Bracket Income & Capital Gains (%)',   min: 0, max: 50, step: 1, unit: '%', hintTr: 'Artırmak gelir eşitsizliğini azaltır; aşırı oranlar yatırımı baskılar', hintEn: 'Raising lowers inequality; extreme rates weigh on investment and CDS' },
+    { key: 'fxDepositTaxRate', tr: 'Finansal İşlem ve Kambiyo/Mevduat Stopajı (%)',    en: 'FX Deposit & Financial Withholding (%)',   min: 0, max: 40, step: 1, unit: '%', hintTr: 'Döviz talebini ve dolarizasyonu frenler; aşırı oranlar sermaye sürtünmesi yaratır', hintEn: 'Curbs dollarization and FX demand; extreme rates create capital friction' }
+  ];
+
   function fmtPct(v, isEn, showPlus) {
     var n = Math.abs(Number(v)) < 0.05 ? 0 : Number(v);
     var sign = n < 0 ? '-' : ((showPlus && n > 0) ? '+' : '');
@@ -75,7 +81,7 @@
   function leverHtml(lv, app, isEn) {
     var maxQ = app.maxQuarters || 8;
     if (app.policy[lv.key] === undefined) {
-      app.policy[lv.key] = lv.key === 'tariffRate' ? 6.0 : (lv.key === 'exportSubsidy' ? 2.0 : (lv.key === 'bondOperation' ? 0.0 : (lv.key === 'rediscountQuota' ? 4.0 : lv.min)));
+      app.policy[lv.key] = lv.key === 'tariffRate' ? 6.0 : (lv.key === 'exportSubsidy' ? 2.0 : (lv.key === 'bondOperation' ? 0.0 : (lv.key === 'rediscountQuota' ? 4.0 : (lv.key === 'exciseTaxRate' ? 18.0 : (lv.key === 'wealthTaxRate' ? 15.0 : (lv.key === 'fxDepositTaxRate' ? 5.0 : lv.min))))));
     }
     if (lv.key === 'rediscountQuota' && Number(app.policy[lv.key]) > 20) {
       app.policy[lv.key] = Math.min(20, Math.round((Number(app.policy[lv.key]) / 15) * 2) / 2);
@@ -140,7 +146,7 @@
   }
 
   function applyLeverChange(app, key, rawVal) {
-    var all = MAIN_LEVERS.concat(ADV_LEVERS).concat(TRADE_LEVERS);
+    var all = MAIN_LEVERS.concat(ADV_LEVERS).concat(TRADE_LEVERS).concat(FISCAL_EXTRA_LEVERS);
     var lv = all.find(function (x) { return x.key === key; });
     if (!lv) return;
     var dec = lv.step < 1 ? (lv.step === 0.25 ? 2 : 1) : 0;
@@ -239,22 +245,45 @@
         };
       }
     }
+    var mfEl = document.getElementById('monetary-fiscal-conflict-card');
+    if (mfEl && root.EconChessMath && typeof root.EconChessMath.computePolicyCoordination === 'function') {
+      var isEnMf = app.lang === 'en';
+      var coord = root.EconChessMath.computePolicyCoordination(app.currentState, app.policy, app.baselinePolicy || app.currentState);
+      var stCls = coord.status === 'fiscal_dominance'
+        ? 'text-rose-300 border-rose-500/45 bg-rose-500/15'
+        : (coord.status === 'friction' ? 'text-amber-300 border-amber-500/45 bg-amber-500/15' : 'text-emerald-300 border-emerald-500/45 bg-emerald-500/15');
+      var stLbl = coord.status === 'fiscal_dominance'
+        ? (isEnMf ? 'Fiscal Dominance' : 'Mali Baskınlık')
+        : (coord.status === 'friction' ? (isEnMf ? 'Friction' : 'Sürtünme') : (isEnMf ? 'Aligned' : 'Uyumlu'));
+      mfEl.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">' +
+        '<span class="text-[10px] font-bold uppercase tracking-wider text-slate-200 break-words">' + (isEnMf ? 'Monetary–Fiscal Coordination' : 'Para–Maliye Çatışma Göstergesi') + '</span>' +
+        '<span class="text-[9.5px] font-mono-ec font-bold px-2 py-0.5 rounded-full border shrink-0 ' + stCls + '">' + stLbl + ' • ' + coord.score + '/100</span>' +
+        '</div>' +
+        '<p class="text-[10px] text-slate-300 leading-snug break-words">' + (isEnMf ? coord.descEn : coord.descTr) + '</p>';
+    }
   }
 
   function renderTransmissionLagBar(app) {
     var el = document.getElementById('transmission-lag-bar');
     if (!el) return;
     var prevPol = app.history.length ? app.history[app.history.length - 1].policy : app.policy;
-    var lags = root.EconChessMath.computeTransmissionLags(prevPol, app.policy);
+    var lags = root.EconChessMath.computeTransmissionLags(prevPol, app.policy, app.currentState || {});
+    var q = lags.queue || { qTCreditGap: 0, qTInflation: 0, qT1CreditGap: 0, qT1Inflation: 0 };
     var isEn = app.lang === 'en';
+    var ppUnit = isEn ? 'pp' : 'p';
     el.innerHTML =
-      '<div class="flex items-center justify-between text-[9px] font-mono-ec text-slate-400 mb-1">' +
+      '<div class="flex flex-wrap items-center justify-between gap-1 text-[9px] font-mono-ec text-slate-400 mb-1">' +
       '<span>' + (isEn ? '2-QUARTER TRANSMISSION LAG' : '2 ÇEYREKLİK AKTARIM GECİKMESİ') + '</span>' +
-      '<span class="text-[#F1D592]">' + (isEn ? '1st: 20% • 2nd: 50% • 3rd: 30%' : '1. Çeyrek: %20 • 2. Çeyrek: %50 • 3. Çeyrek: %30') + '</span></div>' +
-      '<div class="grid grid-cols-3 gap-1 text-center font-mono-ec text-[9px]">' +
-      '<div class="rounded bg-[#070B14]/60 border border-slate-700/60 py-1"><div class="text-slate-400">' + (isEn ? '1st FX/CDS' : '1. Ç Kur/CDS') + '</div><div class="' + (lags.q1FxCds <= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + (lags.q1FxCds >= 0 ? '+' : '') + lags.q1FxCds + '</div></div>' +
-      '<div class="rounded bg-[#070B14]/60 border border-slate-700/60 py-1"><div class="text-slate-400">' + (isEn ? '2nd Credit' : '2. Ç Kredi') + '</div><div class="text-[#58A6FF]">' + (lags.q2CreditGap >= 0 ? '+' : '') + lags.q2CreditGap + '</div></div>' +
-      '<div class="rounded bg-[#070B14]/60 border border-slate-700/60 py-1"><div class="text-slate-400">' + (isEn ? '3rd+ Core' : '3. Ç+ Çekirdek') + '</div><div class="' + (lags.q4CoreCpi <= 0 ? 'text-emerald-400' : 'text-amber-300') + '">' + (lags.q4CoreCpi >= 0 ? '+' : '') + lags.q4CoreCpi + '</div></div>' +
+      '<span class="text-[#F1D592]">' + (isEn ? '1st: 25% • 2nd: 45% • 3rd: 30%' : '1. Ç: %25 • 2. Ç: %45 • 3. Ç: %30') + '</span></div>' +
+      '<div class="grid grid-cols-3 gap-1 text-center font-mono-ec text-[9px] min-w-0">' +
+      '<div class="rounded ec-subcard py-1 px-1 min-w-0"><div class="text-slate-400 truncate">' + (isEn ? '1st FX/CDS' : '1. Ç Kur/CDS') + '</div><div class="' + (lags.q1FxCds <= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + (lags.q1FxCds >= 0 ? '+' : '') + lags.q1FxCds + '</div></div>' +
+      '<div class="rounded ec-subcard py-1 px-1 min-w-0"><div class="text-slate-400 truncate">' + (isEn ? '2nd Credit' : '2. Ç Kredi') + '</div><div class="text-[#58A6FF]">' + (lags.q2CreditGap >= 0 ? '+' : '') + lags.q2CreditGap + '</div></div>' +
+      '<div class="rounded ec-subcard py-1 px-1 min-w-0"><div class="text-slate-400 truncate">' + (isEn ? '3rd+ Core' : '3. Ç+ Çekirdek') + '</div><div class="' + (lags.q4CoreCpi <= 0 ? 'text-emerald-400' : 'text-amber-300') + '">' + (lags.q4CoreCpi >= 0 ? '+' : '') + lags.q4CoreCpi + '</div></div>' +
+      '</div>' +
+      '<div id="transmission-lag-queue" class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-1.5 pt-1.5 border-t border-slate-700/40 text-[9px] font-mono-ec min-w-0">' +
+      '<div class="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded ec-subcard min-w-0"><span class="text-slate-400 truncate">' + (isEn ? 'Queue T (CPI / Credit)' : 'Kuyruk T (TÜFE / Kredi)') + '</span><span class="text-slate-200 shrink-0">' + (q.qTInflation >= 0 ? '+' : '') + q.qTInflation + ppUnit + ' / ' + (q.qTCreditGap >= 0 ? '+' : '') + q.qTCreditGap + ppUnit + '</span></div>' +
+      '<div class="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded ec-subcard min-w-0"><span class="text-slate-400 truncate">' + (isEn ? 'Queue T+1 (Carried)' : 'Kuyruk T+1 (Taşınan)') + '</span><span class="text-cyan-300 shrink-0">' + (q.qT1Inflation >= 0 ? '+' : '') + q.qT1Inflation + ppUnit + ' / ' + (q.qT1CreditGap >= 0 ? '+' : '') + q.qT1CreditGap + ppUnit + '</span></div>' +
       '</div>';
   }
 
@@ -377,6 +406,8 @@
       rb.addEventListener('click', function () { applyLeverChange(app, rb.getAttribute('data-lever-reset'), 0); });
     });
     if (advEl) advEl.innerHTML = ADV_LEVERS.map(function (lv) { return leverHtml(lv, app, isEn); }).join('');
+    var fiscalEl = document.getElementById('cockpit-fiscal-levers');
+    if (fiscalEl) fiscalEl.innerHTML = FISCAL_EXTRA_LEVERS.map(function (lv) { return leverHtml(lv, app, isEn); }).join('');
     var tradeEl = document.getElementById('cockpit-trade-levers');
     if (tradeEl) {
       var stTr = app.currentState || {};
@@ -405,7 +436,7 @@
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-lever-step');
         var dir = parseInt(btn.getAttribute('data-dir'), 10);
-        var all = MAIN_LEVERS.concat(ADV_LEVERS).concat(TRADE_LEVERS);
+        var all = MAIN_LEVERS.concat(ADV_LEVERS).concat(TRADE_LEVERS).concat(FISCAL_EXTRA_LEVERS);
         var lv = all.find(function (x) { return x.key === key; });
         if (!lv) return;
         applyLeverChange(app, key, Number(app.policy[key] || 0) + dir * lv.step);
@@ -577,6 +608,7 @@
         '</div>' +
         '</div>' +
         '<p class="text-[12.5px] text-slate-100 leading-relaxed pl-0.5">' + p.quote + '</p>' +
+        ((p.basketImpactTr || p.basketImpactEn) ? ('<div data-agent-basket="' + idx + '" class="ec-subcard rounded-lg px-2.5 py-1.5 text-[10.5px] text-slate-200 leading-snug break-words"><span class="font-semibold text-amber-300">' + (isEn ? 'Real Basket Impact: ' : 'Somut Sepet Etkisi: ') + '</span>' + (isEn ? p.basketImpactEn : p.basketImpactTr) + '</div>') : '') +
         '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1.5 border-t border-slate-700/40">' +
         '<span class="text-[10.5px] text-slate-400 leading-snug">' + (isEn ? 'Channel: ' : 'Etki Kanalı: ') + '<span class="text-slate-200 font-medium">' + (isEn ? p.driverEn : p.driverTr) + '</span></span>' +
         '<span class="text-[10.5px] font-mono-ec text-[#67E8F9] shrink-0 font-semibold ml-auto">' + (isEn ? 'Balance Sheet & Trace >' : 'Bilanço & Detay >') + '</span>' +
@@ -612,6 +644,20 @@
         '<div class="rounded-lg bg-[#070B14]/65 border border-slate-700/60 py-1.5 px-2">' +
         '<div class="flex items-center justify-center gap-1 text-[9.5px] text-slate-300 font-sans"><span>' + (isEn ? 'Capital Flow' : 'Sermaye Akımı') + '</span><button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="capitalFlow" aria-label="Capital Flow Info">i</button></div>' +
         '<div class="text-[12px] font-bold ' + (s.capitalFlow >= 0 ? 'text-emerald-400' : 'text-rose-400') + ' mt-0.5">' + (s.capitalFlow >= 0 ? '+' : '') + Number(s.capitalFlow).toFixed(1) + '</div></div>' +
+        '<div id="cockpit-bank-duration-fx" class="col-span-2 grid grid-cols-2 gap-1.5 mt-0.5">' +
+        '<div class="rounded-lg ec-subcard py-1.5 px-2 min-w-0">' +
+        '<div class="text-[9px] text-slate-400 font-sans truncate">' + (isEn ? 'Bond Duration Risk' : 'Tahvil Faiz Riski') + '</div>' +
+        '<div class="text-[11px] font-bold ' + (Number(s.bondDurationRisk || 0) >= 1.0 ? 'text-rose-400' : (Number(s.bondDurationRisk || 0) >= 0.35 ? 'text-amber-300' : 'text-emerald-400')) + '">-' + Number(s.bondDurationRisk || 0).toFixed(2) + (isEn ? 'pp' : 'p') + '</div></div>' +
+        '<div class="rounded-lg ec-subcard py-1.5 px-2 min-w-0">' +
+        '<div class="text-[9px] text-slate-400 font-sans truncate">' + (isEn ? 'FX Mismatch' : 'Kur Uyumsuzluğu') + '</div>' +
+        '<div class="text-[11px] font-bold ' + (Number(s.fxOpenPosition || 0) >= 0.8 ? 'text-rose-400' : (Number(s.fxOpenPosition || 0) >= 0.25 ? 'text-amber-300' : 'text-emerald-400')) + '">-' + Number(s.fxOpenPosition || 0).toFixed(2) + (isEn ? 'pp' : 'p') + '</div></div>' +
+        '<div class="rounded-lg ec-subcard py-1.5 px-2 min-w-0">' +
+        '<div class="text-[9px] text-slate-400 font-sans truncate">' + (isEn ? 'Dollarization (E7)' : 'Dolarizasyon (E7)') + '</div>' +
+        '<div class="text-[11px] font-bold text-amber-300">' + fmtPct(Number(s.dollarizationRate !== undefined ? s.dollarizationRate : 0.25) * 100, isEn, false) + '</div></div>' +
+        '<div class="rounded-lg ec-subcard py-1.5 px-2 min-w-0">' +
+        '<div class="text-[9px] text-slate-400 font-sans truncate">' + (isEn ? 'Precautionary Sav.' : 'İhtiyati Tasarruf') + '</div>' +
+        '<div class="text-[11px] font-bold text-sky-300">' + fmtPct(Number(s.precautionarySaving !== undefined ? s.precautionarySaving : 0.12) * 100, isEn, false) + '</div></div>' +
+        '</div>' +
         (function () {
           var hh = app && app.households ? app.households : null;
           var trIdx = Math.round(s.trustIndex !== undefined ? s.trustIndex : (s.credibility || 65));
@@ -1829,6 +1875,11 @@
     if (tradeToggle && tradeWrap) {
       tradeToggle.addEventListener('click', function () { tradeWrap.classList.toggle('hidden'); });
     }
+    var fiscalToggle = document.getElementById('btn-toggle-fiscal-levers');
+    var fiscalWrap = document.getElementById('cockpit-fiscal-levers');
+    if (fiscalToggle && fiscalWrap) {
+      fiscalToggle.addEventListener('click', function () { fiscalWrap.classList.toggle('hidden'); });
+    }
 
     document.querySelectorAll('[data-guidance]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1878,6 +1929,7 @@
     MAIN_LEVERS: MAIN_LEVERS,
     ADV_LEVERS: ADV_LEVERS,
     TRADE_LEVERS: TRADE_LEVERS,
+    FISCAL_EXTRA_LEVERS: FISCAL_EXTRA_LEVERS,
     KPI_SPECS: KPI_SPECS,
     renderCockpit: renderCockpit,
     renderPersonas: renderPersonas,

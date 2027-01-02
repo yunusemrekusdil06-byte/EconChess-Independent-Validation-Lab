@@ -49,8 +49,20 @@
         spread: Number(st.commercialLoanRate || 0) - Number(st.policyRate || 0),
         car: Number(st.car || 16),
         npl: Number(st.npl || 2.5),
+        bondDurationRisk: Number(st.bondDurationRisk || 0),
+        fxOpenPosition: Number(st.fxOpenPosition || 0),
         credibility: Math.round(cred)
       },
+      sfc: (function () {
+        var sGov = Number(budget.toFixed(2));
+        var sRow = Number((-caPct).toFixed(2));
+        var bankValLoss = Number(((Number(st.bondDurationRisk || 0) + Number(st.fxOpenPosition || 0)) * 0.18).toFixed(2));
+        var sPrivateTotal = -(sGov + sRow);
+        var sBank = -bankValLoss;
+        var sHh = Number((sPrivateTotal - sBank).toFixed(2));
+        var leak = Number((sHh + sBank + sGov + sRow).toFixed(4));
+        return { sHh: sHh, sBank: sBank, sGov: sGov, sRow: sRow, sfcLeakage: leak };
+      })(),
       decomp: {
         pi: pi,
         inertiaPct: wInertia, inertiaPp: (pi * wInertia) / 100,
@@ -130,6 +142,10 @@
       '<div class="flex justify-between"><span>' + (isEn ? 'Loan Spread:' : 'Kredi Makası:') + '</span><b class="text-[#67E8F9]">+' + d.monetary.spread.toFixed(1) + 'p</b></div>' +
       '<div class="flex justify-between"><span>' + (isEn ? 'Bank Capital:' : 'Sermaye Yet.:') + '</span><b class="text-slate-100">%' + d.monetary.car.toFixed(1) + '</b></div>' +
       '<div class="flex justify-between"><span>' + (isEn ? 'Bad Loans:' : 'Takipteki Kredi:') + '</span><b class="' + (d.monetary.npl > 6 ? 'text-rose-400' : 'text-slate-100') + '">%' + d.monetary.npl.toFixed(1) + '</b></div>' +
+      '<div id="macro-bank-duration-fx" class="col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1.5 mt-0.5 border-t border-slate-700/40">' +
+      '<div class="flex justify-between gap-1"><span>' + (isEn ? 'Bond Duration Risk:' : 'Tahvil Faiz Riski:') + '</span><b class="' + (d.monetary.bondDurationRisk >= 1.0 ? 'text-rose-400' : (d.monetary.bondDurationRisk >= 0.35 ? 'text-amber-300' : 'text-emerald-400')) + '">-' + d.monetary.bondDurationRisk.toFixed(2) + (isEn ? 'pp' : 'p') + '</b></div>' +
+      '<div class="flex justify-between gap-1"><span>' + (isEn ? 'FX Mismatch:' : 'Kur Uyumsuzluğu:') + '</span><b class="' + (d.monetary.fxOpenPosition >= 0.8 ? 'text-rose-400' : (d.monetary.fxOpenPosition >= 0.25 ? 'text-amber-300' : 'text-emerald-400')) + '">-' + d.monetary.fxOpenPosition.toFixed(2) + (isEn ? 'pp' : 'p') + '</b></div>' +
+      '</div>' +
       '</div></div>' +
 
       '</div>' +

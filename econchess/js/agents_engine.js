@@ -199,6 +199,7 @@
         sumDebt: 0,
         sumWealth: 0,
         sumMutfak: 0,
+        sumFoodShare: 0,
         sumHs: 0,
         unempCount: 0,
         defCount: 0
@@ -221,6 +222,7 @@
       b.sumDebt += Number(a.debtStock || 0);
       b.sumWealth += Number(a.liquidWealth || 50);
       b.sumMutfak += Number(a.mutfakEnflasyonu || 0);
+      b.sumFoodShare += Number(a.foodEnergyShare || 0.35);
       b.sumHs += Number(getAgentHighStress(a));
       if (a.emp === 0) b.unempCount += 1;
       if (a.def === 1) b.defCount += 1;
@@ -246,6 +248,7 @@
         debtStock: roundTo(bk.sumDebt / cnt, 1),
         liquidWealth: roundTo(bk.sumWealth / cnt, 1),
         mutfakEnflasyonu: roundTo(bk.sumMutfak / cnt, 1),
+        foodEnergyShare: roundTo(bk.sumFoodShare / cnt, 3),
         highStressStreak: Math.round(bk.sumHs / cnt),
         unempRate: roundTo((bk.unempCount / cnt) * 100, 1),
         defaultRate: roundTo((bk.defCount / cnt) * 100, 1)
@@ -269,6 +272,11 @@
     var rr = Number(pol.tlReserveReq !== undefined ? pol.tlReserveReq : 10);
     var ltv = Number(pol.ltvLimit !== undefined ? pol.ltvLimit : 70);
     var dstiLim = Number(pol.dstiLimit !== undefined ? pol.dstiLimit : 42);
+    var exciseT = Number(pol.exciseTaxRate !== undefined ? pol.exciseTaxRate : 18);
+    var wealthT = Number(pol.wealthTaxRate !== undefined ? pol.wealthTaxRate : 15);
+    var fxDepT = Number(pol.fxDepositTaxRate !== undefined ? pol.fxDepositTaxRate : 5);
+    var dExciseA = exciseT - 18.0;
+    var dWealthA = wealthT - 15.0;
     var tar = Number(pol.tariffRate !== undefined ? pol.tariffRate : 6);
     var sub = Number(pol.exportSubsidy !== undefined ? pol.exportSubsidy : 2);
     var bondOp = Number(pol.bondOperation || 0);
@@ -575,6 +583,11 @@
     var sub = Number(pol.exportSubsidy !== undefined ? pol.exportSubsidy : 2);
     var ltv = Number(pol.ltvLimit !== undefined ? pol.ltvLimit : 70);
     var dstiLim = Number(pol.dstiLimit !== undefined ? pol.dstiLimit : 42);
+    var exciseT = Number(pol.exciseTaxRate !== undefined ? pol.exciseTaxRate : 18);
+    var wealthT = Number(pol.wealthTaxRate !== undefined ? pol.wealthTaxRate : 15);
+    var fxDepT = Number(pol.fxDepositTaxRate !== undefined ? pol.fxDepositTaxRate : 5);
+    var dExciseA = exciseT - 18.0;
+    var dWealthA = wealthT - 15.0;
 
     for (var i = 0; i < n; i++) {
       var a = agents[i];
@@ -605,7 +618,8 @@
       var foodFxPush = fxAsym * a.foodEnergyShare + Math.max(0, tar - 6) * a.foodEnergyShare * 0.55;
       var trustWedge = Math.max(0, 55 - macroTrust) * 0.34 * a.foodEnergyShare;
       var macroFoodShock = (Math.sin(qNum * 1.15 + (((pop && pop.seed) || 2026) % 17) * 0.7) * 4.5 + Math.cos(qNum * 0.65) * 2.6) * a.foodEnergyShare;
-      var targetMutfak = pi * (0.68 + a.foodEnergyShare * 0.78) + foodFxPush + trustWedge + macroFoodShock + idioPriceNoise;
+      var exciseMutfakPush = dExciseA * a.foodEnergyShare * 0.48;
+      var targetMutfak = pi * (0.68 + a.foodEnergyShare * 0.78) + foodFxPush + exciseMutfakPush + trustWedge + macroFoodShock + idioPriceNoise;
       var prevMutfak = (typeof a.mutfakEnflasyonu === 'number' && isFinite(a.mutfakEnflasyonu)) ? a.mutfakEnflasyonu : pi;
       a.mutfakEnflasyonu = roundTo(clamp(0.32 * prevMutfak + 0.68 * targetMutfak, -4.0, 175.0), 1);
 
@@ -616,9 +630,9 @@
       else if (prevEmp === 0 && empState === 1) jobShock += (isLow ? 0.09 : 0.06);
 
       if (cid === 'A01') {
-        incMultDelta = (growth / 400.0) * 0.45 - ((a.mutfakEnflasyonu - pi * 0.65) / 100.0) * 0.45 + jobShock - (taxW - 30) * 0.0018 + Math.max(0, govS - 26) * 0.0025;
+        incMultDelta = (growth / 400.0) * 0.45 - ((a.mutfakEnflasyonu - pi * 0.65) / 100.0) * 0.45 + jobShock - (taxW - 30) * 0.0018 - dExciseA * 0.0015 + Math.max(0, govS - 26) * 0.0025;
       } else if (cid === 'A07') {
-        incMultDelta = -((a.mutfakEnflasyonu - pi * 0.55) / 100.0) * 0.42 + Math.max(0, govS - 26) * 0.0022;
+        incMultDelta = -((a.mutfakEnflasyonu - pi * 0.55) / 100.0) * 0.42 - dExciseA * 0.0014 + Math.max(0, govS - 26) * 0.0022;
       } else if (cid === 'A08') {
         incMultDelta = (growth / 400.0) * 0.65 - Math.max(0, fxPct) * 0.0042 - Math.max(0, loanRate - 18) * 0.0014 + Math.max(0, govS - 24) * 0.0030;
       } else if (cid === 'A02') {
@@ -638,12 +652,14 @@
       } else if (cid === 'A11') {
         incMultDelta = (growth / 400.0) * 0.90 + (realDepRate / 400.0) * 0.30;
       } else { // A12 High-Income Asset Holder
-        incMultDelta = (growth / 400.0) * 0.95 + Math.max(-0.025, (realDepRate / 400.0) * 0.75) + (fxPct > 2 ? fxPct * 0.0015 : 0) - Math.max(0, corpT - 24) * 0.0012;
+        var netRealDepA = (Number(nSt.depositRate || nSt.policyRate || 0) * (1.0 - fxDepT / 100.0)) - pi;
+        incMultDelta = (growth / 400.0) * 0.95 + Math.max(-0.025, (netRealDepA / 400.0) * 0.75) + (fxPct > 2 ? fxPct * 0.0015 : 0) - Math.max(0, corpT - 24) * 0.0012 - dWealthA * 0.0036;
       }
 
       var idioIncShock = (rng() - 0.5) * 0.024;
+      var wealthHighDrag = (cid === 'A12' || cid === 'A06') ? (-dWealthA * 0.0032) : 0;
       a.realIncome = roundTo(Math.max(8.0, a.realIncome * clamp(1 + incMultDelta + idioIncShock, 0.82, 1.16)), 1);
-      a.liquidWealth = roundTo(Math.max(1.0, a.liquidWealth * clamp(1 + (realDepRate / 400.0) + (isHigh && fxPct > 2 ? fxPct * 0.0015 : 0), 0.80, 1.20)), 1);
+      a.liquidWealth = roundTo(Math.max(1.0, a.liquidWealth * clamp(1 + (realDepRate / 400.0) + wealthHighDrag + (isHigh && fxPct > 2 ? fxPct * 0.0015 : 0), 0.80, 1.20)), 1);
 
       if (a.baseLoanRate === undefined) a.baseLoanRate = loanRate;
       var effStockLoan = a.baseLoanRate * 0.55 + loanRate * 0.45;
@@ -855,6 +871,13 @@
         }
       }
       var regKey = cs.trust >= 68 ? 'rational' : (cs.trust >= 45 ? 'mixed' : 'adaptive');
+      var fSharePct = Math.round(Number(cs.foodEnergyShare || spec.foodBase || 0.35) * 100);
+      var rentSharePct = Math.round(clamp(16 + (spec.id === 'A01' || spec.id === 'A02' ? 14 : (spec.id === 'A07' ? 10 : 6)), 10, 32));
+      var essentialsPct = Math.min(92, fSharePct + rentSharePct);
+      var realPowerDelta = roundTo(Number(cs.incPct || 0) - ((Number(cs.mutfakEnflasyonu || 0) - Number(state.inflation || 0)) * (essentialsPct / 100) * 0.25), 1);
+      var rpSign = realPowerDelta >= 0 ? '+' : '';
+      var basketImpactTr = 'Gıda+kira payı %' + essentialsPct + ' (gıda %' + fSharePct + ', kira %' + rentSharePct + ') · reel alım gücü ' + rpSign + '%' + realPowerDelta.toFixed(1);
+      var basketImpactEn = 'Food+rent share ' + essentialsPct + '% (food ' + fSharePct + '%, rent ' + rentSharePct + '%) · real purchasing power ' + rpSign + realPowerDelta.toFixed(1) + '%';
       return {
         id: spec.id,
         code: spec.id,
@@ -880,6 +903,10 @@
         metricVal: metricVal,
         driverTr: driverTr,
         driverEn: driverEn,
+        basketImpactTr: basketImpactTr,
+        basketImpactEn: basketImpactEn,
+        essentialsSharePct: essentialsPct,
+        realPurchasingPowerDelta: realPowerDelta,
         quote: (isEn ? quoteEn + suffixEn : quoteTr + suffixTr)
       };
     }

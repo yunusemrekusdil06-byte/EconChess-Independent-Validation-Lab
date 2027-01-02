@@ -252,5 +252,27 @@ const auditorTxtP2 = fs.readFileSync(path.join(JS_DIR, 'ai_auditor_engine.js'), 
 assert.ok(auditorTxtP2.includes('PolicyCredibility='), 'Part 2 ai_auditor_engine.js missing 5th axis');
 pass('Part 2 v3.0 SSOT & 4-Matrix Gate', 'SSOT 30/25/15/15/15, gradeCap, expectedInflation, NaN/collapse=0.0, ec-theme-light verified');
 
-console.log('\nALL ECONCHESS CI GATES PASSED (9/9).');
+// 10. Part 3 v3.0 Economic Deepening, Fiscal Taxes, Coordination, Banking Duration/FX & 4-Matrix Gate
+assert.equal(typeof M.sanitizePolicy, 'function', 'Part 3 sanitizePolicy missing');
+assert.equal(typeof M.computePolicyCoordination, 'function', 'Part 3 computePolicyCoordination missing');
+const p3Base = runCountrySim('TR', 4, (q, s, p) => ({ ...p }));
+const p3Excise = runCountrySim('TR', 4, (q, s, p) => ({ ...p, exciseTaxRate: (p.exciseTaxRate || 22) + 10 }));
+assert.ok(p3Excise.end.budgetBalance > p3Base.end.budgetBalance, 'Part 3 exciseTaxRate budget balance must improve');
+assert.ok(p3Excise.end.inflation > p3Base.end.inflation, 'Part 3 exciseTaxRate inflation must rise');
+const p3WealthExt = runCountrySim('TR', 4, (q, s, p) => ({ ...p, wealthTaxRate: 45 }));
+assert.ok(p3WealthExt.end.cds > p3Base.end.cds, 'Part 3 extreme wealthTaxRate must raise CDS');
+const p3Stopaj = runCountrySim('TR', 4, (q, s, p) => ({ ...p, fxDepositTaxRate: (p.fxDepositTaxRate || 10) + 8 }));
+assert.ok(p3Stopaj.end.dollarizationRate < p3Base.end.dollarizationRate, 'Part 3 fxDepositTaxRate must reduce dollarization');
+const p3Shock = runCountrySim('TR', 2, (q, s, p) => ({ ...p, policyRate: p.policyRate + 15 }));
+assert.ok(p3Shock.end.car < p3Base.end.car - 0.5, 'Part 3 +15pp rate shock must reduce CAR via bondDurationRisk');
+const coordConflict = M.computePolicyCoordination(p3Base.end, { ...M.G20_COUNTRIES[0].policy, govSpending: 34, policyRate: 46 }, M.G20_COUNTRIES[0].policy);
+const coordAligned = M.computePolicyCoordination(p3Base.end, { ...M.G20_COUNTRIES[0].policy, govSpending: 22.5, policyRate: 42 }, M.G20_COUNTRIES[0].policy);
+assert.ok(['friction', 'fiscal_dominance'].includes(coordConflict.status), `Part 3 coordination conflict failed: ${coordConflict.status}`);
+assert.equal(coordAligned.status, 'aligned', `Part 3 coordination aligned failed: ${coordAligned.status}`);
+const htmlP3 = fs.readFileSync(path.join(JS_DIR, '..', 'index.html'), 'utf8');
+assert.ok(htmlP3.includes('id="monetary-fiscal-conflict-card"') && htmlP3.includes('id="cockpit-fiscal-levers"'), 'Part 3 index.html DOM hooks missing');
+assert.ok(cockpitTxtP2.includes('FISCAL_EXTRA_LEVERS') && cockpitTxtP2.includes('data-agent-basket') && cockpitTxtP2.includes('transmission-lag-queue'), 'Part 3 cockpit_module.js hooks missing');
+pass('Part 3 v3.0 Deepening & 4-Matrix Gate', '3 fiscal taxes, coordination gauge, lag queue, SVB duration/FX risk, E7 metrics, 4-Matrix hooks verified');
+
+console.log('\nALL ECONCHESS CI GATES PASSED (10/10).');
 

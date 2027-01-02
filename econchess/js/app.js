@@ -448,7 +448,16 @@
         : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.taxWedge))) ? Number(app.setup.policy.taxWedge) : 30.0),
       initialCorpTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.corpTaxRate)))
         ? Number(app.baselinePolicy.corpTaxRate)
-        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.corpTaxRate))) ? Number(app.setup.policy.corpTaxRate) : 22.0)
+        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.corpTaxRate))) ? Number(app.setup.policy.corpTaxRate) : 22.0),
+      initialExciseTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.exciseTaxRate)))
+        ? Number(app.baselinePolicy.exciseTaxRate)
+        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.exciseTaxRate))) ? Number(app.setup.policy.exciseTaxRate) : 18.0),
+      initialWealthTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.wealthTaxRate)))
+        ? Number(app.baselinePolicy.wealthTaxRate)
+        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.wealthTaxRate))) ? Number(app.setup.policy.wealthTaxRate) : 15.0),
+      initialFxDepositTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.fxDepositTaxRate)))
+        ? Number(app.baselinePolicy.fxDepositTaxRate)
+        : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.fxDepositTaxRate))) ? Number(app.setup.policy.fxDepositTaxRate) : 5.0)
     });
     var res = M.stepMacro(prevState, app.policy, stepInst, shock, app.households, prevPolicy.guidance || 'neutral');
     var guidanceEval = (res && res.guidanceResult) ? res.guidanceResult : null;
@@ -725,7 +734,10 @@
       initialPolicy: app.baselinePolicy || null,
       initialGovSpending: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.govSpending))) ? Number(app.baselinePolicy.govSpending) : 27.0,
       initialTaxWedge: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.taxWedge))) ? Number(app.baselinePolicy.taxWedge) : 30.0,
-      initialCorpTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.corpTaxRate))) ? Number(app.baselinePolicy.corpTaxRate) : 22.0
+      initialCorpTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.corpTaxRate))) ? Number(app.baselinePolicy.corpTaxRate) : 22.0,
+      initialExciseTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.exciseTaxRate))) ? Number(app.baselinePolicy.exciseTaxRate) : 18.0,
+      initialWealthTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.wealthTaxRate))) ? Number(app.baselinePolicy.wealthTaxRate) : 15.0,
+      initialFxDepositTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.fxDepositTaxRate))) ? Number(app.baselinePolicy.fxDepositTaxRate) : 5.0
     });
     var ghost = (M && typeof M.predictGhostStep === 'function')
       ? M.predictGhostStep(app.currentState, app.policy, ghostInst)
