@@ -3,368 +3,475 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EconChess v3.0 [STAGING] — Tam Envanter Tasarım Prototipi v4</title>
+<title>EconChess v3.0 [STAGING] — Kurumsal Tasarım Mimarisi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <style>
+  /* =========================================================================
+     EconChess Institutional Obsidian-Gold Translucent Glass System (v2.1.6 DNA)
+     Zero Emojis. Tabular Numerals. Dual Independent Scroll Cockpit (40/60).
+     ========================================================================= */
   :root {
-    --bg-deep: #040914;
-    --bg-card: rgba(7, 14, 31, 0.95);
-    --bg-sub: rgba(11, 22, 46, 0.88);
-    --border: rgba(148, 163, 184, 0.16);
-    --border-gold: rgba(212, 175, 55, 0.38);
-    --gold: #D4AF37;
-    --gold-light: #F5DC9B;
-    --cyan: #67E8F9;
-    --blue: #58A6FF;
-    --green: #34D399;
-    --red: #F87171;
-    --amber: #FBBF24;
-    --purple: #A78BFA;
-    --text: #F1F5F9;
-    --text-muted: #94A3B8;
-    --text-dim: #64748B;
+    --ec-bg: #040914;
+    --ec-panel: rgba(11, 18, 34, 0.88);
+    --ec-sub: rgba(7, 14, 31, 0.78);
+    --ec-terminal: #040812;
+    --ec-border: rgba(148, 163, 184, 0.16);
+    --ec-border-gold: rgba(212, 175, 55, 0.34);
+    --ec-blue: #38BDF8;
+    --ec-cyan: #22D3EE;
+    --ec-gold: #D4AF37;
+    --ec-gold-hi: #F5DC9B;
+    --ec-purple: #A371F7;
+    --ec-green: #22C55E;
+    --ec-red: #F43F5E;
+    --ec-amber: #F59E0B;
+    --ec-text: #F1F5F9;
+    --ec-muted: #94A3B8;
+    --ec-dim: #64748B;
     --header-h: 92px;
   }
   body.light-theme {
-    --bg-deep: #F1F5F9;
-    --bg-card: rgba(255, 255, 255, 0.97);
-    --bg-sub: rgba(241, 245, 249, 0.94);
-    --border: rgba(15, 23, 42, 0.12);
-    --border-gold: rgba(180, 130, 20, 0.38);
-    --gold: #B4830E;
-    --gold-light: #8A6104;
-    --cyan: #0284C7;
-    --blue: #2563EB;
-    --green: #059669;
-    --red: #DC2626;
-    --amber: #D97706;
-    --purple: #7C3AED;
-    --text: #0F172A;
-    --text-muted: #475569;
-    --text-dim: #64748B;
+    --ec-bg: #F1F5F9;
+    --ec-panel: rgba(255, 255, 255, 0.96);
+    --ec-sub: rgba(241, 245, 249, 0.94);
+    --ec-terminal: #F8FAFC;
+    --ec-border: rgba(15, 23, 42, 0.12);
+    --ec-border-gold: rgba(180, 130, 20, 0.38);
+    --ec-blue: #0284C7;
+    --ec-cyan: #0891B2;
+    --ec-gold: #B4830E;
+    --ec-gold-hi: #8A6104;
+    --ec-purple: #7C3AED;
+    --ec-green: #15803D;
+    --ec-red: #DC2626;
+    --ec-amber: #B45309;
+    --ec-text: #0F172A;
+    --ec-muted: #475569;
+    --ec-dim: #64748B;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    height: 100%; background: var(--bg-deep); color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 13px; line-height: 1.42; overflow-x: hidden;
+    height: 100%;
+    background-color: var(--ec-bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.08), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 90% 100%, rgba(34, 211, 238, 0.05), transparent 60%);
+    background-attachment: fixed;
+    color: var(--ec-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    line-height: 1.44;
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
   }
-  .mono { font-family: 'JetBrains Mono', monospace; }
+  body.light-theme { background-image: none; }
+  .font-serif-ec { font-family: 'Merriweather', Georgia, serif; }
+  .font-mono-ec  { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.26); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.45); }
 
-  /* ===== 2-ROW HEADER ===== */
-  header.topbar {
+  /* ===== 2-ROW INSTITUTIONAL HEADER ===== */
+  header.ec-topbar {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(4, 9, 20, 0.97); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
+    background: rgba(4, 9, 20, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ec-border);
   }
-  body.light-theme header.topbar { background: rgba(255, 255, 255, 0.97); }
+  body.light-theme header.ec-topbar { background: rgba(255, 255, 255, 0.96); }
+
   .topbar-row1 {
-    max-width: 1520px; margin: 0 auto; padding: 8px 14px;
+    max-width: 1540px; margin: 0 auto; padding: 8px 16px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    border-bottom: 1px solid rgba(148,163,184,0.10);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.10);
   }
-  .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .brand-logo {
+  .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-emblem {
     width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
-    background: linear-gradient(135deg, #D4AF37, #9A7516);
-    color: #040914; font-weight: 800; font-size: 13px;
+    background: linear-gradient(135deg, #D4AF37 0%, #9E7A19 100%);
+    color: #040914; font-weight: 800; font-size: 12.5px; letter-spacing: 0.02em;
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.24);
   }
-  .brand-title { font-weight: 800; font-size: 14px; white-space: nowrap; }
-  .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
-  .badge-staging {
-    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
-    background: rgba(103, 232, 249, 0.12); color: var(--cyan);
-    border: 1px solid rgba(103, 232, 249, 0.3); white-space: nowrap;
+  .brand-name { font-weight: 800; font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-meta { font-size: 11px; color: var(--ec-muted); white-space: nowrap; }
+  .badge-env {
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    background: rgba(56, 189, 248, 0.10); color: var(--ec-blue);
+    border: 1px solid rgba(56, 189, 248, 0.28); white-space: nowrap;
   }
   .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .btn-ghost {
-    background: var(--bg-sub); color: var(--text); border: 1px solid var(--border);
+  .ec-btn-ghost {
+    background: var(--ec-sub); color: var(--ec-text); border: 1px solid var(--ec-border);
     border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 600;
-    cursor: pointer; white-space: nowrap;
+    cursor: pointer; white-space: nowrap; transition: border-color 0.15s;
   }
-  .btn-ghost:hover { border-color: var(--border-gold); color: var(--gold-light); }
+  .ec-btn-ghost:hover { border-color: var(--ec-border-gold); color: var(--ec-gold-hi); }
 
-  /* Row 2: Dedicated Scrollable Tab Bar BELOW Top Row */
+  /* Row 2: Dedicated Scrollable Navigation Bar BELOW Top Bar */
   .topbar-row2 {
-    max-width: 1520px; margin: 0 auto; padding: 6px 14px;
+    max-width: 1540px; margin: 0 auto; padding: 6px 16px;
     display: flex; align-items: center; gap: 6px;
     overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .topbar-row2::-webkit-scrollbar { display: none; }
-  .top-tab {
-    flex-shrink: 0; white-space: nowrap; background: transparent; color: var(--text-muted);
-    border: 1px solid transparent; border-radius: 8px; padding: 6px 13px;
-    font-size: 12px; font-weight: 600; cursor: pointer;
+  .ec-nav-tab {
+    flex-shrink: 0; white-space: nowrap;
+    background: transparent; color: var(--ec-muted);
+    border: 1px solid transparent; border-radius: 8px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s;
   }
-  .top-tab:hover { color: var(--text); background: var(--bg-sub); }
-  .top-tab.active {
-    background: linear-gradient(135deg, rgba(212,175,55,0.20), rgba(212,175,55,0.06));
-    color: var(--gold-light); border-color: var(--border-gold);
+  .ec-nav-tab:hover { color: var(--ec-text); background: var(--ec-sub); }
+  .ec-nav-tab.active {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.20), rgba(212, 175, 55, 0.06));
+    color: var(--ec-gold-hi); border-color: var(--ec-border-gold);
   }
 
+  /* Mobile Pane Toggle (<740px) */
   .mobile-pane-switch { display: none; padding: 8px 12px 0; gap: 8px; }
   .mobile-pane-btn {
     flex: 1; padding: 8px 10px; border-radius: 9px;
-    background: var(--bg-card); color: var(--text-muted);
-    border: 1px solid var(--border); font-size: 12px; font-weight: 700; cursor: pointer;
+    background: var(--ec-panel); color: var(--ec-muted);
+    border: 1px solid var(--ec-border); font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .mobile-pane-btn.active {
-    background: rgba(212,175,55,0.16); color: var(--gold-light); border-color: var(--border-gold);
+    background: rgba(212, 175, 55, 0.16); color: var(--ec-gold-hi); border-color: var(--ec-border-gold);
   }
 
+  /* ===== PAGE VIEWS ===== */
   .page-view { display: none; }
   .page-view.active { display: block; }
 
   /* ===== COCKPIT 40% / 60% DUAL INDEPENDENT SCROLL ===== */
   .cockpit-shell {
-    max-width: 1520px; margin: 0 auto;
+    max-width: 1540px; margin: 0 auto;
     height: calc(100vh - var(--header-h));
-    display: grid; grid-template-columns: 40% 60%; overflow: hidden;
+    display: grid; grid-template-columns: 40% 60%;
+    overflow: hidden;
   }
   .pane-left {
     height: 100%; overflow-y: auto;
-    padding: 12px 10px 88px 14px; border-right: 1px solid var(--border);
+    padding: 12px 10px 88px 16px;
+    border-right: 1px solid var(--ec-border);
     display: flex; flex-direction: column; gap: 10px;
   }
   .pane-right {
     height: 100%; overflow-y: auto;
-    padding: 12px 14px 92px 12px;
+    padding: 12px 16px 92px 12px;
     display: flex; flex-direction: column; gap: 11px;
   }
   .std-shell {
-    max-width: 1460px; margin: 0 auto; padding: 14px 14px 92px;
+    max-width: 1480px; margin: 0 auto;
+    padding: 14px 16px 92px;
     display: flex; flex-direction: column; gap: 13px;
   }
 
-  /* ===== CARDS ===== */
-  .glass { background: var(--bg-card); border: 1px solid var(--border); border-radius: 13px; padding: 13px 14px; }
-  .glass-gold { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 13px; padding: 13px 14px; }
-  .subcard { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
-  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
-  .sec-title { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-light); }
-  .sec-meta { font-size: 11px; color: var(--text-muted); }
-  .info-i {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 15px; height: 15px; border-radius: 99px; font-size: 9.5px; font-weight: 800;
-    background: rgba(148,163,184,0.16); color: var(--text-muted); border: 1px solid var(--border);
-    cursor: pointer; flex-shrink: 0;
+  /* ===== INSTITUTIONAL GLASS CARDS ===== */
+  .ec-glass {
+    background: var(--ec-panel);
+    backdrop-filter: blur(11px);
+    border: 1px solid var(--ec-border);
+    border-radius: 14px;
+    padding: 13px 15px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
   }
+  .ec-glass-gold {
+    background: var(--ec-panel);
+    backdrop-filter: blur(11px);
+    border: 1px solid var(--ec-border-gold);
+    border-radius: 14px;
+    padding: 13px 15px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.30);
+  }
+  .ec-subcard {
+    background: var(--ec-sub);
+    border: 1px solid var(--ec-border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 9px; flex-wrap: wrap;
+  }
+  .sec-title {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--ec-gold-hi);
+  }
+  .sec-meta { font-size: 11px; color: var(--ec-muted); }
 
-  /* ===== LEFT CONSOLE ===== */
-  .mode-toggle {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
-    background: var(--bg-sub); padding: 4px; border-radius: 9px; border: 1px solid var(--border);
+  .ec-info-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 16px; height: 16px; border-radius: 99px;
+    font-size: 10px; font-weight: 700; font-style: italic; font-family: Georgia, serif;
+    background: rgba(148, 163, 184, 0.14); color: var(--ec-muted);
+    border: 1px solid var(--ec-border); cursor: pointer; flex-shrink: 0;
   }
-  .mode-btn {
-    padding: 6px 8px; border-radius: 7px; border: none; background: transparent;
-    color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer;
-  }
-  .mode-btn.active {
-    background: rgba(103,232,249,0.14); color: var(--cyan);
-    box-shadow: inset 0 0 0 1px rgba(103,232,249,0.35);
-  }
+  .ec-info-btn:hover { color: var(--ec-gold-hi); border-color: var(--ec-border-gold); }
+
+  /* ===== LEFT POLICY CONSOLE ===== */
   .policy-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
   .pol-tab {
-    padding: 7px 4px; border-radius: 8px; background: var(--bg-sub); color: var(--text-muted);
-    border: 1px solid var(--border); font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center;
+    padding: 7px 4px; border-radius: 8px;
+    background: var(--ec-sub); color: var(--ec-muted);
+    border: 1px solid var(--ec-border);
+    font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center;
   }
-  .pol-tab.active { background: rgba(212,175,55,0.18); color: var(--gold-light); border-color: var(--border-gold); }
-  .pol-tab.locked-partner { opacity: 0.52; border-style: dashed; }
+  .pol-tab.active {
+    background: rgba(212, 175, 55, 0.18); color: var(--ec-gold-hi); border-color: var(--ec-border-gold);
+  }
   .pol-group { display: none; flex-direction: column; gap: 8px; }
   .pol-group.active { display: flex; }
 
-  /* Stance Box (Top of Para) */
   .stance-box {
-    background: linear-gradient(135deg, rgba(212,175,55,0.09), rgba(11,22,46,0.9));
-    border: 1px solid var(--border-gold); border-radius: 10px; padding: 9px 11px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.09), rgba(7, 14, 31, 0.85));
+    border: 1px solid var(--ec-border-gold); border-radius: 10px; padding: 9px 11px;
   }
-  .stance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+  .stance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
   .stance-btn {
-    padding: 6px 5px; border-radius: 7px; font-size: 11px; font-weight: 700;
-    background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
+    padding: 6px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+    background: rgba(4, 9, 20, 0.65); color: var(--ec-muted);
+    border: 1px solid var(--ec-border); cursor: pointer;
   }
-  .stance-btn.active { background: rgba(212,175,55,0.22); color: var(--gold-light); border-color: var(--gold); }
-  .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
+  body.light-theme .stance-btn { background: #fff; }
+  .stance-btn.active {
+    background: rgba(212, 175, 55, 0.24); color: var(--ec-gold-hi); border-color: var(--ec-gold);
+  }
+  .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
   .fg-pill {
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
-    padding: 4px 8px; display: flex; justify-content: space-between; font-size: 10.5px;
+    background: rgba(4, 9, 20, 0.55); border: 1px solid var(--ec-border); border-radius: 7px;
+    padding: 5px 8px; display: flex; justify-content: space-between; font-size: 11px;
+  }
+  body.light-theme .fg-pill { background: #fff; }
+
+  .taylor-panel {
+    background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.26);
+    border-radius: 9px; padding: 8px 10px; font-size: 11px;
+    display: flex; flex-direction: column; gap: 3px;
   }
 
-  /* Sliders */
-  .lever-card { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .lever-card { background: var(--ec-sub); border: 1px solid var(--ec-border); border-radius: 9px; padding: 8px 10px; }
   .lever-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
   .lever-name { font-size: 11.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
-  .lever-val { font-size: 12px; font-weight: 700; color: var(--gold-light); white-space: nowrap; }
-  .lever-hint { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
-  input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; height: 5px; }
+  .lever-val { font-size: 12px; font-weight: 700; color: var(--ec-gold-hi); white-space: nowrap; }
+  .lever-hint { font-size: 10px; color: var(--ec-dim); margin-top: 2px; }
+  input[type="range"] { width: 100%; accent-color: var(--ec-gold); cursor: pointer; height: 5px; }
 
-  /* Taylor & Live Risk Compass */
-  .taylor-bar {
-    display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    background: rgba(103,232,249,0.07); border: 1px solid rgba(103,232,249,0.25);
-    border-radius: 9px; padding: 7px 10px; font-size: 11px;
+  /* Political Economy Friction (Directly ABOVE Risk Compass in Left Pane) */
+  .polecon-card {
+    background: var(--ec-sub); border: 1px solid var(--ec-border); border-radius: 10px; padding: 9px 11px;
   }
+  .polecon-bar { height: 6px; border-radius: 99px; background: rgba(148, 163, 184, 0.16); overflow: hidden; margin-top: 5px; }
+  .polecon-fill { height: 100%; width: 28%; background: linear-gradient(90deg, #22C55E, #22D3EE); }
+
+  /* Risk Compass */
   .risk-compass {
-    background: var(--bg-sub); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px;
+    background: var(--ec-sub); border: 1px solid var(--ec-border); border-radius: 10px; padding: 9px 10px;
   }
   .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
-  .risk-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px; padding: 6px 7px; }
-  .risk-bar { height: 5px; border-radius: 99px; background: rgba(148,163,184,0.16); margin: 4px 0 3px; overflow: hidden; }
+  .risk-cell { background: rgba(4, 9, 20, 0.55); border: 1px solid var(--ec-border); border-radius: 7px; padding: 6px 7px; }
+  body.light-theme .risk-cell { background: #fff; }
+  .risk-bar { height: 5px; border-radius: 99px; background: rgba(148, 163, 184, 0.16); margin: 4px 0 3px; overflow: hidden; }
   .risk-fill { height: 100%; border-radius: 99px; }
 
-  /* Shock Card IN LEFT PANEL (v2.1.6 faithful!) */
+  /* Shock Card (Left Panel — v2.1.6 faithful) */
   .shock-card {
-    background: rgba(248,113,113,0.06); border: 1px solid rgba(248,113,113,0.32);
+    background: rgba(244, 63, 94, 0.06); border: 1px solid rgba(244, 63, 94, 0.30);
     border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
   }
   .shock-select {
     width: 100%; padding: 8px 10px; border-radius: 8px;
-    background: var(--bg-card); color: var(--text); border: 1px solid var(--border-gold);
+    background: rgba(4, 9, 20, 0.78); color: var(--ec-text); border: 1px solid var(--ec-border-gold);
     font-size: 11.5px; font-weight: 600; cursor: pointer;
   }
+  body.light-theme .shock-select { background: #fff; }
   .sev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
   .sev-btn {
     padding: 5px; border-radius: 7px; font-size: 11px; font-weight: 700;
-    background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
+    background: rgba(4, 9, 20, 0.65); color: var(--ec-muted); border: 1px solid var(--ec-border); cursor: pointer;
   }
-  .sev-btn.active { background: rgba(248,113,113,0.22); color: #FCA5A5; border-color: rgba(248,113,113,0.6); }
+  .sev-btn.active { background: rgba(244, 63, 94, 0.22); color: #FDA4AF; border-color: rgba(244, 63, 94, 0.6); }
 
-  .nash-banner {
-    display: none; background: rgba(167,139,250,0.10); border: 1px solid rgba(167,139,250,0.35);
-    border-radius: 9px; padding: 8px 10px; font-size: 11px;
+  /* Action Bar */
+  .mode-toggle {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    background: var(--ec-sub); padding: 4px; border-radius: 9px; border: 1px solid var(--ec-border);
   }
-  .nash-banner.show { display: block; }
-
-  .cta-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .mode-btn {
+    padding: 6px 8px; border-radius: 7px; border: none; background: transparent;
+    color: var(--ec-muted); font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .mode-btn.active {
+    background: rgba(56, 189, 248, 0.14); color: var(--ec-blue);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
   .cta-row { display: grid; grid-template-columns: 2fr 1fr; gap: 6px; }
-  .btn-primary {
-    background: linear-gradient(135deg, #E2BE52, #B89122); color: #040914;
-    border: none; border-radius: 10px; padding: 10px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+  .ec-btn-gold {
+    background: linear-gradient(135deg, #E2BE52, #B4891C); color: #040914;
+    border: none; border-radius: 10px; padding: 10px 12px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.03em; cursor: pointer;
   }
-  .btn-sec {
-    background: var(--bg-sub); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  .ec-btn-sec {
+    background: var(--ec-sub); color: var(--ec-text); border: 1px solid var(--ec-border);
+    border-radius: 10px; padding: 9px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
+  .ec-btn-sec:hover { border-color: var(--ec-border-gold); color: var(--ec-gold-hi); }
 
   /* ===== RIGHT PANE ===== */
-  .wire-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
-  .wire-item {
-    background: rgba(4,9,20,0.65); border: 1px solid var(--border); border-radius: 8px;
-    padding: 6px 8px; font-size: 10.5px; color: var(--text); line-height: 1.35;
+  .hh-top-card {
+    background: linear-gradient(135deg, rgba(14, 26, 52, 0.92), rgba(7, 14, 31, 0.94));
+    border: 1px solid rgba(56, 189, 248, 0.30); border-radius: 14px; padding: 12px 14px;
   }
-  body.light-theme .wire-item { background: rgba(255,255,255,0.85); }
+  body.light-theme .hh-top-card { background: #fff; }
+  .hh-pills-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 8px 0; }
+  .hh-pill { background: rgba(4, 9, 20, 0.56); border: 1px solid var(--ec-border); border-radius: 8px; padding: 6px 9px; }
+  body.light-theme .hh-pill { background: var(--ec-sub); }
 
-  .polecon-bar { height: 6px; border-radius: 99px; background: rgba(148,163,184,0.15); overflow: hidden; margin-top: 5px; }
-  .polecon-fill { height: 100%; width: 28%; background: linear-gradient(90deg, #34D399, #67E8F9); }
+  .ai-briefing-trigger {
+    margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--ec-border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
 
   .q-dots { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .q-dot {
     width: 24px; height: 22px; border-radius: 6px; font-size: 11px; font-weight: 700;
     display: flex; align-items: center; justify-content: center;
-    background: var(--bg-sub); color: var(--text-dim); border: 1px solid var(--border);
+    background: var(--ec-sub); color: var(--ec-dim); border: 1px solid var(--ec-border);
   }
-  .q-dot.done { background: rgba(52,211,153,0.16); color: var(--green); border-color: rgba(52,211,153,0.38); }
-  .q-dot.now { background: rgba(212,175,55,0.22); color: var(--gold-light); border-color: var(--gold); }
+  .q-dot.done { background: rgba(34, 197, 94, 0.16); color: var(--ec-green); border-color: rgba(34, 197, 94, 0.38); }
+  .q-dot.now { background: rgba(212, 175, 55, 0.22); color: var(--ec-gold-hi); border-color: var(--ec-gold); }
 
-  /* Full 12 KPI Grid (6x2) */
   .kpi-grid-12 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-  .kpi-box { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 9px; padding: 7px 8px; }
-  .kpi-lbl { font-size: 9.5px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 3px; }
+  .ec-kpi-card {
+    background: var(--ec-sub); border: 1px solid var(--ec-border);
+    border-radius: 9px; padding: 7px 8px;
+  }
+  .ec-kpi-card:hover { border-color: var(--ec-border-gold); }
+  .kpi-lbl { font-size: 9.5px; font-weight: 600; color: var(--ec-muted); display: flex; justify-content: space-between; align-items: center; gap: 3px; }
   .kpi-val-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 3px; gap: 4px; }
-  .kpi-val { font-size: 13.5px; font-weight: 800; color: var(--blue); }
+  .kpi-val { font-size: 13.5px; font-weight: 800; color: var(--ec-blue); }
   .kpi-chg { font-size: 9.5px; font-weight: 700; }
 
-  /* Transmission Lag & Counterfactual Ribbon */
   .lag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 5px; }
-  .lag-cell { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 7px; padding: 5px 7px; text-align: center; font-size: 10.5px; }
-  .cf-ribbon {
-    background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.28);
-    border-radius: 9px; padding: 7px 10px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px;
-  }
+  .lag-cell { background: var(--ec-sub); border: 1px solid var(--ec-border); border-radius: 7px; padding: 5px 7px; text-align: center; font-size: 10.5px; }
 
-  /* Household Briefing Box ABOVE Charts */
-  .hh-briefing-card {
-    background: linear-gradient(135deg, rgba(16,30,58,0.92), rgba(7,14,31,0.96));
-    border: 1px solid rgba(103,232,249,0.32); border-radius: 13px; padding: 11px 14px;
+  /* Full-Width Charts */
+  .chart-card-wide {
+    background: var(--ec-panel); backdrop-filter: blur(11px);
+    border: 1px solid var(--ec-border); border-radius: 14px; padding: 14px 16px;
   }
-  .hh-brief-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 7px 0; }
-  .hh-pill { background: rgba(4,9,20,0.58); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
-  body.light-theme .hh-pill { background: rgba(255,255,255,0.88); }
-
-  /* Full-Width Single-Column Charts */
-  .chart-card-wide { background: var(--bg-card); border: 1px solid var(--border); border-radius: 13px; padding: 13px 15px; }
   .chart-svg-wrap svg { width: 100%; height: auto; display: block; }
   .ts-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
   .ts-btn {
-    padding: 4px 8px; border-radius: 7px; font-size: 10.5px; font-weight: 600;
-    background: var(--bg-sub); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
+    padding: 4px 9px; border-radius: 7px; font-size: 10.5px; font-weight: 600;
+    background: var(--ec-sub); color: var(--ec-muted); border: 1px solid var(--ec-border); cursor: pointer;
   }
-  .ts-btn.active { background: rgba(103,232,249,0.16); color: var(--cyan); border-color: rgba(103,232,249,0.4); }
+  .ts-btn.active { background: rgba(56, 189, 248, 0.16); color: var(--ec-blue); border-color: rgba(56, 189, 248, 0.4); }
 
-  .bar-row { display: grid; grid-template-columns: 165px 1fr 48px; align-items: center; gap: 9px; margin-bottom: 7px; }
-  .bar-track { height: 10px; background: rgba(148,163,184,0.12); border-radius: 99px; overflow: hidden; }
+  .bar-row { display: grid; grid-template-columns: 185px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-track { height: 10px; background: rgba(148, 163, 184, 0.14); border-radius: 99px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 99px; }
 
   /* Grids & Tables */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
-  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
   table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-  table.data-tbl th { text-align: left; padding: 7px 8px; font-size: 10px; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); }
-  table.data-tbl td { padding: 7px 8px; border-bottom: 1px solid rgba(148,163,184,0.09); }
-  .tag-pos { color: var(--green); font-weight: 700; }
-  .tag-neg { color: var(--red); font-weight: 700; }
-  .tag-neu { color: var(--amber); font-weight: 700; }
-  .tag-cyn { color: var(--cyan); font-weight: 700; }
-  .tag-gld { color: var(--gold-light); font-weight: 700; }
-
-  .group-card {
-    background: var(--bg-sub); border: 1px solid var(--border); border-radius: 10px;
-    padding: 9px 10px; display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+  table.data-tbl th {
+    text-align: left; padding: 8px 9px; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--ec-dim);
+    border-bottom: 1px solid var(--ec-border);
   }
-  .group-card:hover { border-color: var(--border-gold); }
-  .group-head { display: flex; justify-content: space-between; align-items: center; }
-  .group-delta { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; }
-  .gd-pos { background: rgba(52,211,153,0.14); color: var(--green); }
-  .gd-neg { background: rgba(248,113,113,0.14); color: var(--red); }
-  .gd-neu { background: rgba(251,191,36,0.14); color: var(--amber); }
+  table.data-tbl td { padding: 8px 9px; border-bottom: 1px solid rgba(148, 163, 184, 0.09); }
+  table.data-tbl tr:last-child td { border-bottom: none; }
 
-  /* Floating Dock & Drawers */
-  .fab-dock { position: fixed; right: 14px; bottom: 14px; z-index: 50; display: flex; align-items: center; gap: 7px; }
-  .fab-btn {
-    background: rgba(11,22,46,0.95); color: var(--text); border: 1px solid var(--border);
-    border-radius: 99px; padding: 8px 13px; font-size: 11.5px; font-weight: 700;
-    cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-  }
-  .fab-badge {
-    background: var(--red); color: #fff; font-size: 10px; font-weight: 800;
-    min-width: 17px; height: 17px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center;
-  }
-  .fab-gokboru { background: linear-gradient(135deg, #E2BE52, #B89122); color: #040914; border-color: transparent; }
+  .c-pos { color: var(--ec-green); font-weight: 700; }
+  .c-neg { color: var(--ec-red); font-weight: 700; }
+  .c-neu { color: var(--ec-amber); font-weight: 700; }
+  .c-blu { color: var(--ec-blue); font-weight: 700; }
+  .c-gld { color: var(--ec-gold-hi); font-weight: 700; }
 
-  .drawer-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(2,6,16,0.62); backdrop-filter: blur(4px); }
-  .drawer-backdrop.open { display: block; }
+  /* 12x1 Wide Household Rows */
+  .cohort-list-12 { display: flex; flex-direction: column; gap: 7px; }
+  .cohort-row {
+    background: var(--ec-sub); border: 1px solid var(--ec-border); border-radius: 10px;
+    padding: 10px 13px;
+    display: grid; grid-template-columns: 185px 95px 1fr 110px auto;
+    align-items: center; gap: 12px;
+  }
+  .cohort-row:hover { border-color: var(--ec-border-gold); }
+  .pill-delta { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; text-align: center; }
+  .pd-pos { background: rgba(34, 197, 94, 0.14); color: var(--ec-green); }
+  .pd-neg { background: rgba(244, 63, 94, 0.14); color: var(--ec-red); }
+  .pd-neu { background: rgba(245, 158, 11, 0.14); color: var(--ec-amber); }
+
+  /* Market Wire (Moved to Household) */
+  .wire-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 7px; }
+  .wire-item {
+    background: rgba(4, 9, 20, 0.58); border: 1px solid var(--ec-border); border-radius: 8px;
+    padding: 8px 10px; font-size: 11.5px; color: var(--ec-text); line-height: 1.4;
+  }
+  body.light-theme .wire-item { background: #fff; }
+
+  /* Reference Tabs in Autopsy */
+  .ref-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .ref-panel { display: none; }
+  .ref-panel.active { display: block; }
+
+  /* ONLY ONE FLOATING BUTTON: GÖKBÖRÜ AI */
+  .gokboru-fab {
+    position: fixed; right: 16px; bottom: 16px; z-index: 50;
+    background: linear-gradient(135deg, #E2BE52, #B4891C);
+    color: #040914; border: none; border-radius: 99px;
+    padding: 10px 18px; font-size: 12px; font-weight: 800; letter-spacing: 0.02em;
+    cursor: pointer; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+  }
+  .gokboru-fab:hover { filter: brightness(1.06); }
+
+  /* Backdrop, Full Briefing-Style Modal & Side Drawers */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 60;
+    background: rgba(2, 6, 16, 0.72); backdrop-filter: blur(6px);
+  }
+  .modal-backdrop.open { display: block; }
+
+  /* Briefing-Style Center Modal (AI Deep Analysis + Canlı Para Politikası Kurulu / Setup Modes) */
+  .briefing-modal {
+    display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 65; width: 880px; max-width: 94vw; max-height: 88vh; overflow-y: auto;
+    background: #070E1F; border: 1px solid var(--ec-border-gold); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+  body.light-theme .briefing-modal { background: #fff; }
+  .briefing-modal.open { display: block; }
+
+  /* Right Slide-Over Drawer (Non-overlapping (i) Formula Drawer, X-Ray, Gökbörü Chat) */
   .slide-drawer {
     position: fixed; top: 0; right: -430px; bottom: 0; width: 410px; max-width: 92vw;
-    z-index: 65; background: #070E1F; border-left: 1px solid var(--border-gold);
-    padding: 16px; overflow-y: auto; transition: right 0.22s ease; display: flex; flex-direction: column; gap: 11px;
+    z-index: 65; background: #070E1F; border-left: 1px solid var(--ec-border-gold);
+    padding: 18px; overflow-y: auto; transition: right 0.22s ease;
+    display: flex; flex-direction: column; gap: 12px;
   }
-  body.light-theme .slide-drawer { background: #FFFFFF; }
+  body.light-theme .slide-drawer { background: #fff; }
   .slide-drawer.open { right: 0; }
+
+  /* Histogram bars in Amfi */
+  .hist-wrap { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; gap: 8px; height: 110px; padding-top: 10px; }
+  .hist-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .hist-bar { width: 100%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #D4AF37, rgba(212, 175, 55, 0.35)); }
 
   @media (max-width: 1120px) {
     .kpi-grid-12 { grid-template-columns: repeat(3, 1fr); }
     .grid-6 { grid-template-columns: repeat(3, 1fr); }
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
     .wire-grid { grid-template-columns: 1fr; }
+    .cohort-row { grid-template-columns: 150px 80px 1fr auto; }
+    .cohort-stress { display: none; }
   }
   @media (max-width: 739px) {
     .mobile-pane-switch { display: flex; }
@@ -372,41 +479,43 @@
     .pane-left, .pane-right { height: auto; overflow: visible; border-right: none; padding: 10px 12px 86px; }
     .pane-left.mob-hidden, .pane-right.mob-hidden { display: none; }
     .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    .hh-brief-pills { grid-template-columns: repeat(2, 1fr); }
-    .bar-row { grid-template-columns: 120px 1fr 42px; }
-    .brand-sub { display: none; }
+    .hh-pills-4 { grid-template-columns: repeat(2, 1fr); }
+    .bar-row { grid-template-columns: 125px 1fr 42px; }
+    .cohort-row { grid-template-columns: 1fr auto; gap: 6px; }
+    .brand-meta { display: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- ===== 2-ROW CLEAN HEADER (ŞOK BUTONU YOK — ŞOK SOL PANELDE!) ===== -->
-<header class="topbar">
+<!-- ===== 2-ROW INSTITUTIONAL HEADER ===== -->
+<header class="ec-topbar">
   <div class="topbar-row1">
     <div class="brand-wrap">
-      <div class="brand-logo">EC</div>
+      <div class="brand-emblem">EC</div>
       <div>
         <div style="display:flex;align-items:center;gap:7px;">
-          <span class="brand-title">EconChess v3.0</span>
-          <span class="badge-staging mono">STAGING · v3-dev</span>
+          <span class="brand-name">EconChess</span>
+          <span class="badge-env font-mono-ec">v3.0 · STAGING</span>
         </div>
-        <div class="brand-sub">Türkiye Profili · Dalgalı Kur · 1.000 Hanehalkı · 5 Eksenli Puanlama</div>
+        <div class="brand-meta">Türkiye Profili · Dalgalı Kur · 1.000 Hanehalkı · 5 Eksenli Puanlama</div>
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn-ghost" onclick="document.body.classList.toggle('light-theme')">Tema</button>
-      <button class="btn-ghost mono" onclick="alert('TR / EN dil geçişi Part 2’de bağlanacak.')">TR | EN</button>
+      <button class="ec-btn-ghost" onclick="openModal('modal-setup-modes')">Kurulum Modları (Önizleme)</button>
+      <button class="ec-btn-ghost" onclick="document.body.classList.toggle('light-theme')">Tema</button>
+      <button class="ec-btn-ghost font-mono-ec">TR | EN</button>
     </div>
   </div>
 
-  <!-- Row 2: Scrollable 6-Tab Bar BELOW Top Bar -->
+  <!-- Row 2: Dedicated Scrollable 6-Tab Bar BELOW Top Row -->
   <nav class="topbar-row2" id="main-nav">
-    <button class="top-tab active" data-page="page-cockpit">Ana Politika Kokpiti</button>
-    <button class="top-tab" data-page="page-household">Hanehalkı Durumu</button>
-    <button class="top-tab" data-page="page-banking">Bankacılık Göstergeleri</button>
-    <button class="top-tab" data-page="page-lab">Laboratuvar</button>
-    <button class="top-tab" data-page="page-autopsy">Otopsi Ekranı</button>
-    <button class="top-tab" data-page="page-amfi">Amfi Modu</button>
+    <button class="ec-nav-tab active" data-page="page-cockpit">Ana Politika Kokpiti</button>
+    <button class="ec-nav-tab" data-page="page-household">Hanehalkı Durumu</button>
+    <button class="ec-nav-tab" data-page="page-banking">Bankacılık Göstergeleri</button>
+    <button class="ec-nav-tab" data-page="page-lab">Laboratuvar</button>
+    <button class="ec-nav-tab" data-page="page-autopsy">Otopsi Ekranı</button>
+    <button class="ec-nav-tab" data-page="page-amfi">Amfi Modu</button>
   </nav>
 </header>
 
@@ -415,253 +524,227 @@
 <!-- ====================================================================== -->
 <section class="page-view active" id="page-cockpit">
   <div class="mobile-pane-switch">
-    <button class="mobile-pane-btn active" id="mob-btn-left" onclick="setMobPane('left')">Politika Kolları (40%)</button>
-    <button class="mobile-pane-btn" id="mob-btn-right" onclick="setMobPane('right')">Makro &amp; Grafikler (60%)</button>
+    <button class="mobile-pane-btn active" id="mob-btn-left" onclick="setMobPane('left')">Politika Konsolu</button>
+    <button class="mobile-pane-btn" id="mob-btn-right" onclick="setMobPane('right')">Makro ve Grafikler</button>
   </div>
 
   <div class="cockpit-shell">
-    <!-- ===== LEFT PANE (40% — MEVCUT TÜM KOLLAR + RISK PUSULASI + ŞOK KARTI) ===== -->
+    <!-- ===== LEFT PANE (40% — INDEPENDENT SCROLL) ===== -->
     <aside class="pane-left" id="cockpit-left">
-      <div class="glass-gold" style="display:flex;flex-direction:column;gap:9px;">
+      <div class="ec-glass-gold" style="display:flex;flex-direction:column;gap:9px;">
         <div class="sec-head" style="margin-bottom:0;">
-          <span class="sec-title">POLİTİKA KOLLARI</span>
-          <span class="sec-meta mono">v2.1.6 Tam Envanter + v3</span>
-        </div>
-
-        <!-- Solo vs 2P Nash Mode (Idea 4) -->
-        <div class="mode-toggle">
-          <button class="mode-btn active" id="btn-mode-solo" onclick="setGameMode('solo')">Tekli Yönetim</button>
-          <button class="mode-btn" id="btn-mode-2p" onclick="setGameMode('2p')">MB vs. Hazine (2P)</button>
-        </div>
-
-        <div class="nash-banner" id="nash-banner">
-          <strong style="color:var(--purple);">2 Oyunculu Kurumsal Denge (Nash 50/50):</strong>
-          Rolünüz: <b>Merkez Bankası</b>. Para &amp; Banka aktif; Maliye &amp; Dış Denge Hazine oyuncusu tarafından gizli seçilir.
+          <span class="sec-title">POLİTİKA KARAR KONSOLU</span>
+          <span class="sec-meta font-mono-ec">4 Sekme · 18 Araç</span>
         </div>
 
         <!-- 4 Policy Sub-Tabs -->
         <div class="policy-tabs">
           <button class="pol-tab active" data-pol="pol-para">Para</button>
-          <button class="pol-tab" data-pol="pol-maliye" id="tab-maliye">Maliye</button>
+          <button class="pol-tab" data-pol="pol-maliye">Maliye</button>
           <button class="pol-tab" data-pol="pol-banka">Banka</button>
-          <button class="pol-tab" data-pol="pol-dis" id="tab-dis">Dış Denge</button>
+          <button class="pol-tab" data-pol="pol-dis">Dış Denge</button>
         </div>
 
-        <!-- === TAB 1: PARA POLİTİKASI (SÖZLÜ YÖNLENDİRME EN ÜSTTE + TAYLOR + REPO + ZK + KORİDOR + REESKONT + APİ) === -->
+        <!-- === PARA POLİTİKASI === -->
         <div class="pol-group active" id="pol-para">
           <!-- 1. Sözlü Yönlendirme EN ÜSTTE -->
           <div class="stance-box">
             <div class="lever-top">
-              <span class="lever-name" style="color:var(--gold-light);">Sözlü Yönlendirme (PPK Tonu) <span class="info-i">i</span></span>
-              <span class="sec-meta">Önce söz, sonra eylem</span>
+              <span class="lever-name" style="color:var(--ec-gold-hi);">Sözlü Yönlendirme (PPK İletişim Tonu) <button class="ec-info-btn" onclick="openFormula('Sözlü Yönlendirme (Forward Guidance)', 'π_t^e = (1 - λ)π_{t-1} + λ·π_hedef + θ·Ton + φ·Taahhüt Sapması', 'İki çeyreklik faiz taahhüdü beklenti kanalını çıpalar. Taahhütten sapma kredibilite ve CDS cezası üretir.')">i</button></span>
             </div>
             <div class="stance-grid">
               <button class="stance-btn active" onclick="setStance(this)">Şahin</button>
               <button class="stance-btn" onclick="setStance(this)">Nötr</button>
               <button class="stance-btn" onclick="setStance(this)">Güvercin</button>
             </div>
-            <div class="fg-row mono">
-              <div class="fg-pill"><span style="color:var(--text-dim);">T+1 Taahhüt</span><b class="tag-gld">%45,0</b></div>
-              <div class="fg-pill"><span style="color:var(--text-dim);">T+2 Taahhüt</span><b class="tag-gld">%41,0</b></div>
+            <div class="fg-row font-mono-ec">
+              <div class="fg-pill"><span style="color:var(--ec-dim);">T+1 Taahhüt</span><b class="c-gld">%45,0</b></div>
+              <div class="fg-pill"><span style="color:var(--ec-dim);">T+2 Taahhüt</span><b class="c-gld">%41,0</b></div>
             </div>
           </div>
 
-          <!-- 2. Canlı Taylor Kuralı Paneli (v2.1.6 taylor-rule-panel) -->
-          <div class="taylor-bar">
-            <span><b>Taylor 1993 Kuralı</b> (Kural vs. Takdir)</span>
-            <span class="mono tag-cyn">Önerilen: %44,5 (+2,5p Şahin)</span>
+          <!-- 2. Yumuşatılmış Taylor Kuralı -->
+          <div class="taylor-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-weight:700;color:var(--ec-text);">Yumuşatılmış Taylor Kuralı <button class="ec-info-btn" onclick="openFormula('Yumuşatılmış Taylor Kuralı (Inertial Taylor Rule)', 'i_t = ρ·i_{t-1} + (1 - ρ)·[r* + π_t + 0.5(π_t - π*) + 0.5·y_gap]', 'Faiz yumuşatma katsayısı ρ = 0,70 kullanılarak ani faiz sıçramalarını dengeleyen referans politika faizini hesaplar.')">i</button></span>
+              <span class="font-mono-ec c-blu">Önerilen: %44,2</span>
+            </div>
+            <div class="font-mono-ec" style="font-size:10.5px;color:var(--ec-muted);">
+              ρ = 0,70 · Önceki Faiz: %36,0 · Mevcut Duruş: +2,8p Sıkı
+            </div>
           </div>
 
           <!-- 3. Politika Faizi (1 Hafta Vadeli Repo) -->
           <div class="lever-card">
             <div class="lever-top">
-              <span class="lever-name">Politika Faizi (1 Hafta Vadeli Repo) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-repo">%47,0</span>
+              <span class="lever-name">Politika Faizi (1 Hafta Vadeli Repo) <button class="ec-info-btn" onclick="openFormula('1 Hafta Vadeli Repo Faizi', 'r_t = i_t - π_t^e', 'Merkez bankasının ana fonlama oranıdır. Beklenen reel faiz üzerinden talep, kur ve beklentileri yönlendirir.')">i</button></span>
+              <span class="lever-val font-mono-ec" id="val-repo">%47,0</span>
             </div>
             <input type="range" min="0" max="65" step="0.5" value="47" oninput="document.getElementById('val-repo').textContent='%'+Number(this.value).toFixed(1).replace('.',',')">
-            <div class="lever-hint">Artırmak enflasyonu düşürür, büyümeyi yavaşlatır.</div>
+            <div class="lever-hint">Artırmak enflasyonu düşürür, iç talebi ve büyümeyi yavaşlatır.</div>
           </div>
 
-          <!-- 4. Koridor Üst Bandı (+%) & Gecelik Borç Alma/Verme / GLP -->
+          <!-- 4. Faiz Koridoru (O/N Borç Alma-Verme & GLP) -->
           <div class="lever-card">
             <div class="lever-top">
-              <span class="lever-name">Koridor Üst Bandı (+%) · O/N &amp; GLP <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-corridor">+%3,00</span>
+              <span class="lever-name">Faiz Koridoru (O/N Borç Alma–Verme ve GLP) <button class="ec-info-btn" onclick="openFormula('Faiz Koridoru ve Geç Likidite Penceresi', 'i_GLP = i_repo + Koridor_Üst + 300 bp', 'Gecelik likidite sıkışıklığında bankaların marjinal fonlama tavanını belirler.')">i</button></span>
+              <span class="lever-val font-mono-ec" id="val-corridor">+%3,00</span>
             </div>
             <input type="range" min="0.5" max="12" step="0.25" value="3" oninput="updateCorridor(this.value)">
-            <div class="lever-hint mono" id="hint-corridor">Gecelik Alım: %44,0 · Gecelik Verim: %50,0 · GLP: %53,0</div>
+            <div class="lever-hint font-mono-ec" id="hint-corridor">Gecelik Alım: %44,0 · Gecelik Verim: %50,0 · GLP: %53,0</div>
           </div>
 
-          <!-- 5. İhracat & KOBİ Reeskont Destek Kredisi (v2.1.6 rediscountQuota + faiz) -->
-          <div class="lever-card" style="border-color:rgba(103,232,249,0.3);">
+          <!-- 5. İhracat ve KOBİ Reeskont Kredisi -->
+          <div class="lever-card" style="border-color:rgba(56,189,248,0.28);">
             <div class="lever-top">
-              <span class="lever-name">İhracat &amp; KOBİ Reeskont Kredisi ($ Mr) <span class="info-i">i</span></span>
-              <span class="lever-val mono tag-cyn" id="val-reeskont">$3,5 Mr · %34,5</span>
+              <span class="lever-name">İhracat ve KOBİ Reeskont Kredisi ($ Mr) <button class="ec-info-btn" onclick="openFormula('Reeskont Kredisi Kanalı', 'ΔRezerv_reeskont = Limit · Tahsilat_Oranı', 'İhracatçı ve KOBİ kesimine seçici kredi desteği sağlarken döviz tahsilatı üzerinden brüt rezervi güçlendirir.')">i</button></span>
+              <span class="lever-val font-mono-ec c-blu" id="val-reeskont">$3,5 Mr · %34,5</span>
             </div>
             <input type="range" min="0" max="20" step="0.5" value="3.5" oninput="document.getElementById('val-reeskont').textContent='$'+Number(this.value).toFixed(1).replace('.',',')+' Mr · %34,5'">
-            <div class="lever-hint">İhracatçı ve KOBİ’lere uygun faizli reeskont destek limiti &amp; rezerv katkısı.</div>
+            <div class="lever-hint">İhracatçı ve KOBİ’lere seçici kredi desteği ve döviz rezerv katkısı.</div>
           </div>
 
-          <!-- 6. TL Zorunlu Karşılık Oranı (v2.1.6 tlReserveReq) -->
+          <!-- 6. TL Zorunlu Karşılık Oranı -->
           <div class="lever-card">
             <div class="lever-top">
-              <span class="lever-name">TL Zorunlu Karşılık Oranı <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-zk">%15</span>
+              <span class="lever-name">TL Zorunlu Karşılık Oranı</span>
+              <span class="lever-val font-mono-ec" id="val-zk">%15</span>
             </div>
             <input type="range" min="1" max="35" step="1" value="15" oninput="document.getElementById('val-zk').textContent='%'+this.value">
-            <div class="lever-hint">Artırmak bankalardan likidite çeker, krediyi sıkılaştırır.</div>
+            <div class="lever-hint">Bankacılık sisteminden fazla TL likiditesini çeker, kredi çarpanını düşürür.</div>
           </div>
 
-          <!-- 7. APİ: Devlet Tahvili Al / Sat ($ Mr) (v2.1.6 bondOperation) -->
+          <!-- 7. APİ: Devlet Tahvili Al / Sat -->
           <div class="lever-card">
             <div class="lever-top">
-              <span class="lever-name">APİ: Devlet Tahvili Al / Sat ($ Mr) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-bond">-$2,5 Mr (QT)</span>
+              <span class="lever-name">APİ: Devlet Tahvili Alım / Satımı ($ Mr)</span>
+              <span class="lever-val font-mono-ec" id="val-bond">-$2,5 Mr (QT)</span>
             </div>
-            <input type="range" min="-15" max="15" step="0.5" value="-2.5" oninput="document.getElementById('val-bond').textContent=(this.value>0?'+$':'-$')+Math.abs(this.value).toFixed(1).replace('.',',')+' Mr '+(this.value>=0?'(QE)':'(QT)')">
-            <div class="lever-hint">Tahvil satımı (QT) likidite sterilize eder; alımı (QE) piyasaya likidite verir.</div>
+            <input type="range" min="-15" max="15" step="0.5" value="-2.5" oninput="document.getElementById('val-bond').textContent=(this.value>=0?'+$':'-$')+Math.abs(this.value).toFixed(1).replace('.',',')+' Mr '+(this.value>=0?'(QE)':'(QT)')">
+            <div class="lever-hint">Tahvil satımı (QT) likidite sterilize eder; tahvil alımı (QE) likidite sağlar.</div>
           </div>
         </div>
 
-        <!-- === TAB 2: MALİYE POLİTİKASI (v2.1.6 TÜM MALİYE KOLLARI + v3) === -->
+        <!-- === MALİYE POLİTİKASI === -->
         <div class="pol-group" id="pol-maliye">
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">Kamu Harcamaları (% GSYH) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-spend">%24,5</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">Kamu Harcamaları (% GSYH)</span><span class="lever-val font-mono-ec" id="val-spend">%24,5</span></div>
             <input type="range" min="14" max="45" step="0.5" value="24.5" oninput="document.getElementById('val-spend').textContent='%'+Number(this.value).toFixed(1).replace('.',',')">
-            <div class="lever-hint">Artırmak büyümeyi destekler ama enflasyon ve bütçe açığını büyütür.</div>
+            <div class="lever-hint">Altyapı ve cari kamu harcamaları; büyüme ve bütçe dengesi takası.</div>
           </div>
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">Ücret ve İstihdam Vergi Yükü <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-wedge">%32</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">Ücret ve İstihdam Vergi Yükü</span><span class="lever-val font-mono-ec" id="val-wedge">%32</span></div>
             <input type="range" min="10" max="55" step="1" value="32" oninput="document.getElementById('val-wedge').textContent='%'+this.value">
-            <div class="lever-hint">Artırmak bütçeyi destekler ama net ücretleri ve istihdamı baskılar.</div>
+            <div class="lever-hint">Bütçe gelirini artırır, net ücretleri ve istihdamı baskılar.</div>
           </div>
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">Kurumlar Vergisi (Şirket Vergisi) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-corp">%25</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">Kurumlar Vergisi (%)</span><span class="lever-val font-mono-ec" id="val-corp">%25</span></div>
             <input type="range" min="10" max="40" step="1" value="25" oninput="document.getElementById('val-corp').textContent='%'+this.value">
-            <div class="lever-hint">Artırmak vergi gelirini artırır, özel yatırımı yavaşlatabilir.</div>
+            <div class="lever-hint">Doğrudan vergi geliri sağlar; özel sektör yatırım hızını etkiler.</div>
           </div>
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">KDV &amp; ÖTV (Dolaylı Tüketim Vergisi) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-kdv">%20,0</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">KDV ve ÖTV (Dolaylı Tüketim Vergisi)</span><span class="lever-val font-mono-ec" id="val-kdv">%20,0</span></div>
             <input type="range" min="10" max="30" step="0.5" value="20" oninput="document.getElementById('val-kdv').textContent='%'+Number(this.value).toFixed(1).replace('.',',')">
-            <div class="lever-hint">Hızlı bütçe geliri sağlar ancak TÜFE’ye doğrudan maliyet etkisi yazar.</div>
+            <div class="lever-hint">Hızlı gelir üretir ancak TÜFE sepetine doğrudan maliyet etkisi yazar.</div>
           </div>
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">Hedefli Sosyal Transfer &amp; DİBS Vadesi</span>
-              <span class="lever-val mono" id="val-trans">%3,8 · 4,2Y</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">Hedefli Sosyal Transfer ve DİBS Vadesi</span><span class="lever-val font-mono-ec" id="val-trans">%3,8 · 4,2Y</span></div>
             <input type="range" min="1" max="8" step="0.2" value="3.8" oninput="document.getElementById('val-trans').textContent='%'+Number(this.value).toFixed(1).replace('.',',')+' · 4,2Y'">
-            <div class="lever-hint">En alt %40 gelir grubunu korur; Palma oranını aşağı çeker.</div>
+            <div class="lever-hint">En alt %40 gelir grubunu destekler, Palma oranını aşağı çeker.</div>
           </div>
         </div>
 
-        <!-- === TAB 3: BANKACILIK & MAKRO-İHTİYATİ (v2.1.6 LTV + DSTI + v3) === -->
+        <!-- === BANKACILIK & MAKRO-İHTİYATİ === -->
         <div class="pol-group" id="pol-banka">
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">Konut Kredisi Üst Limiti (% Değer — LTV) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-ltv">%70</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">Konut Kredisi Üst Limiti (LTV)</span><span class="lever-val font-mono-ec" id="val-ltv">%70</span></div>
             <input type="range" min="30" max="95" step="5" value="70" oninput="document.getElementById('val-ltv').textContent='%'+this.value">
             <div class="lever-hint">Düşürmek kredi büyümesini ve konut talebini frenler.</div>
           </div>
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">Ajan Borç / Gelir Sınırı (DSTI Cap) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-dsti">%40</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">Ajan Borç / Gelir Sınırı (DSTI Cap)</span><span class="lever-val font-mono-ec" id="val-dsti">%40</span></div>
             <input type="range" min="15" max="65" step="1" value="40" oninput="document.getElementById('val-dsti').textContent='%'+this.value">
-            <div class="lever-hint">Düşürmek hanehalkı borç yükünü ve batık kredi (NPL) riskini azaltır.</div>
+            <div class="lever-hint">Hanehalkı borç yükünü ve batık kredi (NPL) riskini sınırlar.</div>
           </div>
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">Aylık Kredi Büyüme Sınırı &amp; CCyB Tamponu</span>
-              <span class="lever-val mono" id="val-credcap">%2,0 / Ay</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">Aylık Kredi Büyüme Sınırı</span><span class="lever-val font-mono-ec" id="val-credcap">%2,0 / Ay</span></div>
             <input type="range" min="0.5" max="6" step="0.5" value="2" oninput="document.getElementById('val-credcap').textContent='%'+Number(this.value).toFixed(1).replace('.',',')+' / Ay'">
-            <div class="lever-hint">Ticari &amp; bireysel kredi hızını ve banka sermaye tamponunu dengeler.</div>
+            <div class="lever-hint">Ticari ve tüketici kredi genişleme hızını doğrudan kısıtlar.</div>
+          </div>
+          <div class="lever-card">
+            <div class="lever-top"><span class="lever-name">Döngüsel Sermaye Tamponu (CCyB)</span><span class="lever-val font-mono-ec" id="val-ccyb">%14,0 CAR</span></div>
+            <input type="range" min="10" max="20" step="0.5" value="14" oninput="document.getElementById('val-ccyb').textContent='%'+Number(this.value).toFixed(1).replace('.',',')+' CAR'">
+            <div class="lever-hint">Bankacılık sisteminin NPL şoklarına karşı zorunlu sermaye kalkanı.</div>
           </div>
         </div>
 
-        <!-- === TAB 4: DIŞ DENGE & TİCARET (v2.1.6 APİ DÖVİZ + TARİFE + İHRACAT + TİCARET HADLERİ) === -->
+        <!-- === DIŞ DENGE === -->
         <div class="pol-group" id="pol-dis">
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">APİ: Döviz Alım / Satımı ($ Mr) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-fxint">+$1,5 Mr</span>
-            </div>
-            <input type="range" min="-12" max="12" step="0.5" value="1.5" oninput="document.getElementById('val-fxint').textContent=(this.value>0?'+$':'-$')+Math.abs(this.value).toFixed(1).replace('.',',')+' Mr'">
-            <div class="lever-hint">Pozitif: Rezerv biriktirme · Negatif: Kuru savunmak için döviz satışı.</div>
+            <div class="lever-top"><span class="lever-name">APİ: Döviz Alım / Satımı ($ Mr)</span><span class="lever-val font-mono-ec" id="val-fxint">+$1,5 Mr</span></div>
+            <input type="range" min="-12" max="12" step="0.5" value="1.5" oninput="document.getElementById('val-fxint').textContent=(this.value>=0?'+$':'-$')+Math.abs(this.value).toFixed(1).replace('.',',')+' Mr'">
+            <div class="lever-hint">Pozitif: Rezerv biriktirme · Negatif: Kur oynaklığını dengelemek için satış.</div>
           </div>
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">Ortalama Gümrük Tarifesi (%) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-tariff">%8,5</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">Ortalama Gümrük Tarifesi (%)</span><span class="lever-val font-mono-ec" id="val-tariff">%8,5</span></div>
             <input type="range" min="0" max="35" step="0.5" value="8.5" oninput="document.getElementById('val-tariff').textContent='%'+Number(this.value).toFixed(1).replace('.',',')">
-            <div class="lever-hint">İthalatı kısar fakat ara malı üzerinden maliyet enflasyonu yaratabilir.</div>
+            <div class="lever-hint">İthalat hacmini kısar; ara malı üzerinden maliyet enflasyonu doğurabilir.</div>
           </div>
           <div class="lever-card">
-            <div class="lever-top">
-              <span class="lever-name">İhracat Teşviki / İadesi (%) <span class="info-i">i</span></span>
-              <span class="lever-val mono" id="val-sub">%4,0</span>
-            </div>
+            <div class="lever-top"><span class="lever-name">İhracat Teşviki / İadesi (%)</span><span class="lever-val font-mono-ec" id="val-sub">%4,0</span></div>
             <input type="range" min="0" max="15" step="0.5" value="4" oninput="document.getElementById('val-sub').textContent='%'+Number(this.value).toFixed(1).replace('.',',')">
-            <div class="lever-hint">İhracatçı rekabet gücünü ve cari dengeyi destekler.</div>
+            <div class="lever-hint">İhracatçı rekabet gücünü ve dış ticaret dengesini destekler.</div>
           </div>
           <div class="grid-2" style="gap:6px;">
-            <div class="subcard"><div class="kpi-lbl">Dış Ticaret <span class="info-i">i</span></div><div class="mono tag-neg" style="font-size:12px;margin-top:2px;">%-1,8 (Açık)</div></div>
-            <div class="subcard"><div class="kpi-lbl">Ticaret Hadleri <span class="info-i">i</span></div><div class="mono tag-cyn" style="font-size:12px;margin-top:2px;">98,4 Endeks</div></div>
+            <div class="ec-subcard"><div class="kpi-lbl">Dış Ticaret Dengesi</div><div class="font-mono-ec c-neg" style="font-size:12px;margin-top:2px;">%-1,8 (Açık)</div></div>
+            <div class="ec-subcard"><div class="kpi-lbl">Ticaret Hadleri</div><div class="font-mono-ec c-blu" style="font-size:12px;margin-top:2px;">98,4 Endeks</div></div>
           </div>
         </div>
 
-        <!-- ===== CANLI RİSK PUSULASI (v2.1.6 live-risk-compass — EKSİKSİZ!) ===== -->
+        <!-- ===== SİYASİ EKONOMİ SÜRTÜNMESİ (RİSK PUSULASININ HEMEN ÜSTÜNDE!) ===== -->
+        <div class="polecon-card">
+          <div class="lever-top" style="margin-bottom:0;">
+            <span class="sec-title" style="font-size:10px;color:var(--ec-green);">SİYASİ EKONOMİ SÜRTÜNMESİ</span>
+            <span class="font-mono-ec c-pos" style="font-size:11px;">28 / 100 · Uygulanabilir</span>
+          </div>
+          <div class="polecon-bar"><div class="polecon-fill"></div></div>
+        </div>
+
+        <!-- ===== KARAR ÖNCESİ RİSK PUSULASI ===== -->
         <div class="risk-compass">
           <div class="lever-top" style="margin-bottom:0;">
-            <span class="sec-title" style="font-size:10px;">KARAR ÖNCESİ CANLI RİSK PUSULASI</span>
-            <span class="sec-meta" style="font-size:10px;">Anlık Sufle</span>
+            <span class="sec-title" style="font-size:10px;">KARAR ÖNCESİ RİSK PUSULASI</span>
+            <span class="sec-meta" style="font-size:10px;">Ön Değerlendirme</span>
           </div>
           <div class="risk-grid">
             <div class="risk-cell">
-              <div style="font-size:9.5px;color:var(--text-muted);">Enflasyon Baskısı</div>
-              <div class="risk-bar"><div class="risk-fill" style="width:58%;background:var(--amber);"></div></div>
-              <div class="mono" style="font-size:10px;color:var(--amber);">58 · Yapışkan 2Ç</div>
+              <div style="font-size:9.5px;color:var(--ec-muted);">Enflasyon Baskısı</div>
+              <div class="risk-bar"><div class="risk-fill" style="width:58%;background:var(--ec-amber);"></div></div>
+              <div class="font-mono-ec" style="font-size:10px;color:var(--ec-amber);">58 · Yapışkan</div>
             </div>
             <div class="risk-cell">
-              <div style="font-size:9.5px;color:var(--text-muted);">Resesyon Riski</div>
-              <div class="risk-bar"><div class="risk-fill" style="width:64%;background:var(--red);"></div></div>
-              <div class="mono" style="font-size:10px;color:var(--red);">64 · Sıkı Reel Faiz</div>
+              <div style="font-size:9.5px;color:var(--ec-muted);">Resesyon Riski</div>
+              <div class="risk-bar"><div class="risk-fill" style="width:64%;background:var(--ec-red);"></div></div>
+              <div class="font-mono-ec" style="font-size:10px;color:var(--ec-red);">64 · Yüksek</div>
             </div>
             <div class="risk-cell">
-              <div style="font-size:9.5px;color:var(--text-muted);">Kur / CDS Stresi</div>
-              <div class="risk-bar"><div class="risk-fill" style="width:32%;background:var(--green);"></div></div>
-              <div class="mono" style="font-size:10px;color:var(--green);">32 · Dengeli</div>
+              <div style="font-size:9.5px;color:var(--ec-muted);">Kur / CDS Stresi</div>
+              <div class="risk-bar"><div class="risk-fill" style="width:32%;background:var(--ec-green);"></div></div>
+              <div class="font-mono-ec" style="font-size:10px;color:var(--ec-green);">32 · Dengeli</div>
             </div>
           </div>
         </div>
 
-        <!-- ===== DIŞSAL ŞOK SENARYOSU (TAM MEVCUT YERİNDE — SOL PANELDE!) ===== -->
+        <!-- ===== DIŞSAL ŞOK SENARYOSU (SOL PANELDE, MEVCUT YERİNDE) ===== -->
         <div class="shock-card">
           <div class="lever-top" style="margin-bottom:0;">
             <span style="font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:#FDA4AF;">DIŞSAL ŞOK SENARYOSU</span>
-            <label style="display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--text);cursor:pointer;">
-              <input type="checkbox" id="toggle-auto-shock" style="accent-color:var(--gold);" checked />
+            <label style="display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ec-text);cursor:pointer;">
+              <input type="checkbox" id="toggle-auto-shock" style="accent-color:var(--ec-gold);" checked />
               <span>Otonom Şok</span>
             </label>
           </div>
-          <select class="shock-select" id="shock-select" onchange="toggleShockSev(this.value)">
+          <select class="shock-select" onchange="document.getElementById('shock-sev-wrap').style.display=this.value?'block':'none'">
             <option value="">Şok Yok (Normal Dönem)</option>
             <option value="energy">Küresel Enerji ve Emtia Şoku</option>
             <option value="sudden_stop">Ani Sermaye Çıkışı ve Kur Baskısı</option>
@@ -679,194 +762,156 @@
           </div>
         </div>
 
-        <!-- ===== HESAPLAMA HIZI & AKSİYON BARI (v2.1.6 BİREBİR) ===== -->
-        <div class="cta-wrap">
+        <!-- ===== HESAPLAMA MODU VE KARAR DÜĞMELERİ ===== -->
+        <div style="display:flex;flex-direction:column;gap:6px;">
           <div class="mode-toggle">
-            <button class="mode-btn" onclick="this.parentElement.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Hızlı Mod</button>
-            <button class="mode-btn active" onclick="this.parentElement.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Yapay Zekâ Yorumlu Mod</button>
+            <button class="mode-btn" onclick="toggleMode(this)">Hızlı Mod</button>
+            <button class="mode-btn active" onclick="toggleMode(this)">Yapay Zekâ Yorumlu Mod</button>
           </div>
           <div class="cta-row">
-            <button class="btn-primary" id="btn-main-cta" onclick="alert('Part 1 Saf Tasarım İskeleti: Motor Part 2’de bağlanacak.')">2. ÇEYREĞİ HESAPLA</button>
-            <button class="btn-sec" onclick="alert('Önceki çeyreğe geri dönme (Undo) hazır.')">↩ Geri Al</button>
+            <button class="ec-btn-gold" onclick="alert('Part 1 Tasarım Prototipi: Hesaplama motoru Part 2’de bağlanacaktır.')">2. ÇEYREĞİ HESAPLA</button>
+            <button class="ec-btn-sec">Geri Al</button>
           </div>
-          <button class="btn-sec" onclick="goPage('page-autopsy')">Bitir ve Rapor Al</button>
+          <button class="ec-btn-sec" onclick="goPage('page-autopsy')">Bitir ve Rapor Al</button>
         </div>
       </div>
     </aside>
 
-    <!-- ===== RIGHT PANE (60% — TÜM v2.1.6 MAKRO BİLEŞENLERİ + HANEHALKI BRİFİNG + GENİŞ GRAFİKLER) ===== -->
+    <!-- ===== RIGHT PANE (60% — EN ÜSTTE HANEHALKI GÖRÜNÜMÜ + 12 KPI + GENİŞ GRAFİKLER) ===== -->
     <main class="pane-right" id="cockpit-right">
-      <!-- 1. Piyasa Nabzı (breaking-news-ticker — 3 bülten kartı, v2.1.6 birebir) -->
-      <div class="glass" style="padding:9px 12px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="padding:2px 6px;border-radius:4px;background:rgba(248,113,113,0.18);border:1px solid rgba(248,113,113,0.4);color:#FDA4AF;font-size:9.5px;font-weight:800;" class="mono">PİYASA NABZI</span>
-          <span class="sec-meta" style="font-size:10.5px;">1. Çeyrek piyasa ve hanehalkı başlıkları</span>
+      <!-- 1. EN ÜSTTE: HANEHALKI GÖRÜNÜMÜ & YAPAY ZEKÂ / CANLI PARA POLİTİKASI KURULU GİRİŞİ -->
+      <div class="hh-top-card">
+        <div class="sec-head" style="margin-bottom:4px;">
+          <span class="sec-title" style="color:var(--ec-blue);">HANEHALKI GÖRÜNÜMÜ (1.000 MİKRO AJAN)</span>
+          <button class="ec-btn-ghost" onclick="goPage('page-household')">Hanehalkı Durumu Detayı</button>
         </div>
-        <div class="wire-grid">
-          <div class="wire-item">TCMB PPK faizi %47'ye yükseltti; 5Y CDS 257 bp'ye geriledi, DİBS girişi $1,8 Mr.</div>
-          <div class="wire-item">İhracat reeskont limiti $3,5 Mr ile sanayici nakit akışını kısmen rahatlattı.</div>
-          <div class="wire-item">Borçlu orta sınıfta kart ve konut taksit yükü artarken TL mevduat talebi güçlendi.</div>
+        <div class="hh-pills-4">
+          <div class="hh-pill"><div style="font-size:10px;color:var(--ec-dim);">Güven Endeksi</div><div class="font-mono-ec c-neu" style="font-size:13.5px;font-weight:800;">54 / 100</div></div>
+          <div class="hh-pill"><div style="font-size:10px;color:var(--ec-dim);">Dolarizasyon</div><div class="font-mono-ec c-blu" style="font-size:13.5px;font-weight:800;">%38,4</div></div>
+          <div class="hh-pill"><div style="font-size:10px;color:var(--ec-dim);">İhtiyati Tasarruf</div><div class="font-mono-ec c-pos" style="font-size:13.5px;font-weight:800;">+%2,1p</div></div>
+          <div class="hh-pill"><div style="font-size:10px;color:var(--ec-dim);">DSTI Temerrüt</div><div class="font-mono-ec c-neg" style="font-size:13.5px;font-weight:800;">%3,2</div></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--ec-muted);line-height:1.45;">
+          Pozitif reel faiz sabit gelirli emekliler ve mevduat sahiplerini desteklerken, değişken faizli kredi yükü borçlu orta sınıf ve KOBİ kesiminde baskı oluşturuyor. İhracat reeskont kredisi ($3,5 Mr) sanayici nakit akışını kısmen dengeliyor.
+        </div>
+
+        <!-- Mevcut yerindeki Yapay Zekâ Dönem Analizi & Canlı Para Politikası Kurulu Girişi -->
+        <div class="ai-briefing-trigger">
+          <span class="sec-meta">1. Çeyrek derin analiz raporu ve 3 basın sorusu hazır.</span>
+          <button class="ec-btn-gold" style="padding:7px 13px;font-size:11px;" onclick="openModal('modal-ai-ppk')">
+            Yapay Zekâ Dönem Analizi ve Canlı Para Politikası Kurulu
+          </button>
         </div>
       </div>
 
-      <!-- 2. Siyasi Ekonomi Sürtünme Kartı (v2.1.6 political-economy-cockpit-card) -->
-      <div class="glass" style="padding:9px 12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span class="sec-title" style="font-size:10px;color:var(--green);">SİYASİ EKONOMİ SÜRTÜNMESİ · UYGULANABİLİR DENGE</span>
-          <span class="mono tag-pos" style="font-size:11px;">28 / 100</span>
-        </div>
-        <div class="polecon-bar"><div class="polecon-fill"></div></div>
-      </div>
-
-      <!-- 3. 8 Çeyrek Zaman Çizelgesi + 12'li TAM KPI Izgarası + Aktarım Gecikmesi + Karşı-Olgusal Şerit -->
-      <div class="glass">
+      <!-- 2. MAKRO GÖSTERGE PANELİ (8 ÇEYREK + 12 KPI + 2 ÇEYREKLİK AKTARIM GECİKMESİ) -->
+      <div class="ec-glass">
         <div class="sec-head" style="margin-bottom:8px;">
           <div class="q-dots">
-            <span class="sec-title" style="margin-right:4px;">MAKRO GÖSTERGE PANELİ</span>
+            <span class="sec-title" style="margin-right:5px;">MAKRO GÖSTERGE PANELİ</span>
             <span class="q-dot done">1</span><span class="q-dot now">2</span><span class="q-dot">3</span><span class="q-dot">4</span><span class="q-dot">5</span><span class="q-dot">6</span><span class="q-dot">7</span><span class="q-dot">8</span>
           </div>
-          <span class="mono tag-gld" style="font-size:11px;">5-Eksen Skor: 76 / 100</span>
+          <span class="font-mono-ec c-gld" style="font-size:11px;">5 Eksenli Skor: 76 / 100</span>
         </div>
 
-        <!-- TÜM 12 KPI (v2.1.6 KPI_SPECS 100% EKSİKSİZ!) -->
         <div class="kpi-grid-12">
-          <div class="kpi-box"><div class="kpi-lbl"><span>Enflasyon</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">%26,6</span><span class="kpi-chg mono tag-pos">-3,5</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>Reel GSYH</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">$1.124 Mr</span><span class="kpi-chg mono tag-neg">-10,2</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>Çıktı Açığı</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">%-0,9</span><span class="kpi-chg mono tag-neg">-4,1</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>Ticari Kredi F.</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">%51,2</span><span class="kpi-chg mono tag-neg">+9,4</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>Borç/GSYH</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">%30,4</span><span class="kpi-chg mono tag-neg">+0,6</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>Gini</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">0,43</span><span class="kpi-chg mono tag-neu">+0,01</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>CDS Risk</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">257bp</span><span class="kpi-chg mono tag-pos">-27</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>İşsizlik</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">%9,4</span><span class="kpi-chg mono tag-neg">+0,5</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>Bütçe D.</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">%-3,4</span><span class="kpi-chg mono tag-pos">+0,4</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>Döviz Kuru</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">50,90</span><span class="kpi-chg mono tag-pos">-0,8</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>MB Rezerv</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">$151,2 Mr</span><span class="kpi-chg mono tag-pos">+3,2</span></div></div>
-          <div class="kpi-box"><div class="kpi-lbl"><span>Kredibilite</span><span class="info-i">i</span></div><div class="kpi-val-row"><span class="kpi-val mono">78/100</span><span class="kpi-chg mono tag-pos">+8</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Enflasyon</span><button class="ec-info-btn" onclick="openFormula('Yıllık TÜFE Enflasyonu', 'π_t = π_t^e + κ·y_gap + γ·ΔKur + ε_t', 'Yıllık tüketici fiyat artışı. Beklenti, çıktı açığı ve kur geçişkenliğinden beslenir.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%26,6</span><span class="kpi-chg font-mono-ec c-pos">-3,5</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Reel GSYH</span><button class="ec-info-btn" onclick="openFormula('Reel GSYH', 'Y_t = C_t + I_t + G_t + NX_t', '1.000 hanehalkının toplu tüketimi, yatırım, kamu harcaması ve net ihracat toplamı.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">$1.124 Mr</span><span class="kpi-chg font-mono-ec c-neg">-10,2</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Çıktı Açığı</span><button class="ec-info-btn" onclick="openFormula('Çıktı Açığı (Output Gap)', 'y_gap = (Y_t - Y*_t) / Y*_t', 'Gerçekleşen GSYH ile potansiyel GSYH arasındaki yüzdesel fark.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%-0,9</span><span class="kpi-chg font-mono-ec c-neg">-4,1</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Ticari Kredi F.</span><button class="ec-info-btn" onclick="openFormula('Ticari Kredi Faizi', 'i_kredi = i_fonlama + Risk_Primi + NPL_Spread', 'Bankaların reel sektöre sunduğu yıllık ticari kredi faiz oranı.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%51,2</span><span class="kpi-chg font-mono-ec c-neg">+9,4</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Borç / GSYH</span><button class="ec-info-btn" onclick="openFormula('Kamu Borcu / GSYH', 'b_t = b_{t-1}·(1+r)/(1+g) - fdd_t', 'Merkezi yönetim brüt borç stokunun GSYH’ye oranı.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%30,4</span><span class="kpi-chg font-mono-ec c-neg">+0,6</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Gini</span><button class="ec-info-btn" onclick="openFormula('Gini Katsayısı', 'G = A / (A + B)', '1.000 hanehalkı gelir dağılımı eşitsizlik ölçütü (0 mutlak eşitlik, 1 mutlak eşitsizlik).')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">0,43</span><span class="kpi-chg font-mono-ec c-neu">+0,01</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>CDS Risk</span><button class="ec-info-btn" onclick="openFormula('5 Yıllık Ülke Risk Primi (CDS)', 'UIP Primi = CDS_t / 10000', 'Ülke temerrüt risk primi (baz puan). Tüm denklemlerde /10000 ölçeği kullanılır.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">257bp</span><span class="kpi-chg font-mono-ec c-pos">-27</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>İşsizlik</span><button class="ec-info-btn" onclick="openFormula('İşsizlik Oranı (Okun Yasası)', 'u_t = u* - β·y_gap', 'Çıktı açığına bağlı işgücü piyasası işsizlik oranı.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%9,4</span><span class="kpi-chg font-mono-ec c-neg">+0,5</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Bütçe Dengesi</span><button class="ec-info-btn" onclick="openFormula('Bütçe Dengesi (% GSYH)', 'BD_t = Vergi_Gelirleri - Kamu_Harcamaları - Faiz_Gideri', 'Merkezi yönetim bütçe açığı veya fazlası.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%-3,4</span><span class="kpi-chg font-mono-ec c-pos">+0,4</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Döviz Kuru</span><button class="ec-info-btn" onclick="openFormula('Döviz Kuru (UIP)', 'Δe_t = i_yabancı + CDS/10000 - i_t + Risk_Şoku', 'Nominal USD/TRY kuru.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">50,90</span><span class="kpi-chg font-mono-ec c-pos">-0,8</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>MB Rezerv</span><button class="ec-info-btn" onclick="openFormula('Brüt Döviz Rezervleri', 'ΔR_t = Cari_Denge + Sermaye_Akımı + APİ_Döviz', 'Merkez Bankası brüt uluslararası rezerv stoku.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">$151,2 Mr</span><span class="kpi-chg font-mono-ec c-pos">+3,2</span></div></div>
+          <div class="ec-kpi-card"><div class="kpi-lbl"><span>Kredibilite</span><button class="ec-info-btn" onclick="openFormula('Merkez Bankası Kredibilitesi', 'Cred_t ∈ [0, 100]', 'Sözlü yönlendirme tutarlılığı ve enflasyon hedef yakınsamasına göre güncellenir.')">i</button></div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">78/100</span><span class="kpi-chg font-mono-ec c-pos">+8</span></div></div>
         </div>
 
-        <!-- 2 Çeyreklik Aktarım Gecikmesi (v2.1.6 transmission-lag-bar) -->
-        <div style="margin-top:9px;padding-top:8px;border-top:1px solid var(--border);">
-          <div style="display:flex;justify-content:space-between;font-size:10px;" class="mono">
-            <span style="color:var(--text-muted);">2 ÇEYREKLİK AKTARIM GECİKMESİ</span>
-            <span class="tag-gld">1. Çeyrek: %20 · 2. Çeyrek: %50 · 3. Çeyrek+: %30</span>
+        <!-- 2 Çeyreklik Aktarım Gecikmesi -->
+        <div style="margin-top:9px;padding-top:8px;border-top:1px solid var(--ec-border);">
+          <div style="display:flex;justify-content:space-between;font-size:10px;" class="font-mono-ec">
+            <span style="color:var(--ec-muted);">2 ÇEYREKLİK AKTARIM GECİKMESİ</span>
+            <span class="c-gld">1. Çeyrek: %20 · 2. Çeyrek: %50 · 3. Çeyrek+: %30</span>
           </div>
-          <div class="lag-grid mono">
-            <div class="lag-cell"><div style="color:var(--text-dim);font-size:9.5px;">1. Ç Kur / CDS</div><div class="tag-pos">-27 bp / -%1,6</div></div>
-            <div class="lag-cell"><div style="color:var(--text-dim);font-size:9.5px;">2. Ç Kredi Kanalı</div><div style="color:var(--blue);">-4,8p Daralma</div></div>
-            <div class="lag-cell"><div style="color:var(--text-dim);font-size:9.5px;">3. Ç+ Çekirdek TÜFE</div><div class="tag-gld">-5,2p Dezenflasyon</div></div>
-          </div>
-        </div>
-
-        <!-- Karşı-Olgusal Net Politika Etkisi Şeridi (v2.1.6 counterfactual-delta-ribbon) -->
-        <div class="cf-ribbon" style="margin-top:8px;">
-          <span class="sec-title" style="font-size:10px;">KARŞI-OLGUSAL NET POLİTİKA ETKİSİ (MÜDAHALESİZ BAZA GÖRE)</span>
-          <div class="mono" style="display:flex;flex-wrap:wrap;gap:10px;font-size:11px;">
-            <span>TÜFE: <b class="tag-pos">-3,5p</b></span>
-            <span>Büyüme: <b class="tag-neg">-1,2p</b></span>
-            <span>İşsizlik: <b class="tag-neg">+0,4p</b></span>
-            <span>Borç/GSYH: <b class="tag-pos">-0,6p</b></span>
+          <div class="lag-grid font-mono-ec">
+            <div class="lag-cell"><div style="color:var(--ec-dim);font-size:9.5px;">1. Ç Kur / CDS</div><div class="c-pos">-27 bp / -%1,6</div></div>
+            <div class="lag-cell"><div style="color:var(--ec-dim);font-size:9.5px;">2. Ç Kredi Kanalı</div><div class="c-blu">-4,8p Daralma</div></div>
+            <div class="lag-cell"><div style="color:var(--ec-dim);font-size:9.5px;">3. Ç+ Çekirdek TÜFE</div><div class="c-gld">-5,2p Dezenflasyon</div></div>
           </div>
         </div>
       </div>
 
-      <!-- 4. HANEHALKI DURUMU ÖZET BRİFİNGİ (GRAFİKLERİN HEMEN ÜSTÜNDE!) -->
-      <div class="hh-briefing-card">
-        <div class="sec-head" style="margin-bottom:4px;">
-          <span class="sec-title" style="color:var(--cyan);">● HANEHALKI DURUMU ÖZET BRİFİNGİ (1.000 MİKRO AJAN)</span>
-          <button class="btn-ghost" onclick="goPage('page-household')">Detaylı Hanehalkı Sayfası →</button>
-        </div>
-        <div class="hh-brief-pills">
-          <div class="hh-pill"><div style="font-size:10px;color:var(--text-dim);">Güven Endeksi</div><div class="mono tag-neu" style="font-size:13px;font-weight:800;">54 / 100</div></div>
-          <div class="hh-pill"><div style="font-size:10px;color:var(--text-dim);">Dolarizasyon</div><div class="mono tag-cyn" style="font-size:13px;font-weight:800;">%38,4</div></div>
-          <div class="hh-pill"><div style="font-size:10px;color:var(--text-dim);">İhtiyati Tasarruf</div><div class="mono tag-pos" style="font-size:13px;font-weight:800;">+%2,1p</div></div>
-          <div class="hh-pill"><div style="font-size:10px;color:var(--text-dim);">DSTI Temerrüt</div><div class="mono tag-neg" style="font-size:13px;font-weight:800;">%3,2</div></div>
-        </div>
-        <div style="font-size:11.5px;color:var(--text-muted);line-height:1.45;">
-          <strong style="color:var(--text);">Özet:</strong> Pozitif reel faizle <strong style="color:var(--text);">Emekliler</strong> ve <strong style="color:var(--text);">Mevduat Sahipleri</strong> nefes alırken, <strong style="color:var(--text);">Borçlu Orta Sınıf</strong> ve <strong style="color:var(--text);">KOBİ</strong> kesiminde taksit yükü artıyor. Reeskont kredisi ($3,5 Mr) ihracatçı sanayiciyi kısmen koruyor.
-        </div>
-      </div>
-
-      <!-- 5. GENİŞ TEK-SÜTUN GRAFİK 1: ENFLASYON NEREDEN KAYNAKLANIYOR? -->
+      <!-- 3. GENİŞ TEK-SÜTUN GRAFİK 1: ÇEYREKLİK MAKRO ZAMAN SERİLERİ -->
       <div class="chart-card-wide">
         <div class="sec-head">
-          <span class="sec-title">1. ENFLASYON NEREDEN KAYNAKLANIYOR? (AYRIŞTIRMA)</span>
-          <span class="sec-meta mono">Toplam TÜFE: %26,6</span>
-        </div>
-        <div class="bar-row"><span style="font-size:11.5px;">Beklentiler &amp; Atalet</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:linear-gradient(90deg,#D4AF37,#F5DC9B);"></div></div><span class="mono tag-gld" style="text-align:right;">%62</span></div>
-        <div class="bar-row"><span style="font-size:11.5px;">Kur &amp; Maliyet Geçişkenliği</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:#67E8F9;"></div></div><span class="mono tag-cyn" style="text-align:right;">%16</span></div>
-        <div class="bar-row"><span style="font-size:11.5px;">İç Talep Baskısı</span><div class="bar-track"><div class="bar-fill" style="width:13%;background:#F87171;"></div></div><span class="mono tag-neg" style="text-align:right;">%13</span></div>
-        <div class="bar-row" style="margin-bottom:0;"><span style="font-size:11.5px;">Dolaylı Vergi &amp; Yönetilen</span><div class="bar-track"><div class="bar-fill" style="width:9%;background:#A78BFA;"></div></div><span class="mono" style="text-align:right;color:var(--purple);">%9</span></div>
-      </div>
-
-      <!-- 6. GENİŞ TEK-SÜTUN GRAFİK 2: 4'LÜ ZAMAN SERİSİ (v2.1.6 charts-grid-timeseries TAMAMI) -->
-      <div class="chart-card-wide">
-        <div class="sec-head">
-          <span class="sec-title">2. ÇEYREKLİK MAKRO ZAMAN SERİLERİ</span>
+          <span class="sec-title">1. ÇEYREKLİK MAKRO ZAMAN SERİLERİ</span>
           <div class="ts-tabs">
-            <button class="ts-btn active" onclick="setTsTab(this,'Enflasyon (%26,6) · Politika Faizi (%47,0)')">Enflasyon &amp; Faiz</button>
-            <button class="ts-btn" onclick="setTsTab(this,'GSYH Büyümesi (%-0,9) · İşsizlik (%9,4)')">Büyüme &amp; İşsizlik</button>
-            <button class="ts-btn" onclick="setTsTab(this,'Döviz Kuru (50,90) · 5Y CDS (257 bp)')">Kur &amp; CDS</button>
-            <button class="ts-btn" onclick="setTsTab(this,'Reel Kredi (%-4,8) · Kamu Borcu (%30,4)')">Kredi &amp; Borç</button>
+            <button class="ts-btn active" onclick="setTsTab(this,'Enflasyon (%26,6) ve Politika Faizi (%47,0)')">Enflasyon ve Faiz</button>
+            <button class="ts-btn" onclick="setTsTab(this,'GSYH Büyümesi (%-0,9) ve İşsizlik (%9,4)')">Büyüme ve İşsizlik</button>
+            <button class="ts-btn" onclick="setTsTab(this,'Döviz Kuru (50,90) ve 5Y CDS (257 bp)')">Kur ve CDS</button>
+            <button class="ts-btn" onclick="setTsTab(this,'Reel Kredi (%-4,8) ve Kamu Borcu (%30,4)')">Kredi ve Borç</button>
           </div>
         </div>
-        <div class="sec-meta mono" id="ts-active-label" style="margin-bottom:5px;">Aktif Seri: Enflasyon (%26,6) · Politika Faizi (%47,0)</div>
+        <div class="sec-meta font-mono-ec" id="ts-active-label" style="margin-bottom:5px;">Aktif Seri: Enflasyon (%26,6) ve Politika Faizi (%47,0)</div>
         <div class="chart-svg-wrap">
           <svg viewBox="0 0 640 185">
             <line x1="42" y1="18" x2="42" y2="155" stroke="rgba(148,163,184,0.22)" />
             <line x1="42" y1="155" x2="620" y2="155" stroke="rgba(148,163,184,0.22)" />
-            <polyline fill="none" stroke="#67E8F9" stroke-width="2.6" points="60,82 140,44 220,44 300,52 380,66 460,80 540,92 600,102" />
+            <polyline fill="none" stroke="#38BDF8" stroke-width="2.6" points="60,82 140,44 220,44 300,52 380,66 460,80 540,92 600,102" />
             <polyline fill="none" stroke="#F5DC9B" stroke-width="2.6" points="60,94 140,104 220,114 300,122 380,130 460,136 540,141 600,144" />
-            <circle cx="140" cy="44" r="4.5" fill="#67E8F9" /><text x="150" y="40" fill="#67E8F9" font-size="11" font-family="JetBrains Mono">Faiz %47,0 (Ç1)</text>
+            <circle cx="140" cy="44" r="4.5" fill="#38BDF8" /><text x="150" y="40" fill="#38BDF8" font-size="11" font-family="JetBrains Mono">Faiz %47,0 (Ç1)</text>
             <circle cx="140" cy="104" r="4.5" fill="#F5DC9B" /><text x="150" y="100" fill="#F5DC9B" font-size="11" font-family="JetBrains Mono">TÜFE %26,6 (Ç1)</text>
             <text x="56" y="172" fill="#64748B" font-size="10">Ç0</text><text x="136" y="172" fill="#F5DC9B" font-size="10" font-weight="700">Ç1</text><text x="216" y="172" fill="#64748B" font-size="10">Ç2</text><text x="296" y="172" fill="#64748B" font-size="10">Ç3</text><text x="376" y="172" fill="#64748B" font-size="10">Ç4</text><text x="456" y="172" fill="#64748B" font-size="10">Ç5</text><text x="536" y="172" fill="#64748B" font-size="10">Ç6</text><text x="596" y="172" fill="#64748B" font-size="10">Ç8</text>
           </svg>
         </div>
       </div>
 
-      <!-- 7. GENİŞ TEK-SÜTUN GRAFİK 3: 10Y-2Y GETİRİ EĞRİSİ -->
+      <!-- 4. GENİŞ TEK-SÜTUN GRAFİK 2: 10Y-2Y GETİRİ EĞRİSİ -->
       <div class="chart-card-wide">
         <div class="sec-head">
-          <span class="sec-title">3. 10Y–2Y GETİRİ EĞRİSİ (KALİBRE VADE YAPISI)</span>
-          <span class="sec-meta mono tag-cyn">Spread (10Y–2Y): -800 bp (Ters / Sıkılaşma)</span>
+          <span class="sec-title">2. 10Y–2Y GETİRİ EĞRİSİ (KALİBRE VADE YAPISI)</span>
+          <span class="sec-meta font-mono-ec c-blu">Spread (10Y–2Y): -800 bp (Ters / Sıkılaşma)</span>
         </div>
         <div class="chart-svg-wrap">
           <svg viewBox="0 0 640 175">
             <line x1="48" y1="18" x2="48" y2="148" stroke="rgba(148,163,184,0.22)" />
             <line x1="48" y1="148" x2="615" y2="148" stroke="rgba(148,163,184,0.22)" />
-            <polyline fill="none" stroke="#67E8F9" stroke-width="2.6" points="100,44 250,70 410,98 560,116" />
-            <circle cx="100" cy="44" r="5" fill="#67E8F9" /><text x="82" y="34" fill="#F1F5F9" font-size="11" font-family="JetBrains Mono">1Y %44,0</text>
-            <circle cx="250" cy="70" r="5" fill="#67E8F9" /><text x="232" y="60" fill="#F1F5F9" font-size="11" font-family="JetBrains Mono">2Y %40,0</text>
-            <circle cx="410" cy="98" r="5" fill="#67E8F9" /><text x="392" y="88" fill="#F1F5F9" font-size="11" font-family="JetBrains Mono">5Y %35,0</text>
-            <circle cx="560" cy="116" r="5" fill="#67E8F9" /><text x="536" y="106" fill="#F1F5F9" font-size="11" font-family="JetBrains Mono">10Y %32,0</text>
+            <polyline fill="none" stroke="#22D3EE" stroke-width="2.6" points="100,44 250,70 410,98 560,116" />
+            <circle cx="100" cy="44" r="5" fill="#22D3EE" /><text x="82" y="34" fill="#F1F5F9" font-size="11" font-family="JetBrains Mono">1Y %44,0</text>
+            <circle cx="250" cy="70" r="5" fill="#22D3EE" /><text x="232" y="60" fill="#F1F5F9" font-size="11" font-family="JetBrains Mono">2Y %40,0</text>
+            <circle cx="410" cy="98" r="5" fill="#22D3EE" /><text x="392" y="88" fill="#F1F5F9" font-size="11" font-family="JetBrains Mono">5Y %35,0</text>
+            <circle cx="560" cy="116" r="5" fill="#22D3EE" /><text x="536" y="106" fill="#F1F5F9" font-size="11" font-family="JetBrains Mono">10Y %32,0</text>
             <text x="94" y="165" fill="#64748B" font-size="10">1 Yıl</text><text x="244" y="165" fill="#64748B" font-size="10">2 Yıl</text><text x="404" y="165" fill="#64748B" font-size="10">5 Yıl</text><text x="550" y="165" fill="#64748B" font-size="10">10 Yıl</text>
           </svg>
         </div>
       </div>
 
-      <!-- 8. GENİŞ TEK-SÜTUN GRAFİK 4: PHİLLİPS EĞRİSİ -->
+      <!-- 5. GENİŞ TEK-SÜTUN GRAFİK 3: PHİLLİPS EĞRİSİ -->
       <div class="chart-card-wide">
         <div class="sec-head">
-          <span class="sec-title">4. PHİLLİPS EĞRİSİ (KISA DÖNEM &amp; BEKLENTİ KAYMASI)</span>
-          <span class="sec-meta mono">NAIRU: %8,5 · Ç1: (%9,4 İşsizlik, %26,6 TÜFE)</span>
+          <span class="sec-title">3. PHİLLİPS EĞRİSİ (KISA DÖNEM VE BEKLENTİ KAYMASI)</span>
+          <span class="sec-meta font-mono-ec">NAIRU: %8,5 · Ç1: (%9,4 İşsizlik, %26,6 TÜFE)</span>
         </div>
         <div class="chart-svg-wrap">
           <svg viewBox="0 0 640 180">
             <line x1="48" y1="16" x2="48" y2="152" stroke="rgba(148,163,184,0.22)" />
             <line x1="48" y1="152" x2="615" y2="152" stroke="rgba(148,163,184,0.22)" />
             <path d="M 85 32 Q 260 106 580 142" fill="none" stroke="#F5DC9B" stroke-width="2.5" />
-            <path d="M 85 48 Q 260 120 580 150" fill="none" stroke="#67E8F9" stroke-width="2" stroke-dasharray="6 4" />
+            <path d="M 85 48 Q 260 120 580 150" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 4" />
             <circle cx="240" cy="90" r="5" fill="#F5DC9B" /><text x="252" y="85" fill="#F5DC9B" font-size="11" font-family="JetBrains Mono">Ç0 (%30,1 · %8,9)</text>
-            <circle cx="295" cy="112" r="5.5" fill="#34D399" /><text x="308" y="110" fill="#34D399" font-size="11" font-family="JetBrains Mono">Ç1 (%26,6 · %9,4)</text>
+            <circle cx="295" cy="112" r="5.5" fill="#22C55E" /><text x="308" y="110" fill="#22C55E" font-size="11" font-family="JetBrains Mono">Ç1 (%26,6 · %9,4)</text>
             <text x="530" y="168" fill="#64748B" font-size="10">İşsizlik Oranı (%)</text>
           </svg>
         </div>
       </div>
 
-      <!-- 9. GENİŞ TEK-SÜTUN GRAFİK 5: AS-AD MAKRO DENGESİ -->
+      <!-- 6. GENİŞ TEK-SÜTUN GRAFİK 4: AS-AD MAKRO DENGESİ -->
       <div class="chart-card-wide">
         <div class="sec-head">
-          <span class="sec-title">5. AS–AD MAKRO DENGESİ &amp; ÇEVRİMİ</span>
-          <span class="sec-meta mono">Reel Çıktı Açığı: %-0,9</span>
+          <span class="sec-title">4. AS–AD MAKRO DENGESİ VE ÇEVRİMİ</span>
+          <span class="sec-meta font-mono-ec">Reel Çıktı Açığı: %-0,9</span>
         </div>
         <div class="chart-svg-wrap">
           <svg viewBox="0 0 640 180">
@@ -874,18 +919,18 @@
             <line x1="48" y1="152" x2="615" y2="152" stroke="rgba(148,163,184,0.22)" />
             <line x1="340" y1="20" x2="340" y2="152" stroke="rgba(212,175,55,0.42)" stroke-dasharray="5 4" />
             <text x="346" y="32" fill="#D4AF37" font-size="10" font-family="JetBrains Mono">LRAS</text>
-            <line x1="120" y1="140" x2="540" y2="34" stroke="#34D399" stroke-width="2.5" /><text x="546" y="38" fill="#34D399" font-size="11" font-weight="700">SRAS</text>
-            <line x1="120" y1="36" x2="540" y2="140" stroke="#F87171" stroke-width="2.5" /><text x="546" y="142" fill="#F87171" font-size="11" font-weight="700">AD</text>
+            <line x1="120" y1="140" x2="540" y2="34" stroke="#22C55E" stroke-width="2.5" /><text x="546" y="38" fill="#22C55E" font-size="11" font-weight="700">SRAS</text>
+            <line x1="120" y1="36" x2="540" y2="140" stroke="#F43F5E" stroke-width="2.5" /><text x="546" y="142" fill="#F43F5E" font-size="11" font-weight="700">AD</text>
             <circle cx="318" cy="88" r="5.5" fill="#F5DC9B" /><text x="172" y="84" fill="#F5DC9B" font-size="11" font-family="JetBrains Mono">Denge (Çıktı Açığı: %-0,9)</text>
           </svg>
         </div>
       </div>
 
-      <!-- 10. GENİŞ TEK-SÜTUN GRAFİK 6: LORENZ EĞRİSİ, GİNİ & PALMA (HANEHALKINDAN BURAYA TAŞINDI!) -->
-      <div class="chart-card-wide" style="border-color:var(--border-gold);">
+      <!-- 7. GENİŞ TEK-SÜTUN GRAFİK 5: LORENZ EĞRİSİ, GİNİ VE PALMA -->
+      <div class="chart-card-wide" style="border-color:var(--ec-border-gold);">
         <div class="sec-head">
-          <span class="sec-title">6. LORENZ EĞRİSİ, GİNİ KATSAYISI &amp; PALMA ORANI</span>
-          <span class="sec-meta mono tag-gld">Gini: 0,433 · Palma: 2,18 (Üst %10 / Alt %40)</span>
+          <span class="sec-title">5. LORENZ EĞRİSİ, GİNİ KATSAYISI VE PALMA ORANI</span>
+          <span class="sec-meta font-mono-ec c-gld">Gini: 0,433 · Palma: 2,18 (Üst %10 / Alt %40)</span>
         </div>
         <div class="chart-svg-wrap">
           <svg viewBox="0 0 640 185">
@@ -900,283 +945,523 @@
         </div>
       </div>
 
-      <!-- 11. GENİŞ TEK-SÜTUN GRAFİK 7: 5 EKSENLİ PERFORMANS SKORU -->
+      <!-- 8. GENİŞ TEK-SÜTUN GRAFİK 6: 5 EKSENLİ PERFORMANS SKORU -->
       <div class="chart-card-wide">
         <div class="sec-head">
-          <span class="sec-title">7. 5 EKSENLİ PERFORMANS SKOR KIRILIMI (TEK KAYNAK)</span>
-          <span class="sec-meta mono tag-gld">Toplam: 76 / 100</span>
+          <span class="sec-title">6. 5 EKSENLİ PERFORMANS SKOR KIRILIMI</span>
+          <span class="sec-meta font-mono-ec c-gld">Toplam: 76 / 100</span>
         </div>
-        <div class="bar-row"><span style="font-size:11.5px;">Fiyat İstikrarı (%30)</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:#34D399;"></div></div><span class="mono tag-pos" style="text-align:right;">78</span></div>
-        <div class="bar-row"><span style="font-size:11.5px;">Büyüme &amp; İstihdam (%25)</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:#FBBF24;"></div></div><span class="mono tag-neu" style="text-align:right;">66</span></div>
-        <div class="bar-row"><span style="font-size:11.5px;">Mali Disiplin (%15)</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:#67E8F9;"></div></div><span class="mono tag-cyn" style="text-align:right;">74</span></div>
-        <div class="bar-row"><span style="font-size:11.5px;">Gelir Adaleti (%15)</span><div class="bar-track"><div class="bar-fill" style="width:72%;background:#A78BFA;"></div></div><span class="mono" style="text-align:right;color:var(--purple);">72</span></div>
-        <div class="bar-row" style="margin-bottom:0;"><span style="font-size:11.5px;">Güvenilirlik &amp; Rezerv (%15)</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:#D4AF37;"></div></div><span class="mono tag-gld" style="text-align:right;">88</span></div>
+        <div class="bar-row"><span style="font-size:11.5px;">Fiyat İstikrarı (%30)</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:#22C55E;"></div></div><span class="font-mono-ec c-pos" style="text-align:right;">78</span></div>
+        <div class="bar-row"><span style="font-size:11.5px;">Büyüme ve İstihdam (%25)</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:#F59E0B;"></div></div><span class="font-mono-ec c-neu" style="text-align:right;">66</span></div>
+        <div class="bar-row"><span style="font-size:11.5px;">Mali Disiplin (%15)</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:#38BDF8;"></div></div><span class="font-mono-ec c-blu" style="text-align:right;">74</span></div>
+        <div class="bar-row"><span style="font-size:11.5px;">Gelir Adaleti (%15)</span><div class="bar-track"><div class="bar-fill" style="width:72%;background:#A371F7;"></div></div><span class="font-mono-ec" style="text-align:right;color:var(--ec-purple);">72</span></div>
+        <div class="bar-row" style="margin-bottom:0;"><span style="font-size:11.5px;">Güvenilirlik ve Rezerv (%15)</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:#D4AF37;"></div></div><span class="font-mono-ec c-gld" style="text-align:right;">88</span></div>
+      </div>
+
+      <!-- 9. EN ALTTA: ENFLASYON KAYNAKLARI AYRIŞTIRMASI -->
+      <div class="chart-card-wide">
+        <div class="sec-head">
+          <span class="sec-title">7. ENFLASYON KAYNAKLARI AYRIŞTIRMASI</span>
+          <span class="sec-meta font-mono-ec">Toplam TÜFE: %26,6</span>
+        </div>
+        <div class="bar-row"><span style="font-size:11.5px;">Beklentiler ve Atalet</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:linear-gradient(90deg,#D4AF37,#F5DC9B);"></div></div><span class="font-mono-ec c-gld" style="text-align:right;">%62</span></div>
+        <div class="bar-row"><span style="font-size:11.5px;">Kur ve Maliyet Geçişkenliği</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:#22D3EE;"></div></div><span class="font-mono-ec c-blu" style="text-align:right;">%16</span></div>
+        <div class="bar-row"><span style="font-size:11.5px;">İç Talep Baskısı</span><div class="bar-track"><div class="bar-fill" style="width:13%;background:#F43F5E;"></div></div><span class="font-mono-ec c-neg" style="text-align:right;">%13</span></div>
+        <div class="bar-row" style="margin-bottom:0;"><span style="font-size:11.5px;">Dolaylı Vergi ve Yönetilen</span><div class="bar-track"><div class="bar-fill" style="width:9%;background:#A371F7;"></div></div><span class="font-mono-ec" style="text-align:right;color:var(--ec-purple);">%9</span></div>
       </div>
     </main>
   </div>
 </section>
 
 <!-- ====================================================================== -->
-<!-- PAGE 2: HANEHALKI DURUMU (GRAFİKSİZ — SAF MİKRO & 12 KESİM & RÖNTGEN)  -->
+<!-- PAGE 2: HANEHALKI DURUMU (GRAFİKSİZ · PİYASA NABZI · 12x1 GENİŞ LİSTE) -->
 <!-- ====================================================================== -->
 <section class="page-view" id="page-household">
   <div class="std-shell">
-    <div class="glass">
-      <div class="sec-head">
-        <span class="sec-title">E7 DAVRANIŞSAL &amp; PSİKOLOJİK İKTİSAT GÖSTERGELERİ (1.000 HANEHALKI)</span>
-        <span class="sec-meta">Grafiksiz saf mikro ekran · Lorenz/Gini/Palma Ana Kokpit’te</span>
+    <!-- Piyasa Nabzı (Kokpitten buraya taşındı) -->
+    <div class="ec-glass">
+      <div class="sec-head" style="margin-bottom:4px;">
+        <span class="sec-title">PİYASA NABZI VE TOPLUMSAL BAŞLIKLAR</span>
+        <span class="sec-meta">1. Çeyrek Piyasa ve Hanehalkı Bülteni</span>
       </div>
-      <div class="grid-6">
-        <div class="kpi-box"><div class="kpi-lbl">Güven Endeksi</div><div class="kpi-val mono tag-neu">54 / 100</div><div class="kpi-chg">Orta Stres</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Dolarizasyon</div><div class="kpi-val mono tag-cyn">%38,4</div><div class="kpi-chg tag-pos">-1,8p</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">İhtiyati Tasarruf</div><div class="kpi-val mono tag-pos">+%2,1p</div><div class="kpi-chg">Artışta</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">DSTI Temerrüt</div><div class="kpi-val mono tag-neg">%3,2</div><div class="kpi-chg tag-neg">+0,4p</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">12A Beklenti</div><div class="kpi-val mono tag-gld">%29,0</div><div class="kpi-chg">Çıpalanıyor</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Tüketim (MPC)</div><div class="kpi-val mono">0,68</div><div class="kpi-chg">Soğuma</div></div>
+      <div class="wire-grid">
+        <div class="wire-item">TCMB politika faizini %47 seviyesine çekti; 5Y CDS 257 bp’ye geriledi, DİBS girişi $1,8 Mr oldu.</div>
+        <div class="wire-item">İhracat reeskont limiti ($3,5 Mr) sanayici işletme sermayesi üzerindeki baskıyı kısmen hafifletti.</div>
+        <div class="wire-item">Borçlu orta sınıfta değişken faizli taksit yükü artarken TL mevduat talebi belirgin güçlendi.</div>
       </div>
     </div>
 
-    <!-- 5 Quintile Impact Panel -->
-    <div class="glass">
+    <!-- E7 Davranışsal ve Psikolojik İktisat Göstergeleri -->
+    <div class="ec-glass">
+      <div class="sec-head">
+        <span class="sec-title">DAVRANIŞSAL VE PSİKOLOJİK İKTİSAT GÖSTERGELERİ (1.000 HANEHALKI)</span>
+        <span class="sec-meta">Lorenz, Gini ve Palma grafiği Ana Politika Kokpiti’ndedir</span>
+      </div>
+      <div class="grid-6">
+        <div class="ec-kpi-card"><div class="kpi-lbl">Güven Endeksi</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-neu">54 / 100</span><span class="kpi-chg">Orta</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">Dolarizasyon</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-blu">%38,4</span><span class="kpi-chg c-pos">-1,8p</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">İhtiyati Tasarruf</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-pos">+%2,1p</span><span class="kpi-chg">Artışta</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">DSTI Temerrüt</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-neg">%3,2</span><span class="kpi-chg c-neg">+0,4p</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">12A Beklenti</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-gld">%29,0</span><span class="kpi-chg c-pos">-3,2p</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">Tüketim (MPC)</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">0,68</span><span class="kpi-chg">Soğuma</span></div></div>
+      </div>
+    </div>
+
+    <!-- 5 Gelir Dilimi Etki Tablosu -->
+    <div class="ec-glass">
       <div class="sec-head">
         <span class="sec-title">5 GELİR DİLİMİ ETKİ TABLOSU (Q1 EN ALT %20 — Q5 EN ÜST %20)</span>
-        <span class="sec-meta mono">Gini: 0,433 · Palma: 2,18</span>
+        <span class="sec-meta font-mono-ec">Gini: 0,433 · Palma: 2,18</span>
       </div>
       <div style="overflow-x:auto;">
         <table class="data-tbl">
-          <thead><tr><th>Gelir Dilimi</th><th>Reel Gelir Δ</th><th>Gıda/Barınma</th><th>Borç/Gelir (DSTI)</th><th>Tasarruf</th><th>Net Politika Etkisi</th></tr></thead>
-          <tbody class="mono">
-            <tr><td style="font-family:Inter;font-weight:700;">Q1 · En Alt %20</td><td class="tag-neg">%-1,4</td><td>%68,5</td><td>%41,0</td><td>%-2,1</td><td class="tag-neg">Kırılgan (Gıda Baskısı)</td></tr>
-            <tr><td style="font-family:Inter;font-weight:700;">Q2 · Alt-Orta %20</td><td class="tag-neg">%-0,8</td><td>%54,2</td><td>%36,5</td><td>%1,4</td><td class="tag-neu">Taksit Yükü Artıyor</td></tr>
-            <tr><td style="font-family:Inter;font-weight:700;">Q3 · Orta %20</td><td class="tag-neu">%-0,2</td><td>%42,0</td><td>%31,8</td><td>%6,8</td><td class="tag-neu">Dengeli / İhtiyatlı</td></tr>
-            <tr><td style="font-family:Inter;font-weight:700;">Q4 · Üst-Orta %20</td><td class="tag-pos">+%0,9</td><td>%30,4</td><td>%21,2</td><td>%16,5</td><td class="tag-pos">Mevduat Getirisi Pozitif</td></tr>
-            <tr><td style="font-family:Inter;font-weight:700;">Q5 · En Üst %20</td><td class="tag-pos">+%2,1</td><td>%18,6</td><td>%11,5</td><td>%31,2</td><td class="tag-pos">Reel Faizden Kazançlı</td></tr>
+          <thead><tr><th>Gelir Dilimi</th><th>Reel Gelir Δ</th><th>Gıda ve Barınma</th><th>Borç / Gelir (DSTI)</th><th>Tasarruf Oranı</th><th>Net Politika Etkisi</th></tr></thead>
+          <tbody class="font-mono-ec">
+            <tr><td style="font-family:Inter;font-weight:700;">Q1 · En Alt %20</td><td class="c-neg">%-1,4</td><td>%68,5</td><td>%41,0</td><td>%-2,1</td><td class="c-neg">Yüksek Gıda Baskısı</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Q2 · Alt-Orta %20</td><td class="c-neg">%-0,8</td><td>%54,2</td><td>%36,5</td><td>%1,4</td><td class="c-neu">Artan Taksit Yükü</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Q3 · Orta %20</td><td class="c-neu">%-0,2</td><td>%42,0</td><td>%31,8</td><td>%6,8</td><td class="c-neu">İhtiyatlı Denge</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Q4 · Üst-Orta %20</td><td class="c-pos">+%0,9</td><td>%30,4</td><td>%21,2</td><td>%16,5</td><td class="c-pos">Pozitif Mevduat Getirisi</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Q5 · En Üst %20</td><td class="c-pos">+%2,1</td><td>%18,6</td><td>%11,5</td><td>%31,2</td><td class="c-pos">Reel Faiz Kazancı</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- 12 Social Groups (Click for Agent X-Ray) -->
-    <div class="glass">
+    <!-- 12x1 GENİŞ SATIR LİSTESİ (12 TOPLUMSAL KESİM) -->
+    <div class="ec-glass">
       <div class="sec-head">
-        <span class="sec-title">12 TOPLUMSAL KESİM (4×3 SİMETRİK IZGARA — RÖNTGEN İÇİN KARTA TIKLAYIN)</span>
-        <span class="sec-meta">Yön denetçili · Agent X-Ray bağlantılı</span>
+        <span class="sec-title">12 TOPLUMSAL KESİM (GENİŞ SATIR GÖRÜNÜMÜ — YÖN DENETÇİLİ)</span>
+        <span class="sec-meta">Her kesim için bireysel hanehalkı röntgeni incelenebilir</span>
       </div>
-      <div class="grid-4">
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Emekliler</b><span class="group-delta gd-pos">+1,8p</span></div><div class="sec-meta">Sabit gelir pozitif reel faizle nefes aldı.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Asgari Ücretliler</b><span class="group-delta gd-neg">-1,2p</span></div><div class="sec-meta">Gıda ve kira enflasyonu alım gücünü zorluyor.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>İhracatçı Sanayici</b><span class="group-delta gd-neu">-0,6p</span></div><div class="sec-meta">Kur %1,6 geriledi; reeskont ($3,5 Mr) dengeledi.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Borçlu Orta Sınıf</b><span class="group-delta gd-neg">-2,4p</span></div><div class="sec-meta">Değişken faizli kredi ve kart taksitleri ağırlaştı.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>KOBİ</b><span class="group-delta gd-neg">-1,9p</span></div><div class="sec-meta">İşletme sermayesi ve ticari kredi (%51,2) arttı.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Bankacılık</b><span class="group-delta gd-pos">+0,9p</span></div><div class="sec-meta">NPL %2,3 ile kontrol altında; tahvil güçlü.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Yabancı Yatırımcı</b><span class="group-delta gd-pos">+3,1p</span></div><div class="sec-meta">CDS 257 bp’ye indi; DİBS girişi hızlandı.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Genç İşgücü</b><span class="group-delta gd-neg">-0,9p</span></div><div class="sec-meta">Soğuyan iç talep nedeniyle işe alımlar yavaş.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Tarım &amp; Çiftçi</b><span class="group-delta gd-pos">+0,4p</span></div><div class="sec-meta">Kur dengelenince mazot/gübre maliyeti sakin.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>İnşaat</b><span class="group-delta gd-neg">-2,1p</span></div><div class="sec-meta">Yüksek faiz ve %70 LTV tavanı talebi frenledi.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Yüksek Gelir</b><span class="group-delta gd-pos">+2,2p</span></div><div class="sec-meta">TL mevduat ve tahvil reel getirisi yüksek.</div></div>
-        <div class="group-card" onclick="openDrawer('drawer-xray')"><div class="group-head"><b>Kamu Çalışanları</b><span class="group-delta gd-neu">+0,2p</span></div><div class="sec-meta">Enflasyon beklentisi düştükçe erime yavaşladı.</div></div>
+      <div class="cohort-list-12">
+        <div class="cohort-row"><b>Emekliler</b><span class="pill-delta pd-pos font-mono-ec">+1,8p</span><span class="sec-meta">Sabit gelir pozitif reel faiz ve gerileyen enflasyonla nefes aldı.</span><span class="cohort-stress font-mono-ec c-pos">Stres: 38/100</span><button class="ec-btn-ghost" onclick="openXray('Emekliler','#108')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>Asgari Ücretliler</b><span class="pill-delta pd-neg font-mono-ec">-1,2p</span><span class="sec-meta">Gıda ve kira kalemlerindeki yapışkanlık alım gücünü zorluyor.</span><span class="cohort-stress font-mono-ec c-neg">Stres: 71/100</span><button class="ec-btn-ghost" onclick="openXray('Asgari Ücretliler','#204')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>İhracatçı Sanayici</b><span class="pill-delta pd-neu font-mono-ec">-0,6p</span><span class="sec-meta">Kur %1,6 geriledi; reeskont kredisi ($3,5 Mr) maliyet baskısını kısmen dengeledi.</span><span class="cohort-stress font-mono-ec c-neu">Stres: 52/100</span><button class="ec-btn-ghost" onclick="openXray('İhracatçı Sanayici','#315')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>Borçlu Orta Sınıf</b><span class="pill-delta pd-neg font-mono-ec">-2,4p</span><span class="sec-meta">Değişken faizli tüketici ve kart taksitleri hane bütçesini daraltıyor.</span><span class="cohort-stress font-mono-ec c-neg">Stres: 76/100</span><button class="ec-btn-ghost" onclick="openXray('Borçlu Orta Sınıf','#412')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>KOBİ</b><span class="pill-delta pd-neg font-mono-ec">-1,9p</span><span class="sec-meta">Ticari kredi faizinin %51,2’ye çıkması işletme sermayesini sıkıştırıyor.</span><span class="cohort-stress font-mono-ec c-neg">Stres: 69/100</span><button class="ec-btn-ghost" onclick="openXray('KOBİ','#519')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>Bankacılık Sektörü</b><span class="pill-delta pd-pos font-mono-ec">+0,9p</span><span class="sec-meta">NPL %2,3 ile kontrol altında; tahvil portföyü ve sermaye yeterliliği güçlü.</span><span class="cohort-stress font-mono-ec c-pos">Stres: 29/100</span><button class="ec-btn-ghost" onclick="openXray('Bankacılık Sektörü','#602')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>Yabancı Yatırımcı</b><span class="pill-delta pd-pos font-mono-ec">+3,1p</span><span class="sec-meta">5Y CDS 257 bp’ye indi; şahin yönlendirme tahvil ve portföy girişini artırdı.</span><span class="cohort-stress font-mono-ec c-pos">Stres: 22/100</span><button class="ec-btn-ghost" onclick="openXray('Yabancı Yatırımcı','#701')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>Genç İşgücü</b><span class="pill-delta pd-neg font-mono-ec">-0,9p</span><span class="sec-meta">Soğuyan iç talep nedeniyle giriş seviyesi işe alımlar yavaşladı.</span><span class="cohort-stress font-mono-ec c-neu">Stres: 63/100</span><button class="ec-btn-ghost" onclick="openXray('Genç İşgücü','#814')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>Tarım ve Çiftçi</b><span class="pill-delta pd-pos font-mono-ec">+0,4p</span><span class="sec-meta">Döviz kurunun dengelenmesiyle ithal gübre ve mazot maliyeti sakinleşti.</span><span class="cohort-stress font-mono-ec c-neu">Stres: 48/100</span><button class="ec-btn-ghost" onclick="openXray('Tarım ve Çiftçi','#889')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>İnşaat ve Gayrimenkul</b><span class="pill-delta pd-neg font-mono-ec">-2,1p</span><span class="sec-meta">Yüksek konut faizi ve %70 LTV sınırı satış hacmini belirgin düşürdü.</span><span class="cohort-stress font-mono-ec c-neg">Stres: 72/100</span><button class="ec-btn-ghost" onclick="openXray('İnşaat ve Gayrimenkul','#911')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>Yüksek Gelir Grubu</b><span class="pill-delta pd-pos font-mono-ec">+2,2p</span><span class="sec-meta">TL mevduat ve tahvil reel getirisi finansal varlıkları büyüttü.</span><span class="cohort-stress font-mono-ec c-pos">Stres: 19/100</span><button class="ec-btn-ghost" onclick="openXray('Yüksek Gelir Grubu','#962')">Ajan Röntgeni</button></div>
+        <div class="cohort-row"><b>Kamu Çalışanları</b><span class="pill-delta pd-neu font-mono-ec">+0,2p</span><span class="sec-meta">Enflasyon beklentisi geriledikçe reel maaş aşınması yavaşladı.</span><span class="cohort-stress font-mono-ec c-neu">Stres: 45/100</span><button class="ec-btn-ghost" onclick="openXray('Kamu Çalışanları','#994')">Ajan Röntgeni</button></div>
       </div>
     </div>
 
-    <!-- Micro & Macro Synthesis (v2.1.6 synthesis-micro-body & synthesis-macro-body) -->
     <div class="grid-2">
-      <div class="glass"><div class="sec-title" style="margin-bottom:6px;">MİKRO SENTEZ (HANEHALKI DAVRANIŞI)</div><div class="sec-meta">1.000 ajanın %62’si TL mevduata yönelirken, DSTI > %40 olan %3,2’lik borçlu grupta gecikme sinyali başladı.</div></div>
-      <div class="glass"><div class="sec-title" style="margin-bottom:6px;">MAKRO SENTEZ (TALEP &amp; BEKLENTİ)</div><div class="sec-meta">İhtiyati tasarruf artışı (+%2,1p) iç talebi soğutarak 2. çeyrek çekirdek enflasyonuna -1,4p katkı veriyor.</div></div>
+      <div class="ec-glass"><div class="sec-title" style="margin-bottom:6px;">MİKRO SENTEZ (HANEHALKI DAVRANIŞI)</div><div class="sec-meta">1.000 hanehalkının %62’si TL mevduata yönelirken, DSTI oranı %40’ı aşan %3,2’lik borçlu grupta gecikme sinyali başladı.</div></div>
+      <div class="ec-glass"><div class="sec-title" style="margin-bottom:6px;">MAKRO SENTEZ (TALEP VE BEKLENTİ)</div><div class="sec-meta">İhtiyati tasarruf artışı (+%2,1p) iç talebi soğutarak 2. çeyrek çekirdek enflasyonuna -1,4p dezenflasyon katkısı üretiyor.</div></div>
     </div>
   </div>
 </section>
 
 <!-- ====================================================================== -->
-<!-- PAGE 3: BANKACILIK GÖSTERGELERİ                                        -->
+<!-- PAGE 3: BANKACILIK GÖSTERGELERİ (TAM KURUMSAL BİLANÇO VE SFC)          -->
 <!-- ====================================================================== -->
 <section class="page-view" id="page-banking">
   <div class="std-shell">
-    <div class="glass">
+    <!-- 8 Bankacılık Sağlamlık Göstergesi -->
+    <div class="ec-glass">
       <div class="sec-head">
-        <span class="sec-title">BANKACILIK BİLANÇO &amp; AKTARIM GÖSTERGELERİ</span>
-        <span class="sec-meta mono tag-pos">Sistem Sağlığı: GÜÇLÜ</span>
+        <span class="sec-title">BANKACILIK SAĞLAMLIK VE BİLANÇO GÖSTERGELERİ</span>
+        <span class="sec-meta font-mono-ec c-pos">Sistem Sağlığı: GÜÇLÜ</span>
       </div>
-      <div class="grid-6">
-        <div class="kpi-box"><div class="kpi-lbl">NPL (Batık)</div><div class="kpi-val mono tag-pos">%2,3</div><div class="kpi-chg">-0,1p</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">CAR (Sermaye)</div><div class="kpi-val mono tag-cyn">%16,2</div><div class="kpi-chg">Taban %14</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">LCR Likidite</div><div class="kpi-val mono tag-pos">%142</div><div class="kpi-chg">Güvenli</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Kredi/Mevduat</div><div class="kpi-val mono">%84,0</div><div class="kpi-chg">Dengeli</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Reel Kredi Δ</div><div class="kpi-val mono tag-neg">%-4,8</div><div class="kpi-chg">Sıkılaşma</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Net Faiz Marjı</div><div class="kpi-val mono tag-gld">%3,9</div><div class="kpi-chg">Koridor +%3</div></div>
+      <div class="grid-4">
+        <div class="ec-kpi-card"><div class="kpi-lbl">Takipteki Krediler (NPL)</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-pos">%2,3</span><span class="kpi-chg c-pos">-0,1p</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">Sermaye Yeterliliği (CAR)</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-blu">%16,2</span><span class="kpi-chg">Taban %14,0</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">Çekirdek Sermaye (Tier-1)</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-blu">%13,4</span><span class="kpi-chg">Güvenli</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">Likidite Karşılama (LCR)</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-pos">%142</span><span class="kpi-chg">Min %100</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">Kredi / Mevduat Oranı</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec">%84,0</span><span class="kpi-chg">Dengeli</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">Net Faiz Marjı (NIM)</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-gld">%3,9</span><span class="kpi-chg">+0,2p</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">Reel Kredi Büyümesi</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-neg">%-4,8</span><span class="kpi-chg c-neg">Sıkılaşma</span></div></div>
+        <div class="ec-kpi-card"><div class="kpi-lbl">YP Açık Pozisyon / Özkaynak</div><div class="kpi-val-row"><span class="kpi-val font-mono-ec c-pos">%1,4</span><span class="kpi-chg">Düşük Risk</span></div></div>
       </div>
     </div>
-    <div class="glass">
+
+    <!-- Kredi Portföyü ve Maliyet Dağılımı Tablosu -->
+    <div class="ec-glass">
       <div class="sec-head">
-        <span class="sec-title">4 SEKTÖRLÜ IMF FPP &amp; STOK-AKIM (SFC) DEFTERİ</span>
-        <span class="sec-meta mono tag-pos">● SIZINTI: 0.00 (PASS)</span>
+        <span class="sec-title">KREDİ PORTFÖYÜ VE FAİZ DAĞILIMI</span>
+        <span class="sec-meta font-mono-ec">TCMB Ağırlıklı Ortalama Fonlama: %47,4</span>
       </div>
-      <table class="data-tbl mono">
-        <thead><tr><th>Sektör</th><th>Muhasebe Özdeşliği</th><th>Ç0</th><th>Ç1</th><th>Fark</th></tr></thead>
-        <tbody>
-          <tr><td style="font-family:Inter;font-weight:700;">Reel</td><td>Y = C + I + G + NX</td><td>%3,2</td><td class="tag-neg">%-0,9</td><td>-4,1p</td></tr>
-          <tr><td style="font-family:Inter;font-weight:700;">Mali</td><td>ΔBorç = FDD + Faiz + Kur</td><td>%29,8</td><td>%30,4</td><td>+0,6p</td></tr>
-          <tr><td style="font-family:Inter;font-weight:700;">Dış (BOP)</td><td>ΔRezerv = Cari + Sermaye</td><td>$148,0B</td><td class="tag-pos">$151,2B</td><td class="tag-pos">+$3,2B</td></tr>
-          <tr><td style="font-family:Inter;font-weight:700;">Banka</td><td>NPL → CAR → Reel Kredi</td><td>%16,4</td><td class="tag-cyn">%16,2</td><td>-0,2p</td></tr>
-        </tbody>
-      </table>
+      <div style="overflow-x:auto;">
+        <table class="data-tbl font-mono-ec">
+          <thead><tr><th>Kredi Segmenti</th><th>Aktif Faiz</th><th>Portföy Payı</th><th>Çeyreklik Reel Δ</th><th>Segment NPL</th><th>Düzenleyici Kısıt</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:Inter;font-weight:700;">Ticari Krediler</td><td>%51,2</td><td>%36,0</td><td class="c-neg">%-5,4</td><td>%2,1</td><td style="font-family:Inter;">Aylık %2,0 Sınır</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">KOBİ Kredileri</td><td>%53,8</td><td>%22,5</td><td class="c-neg">%-6,8</td><td class="c-neg">%3,4</td><td style="font-family:Inter;">Seçici Reeskont Kalkanı</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">İhracat Reeskont Kredileri</td><td class="c-blu">%34,5</td><td>%11,0</td><td class="c-pos">+%4,2</td><td class="c-pos">%0,8</td><td style="font-family:Inter;">Limit: $3,5 Mr</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Konut Kredileri (LTV)</td><td>%43,0</td><td>%14,5</td><td class="c-neg">%-7,1</td><td class="c-pos">%0,9</td><td style="font-family:Inter;">LTV Tavanı %70</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Bireysel ve Kart (DSTI)</td><td>%58,4</td><td>%16,0</td><td class="c-neg">%-3,9</td><td class="c-neg">%3,8</td><td style="font-family:Inter;">DSTI Tavanı %40</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
+    <!-- 4 Sektörlü IMF FPP ve Stok-Akım (SFC) Defteri -->
+    <div class="ec-glass">
+      <div class="sec-head">
+        <span class="sec-title">4 SEKTÖRLÜ IMF FPP VE STOK-AKIM (SFC) MUHASEBE DEFTERİ</span>
+        <span class="sec-meta font-mono-ec c-pos">SIZINTI: 0,00 (DOĞRULANDI)</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-tbl font-mono-ec">
+          <thead><tr><th>Sektör</th><th>Muhasebe Özdeşliği</th><th>Ç0</th><th>Ç1</th><th>Çeyreklik Fark</th><th>Durum</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:Inter;font-weight:700;">Reel Sektör</td><td>Y = C + I + G + NX</td><td>%3,2</td><td class="c-neg">%-0,9</td><td>-4,1p</td><td class="c-pos">KAPANDI</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Mali Sektör</td><td>ΔBorç = FDD + Faiz + Kur</td><td>%29,8</td><td>%30,4</td><td>+0,6p</td><td class="c-pos">KAPANDI</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Dış Sektör (BOP)</td><td>ΔRezerv = Cari + Sermaye</td><td>$148,0B</td><td class="c-pos">$151,2B</td><td class="c-pos">+$3,2B</td><td class="c-pos">KAPANDI</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Bankacılık</td><td>NPL → Karşılık → CAR → Kredi</td><td>%16,4</td><td class="c-blu">%16,2</td><td>-0,2p</td><td class="c-pos">KAPANDI</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="grid-2">
-      <div class="glass"><div class="sec-title" style="margin-bottom:6px;">BANKACILIK AKTARIM ZİNCİRİ</div><div class="subcard mono" style="font-size:11.5px;">Temerrüt (%3,2) → NPL (%2,3) → CAR (%16,2) → Reel Kredi (%-4,8)</div></div>
-      <div class="glass"><div class="sec-title" style="margin-bottom:6px;">UIP &amp; CDS RİSK PRİMİ</div><div class="subcard mono" style="font-size:11.5px;">CDS_t / 10000 = 257 / 10000 = +0,0257 (Düzeltilmiş ölçek)</div></div>
+      <div class="ec-glass">
+        <div class="sec-title" style="margin-bottom:7px;">BANKACILIK AKTARIM ZİNCİRİ</div>
+        <div class="ec-subcard font-mono-ec" style="font-size:11.5px;">Hanehalkı Temerrüdü (%3,2) → Banka NPL (%2,3) → Karşılık Gideri → CAR (%16,2) → Reel Kredi (%-4,8)</div>
+      </div>
+      <div class="ec-glass">
+        <div class="sec-title" style="margin-bottom:7px;">UIP VE CDS RİSK PRİMİ ÖLÇEĞİ</div>
+        <div class="ec-subcard font-mono-ec" style="font-size:11.5px;">CDS_t / 10000 = 257 / 10000 = +0,0257 · Ağırlıklı Fonlama: %47,4</div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ====================================================================== -->
-<!-- PAGE 4: LABORATUVAR (KARŞI-OLGUSAL, EKONOMETRİ, CoT TERMİNAL, EXPORT)  -->
+<!-- PAGE 4: LABORATUVAR (POLİTİKA KIYASLAMA · EKONOMETRİ · MONTE CARLO)    -->
 <!-- ====================================================================== -->
 <section class="page-view" id="page-lab">
   <div class="std-shell">
-    <div class="glass-gold">
-      <div class="sec-head"><span class="sec-title">KARŞI-OLGUSAL POLİTİKA KIYASLAMASI</span><span class="sec-meta">Sizin Rotanız vs. Taylor 1993 vs. Baz</span></div>
-      <table class="data-tbl mono">
-        <thead><tr><th>Strateji</th><th>Ç8 TÜFE</th><th>Kümülatif Büyüme</th><th>Final CDS</th><th>Gini</th><th>5-Eksen Skor</th></tr></thead>
-        <tbody>
-          <tr><td style="font-family:Inter;font-weight:700;color:var(--gold-light);">Sizin Rotanız</td><td class="tag-pos">%14,2</td><td>+%11,8</td><td class="tag-pos">210 bp</td><td>0,428</td><td class="tag-gld">81 / 100</td></tr>
-          <tr><td style="font-family:Inter;font-weight:700;">Taylor 1993 Kuralı</td><td>%16,5</td><td>+%12,4</td><td>235 bp</td><td>0,434</td><td>77 / 100</td></tr>
-          <tr><td style="font-family:Inter;font-weight:700;">Politika Değişmez (Baz)</td><td class="tag-neg">%39,8</td><td class="tag-neg">+%4,1</td><td class="tag-neg">490 bp</td><td class="tag-neg">0,471</td><td class="tag-neg">34 / 100</td></tr>
-        </tbody>
-      </table>
+    <!-- Üst Üste Bindirmeli Politika Kıyaslama Grafiği + Tablosu -->
+    <div class="ec-glass-gold">
+      <div class="sec-head">
+        <span class="sec-title">POLİTİKA KIYASLAMA MASASI (ÜST ÜSTE BİNDİRMELİ ENFLASYON PATİKASI)</span>
+        <span class="sec-meta">Senin Rotan vs. Yumuşatılmış Taylor vs. Şahin Kural vs. Müdahalesiz Senaryo</span>
+      </div>
+      <div class="chart-svg-wrap" style="margin-bottom:10px;">
+        <svg viewBox="0 0 680 175">
+          <line x1="44" y1="16" x2="44" y2="148" stroke="rgba(148,163,184,0.22)" />
+          <line x1="44" y1="148" x2="650" y2="148" stroke="rgba(148,163,184,0.22)" />
+          <!-- Müdahalesiz Baz (Red) -->
+          <polyline fill="none" stroke="#F43F5E" stroke-width="2" stroke-dasharray="5 4" points="65,92 150,84 235,72 320,60 405,48 490,38 575,30 635,24" />
+          <text x="530" y="22" fill="#F43F5E" font-size="10" font-family="JetBrains Mono">Müdahalesiz (%39,8)</text>
+          <!-- Yumuşatılmış Taylor (Blue) -->
+          <polyline fill="none" stroke="#38BDF8" stroke-width="2.2" points="65,92 150,96 235,102 320,108 405,113 490,118 575,121 635,124" />
+          <text x="485" y="114" fill="#38BDF8" font-size="10" font-family="JetBrains Mono">Yumuşatılmış Taylor (%16,2)</text>
+          <!-- Senin Rotan (Gold) -->
+          <polyline fill="none" stroke="#D4AF37" stroke-width="3" points="65,92 150,104 235,112 320,119 405,124 490,129 575,133 635,136" />
+          <text x="515" y="144" fill="#F5DC9B" font-size="10.5" font-family="JetBrains Mono">Senin Rotan (%14,2)</text>
+          <text x="60" y="165" fill="#64748B" font-size="10">Ç0</text><text x="145" y="165" fill="#64748B" font-size="10">Ç1</text><text x="315" y="165" fill="#64748B" font-size="10">Ç4</text><text x="625" y="165" fill="#64748B" font-size="10">Ç8</text>
+        </svg>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-tbl font-mono-ec">
+          <thead><tr><th>Strateji</th><th>Ç8 Enflasyon</th><th>Kümülatif Büyüme</th><th>İşsizlik</th><th>Final CDS</th><th>Gini</th><th>5 Eksen Skoru</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:Inter;font-weight:700;color:var(--ec-gold-hi);">Senin Rotan (Aktif)</td><td class="c-pos">%14,2</td><td>+%11,8</td><td>%8,8</td><td class="c-pos">210 bp</td><td>0,428</td><td class="c-gld">81 / 100</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Yumuşatılmış Taylor (ρ=0,70)</td><td>%16,2</td><td>+%12,5</td><td>%8,6</td><td>232 bp</td><td>0,433</td><td>78 / 100</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Şahin Otomatik Kural</td><td class="c-pos">%12,9</td><td class="c-neg">+%7,4</td><td class="c-neg">%10,9</td><td class="c-pos">198 bp</td><td class="c-neg">0,446</td><td>73 / 100</td></tr>
+            <tr><td style="font-family:Inter;font-weight:700;">Müdahalesiz Temel Senaryo</td><td class="c-neg">%39,8</td><td class="c-neg">+%4,1</td><td class="c-neg">%12,1</td><td class="c-neg">490 bp</td><td class="c-neg">0,471</td><td class="c-neg">34 / 100</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
+    <!-- Mikro-Panel Ekonometri (N=8.000) & 30x8 Monte Carlo -->
     <div class="grid-2">
-      <div class="glass">
-        <div class="sec-head"><span class="sec-title">MİKRO-PANEL EKONOMETRİ (N = 8.000)</span><span class="sec-meta mono">1.000 HH × 8 Çeyrek</span></div>
-        <div class="subcard mono" style="font-size:11.5px;line-height:1.6;">
-          Fixed Effects (FE) + Logit Temerrüt · N=8 tuzağı kaldırıldı<br>
-          β(Reel Faiz → DSTI): +0,042 (p &lt; 0.001)<br>
-          β(Reeskont → İhracatçı): +0,068 (p &lt; 0.01) · R² = 0,74
+      <div class="ec-glass">
+        <div class="sec-head">
+          <span class="sec-title">MİKRO-PANEL EKONOMETRİ (N = 8.000 GÖZLEM)</span>
+          <span class="sec-meta font-mono-ec">1.000 Hanehalkı × 8 Çeyrek</span>
         </div>
+        <table class="data-tbl font-mono-ec" style="font-size:11.5px;">
+          <thead><tr><th>Değişken (FE / Logit)</th><th>Katsayı (β)</th><th>Std. Hata</th><th>p-Değeri</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:Inter;">Reel Faiz → DSTI Temerrüt</td><td class="c-neg">+0,042</td><td>0,008</td><td>&lt; 0,001</td></tr>
+            <tr><td style="font-family:Inter;">Reeskont → İhracatçı Geliri</td><td class="c-pos">+0,068</td><td>0,019</td><td>0,004</td></tr>
+            <tr><td style="font-family:Inter;">Güven Endeksi → Tüketim</td><td class="c-pos">+0,185</td><td>0,024</td><td>&lt; 0,001</td></tr>
+          </tbody>
+        </table>
+        <div class="sec-meta font-mono-ec" style="margin-top:7px;">Within R² = 0,74 · Küçük örneklem (N=8) hatasından arındırılmış panel.</div>
       </div>
-      <div class="glass">
-        <div class="sec-head"><span class="sec-title">CoT MUHASEBE &amp; DENKLEM TERMİNALİ</span><span class="sec-meta mono">v2.1.6 cot-terminal</span></div>
-        <div class="subcard mono" style="font-size:11px;line-height:1.55;color:var(--cyan);">
-          [Ç1] r_real = 47.0 - 26.6 = +20.4p | ΔCDS = -27bp<br>
-          [Ç1] SFC_Leak = 0.0000 | Phillips_Shift = -1.9p<br>
-          [Ç1] Micro_Default = 3.2% → Bank_NPL = 2.3%
+
+      <div class="ec-glass">
+        <div class="sec-head">
+          <span class="sec-title">ÇOKLU ŞOK DAYANIKLILIK TESTİ (30×8 MONTE CARLO)</span>
+          <button class="ec-btn-ghost" onclick="alert('30 senaryolu Monte Carlo motoru Part 5’te bağlanacaktır.')">Testi Yenile</button>
+        </div>
+        <div class="grid-2" style="gap:8px;margin-top:4px;">
+          <div class="ec-subcard"><div class="kpi-lbl">Ortalama Ç8 TÜFE</div><div class="font-mono-ec c-gld" style="font-size:16px;font-weight:800;margin-top:3px;">%15,8 ± 2,4</div></div>
+          <div class="ec-subcard"><div class="kpi-lbl">En Kötü Çeyrek Büyüme</div><div class="font-mono-ec c-neg" style="font-size:16px;font-weight:800;margin-top:3px;">%-2,7</div></div>
+          <div class="ec-subcard"><div class="kpi-lbl">Kriz / Temerrüt Olasılığı</div><div class="font-mono-ec c-pos" style="font-size:16px;font-weight:800;margin-top:3px;">%3,3 (1/30)</div></div>
+          <div class="ec-subcard"><div class="kpi-lbl">Medyan Final Skor</div><div class="font-mono-ec c-blu" style="font-size:16px;font-weight:800;margin-top:3px;">79 / 100</div></div>
         </div>
       </div>
     </div>
 
-    <!-- Full v2.1.6 6-Format Export Suite -->
-    <div class="glass">
-      <div class="sec-head"><span class="sec-title">AKADEMİK DIŞA AKTARIM SUİTİ &amp; MONTE CARLO</span><span class="sec-meta mono">30×8 Şok Paneli</span></div>
-      <div style="display:flex;flex-wrap:wrap;gap:7px;">
-        <button class="btn-sec" onclick="alert('PDF Export')">⬇ PDF</button>
-        <button class="btn-sec" onclick="alert('Excel Export')">⬇ Excel (.xlsx)</button>
-        <button class="btn-sec" onclick="alert('CSV Export')">⬇ CSV (8.000 Satır)</button>
-        <button class="btn-sec" onclick="alert('LaTeX Export')">⬇ LaTeX (.tex)</button>
-        <button class="btn-sec" onclick="alert('Python Script')">⬇ Python (.py)</button>
-        <button class="btn-sec" onclick="alert('Stata Do-File')">⬇ Stata (.do)</button>
-        <button class="btn-primary" style="padding:8px 12px;" onclick="alert('30×8 Monte Carlo Part 5’te bağlanacak.')">▶ 30×8 Monte Carlo Çalıştır</button>
+    <!-- Denklem ve Hesaplama Günlüğü (Muhasebe Terminali) -->
+    <div class="ec-glass">
+      <div class="sec-head">
+        <span class="sec-title">DENKLEM VE HESAPLAMA GÜNLÜĞÜ (MUHASEBE TERMİNALİ)</span>
+        <span class="sec-meta font-mono-ec">Deterministik Çözüm Kaydı · Çeyrek 1</span>
+      </div>
+      <div class="ec-subcard font-mono-ec" style="background:var(--ec-terminal);font-size:11.5px;line-height:1.65;color:var(--ec-cyan);">
+        [Ç1 · TAYLOR_SMOOTH] ρ=0.70 → i_ref = 0.70(36.0) + 0.30(63.3) = 44.2% | i_act = 47.0% (+2.8p Sıkı)<br>
+        [Ç1 · UIP_CDS] Δe_t = -1.6% | CDS_t / 10000 = 257 / 10000 = +0.0257 | Brüt Rezerv = $151.2 Mr<br>
+        [Ç1 · MICRO_HANK] 1.000 Hanehalkı → Güven=54, DSTI_Temerrüt=3.2% → Banka NPL=2.3%, CAR=16.2%<br>
+        [Ç1 · SFC_CHECK] Reel=0.00 | Mali=0.00 | BOP=0.00 | Banka=0.00 → TOPLAM SIZINTI = 0.0000 (PASS)
       </div>
     </div>
   </div>
 </section>
 
 <!-- ====================================================================== -->
-<!-- PAGE 5: OTOPSİ EKRANI (v2.1.6 page-report TÜM BÖLÜMLER)                -->
+<!-- PAGE 5: OTOPSİ EKRANI (KARNE · ÖDÜNLEŞİM · ŞEFFAFLIK VE REFERANS)      -->
 <!-- ====================================================================== -->
 <section class="page-view" id="page-autopsy">
   <div class="std-shell">
-    <div class="glass-gold">
+    <div class="ec-glass-gold">
       <div class="sec-head">
-        <span class="sec-title">DÖNEM SONU OTOPSİ &amp; 5 EKSENLİ KARNE</span>
+        <div>
+          <span class="sec-title">DÖNEM SONU OTOPSİ VE 5 EKSENLİ KARNE</span>
+          <div class="sec-meta font-mono-ec" style="margin-top:2px;">Doğrulama Kodu: EC7-TR27-8419 · Durum: ARA KARNE (1/8 Çeyrek Tamamlandı)</div>
+        </div>
         <div style="display:flex;gap:6px;">
-          <button class="btn-sec" onclick="goPage('page-cockpit')">← Kokpite Dön</button>
-          <button class="btn-primary" style="padding:7px 12px;font-size:11.5px;" onclick="alert('PDF Otopsi İndir')">PDF Otopsi İndir</button>
+          <button class="ec-btn-sec" onclick="goPage('page-cockpit')">Kokpite Dön</button>
+          <button class="ec-btn-gold" style="padding:8px 13px;font-size:11.5px;" onclick="goPage('page-amfi')">Akademik Raporlar (Amfi)</button>
         </div>
       </div>
-      <div class="grid-3">
-        <div class="subcard"><div class="kpi-lbl">Nihai Karne &amp; Derece</div><div class="mono tag-gld" style="font-size:22px;font-weight:800;margin-top:3px;">A- (76 / 100)</div><div class="sec-meta">5 Eksen Tek Kaynak</div></div>
-        <div class="subcard"><div class="kpi-lbl">AI Baş Denetçi Özeti</div><div style="font-weight:700;margin-top:3px;">Şahin Ç1 + Reeskont Dengesi</div><div class="sec-meta">CDS -27 bp · Sızıntı 0.00</div></div>
-        <div class="subcard"><div class="kpi-lbl">İkinci Görev (Mali Kural)</div><div style="font-weight:700;margin-top:3px;">Borç/GSYH %30,4 (Güvenli)</div><div class="sec-meta">KOBİ temerrüdü izlenmeli</div></div>
+      <div class="grid-4">
+        <div class="ec-subcard"><div class="kpi-lbl">Nihai Derece ve Skor</div><div class="font-mono-ec c-gld" style="font-size:22px;font-weight:800;margin-top:3px;">A- (76/100)</div><div class="sec-meta">5 Eksen Tek Kaynak</div></div>
+        <div class="ec-subcard"><div class="kpi-lbl">Fedakârlık Oranı (Trade-Off)</div><div class="font-mono-ec c-blu" style="font-size:18px;font-weight:800;margin-top:3px;">0,34p Büyüme</div><div class="sec-meta">1p dezenflasyon başına</div></div>
+        <div class="ec-subcard"><div class="kpi-lbl">İkinci Dönem / Mali Kural</div><div style="font-weight:700;margin-top:4px;color:var(--ec-green);">UYGUN (Kilit Yok)</div><div class="sec-meta">Borç/GSYH %30,4</div></div>
+        <div class="ec-subcard"><div class="kpi-lbl">Baş Denetçi Özeti</div><div style="font-weight:700;margin-top:4px;">Şahin Ç1 + Reeskont</div><div class="sec-meta">CDS -27 bp · Sızıntı 0,00</div></div>
       </div>
     </div>
-    <div class="glass">
-      <div class="sec-title" style="margin-bottom:8px;">MAKRO BİLANÇO KIYASLAMASI &amp; ÇEYREKLİK KIRILMA ANALİZİ</div>
-      <table class="data-tbl mono">
-        <thead><tr><th>Dönem</th><th>PPK Tonu</th><th>Repo</th><th>Reeskont</th><th>TÜFE</th><th>Çıktı Açığı</th><th>CDS</th><th>Skor</th></tr></thead>
-        <tbody>
-          <tr><td>Ç0 (Başlangıç)</td><td>Nötr</td><td>%36,0</td><td>$2,0 Mr</td><td>%30,1</td><td>+%3,2</td><td>284 bp</td><td>—</td></tr>
-          <tr><td>Ç1 (Aktif)</td><td class="tag-gld">Şahin</td><td>%47,0</td><td>$3,5 Mr</td><td class="tag-pos">%26,6</td><td class="tag-neg">%-0,9</td><td class="tag-pos">257 bp</td><td class="tag-gld">76/100</td></tr>
-        </tbody>
-      </table>
+
+    <!-- 8 Çeyreklik Makro Bilanço ve Kırılma Zaman Çizelgesi -->
+    <div class="ec-glass">
+      <div class="sec-title" style="margin-bottom:8px;">MAKRO BİLANÇO KIYASLAMASI VE ÇEYREKLİK KIRILMA ANALİZİ</div>
+      <div style="overflow-x:auto;">
+        <table class="data-tbl font-mono-ec">
+          <thead><tr><th>Dönem</th><th>PPK Tonu</th><th>Repo</th><th>Reeskont</th><th>TÜFE</th><th>Çıktı Açığı</th><th>CDS</th><th>Dönüm Noktası Notu</th></tr></thead>
+          <tbody>
+            <tr><td>Ç0 (Başlangıç)</td><td>Nötr</td><td>%36,0</td><td>$2,0 Mr</td><td>%30,1</td><td>+%3,2</td><td>284 bp</td><td style="font-family:Inter;">Yüksek enflasyon ve kur baskısı başlangıcı</td></tr>
+            <tr><td>Ç1 (Aktif)</td><td class="c-gld">Şahin</td><td>%47,0</td><td>$3,5 Mr</td><td class="c-pos">%26,6</td><td class="c-neg">%-0,9</td><td class="c-pos">257 bp</td><td style="font-family:Inter;">Sıkılaşma beklentiyi çıpaladı; KOBİ stresi arttı</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Şeffaflık ve Referans Bölümü (PDF Sayfa 4 & 6) -->
+    <div class="ec-glass">
+      <div class="sec-head">
+        <span class="sec-title">ŞEFFAFLIK VE AKADEMİK REFERANS</span>
+        <div class="ref-tabs" style="margin-bottom:0;">
+          <button class="ts-btn active" onclick="setRefTab(this,'ref-dict')">53 Maddelik Akıllı Sözlük</button>
+          <button class="ts-btn" onclick="setRefTab(this,'ref-math')">Matematiksel Mimari (CDS/10000)</button>
+          <button class="ts-btn" onclick="setRefTab(this,'ref-cal')">31 Denklemlik Kalibrasyon Notu</button>
+        </div>
+      </div>
+      <div class="ref-panel active ec-subcard" id="ref-dict">
+        <b>Akıllı Sözlük (Örnek Maddeler):</b> 1. <i>Yumuşatılmış Taylor Kuralı</i> — Politika faizinin önceki dönem faizine ağırlık vererek kademeli ayarlanması. · 2. <i>Palma Oranı</i> — En üst %10 gelir grubunun toplam gelir payının en alt %40’ın payına oranı. · 3. <i>Stok-Akım Tutarlılığı (SFC)</i> — Her akım değişiminin ilgili bilanço stokunu sızıntısız kapatması.
+      </div>
+      <div class="ref-panel ec-subcard font-mono-ec" id="ref-math" style="font-size:11.5px;">
+        (1) r_t = i_t - π_t^e · (2) UIP Risk Primi = CDS_t / 10000 (1000 bölümü yasaktır) · (3) S_final = 0,30·Fiyat + 0,25·Büyüme + 0,15·Mali + 0,15·Adalet + 0,15·Güvenilirlik.
+      </div>
+      <div class="ref-panel ec-subcard" id="ref-cal">
+        <b>Teknik Kalibrasyon Notu:</b> 31 denklemin tamamı TCMB, IMF IPF, OECD ve BIS ampirik elastikiyet bantlarına (mali çarpan, kur geçişkenliği, Okun katsayısı, 10Y–2Y vade normalizasyonu) göre belgelenmiştir.
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ====================================================================== -->
-<!-- PAGE 6: AMFİ MODU                                                      -->
+<!-- PAGE 6: AMFİ MODU (SINIF · HİSTOGRAM · SANDBOX · PYTHON/R/STATA)       -->
 <!-- ====================================================================== -->
 <section class="page-view" id="page-amfi">
   <div class="std-shell">
-    <div class="glass-gold">
-      <div class="sec-head"><span class="sec-title">AMFİ MODU — ÖĞRETİM ÜYESİ &amp; SINIF KONTROL PANELİ</span><span class="badge-staging mono">ODA KODU: ECON-304</span></div>
-      <div class="grid-3">
-        <div class="subcard"><div class="kpi-lbl">Aktif Öğrenci / Takım</div><div class="mono tag-cyn" style="font-size:20px;font-weight:800;">42 / 48</div><div class="sec-meta">QR &amp; Kod ile Katılım</div></div>
-        <div class="subcard"><div class="kpi-lbl">Ders Seviyesi</div><div style="font-weight:700;margin-top:3px;">Lisans 3–4 · MB vs. Hazine (2P)</div><div class="sec-meta">Senaryo: Küresel Enerji Şoku</div></div>
-        <div class="subcard"><div class="kpi-lbl">Sınıf Ortalaması</div><div class="mono tag-gld" style="font-size:20px;font-weight:800;">71,4 / 100</div><div class="sec-meta">Min: 44 · Max: 89</div></div>
+    <!-- Oturum ve Katılım Kontrol Paneli -->
+    <div class="ec-glass-gold">
+      <div class="sec-head">
+        <div>
+          <span class="sec-title">AMFİ MODU — ÖĞRETİM ÜYESİ VE SINIF KONTROL MERKEZİ</span>
+          <div class="sec-meta font-mono-ec" style="margin-top:2px;">Oda Kodu: ECON-304 · Seviye: Lisans 3–4 / Yüksek Lisans · Mod: İkili MB vs. Hazine (Nash 50/50)</div>
+        </div>
+        <button class="ec-btn-gold" style="padding:8px 14px;font-size:11.5px;" onclick="alert('Tüm sınıf 2. Çeyreğe senkronize edildi.')">Tüm Sınıfı Sonraki Çeyreğe Geçir</button>
+      </div>
+      <div class="grid-4">
+        <div class="ec-subcard"><div class="kpi-lbl">Aktif Katılım (QR / Kod)</div><div class="font-mono-ec c-blu" style="font-size:20px;font-weight:800;margin-top:3px;">42 / 48</div><div class="sec-meta">21 MB + 21 Hazine</div></div>
+        <div class="ec-subcard"><div class="kpi-lbl">Sınıf Ortalaması / Medyan</div><div class="font-mono-ec c-gld" style="font-size:20px;font-weight:800;margin-top:3px;">71,4 / 73,0</div><div class="sec-meta">Min: 44 · Max: 89</div></div>
+        <div class="ec-subcard"><div class="kpi-lbl">Krize Giren Takım</div><div class="font-mono-ec c-neg" style="font-size:20px;font-weight:800;margin-top:3px;">2 / 21</div><div class="sec-meta">Sıkılaşma gecikmesi</div></div>
+        <div class="ec-subcard"><div class="kpi-lbl">QR Katılım Alanı</div><div class="font-mono-ec" style="font-size:11px;margin-top:4px;color:var(--ec-muted);">[ QR KOD · ECON-304 ]</div><div class="sec-meta">econchess.com.tr/join</div></div>
       </div>
     </div>
-    <div class="glass">
-      <div class="sec-head"><span class="sec-title">CANLI SINIF SIRALAMASI (5 EKSEN + NASH 50/50)</span><button class="btn-sec" onclick="alert('Sınıf CSV')">⬇ Sınıf Notları (CSV)</button></div>
-      <table class="data-tbl mono">
-        <thead><tr><th>#</th><th>Takım</th><th>Rol</th><th>TÜFE</th><th>GSYH</th><th>Gini</th><th>Skor</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td style="font-family:Inter;font-weight:700;">Masa 04 (Ece &amp; Mert)</td><td>MB + Hazine</td><td class="tag-pos">%13,8</td><td>+%2,1</td><td>0,421</td><td class="tag-gld">89</td></tr>
-          <tr><td>2</td><td style="font-family:Inter;font-weight:700;">Masa 11 (Zeynep &amp; Ali)</td><td>MB + Hazine</td><td>%16,1</td><td>+%1,8</td><td>0,429</td><td>84</td></tr>
-          <tr><td>3</td><td style="font-family:Inter;font-weight:700;">Masa 07 (Kerem &amp; Can)</td><td>MB + Hazine</td><td class="tag-neg">%29,4</td><td>+%3,4</td><td class="tag-neg">0,455</td><td class="tag-neg">58</td></tr>
-        </tbody>
-      </table>
+
+    <!-- Canlı Sınıf Sıralaması + Sınıf Dağılım Histogramı -->
+    <div class="grid-2">
+      <div class="ec-glass">
+        <div class="sec-head">
+          <span class="sec-title">CANLI SINIF SIRALAMASI (5 EKSEN + NASH 50/50)</span>
+          <span class="sec-meta">Canlı Senkronize</span>
+        </div>
+        <table class="data-tbl font-mono-ec">
+          <thead><tr><th>#</th><th>Takım / Öğrenci</th><th>TÜFE</th><th>GSYH</th><th>Gini</th><th>Skor</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td style="font-family:Inter;font-weight:700;">Masa 04 (MB + Hazine)</td><td class="c-pos">%13,8</td><td>+%2,1</td><td>0,421</td><td class="c-gld">89</td></tr>
+            <tr><td>2</td><td style="font-family:Inter;font-weight:700;">Masa 11 (MB + Hazine)</td><td>%16,1</td><td>+%1,8</td><td>0,429</td><td>84</td></tr>
+            <tr><td>3</td><td style="font-family:Inter;font-weight:700;">Masa 09 (MB + Hazine)</td><td>%18,4</td><td>+%1,2</td><td>0,436</td><td>76</td></tr>
+            <tr><td>4</td><td style="font-family:Inter;font-weight:700;">Masa 07 (MB + Hazine)</td><td class="c-neg">%29,4</td><td>+%3,4</td><td class="c-neg">0,455</td><td class="c-neg">58</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ec-glass">
+        <div class="sec-head">
+          <span class="sec-title">CANLI SINIF SKOR DAĞILIM HİSTOGRAMI</span>
+          <span class="sec-meta font-mono-ec">N = 21 Takım</span>
+        </div>
+        <div class="hist-wrap font-mono-ec">
+          <div class="hist-col"><span style="font-size:10px;">1</span><div class="hist-bar" style="height:18%;"></div><span style="font-size:9.5px;color:var(--ec-dim);">40-49</span></div>
+          <div class="hist-col"><span style="font-size:10px;">2</span><div class="hist-bar" style="height:32%;"></div><span style="font-size:9.5px;color:var(--ec-dim);">50-59</span></div>
+          <div class="hist-col"><span style="font-size:10px;">4</span><div class="hist-bar" style="height:56%;"></div><span style="font-size:9.5px;color:var(--ec-dim);">60-69</span></div>
+          <div class="hist-col"><span style="font-size:10px;">7</span><div class="hist-bar" style="height:95%;"></div><span style="font-size:9.5px;color:var(--ec-gold-hi);">70-79</span></div>
+          <div class="hist-col"><span style="font-size:10px;">5</span><div class="hist-bar" style="height:72%;"></div><span style="font-size:9.5px;color:var(--ec-dim);">80-89</span></div>
+          <div class="hist-col"><span style="font-size:10px;">2</span><div class="hist-bar" style="height:32%;"></div><span style="font-size:9.5px;color:var(--ec-dim);">90+</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Öğretim Üyesi Parametre / Paradigma Deney Alanı (Sandbox) -->
+    <div class="ec-glass">
+      <div class="sec-head">
+        <span class="sec-title">PARAMETRE VE PARADİGMA DENEY ALANI (ÖĞRETİM ÜYESİ SANDBOX)</span>
+        <button class="ec-btn-ghost" onclick="alert('Ders parametreleri sınıfa kilitlendi.')">Parametreleri Sınıfa Kilitle</button>
+      </div>
+      <div class="grid-4">
+        <div class="lever-card"><div class="lever-top"><span class="lever-name">Phillips Eğimi (κ)</span><span class="lever-val font-mono-ec">0,35</span></div><input type="range" min="0.1" max="0.8" step="0.05" value="0.35"></div>
+        <div class="lever-card"><div class="lever-top"><span class="lever-name">Mali Çarpan</span><span class="lever-val font-mono-ec">0,85</span></div><input type="range" min="0.2" max="1.6" step="0.05" value="0.85"></div>
+        <div class="lever-card"><div class="lever-top"><span class="lever-name">Kur Geçişkenliği</span><span class="lever-val font-mono-ec">0,28</span></div><input type="range" min="0.05" max="0.6" step="0.01" value="0.28"></div>
+        <div class="lever-card"><div class="lever-top"><span class="lever-name">Taylor Yumuşatma (ρ)</span><span class="lever-val font-mono-ec">0,70</span></div><input type="range" min="0.0" max="0.9" step="0.05" value="0.70"></div>
+      </div>
+    </div>
+
+    <!-- DETAYLI AKADEMİK RAPOR VE PYTHON / R / STATA DIŞA AKTARIM MERKEZİ (AMFİ İÇİNDE!) -->
+    <div class="ec-glass-gold">
+      <div class="sec-head">
+        <span class="sec-title">DETAYLI AKADEMİK RAPOR, KOD VE VERİ DIŞA AKTARIM MERKEZİ</span>
+        <span class="sec-meta font-mono-ec">Sınıf ve Bireysel Araştırma Paketi</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="ec-btn-sec" onclick="alert('Detaylı Akademik PDF Raporu')">Akademik PDF Raporu</button>
+        <button class="ec-btn-sec" onclick="alert('Sınıf ve Makro Excel (.xlsx)')">Excel Çalışma Kitabı (.xlsx)</button>
+        <button class="ec-btn-sec" onclick="alert('8.000 Satır Mikro-Panel CSV')">Mikro-Panel CSV (8.000 Satır)</button>
+        <button class="ec-btn-sec" onclick="alert('LaTeX Makale Tablosu (.tex)')">LaTeX (.tex)</button>
+        <button class="ec-btn-sec" onclick="alert('Python Ekonometri Betiği (.py)')">Python Betiği (.py)</button>
+        <button class="ec-btn-sec" onclick="alert('R Panel Regresyon Betiği (.R)')">R Betiği (.R)</button>
+        <button class="ec-btn-sec" onclick="alert('Stata Do-File (.do)')">Stata (.do)</button>
+        <button class="ec-btn-sec" onclick="alert('Sınıf Not Çizelgesi CSV')">Sınıf Not Çizelgesi (CSV)</button>
+        <button class="ec-btn-gold" style="padding:9px 13px;font-size:11.5px;" onclick="alert('Öğretim Üyesi Ders Notu (Teaching Note) PDF')">Ders Notu Paketi (Teaching Note)</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== FLOATING BOTTOM-RIGHT DOCK (IDEA 5) ===== -->
-<div class="fab-dock">
-  <button class="fab-btn" onclick="openDrawer('drawer-ai')">AI Analiz <span class="fab-badge">1</span></button>
-  <button class="fab-btn" onclick="openDrawer('drawer-ppk')">Canlı PPK <span class="fab-badge">3</span></button>
-  <button class="fab-btn fab-gokboru" onclick="openDrawer('drawer-gokboru')">💬 Gökbörü AI</button>
-</div>
+<!-- ===== YALNIZCA TEK YÜZEN BUTON: GÖKBÖRÜ AI ===== -->
+<button class="gokboru-fab" onclick="openDrawer('drawer-gokboru')">Gökbörü AI</button>
 
-<!-- ===== SLIDE-OVER DRAWERS ===== -->
-<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawers()"></div>
+<!-- ===== MODALS & NON-OVERLAPPING SIDE DRAWERS ===== -->
+<div class="modal-backdrop" id="modal-backdrop" onclick="closeAllOverlays()"></div>
 
-<div class="slide-drawer" id="drawer-ai">
-  <div class="sec-head"><span class="sec-title">AI DÖNEM ANALİZİ (ÇEKMECE)</span><button class="btn-ghost" onclick="closeDrawers()">✕</button></div>
-  <div class="subcard"><div style="font-weight:700;color:var(--gold-light);margin-bottom:4px;">Ç1 Makro Değerlendirme</div><p class="sec-meta">+11 puanlık faiz artışı ve Şahin yönlendirme CDS’yi 27 bp düşürdü. Reeskont kredisi ($3,5 Mr) ihracatçı nakit akışını korurken KOBİ temerrüdü (%3,2) yakından izlenmeli.</p></div>
-</div>
+<!-- 1. BRİFİNG TARZI GENİŞ MODAL: YAPAY ZEKÂ DÖNEM ANALİZİ + CANLI PARA POLİTİKASI KURULU -->
+<div class="briefing-modal" id="modal-ai-ppk">
+  <div class="sec-head" style="border-bottom:1px solid var(--ec-border);padding-bottom:10px;margin-bottom:14px;">
+    <div>
+      <span class="sec-title" style="font-size:12.5px;">YAPAY ZEKÂ DÖNEM ANALİZİ VE CANLI PARA POLİTİKASI KURULU</span>
+      <div class="sec-meta">1. Çeyrek Derin Politika Değerlendirmesi ve Basın Toplantısı</div>
+    </div>
+    <button class="ec-btn-ghost" onclick="closeAllOverlays()">Kapat</button>
+  </div>
 
-<div class="slide-drawer" id="drawer-ppk">
-  <div class="sec-head"><span class="sec-title">CANLI PPK BASIN TOPLANTISI</span><button class="btn-ghost" onclick="closeDrawers()">✕</button></div>
-  <div class="subcard">
-    <div style="font-size:11px;color:var(--cyan);font-weight:700;">BloombergHT Muhabiri:</div>
-    <p style="font-size:12px;margin:4px 0 8px;">"Başkan, %47 faiz KOBİ’lerde iflas riski yaratırken T+1 için %45 taahhüdünüz erken gevşeme sinyali mi?"</p>
-    <div style="display:flex;flex-direction:column;gap:5px;">
-      <button class="btn-sec" style="text-align:left;" onclick="alert('Şahin yanıt seçildi')">A) Şahin: "Enflasyon %20 altına inmeden gevşeme masada yok."</button>
-      <button class="btn-sec" style="text-align:left;" onclick="alert('Dengeli yanıt seçildi')">B) Dengeli: "Veri odaklıyız; reeskontla üretimi destekliyoruz."</button>
+  <!-- Üst Bölüm: Derin Yapay Zekâ Dönem Analizi -->
+  <div class="ec-subcard" style="margin-bottom:14px;border-color:var(--ec-border-gold);">
+    <div class="sec-title" style="margin-bottom:6px;">DERİN YAPAY ZEKÂ DÖNEM ANALİZİ</div>
+    <p style="font-size:12.5px;color:var(--ec-text);line-height:1.58;margin-bottom:8px;">
+      1. çeyrekte politika faizinin %36,0’dan %47,0’ye yükseltilmesi ve şahin sözlü yönlendirme ile desteklenmesi, enflasyon beklentilerini belirgin biçimde aşağı çekmiştir. 5 yıllık CDS risk primi 284 baz puandan 257 baz puana gerilerken brüt rezervler $3,2 milyar artmıştır.
+    </p>
+    <p style="font-size:12px;color:var(--ec-muted);line-height:1.55;">
+      <b>Risk Uyarısı:</b> Yumuşatılmış Taylor kuralının (%44,2) 2,8 puan üzerinde kalınması dezenflasyonu hızlandırmış ancak KOBİ ve borçlu orta sınıfta DSTI temerrüt oranını %3,2’ye taşımıştır. 2. çeyrekte ihracat reeskont kanalı korunurken hedefli sosyal transfer ile en alt %20 gelir diliminin alım gücü dengelenmelidir.
+    </p>
+  </div>
+
+  <!-- Alt Bölüm: Canlı Para Politikası Kurulu -->
+  <div class="ec-subcard">
+    <div class="sec-head" style="margin-bottom:8px;">
+      <span class="sec-title" style="color:var(--ec-blue);">CANLI PARA POLİTİKASI KURULU — BASIN TOPLANTISI</span>
+      <span class="sec-meta font-mono-ec">Soru 1 / 3 · Kredibilite Etkili</span>
+    </div>
+    <div style="font-size:11.5px;font-weight:700;color:var(--ec-gold-hi);margin-bottom:4px;">Ekonomi Basını Muhabiri:</div>
+    <p style="font-size:12.5px;color:var(--ec-text);line-height:1.5;margin-bottom:10px;">
+      "Sayın Başkan, ticari kredi faizleri %51’i aşmış ve çıktı açığı negatife dönmüşken, gelecek çeyrek için %45 faiz taahhüdünüz erken bir gevşeme sinyali olarak mı okunmalıdır?"
+    </p>
+    <div style="display:flex;flex-direction:column;gap:7px;">
+      <button class="ec-btn-sec" style="text-align:left;" onclick="alert('Şahin yanıt kaydedildi: Kredibilite +2p')">A) Şahin Duruş: "Enflasyon ana eğiliminde kalıcı düşüş görülmeden erken gevşeme gündemimizde değildir; %45 patikası veri koşulludur."</button>
+      <button class="ec-btn-sec" style="text-align:left;" onclick="alert('Dengeli yanıt kaydedildi: Güven +1p, Kredibilite +1p')">B) Dengeli Duruş: "Fiyat istikrarından taviz vermiyoruz; üretim ve ihracatı ise reeskont ve seçici kredi kanallarıyla destekliyoruz."</button>
+      <button class="ec-btn-sec" style="text-align:left;" onclick="alert('Güvercin yanıt kaydedildi: Kredibilite -2p, KOBİ stresi -1p')">C) Güvercin Duruş: "Reel sektördeki yavaşlamayı yakından izliyoruz; koşulların izin verdiği ilk çeyrekte faiz indirimini değerlendireceğiz."</button>
     </div>
   </div>
 </div>
 
-<div class="slide-drawer" id="drawer-gokboru">
-  <div class="sec-head"><span class="sec-title">GÖKBÖRÜ AI — İKTİSAT DANIŞMANI</span><button class="btn-ghost" onclick="closeDrawers()">✕</button></div>
-  <div class="subcard sec-meta">Mevcut Gökbörü AI sohbet balonun olduğu gibi ayrı duruyor. "Reeskont limitini $5 Mr yaparsam cari denge nasıl etkilenir?" gibi soruları burada yanıtlar.</div>
+<!-- 2. KURULUM EKRANI 3 KOLONLU OYUN MODU ÖNİZLEME MODALI -->
+<div class="briefing-modal" id="modal-setup-modes">
+  <div class="sec-head" style="border-bottom:1px solid var(--ec-border);padding-bottom:10px;margin-bottom:12px;">
+    <div>
+      <span class="sec-title" style="font-size:12px;">KURULUM EKRANI — 3 KOLONLU OYUN MODU SEÇİMİ (ÖNİZLEME)</span>
+      <div class="sec-meta">Ülke Seçimi ve Otonom Şok anahtarlarının hemen altına eklenecek blok (Mevcut Ülke/Kriz/Brifing ekranları korunur)</div>
+    </div>
+    <button class="ec-btn-ghost" onclick="closeAllOverlays()">Kapat</button>
+  </div>
+  <div class="grid-3">
+    <div class="ec-subcard" style="border-color:var(--ec-border-gold);">
+      <div class="sec-title" style="margin-bottom:5px;">1. TEKLİ YÖNETİM</div>
+      <p class="sec-meta" style="margin-bottom:10px;">Tek politika yapıcı tüm Para, Maliye, Bankacılık ve Dış Denge araçlarını 8 çeyrek boyunca yönetir.</p>
+      <button class="ec-btn-gold" style="width:100%;padding:8px;" onclick="closeAllOverlays()">Seçili Mod</button>
+    </div>
+    <div class="ec-subcard">
+      <div class="sec-title" style="color:var(--ec-blue);margin-bottom:5px;">2. TAKIMLAR HALİNDE (QR)</div>
+      <p class="sec-meta" style="margin-bottom:10px;">Öğretim üyesinin oluşturduğu oda kodu ve QR ile sınıf içi veya çoklu takım yarışması olarak oynanır.</p>
+      <button class="ec-btn-sec" style="width:100%;padding:8px;" onclick="closeAllOverlays();goPage('page-amfi')">Amfi Modunu Gör</button>
+    </div>
+    <div class="ec-subcard">
+      <div class="sec-title" style="color:var(--ec-purple);margin-bottom:5px;">3. İKİLİ KURUMSAL DENGE</div>
+      <p class="sec-meta" style="margin-bottom:10px;">Oyun teorisi simülasyonu: Merkez Bankası (Para/Banka) ve Hazine (Maliye/Dış Denge) eşzamanlı karar verir (Nash 50/50).</p>
+      <button class="ec-btn-sec" style="width:100%;padding:8px;" onclick="closeAllOverlays()">İkili Modu Seç</button>
+    </div>
+  </div>
 </div>
 
+<!-- 3. ÇAKIŞMASIZ YAN ÇEKMECE: (i) FORMÜL VE TANIM PENCERESİ -->
+<div class="slide-drawer" id="drawer-formula">
+  <div class="sec-head"><span class="sec-title" id="f-title">FORMÜL VE TANIM</span><button class="ec-btn-ghost" onclick="closeAllOverlays()">Kapat</button></div>
+  <div class="ec-subcard font-mono-ec" id="f-eq" style="color:var(--ec-cyan);font-size:12px;line-height:1.6;"></div>
+  <div class="ec-subcard sec-meta" id="f-desc" style="font-size:12px;line-height:1.55;"></div>
+</div>
+
+<!-- 4. AJAN RÖNTGENİ ÇEKMECESİ -->
 <div class="slide-drawer" id="drawer-xray">
-  <div class="sec-head"><span class="sec-title">AJAN RÖNTGENİ (AGENT X-RAY)</span><button class="btn-ghost" onclick="closeDrawers()">✕</button></div>
-  <div class="subcard mono" style="font-size:11.5px;line-height:1.6;">
-    Ajan #412 · Borçlu Orta Sınıf (Q3)<br>
-    Gelir: ₺62.000/ay · DSTI: %38,5<br>
-    Ç0 → Ç1 Stres: 44 → 61 (+17p)<br>
-    Sebep: Değişken faizli konut/kart taksiti artışı.
+  <div class="sec-head"><span class="sec-title" id="x-title">AJAN RÖNTGENİ</span><button class="ec-btn-ghost" onclick="closeAllOverlays()">Kapat</button></div>
+  <div class="ec-subcard font-mono-ec" id="x-body" style="font-size:11.5px;line-height:1.65;"></div>
+</div>
+
+<!-- 5. GÖKBÖRÜ AI SOHBET ÇEKMECESİ (AYRI) -->
+<div class="slide-drawer" id="drawer-gokboru">
+  <div class="sec-head"><span class="sec-title">GÖKBÖRÜ AI — İKTİSAT DANIŞMANI</span><button class="ec-btn-ghost" onclick="closeAllOverlays()">Kapat</button></div>
+  <div class="ec-subcard sec-meta" style="font-size:12px;line-height:1.55;">
+    Mevcut Gökbörü AI sohbet danışmanı burada bağımsız çalışır. Politika etkileri, yumuşatılmış Taylor kuralı sapması veya reeskont kanalı hakkında doğrudan soru sorabilirsiniz.
   </div>
 </div>
 
@@ -1184,10 +1469,10 @@
   function goPage(id) {
     document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
     document.getElementById(id).classList.add('active');
-    document.querySelectorAll('#main-nav .top-tab').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+    document.querySelectorAll('#main-nav .ec-nav-tab').forEach(b => b.classList.toggle('active', b.dataset.page === id));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  document.querySelectorAll('#main-nav .top-tab').forEach(btn => btn.addEventListener('click', () => goPage(btn.dataset.page)));
+  document.querySelectorAll('#main-nav .ec-nav-tab').forEach(btn => btn.addEventListener('click', () => goPage(btn.dataset.page)));
 
   document.querySelectorAll('.pol-tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1202,32 +1487,30 @@
     el.parentElement.querySelectorAll('.stance-btn').forEach(b => b.classList.remove('active'));
     el.classList.add('active');
   }
-  function updateCorridor(v) {
-    const half = Number(v);
-    document.getElementById('val-corridor').textContent = '+%' + half.toFixed(2).replace('.',',');
-    document.getElementById('hint-corridor').textContent =
-      `Gecelik Alım: %${(47-half).toFixed(1).replace('.',',')} · Gecelik Verim: %${(47+half).toFixed(1).replace('.',',')} · GLP: %${(47+half+3).toFixed(1).replace('.',',')}`;
-  }
-  function toggleShockSev(val) {
-    document.getElementById('shock-sev-wrap').style.display = val ? 'block' : 'none';
-  }
   function setSev(el) {
     el.parentElement.querySelectorAll('.sev-btn').forEach(b => b.classList.remove('active'));
     el.classList.add('active');
   }
-  function setGameMode(m) {
-    const is2p = m === '2p';
-    document.getElementById('btn-mode-solo').classList.toggle('active', !is2p);
-    document.getElementById('btn-mode-2p').classList.toggle('active', is2p);
-    document.getElementById('nash-banner').classList.toggle('show', is2p);
-    document.getElementById('tab-maliye').classList.toggle('locked-partner', is2p);
-    document.getElementById('tab-dis').classList.toggle('locked-partner', is2p);
-    document.getElementById('btn-main-cta').textContent = is2p ? 'HAMLEYİ KİLİTLE (MB)' : '2. ÇEYREĞİ HESAPLA';
+  function toggleMode(el) {
+    el.parentElement.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function updateCorridor(v) {
+    const h = Number(v);
+    document.getElementById('val-corridor').textContent = '+%' + h.toFixed(2).replace('.', ',');
+    document.getElementById('hint-corridor').textContent =
+      `Gecelik Alım: %${(47-h).toFixed(1).replace('.', ',')} · Gecelik Verim: %${(47+h).toFixed(1).replace('.', ',')} · GLP: %${(47+h+3).toFixed(1).replace('.', ',')}`;
   }
   function setTsTab(btn, label) {
     btn.parentElement.querySelectorAll('.ts-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('ts-active-label').textContent = 'Aktif Seri: ' + label;
+  }
+  function setRefTab(btn, targetId) {
+    btn.parentElement.querySelectorAll('.ts-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.ref-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(targetId).classList.add('active');
   }
   function setMobPane(side) {
     document.getElementById('mob-btn-left').classList.toggle('active', side === 'left');
@@ -1237,14 +1520,31 @@
   }
   if (window.innerWidth < 740) setMobPane('left');
 
-  function openDrawer(id) {
-    closeDrawers();
-    document.getElementById('drawer-backdrop').classList.add('open');
+  function closeAllOverlays() {
+    document.getElementById('modal-backdrop').classList.remove('open');
+    document.querySelectorAll('.briefing-modal, .slide-drawer').forEach(el => el.classList.remove('open'));
+  }
+  function openModal(id) {
+    closeAllOverlays();
+    document.getElementById('modal-backdrop').classList.add('open');
     document.getElementById(id).classList.add('open');
   }
-  function closeDrawers() {
-    document.getElementById('drawer-backdrop').classList.remove('open');
-    document.querySelectorAll('.slide-drawer').forEach(d => d.classList.remove('open'));
+  function openDrawer(id) {
+    closeAllOverlays();
+    document.getElementById('modal-backdrop').classList.add('open');
+    document.getElementById(id).classList.add('open');
+  }
+  function openFormula(title, eq, desc) {
+    document.getElementById('f-title').textContent = title;
+    document.getElementById('f-eq').textContent = eq;
+    document.getElementById('f-desc').textContent = desc;
+    openDrawer('drawer-formula');
+  }
+  function openXray(group, code) {
+    document.getElementById('x-title').textContent = 'AJAN RÖNTGENİ · ' + group.toUpperCase();
+    document.getElementById('x-body').innerHTML =
+      `Ajan Kodu: ${code} · Kesim: ${group}<br>Ç0 → Ç1 Gelir Endeksi: 100,0 → 98,6<br>Borç Servisi / Gelir (DSTI): %34,2<br>Tasarruf Eğilimi: +%1,9p · Güven: 54/100`;
+    openDrawer('drawer-xray');
   }
 </script>
 </body>
