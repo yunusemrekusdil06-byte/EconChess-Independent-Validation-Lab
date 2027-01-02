@@ -7,7 +7,7 @@
     if (!root.Sentry || typeof root.Sentry.init !== 'function') return;
     try {
       root.Sentry.init({
-        release: 'econchess@2.1.4',
+        release: 'econchess@2.1.6',
         environment: (root.location.hostname === 'econchess.com.tr') ? 'production' : 'preview',
         tracesSampleRate: 0.15,
         replaysSessionSampleRate: 0.0,

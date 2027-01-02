@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EconChess Platform v1.8.6 — Yapay Zekâ Destekli Makroekonomik Karar Laboratuvarı</title>
+  <title>EconChess Platform v2.1.6 — Yapay Zekâ Destekli Makroekonomik Karar Laboratuvarı</title>
   <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://econchess.com.tr/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
@@ -15,9 +15,9 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=2.1.5">
+  <link rel="stylesheet" href="css/styles.css?v=2.1.6">
   <script src="https://js-de.sentry-cdn.com/9c324f186aae9bdf2a138025e5e1d0d8.min.js" crossorigin="anonymous"></script>
-  <script src="js/boot.js?v=2.1.5"></script>
+  <script src="js/boot.js?v=2.1.6"></script>
 </head>
 <body class="bg-[#040914] text-[#F1F5F9] antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5DC9B]">
 
@@ -318,8 +318,8 @@
                   <span data-i18n="speed_label" class="text-[10px] font-medium text-slate-300">Hesaplama Hızı</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Hesaplama Modu">
-                  <button type="button" data-ai-mode="fast" class="ec-mode-btn py-1.5 px-2 rounded-lg text-[10px] font-semibold border transition-colors" title="Beklemeden anında hesaplar">Hızlı Mod</button>
-                  <button type="button" data-ai-mode="smart" class="ec-mode-btn ec-mode-btn-active py-1.5 px-2 rounded-lg text-[10px] font-semibold border transition-colors" title="Normalde hızlı, kritik kırılmalarda yapay zekâ yorumu üretir">Yapay Zekâ Yorumlu Mod</button>
+                  <button type="button" data-ai-mode="fast" data-i18n="ai_mode_fast" class="ec-mode-btn py-1.5 px-2 rounded-lg text-[10px] font-semibold border transition-colors" title="Instant deterministic engine">Hızlı Mod</button>
+                  <button type="button" data-ai-mode="smart" data-i18n="ai_mode_smart" class="ec-mode-btn ec-mode-btn-active py-1.5 px-2 rounded-lg text-[10px] font-semibold border transition-colors" title="Live AI commentary & 12-cohort synthesis">Yapay Zekâ Yorumlu Mod</button>
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1.5">
@@ -527,7 +527,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-700/40">
               <h3 data-i18n="rep_summary_title" class="text-sm font-bold text-slate-100">Makro Bilanço Kıyaslaması</h3>
-              <span class="text-[10px] font-mono-ec text-slate-400 uppercase tracking-wider">Başlangıç &rarr; Dönem Sonu</span>
+              <span data-i18n="rep_span_label" class="text-[10px] font-mono-ec text-slate-400 uppercase tracking-wider">Başlangıç &rarr; Dönem Sonu</span>
             </div>
             <div id="report-summary-table" class="text-xs"></div>
           </div>
@@ -537,8 +537,8 @@
       <!-- FAZ 14: Unified Institutional Export Suite (6 Cohesive Formats) -->
       <section id="report-export-suite" class="ec-glass rounded-2xl p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-700/40">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#F5DC9B]">Veri ve Akademik Rapor Dışa Aktarım Merkezi</span>
-          <span class="text-[10.5px] font-mono-ec text-slate-400">6 Kurumsal Format • Doğrudan İndirme</span>
+          <span data-i18n="rep_export_title" class="text-xs font-bold uppercase tracking-wider text-[#F5DC9B]">Veri ve Akademik Rapor Dışa Aktarım Merkezi</span>
+          <span data-i18n="rep_export_sub" class="text-[10.5px] font-mono-ec text-slate-400">6 Kurumsal Format • Doğrudan İndirme</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           <button type="button" id="btn-export-pdf" class="ec-export-btn ec-export-btn-primary">
@@ -572,7 +572,7 @@
       <section class="ec-glass rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-700/40">
           <h3 id="report-postmortem-heading" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#F5DC9B]">Çeyreklik Politika Dönüm Noktaları ve Kırılma Analizi</h3>
-          <span class="text-[10px] font-mono-ec text-slate-400">Otomatik Dönem Taraması</span>
+          <span data-i18n="rep_auto_scan" class="text-[10px] font-mono-ec text-slate-400">Otomatik Dönem Taraması</span>
         </div>
         <div id="report-postmortem-timeline"></div>
       </section>
@@ -684,8 +684,8 @@
     <div class="ec-glass-modal rounded-2xl w-full max-w-lg p-5 space-y-3.5 border border-[#D4AF37]/45 shadow-[0_24px_64px_rgba(0,0,0,0.72)]">
       <div class="flex items-center justify-between border-b border-slate-700/60 pb-3">
         <div>
-          <h3 id="shock-modal-title" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#F5DC9B]">Dışsal Şok Senaryosu Seçimi</h3>
-          <p id="shock-modal-sub" class="text-[11px] text-slate-300 mt-0.5">Bir sonraki çeyrekte ekonomiyi sınayacak dışsal şoku seçin</p>
+          <h3 id="shock-modal-title" data-i18n="shock_modal_title" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#F5DC9B]">Dışsal Şok Senaryosu Seçimi</h3>
+          <p id="shock-modal-sub" data-i18n="shock_modal_sub" class="text-[11px] text-slate-300 mt-0.5">Bir sonraki çeyrekte ekonomiyi sınayacak dışsal şoku seçin</p>
         </div>
         <button type="button" id="btn-close-shock-modal" aria-label="Close" class="px-2.5 py-1 rounded-lg bg-[#0B1222]/85 border border-slate-700 text-xs font-bold text-slate-200 hover:border-[#D4AF37]">X</button>
       </div>
@@ -810,7 +810,7 @@
         </div>
       </div>
       <div id="ec-ai-gokboru-credit" data-i18n="ai_gokboru_credit" class="text-center text-[9.5px] font-mono-ec tracking-wide text-slate-400/85 pt-1.5 select-none">
-        Gökbörü AI Çekirdeği ile Güçlendirilmiştir
+        <span data-i18n="ai_powered_by">Gökbörü AI Çekirdeği ile Güçlendirilmiştir</span>
       </div>
     </form>
   </div>
@@ -818,7 +818,7 @@
   <!-- FAZ 6 (v1.0.9): Proactive Pedagogical Insight Nudge Bubble -->
   <div id="ec-ai-nudge" class="ec-nudge-hidden" role="status" aria-live="polite">
     <div id="ec-ai-nudge-body" class="ec-nudge-body">
-      <div id="ec-ai-nudge-kicker" class="ec-nudge-kicker">İktisadi İpucu</div>
+      <div id="ec-ai-nudge-kicker" data-i18n="ai_nudge_kicker" class="ec-nudge-kicker">İktisadi İpucu</div>
       <div id="ec-ai-nudge-text" class="ec-nudge-text"></div>
     </div>
     <button type="button" id="ec-ai-nudge-close" class="ec-nudge-close" aria-label="Kapat">
@@ -833,26 +833,26 @@
     <span id="ec-ai-fab-label">Gökbörü AI</span>
   </div>
 
-  <script src="js/assets_logos.js?v=2.1.5"></script>
-<script src="js/assets_agent_icons.js?v=2.1.5"></script>
-<script src="js/visual_engine.js?v=2.1.5"></script>
-<script src="js/math_engine.js?v=2.1.5"></script>
-<script src="js/ai_auditor_engine.js?v=2.1.5"></script>
-<script src="js/agents_engine.js?v=2.1.5"></script>
-<script src="js/tooltip_katex_engine.js?v=2.1.5"></script>
-<script src="js/setup_module.js?v=2.1.5"></script>
-<script src="js/cockpit_module.js?v=2.1.5"></script>
-<script src="js/terminal_shock_module.js?v=2.1.5"></script>
-<script src="js/academy_drawer.js?v=2.1.5"></script>
-<script src="js/ppk_press_module.js?v=2.1.5"></script>
-<script src="js/final_report_module.js?v=2.1.5"></script>
-<script src="js/export_engine.js?v=2.1.5"></script>
-<script src="js/ai_chat_widget.js?v=2.1.5"></script>
-<script src="js/briefing_module.js?v=2.1.5"></script>
-<script src="js/macro_accounting_module.js?v=2.1.5"></script>
-<script src="js/auth_module.js?v=2.1.5"></script>
-<script src="js/projects_module.js?v=2.1.5"></script>
-<script src="js/observability.js?v=2.1.5"></script>
-<script src="js/app.js?v=2.1.5"></script>
+  <script src="js/assets_logos.js?v=2.1.6"></script>
+<script src="js/assets_agent_icons.js?v=2.1.6"></script>
+<script src="js/visual_engine.js?v=2.1.6"></script>
+<script src="js/math_engine.js?v=2.1.6"></script>
+<script src="js/ai_auditor_engine.js?v=2.1.6"></script>
+<script src="js/agents_engine.js?v=2.1.6"></script>
+<script src="js/tooltip_katex_engine.js?v=2.1.6"></script>
+<script src="js/setup_module.js?v=2.1.6"></script>
+<script src="js/cockpit_module.js?v=2.1.6"></script>
+<script src="js/terminal_shock_module.js?v=2.1.6"></script>
+<script src="js/academy_drawer.js?v=2.1.6"></script>
+<script src="js/ppk_press_module.js?v=2.1.6"></script>
+<script src="js/final_report_module.js?v=2.1.6"></script>
+<script src="js/export_engine.js?v=2.1.6"></script>
+<script src="js/ai_chat_widget.js?v=2.1.6"></script>
+<script src="js/briefing_module.js?v=2.1.6"></script>
+<script src="js/macro_accounting_module.js?v=2.1.6"></script>
+<script src="js/auth_module.js?v=2.1.6"></script>
+<script src="js/projects_module.js?v=2.1.6"></script>
+<script src="js/observability.js?v=2.1.6"></script>
+<script src="js/app.js?v=2.1.6"></script>
 </body>
 </html>

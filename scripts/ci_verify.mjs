@@ -163,4 +163,78 @@ assert.match(exportTxt, /addWorksheet\('1_Makro_Zaman_Serisi'\)/, 'Data-first Ex
 assert.equal(/Geliştirici \/ Kurum/.test(exportTxt), false, 'Developer vanity row leaked back into export_engine.js');
 pass('UI / CSS / Export Regression Gate', 'LTR arc, opaque dark banner, 10 KPI cards, clean data-first Excel verified');
 
-console.log('\nALL ECONCHESS CI GATES PASSED (4/4).');
+
+// 5. EN Language Lock & Release Version Sync Gate
+const TR_CHAR_RX = /[çğıöşüÇĞİÖŞÜ]/;
+const TR_WORD_RX = /\b(enflasyon|faiz|işsizlik|büyüme|çeyrek|kurumsal|hükümet|kamu|politika|kriz|puan)\b/i;
+for (let i = 0; i < rates.length; i++) {
+  const q = i + 1;
+  const pol = { ...basePol, policyRate: rates[i] };
+  const stepRes = M.stepMacro(initState, pol, { cbIndependence: 70, fiscalCredibility: 65, ruleOfLaw: 65, currentQuarter: q }, null, null, basePol);
+  const nextState = stepRes.nextState || stepRes;
+  const brEn = AI.buildDeterministicQuarterBriefing(q, initState, nextState, pol, stepRes.equations || {}, null, null, 'en', 'fast', basePol);
+  assert.ok(brEn && brEn.equationAutopsy && brEn.equationAutopsy.length > 30, `Empty EN briefing at Q${q}`);
+  assert.equal(TR_CHAR_RX.test(brEn.equationAutopsy), false, `EN briefing TR char leak at Q${q}`);
+  assert.equal(TR_WORD_RX.test(brEn.equationAutopsy), false, `EN briefing TR word leak at Q${q}`);
+}
+const indexHtml = fs.readFileSync(path.join(ROOT, 'econchess', 'index.html'), 'utf8');
+const obsTxt = fs.readFileSync(path.join(JS_DIR, 'observability.js'), 'utf8');
+const assetVer = (indexHtml.match(/js\/app\.js\?v=([0-9.]+)/) || [])[1];
+const obsVer = (obsTxt.match(/release:\s*['"]econchess@([0-9.]+)['"]/) || [])[1];
+assert.equal(obsVer, assetVer, `Release version drift: observability.js=${obsVer} vs index.html=${assetVer}`);
+assert.match(indexHtml, /data-i18n="rep_export_title"/, 'Report export title missing data-i18n');
+assert.match(indexHtml, /data-i18n="shock_modal_title"/, 'Shock modal title missing data-i18n');
+pass('EN Language Lock & Version Sync Gate', `EN briefings 0 TR leaks, release=${obsVer}`);
+
+// 6. E1-E8 Economic Reality Gate (G20 Status Quo + Reserve Currency + Tight vs Loose Monotonicity)
+function runCountrySim(cc, Q, polFn) {
+  const g = M.G20_COUNTRIES.find((x) => x.code === cc);
+  assert.ok(g, `Missing G20 country ${cc}`);
+  let s = M.sanitizeState({ ...g.state });
+  const initS = { ...s };
+  let p = { ...g.policy };
+  const inst = { ...g.institutional, initialState: initS, initialPolicy: { ...g.policy }, initialGovSpending: p.govSpending, initialTaxWedge: p.taxWedge, initialCorpTaxRate: p.corpTaxRate };
+  let hh = sandbox.EconChessAgents.createHouseholdPopulation(s, 1000);
+  const hist = [];
+  for (let q = 1; q <= Q; q++) {
+    const np = polFn(q, s, p);
+    const res = M.stepMacro(s, np, { ...inst, currentQuarter: q }, null, hh.summary, p);
+    const hhRes = sandbox.EconChessAgents.stepHouseholds(hh, s, res.nextState, np, q, res.guidanceEval);
+    hh = hhRes.population || hh;
+    hist.push({ quarter: q, state: { ...res.nextState }, policy: { ...np }, equations: res.equations });
+    s = res.nextState;
+    p = np;
+    if (s.terminalCollapse) break;
+  }
+  const sc = M.computeScorecard(hist, initS, s, inst);
+  return { end: s, score: sc };
+}
+for (const cc of ['US', 'DE', 'GB', 'JP', 'FR']) {
+  const sq = runCountrySim(cc, 8, (q, s, p) => ({ ...p }));
+  assert.ok(sq.end.inflation < 8.0, `E4 Status Quo runaway CPI on ${cc}: ${sq.end.inflation}%`);
+  assert.equal(sq.end.terminalCollapse || null, null, `E1/E4 Status Quo collapse on ${cc}`);
+}
+const usStress = runCountrySim('US', 8, (q, s, p) => ({ ...p, fxIntervention: -15, govSpending: p.govSpending + 6 }));
+assert.ok(usStress.end.reserveMonths >= 4.5, `E1 US reserve exhaustion: ${usStress.end.reserveMonths}mo`);
+const trTight = runCountrySim('TR', 8, (q, s, p) => ({ ...p, policyRate: 50 }));
+const trLoose = runCountrySim('TR', 8, (q, s, p) => ({ ...p, policyRate: 10 }));
+assert.ok(trTight.end.inflation < trLoose.end.inflation, `E5 monotonicity failed: tight ${trTight.end.inflation} >= loose ${trLoose.end.inflation}`);
+pass('E1-E8 Economic Reality Gate', `US/DE/GB/JP/FR Status Quo stable, E1 reserve backstop OK, tight CPI=${trTight.end.inflation.toFixed(1)}% < loose=${trLoose.end.inflation.toFixed(1)}%`);
+
+// 7. K5 Goodhart & Early-Exit Cap Gate
+for (const cc of ['US', 'DE', 'JP']) {
+  const early0 = runCountrySim(cc, 1, (q, s, p) => ({ ...p, policyRate: 0 }));
+  assert.ok(early0.score.totalScore <= 50, `K5 Early-Exit Q1 0% Goodhart leak on ${cc}: score=${early0.score.totalScore}`);
+}
+const trSabotage = runCountrySim('TR', 8, (q, s, p) => ({ ...p, policyRate: 0, govSpending: 38, guidance: 'dovish' }));
+assert.ok(trSabotage.score.totalScore <= 30, `K5 Sabotage score leak on TR: ${trSabotage.score.totalScore}`);
+pass('K5 Goodhart & Early-Exit Gate', `Q1 0% rate capped <=50 on US/DE/JP, TR sabotage=${trSabotage.score.totalScore}`);
+
+// 8. Theme / Light-Mode Contrast & Mobile Clearance Gate
+assert.match(cssTxt, /html\.ec-theme-light\s+\.ec-glass-modal/, 'Light-theme .ec-glass-modal override missing');
+assert.match(cssTxt, /body\.ec-has-mobile-nav\s+#ec-ai-nudge/, 'Mobile bottom-nav #ec-ai-nudge clearance missing');
+const bootTxt = fs.readFileSync(path.join(JS_DIR, 'boot.js'), 'utf8');
+assert.match(bootTxt, /ec-theme-light/, 'boot.js pre-paint theme sync missing');
+pass('Theme & Mobile CSS Gate', 'light modal contrast, mobile nudge clearance, pre-paint boot verified');
+
+console.log('\nALL ECONCHESS CI GATES PASSED (8/8).');

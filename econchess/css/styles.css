@@ -3235,3 +3235,23 @@ body.ec-theme-light div#ec-recovery-banner {
   border: 1.5px solid rgba(180, 134, 42, 0.45) !important;
   box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16) !important;
 }
+
+
+/* === v2.1.6 Blue Team Light-Theme Contrast & Mobile/Tablet Polish === */
+html.ec-theme-light .ec-glass-modal {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #0F172A !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+html.ec-theme-light .text-slate-100 { color: #0F172A !important; }
+html.ec-theme-light .text-slate-200 { color: #1E293B !important; }
+html.ec-theme-light .text-slate-300 { color: #334155 !important; }
+html.ec-theme-light .text-\[\#67E8F9\] { color: #0369A1 !important; }
+@media (max-width: 767px) {
+  body.ec-has-mobile-nav #ec-ai-nudge {
+    bottom: 158px !important;
+  }
+  html.ec-theme-light .ec-glass-modal {
+    background: rgba(255, 255, 255, 0.97) !important;
+  }
+}

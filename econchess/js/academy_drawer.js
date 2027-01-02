@@ -214,11 +214,34 @@
       drawer_math: 'Matematiksel ve Ekonometrik Model Mimarisi',
       drawer_dict: 'Akıllı İktisadi Veri Sözlüğü',
       drawer_settings: 'Ayarlar ve Tema',
+      ai_mode_fast: 'Hızlı Mod',
+      ai_mode_smart: 'Yapay Zekâ Yorumlu Mod',
+      rep_span_label: 'Başlangıç → Dönem Sonu',
+      rep_export_title: 'Veri ve Akademik Rapor Dışa Aktarım Merkezi',
+      rep_export_sub: '6 Kurumsal Format • Doğrudan İndirme',
+      rep_auto_scan: 'Otomatik Dönem Taraması',
+      shock_modal_title: 'Dışsal Şok Senaryosu Seçimi',
+      shock_modal_sub: 'Bir sonraki çeyrekte ekonomiyi sınayacak dışsal şoku seçin',
+      ai_nudge_kicker: 'İktisadi İpucu',
+      ai_powered_by: 'Gökbörü AI Çekirdeği ile Güçlendirilmiştir',
+      footer_legal: 'Geliştirici: Yunus Emre Kuşdil | Sürüm: EconChess Platform v2.1.6 | © 2026–2027 EconChess. Tüm Hakları Saklıdır (5846 Sayılı FSEK Kapsamında Korumalıdır).',
       drawer_credits: 'Akademik Künye, DOI ve Yasal Haklar',
       ai_gokboru_credit: 'Gökbörü AI Çekirdeği ile Güçlendirilmiştir',
       footer_legal: 'Geliştirici: <strong class="text-slate-200">Yunus Emre Kuşdil</strong> | Sürüm: EconChess Platform v1.8.5 | &copy; 2026 EconChess. Tüm Hakları Saklıdır (5846 Sayılı FSEK Kapsamında Korumalıdır).'
     },
     en: {
+      drawer_settings: 'Settings & Theme',
+      ai_mode_fast: 'Fast Mode',
+      ai_mode_smart: 'Live AI Mode',
+      rep_span_label: 'Baseline → Period End',
+      rep_export_title: 'Data & Academic Report Export Center',
+      rep_export_sub: '6 Institutional Formats • Direct Download',
+      rep_auto_scan: 'Automated Period Scan',
+      shock_modal_title: 'External Shock Scenario Selection',
+      shock_modal_sub: 'Select the external macroeconomic shock to stress-test next quarter',
+      ai_nudge_kicker: 'Macro Insight',
+      ai_powered_by: 'Powered by Gökbörü AI Core',
+      footer_legal: 'Developer: Yunus Emre Kuşdil | Version: EconChess Platform v2.1.6 | © 2026–2027 EconChess. All Rights Reserved.',
       landing_cta: 'START SIMULATION',
       vision_title: 'VISION',
       vision_p1: 'Unite abstract macroeconomic theory with real-world social dynamics inside an AI-assisted digital laboratory.',
@@ -744,8 +767,8 @@
     }
     if (document) {
       document.title = isEn
-        ? 'EconChess Platform v1.8.5 — AI-Assisted Behavioral Macroeconomic Simulator'
-        : 'EconChess Platform v1.8.5 — Yapay Zekâ Destekli Davranışsal Makroekonomik Simülatör';
+        ? 'EconChess Platform v2.1.6 — AI-Assisted Behavioral Macroeconomic Simulator'
+        : 'EconChess Platform v2.1.6 — Yapay Zekâ Destekli Davranışsal Makroekonomik Simülatör';
     }
 
     // Invalidate cached audit report & stop active audio so language lock stays 100% strict

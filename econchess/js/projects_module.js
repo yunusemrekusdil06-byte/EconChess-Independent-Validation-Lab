@@ -530,7 +530,7 @@
         '</div>' +
         '<div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">' +
         statusBadge +
-        '<span class="font-mono-ec">TÜFE %' + Number(p.inflation || 0).toFixed(1) + '</span>' +
+        '<span class="font-mono-ec">' + (isEn ? ('CPI ' + Number(p.inflation || 0).toFixed(1) + '%') : ('TÜFE %' + Number(p.inflation || 0).toFixed(1))) + '</span>' +
         '<span>• ' + formatRelTime(p.updatedAt, isEn) + '</span>' +
         '</div></button>' +
         '<div class="flex items-center gap-1 shrink-0">' +

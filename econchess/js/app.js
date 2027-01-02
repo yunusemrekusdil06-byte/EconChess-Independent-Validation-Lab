@@ -439,6 +439,7 @@
       initialState: app.initialState || null,
       countryCode: activeG20,
       isReserveCurrency: isReserveCcy,
+      initialPolicy: app.baselinePolicy || null,
       initialGovSpending: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.govSpending)))
         ? Number(app.baselinePolicy.govSpending)
         : ((app.setup && app.setup.policy && isFinite(Number(app.setup.policy.govSpending))) ? Number(app.setup.policy.govSpending) : 27.0),
@@ -452,7 +453,7 @@
     var res = M.stepMacro(prevState, app.policy, stepInst, shock, app.households, prevPolicy.guidance || 'neutral');
     var guidanceEval = (res && res.guidanceResult) ? res.guidanceResult : null;
     app.lastGuidanceResult = guidanceEval;
-    var nextPop = A.stepHouseholds(app.households, prevState, res.nextState, app.policy, app.quarter + 1);
+    var nextPop = A.stepHouseholds(app.households, prevState, res.nextState, app.policy, app.quarter + 1, guidanceEval);
     app.households = nextPop;
     res.nextState.gini = nextPop.gini;
     res.nextState.socialTrust = nextPop.socialTrust;
@@ -721,6 +722,7 @@
       initialState: app.initialState || null,
       countryCode: activeG20,
       isReserveCurrency: isRes,
+      initialPolicy: app.baselinePolicy || null,
       initialGovSpending: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.govSpending))) ? Number(app.baselinePolicy.govSpending) : 27.0,
       initialTaxWedge: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.taxWedge))) ? Number(app.baselinePolicy.taxWedge) : 30.0,
       initialCorpTaxRate: (app.baselinePolicy && isFinite(Number(app.baselinePolicy.corpTaxRate))) ? Number(app.baselinePolicy.corpTaxRate) : 22.0

@@ -35,7 +35,7 @@
         depositRate: 4.1, commercialLoanRate: 6.9, currentAccount: -3.3, nim: 3.2, npl: 1.4, car: 15.8, pmi: 51.2, capitalFlow: 4.5, credibility: 88
       },
       policy: { policyRate: 4.25, ltvLimit: 80, taxWedge: 29, tlReserveReq: 4, govSpending: 35.5, dstiLimit: 43, corpTaxRate: 21, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.25, rediscountQuota: 8, tariffRate: 5.5, exportSubsidy: 1.5, guidance: 'neutral' },
-      institutional: { cbIndependence: 92, fiscalCredibility: 78, ruleOfLaw: 89, isReserveCurrency: true }
+      institutional: { cbIndependence: 92, fiscalCredibility: 78, ruleOfLaw: 89, isReserveCurrency: true, piTarget: 2.0, rStar: 1.25, nairu: 4.0 }
     },
     {
       code: 'DE', iso3: 'DEU', currency: 'EUR', fredRate: 'ECBDFR', fredUnemp: 'LRHUTTTTDEM156S',
@@ -49,7 +49,7 @@
         depositRate: 2.6, commercialLoanRate: 4.8, currentAccount: 6.1, nim: 1.9, npl: 1.3, car: 18.4, pmi: 46.8, capitalFlow: 1.8, credibility: 91
       },
       policy: { policyRate: 2.75, ltvLimit: 80, taxWedge: 42, tlReserveReq: 3, govSpending: 44.0, dstiLimit: 40, corpTaxRate: 30, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 5.5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
-      institutional: { cbIndependence: 94, fiscalCredibility: 88, ruleOfLaw: 93 }
+      institutional: { cbIndependence: 94, fiscalCredibility: 88, ruleOfLaw: 93, isReserveCurrency: true, piTarget: 2.0, rStar: 0.5, nairu: 3.5 }
     },
     {
       code: 'GB', iso3: 'GBR', currency: 'GBP', fredRate: 'IRSTCI01GBM156N', fredUnemp: 'LRHUTTTTGBM156S',
@@ -63,7 +63,7 @@
         depositRate: 3.6, commercialLoanRate: 5.9, currentAccount: -2.4, nim: 2.5, npl: 1.6, car: 17.2, pmi: 51.5, capitalFlow: 2.1, credibility: 87
       },
       policy: { policyRate: 4.0, ltvLimit: 80, taxWedge: 31, tlReserveReq: 4, govSpending: 42.5, dstiLimit: 42, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 6, tariffRate: 4.0, exportSubsidy: 1.5, guidance: 'neutral' },
-      institutional: { cbIndependence: 90, fiscalCredibility: 80, ruleOfLaw: 91 }
+      institutional: { cbIndependence: 90, fiscalCredibility: 80, ruleOfLaw: 91, isReserveCurrency: true, piTarget: 2.0, rStar: 1.0, nairu: 4.5 }
     },
     {
       code: 'JP', iso3: 'JPN', currency: 'JPY', fredRate: 'IRSTCI01JPM156N', fredUnemp: 'LRHUTTTTJPM156S',
@@ -77,7 +77,7 @@
         depositRate: 1.2, commercialLoanRate: 2.8, currentAccount: 3.8, nim: 1.3, npl: 1.2, car: 16.9, pmi: 50.1, capitalFlow: 0.5, credibility: 86
       },
       policy: { policyRate: 1.5, ltvLimit: 85, taxWedge: 32, tlReserveReq: 3, govSpending: 40.5, dstiLimit: 45, corpTaxRate: 23, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.25, rediscountQuota: 9.5, tariffRate: 4.5, exportSubsidy: 2.5, guidance: 'neutral' },
-      institutional: { cbIndependence: 88, fiscalCredibility: 74, ruleOfLaw: 92 }
+      institutional: { cbIndependence: 88, fiscalCredibility: 74, ruleOfLaw: 92, isReserveCurrency: true, piTarget: 2.0, rStar: 0.0, nairu: 2.5 }
     },
     {
       code: 'CN', iso3: 'CHN', currency: 'CNY', fredRate: 'INTDSRCNM193N', fredUnemp: '',
@@ -91,7 +91,7 @@
         depositRate: 1.8, commercialLoanRate: 3.8, currentAccount: 1.9, nim: 1.8, npl: 2.2, car: 15.4, pmi: 50.3, capitalFlow: -0.8, credibility: 74
       },
       policy: { policyRate: 3.0, ltvLimit: 80, taxWedge: 26, tlReserveReq: 7.5, govSpending: 33.0, dstiLimit: 48, corpTaxRate: 25, fxIntervention: 1.0, corridorUpper: 1.0, corridorLower: -0.5, rediscountQuota: 14.5, tariffRate: 9.0, exportSubsidy: 4.5, guidance: 'dovish' },
-      institutional: { cbIndependence: 55, fiscalCredibility: 72, ruleOfLaw: 56 }
+      institutional: { cbIndependence: 55, fiscalCredibility: 72, ruleOfLaw: 56, isReserveCurrency: false, piTarget: 2.0, rStar: 1.5, nairu: 5.0 }
     },
     {
       code: 'IT', iso3: 'ITA', currency: 'EUR', fredRate: 'ECBDFR', fredUnemp: 'LRHUTTTTITM156S',
@@ -105,7 +105,7 @@
         depositRate: 2.6, commercialLoanRate: 5.1, currentAccount: 1.1, nim: 2.4, npl: 2.9, car: 17.5, pmi: 48.2, capitalFlow: 0.4, credibility: 82
       },
       policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 44, tlReserveReq: 3, govSpending: 44.5, dstiLimit: 38, corpTaxRate: 24, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 4.5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
-      institutional: { cbIndependence: 90, fiscalCredibility: 68, ruleOfLaw: 76 }
+      institutional: { cbIndependence: 90, fiscalCredibility: 68, ruleOfLaw: 76, isReserveCurrency: true, piTarget: 2.0, rStar: 0.5, nairu: 6.2 }
     },
     {
       code: 'FR', iso3: 'FRA', currency: 'EUR', fredRate: 'ECBDFR', fredUnemp: 'LRHUTTTTFRM156S',
@@ -119,7 +119,7 @@
         depositRate: 2.6, commercialLoanRate: 4.9, currentAccount: -0.4, nim: 2.1, npl: 2.1, car: 17.8, pmi: 47.9, capitalFlow: 1.1, credibility: 86
       },
       policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 46, tlReserveReq: 3, govSpending: 45.0, dstiLimit: 36, corpTaxRate: 25, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
-      institutional: { cbIndependence: 91, fiscalCredibility: 72, ruleOfLaw: 86 }
+      institutional: { cbIndependence: 91, fiscalCredibility: 72, ruleOfLaw: 86, isReserveCurrency: true, piTarget: 2.0, rStar: 0.5, nairu: 7.2 }
     },
     {
       code: 'CA', iso3: 'CAN', currency: 'CAD', fredRate: 'IRSTCI01CAM156N', fredUnemp: 'LRHUTTTTCAM156S',
@@ -133,7 +133,7 @@
         depositRate: 2.6, commercialLoanRate: 5.1, currentAccount: -0.8, nim: 2.6, npl: 1.1, car: 16.5, pmi: 50.8, capitalFlow: 1.5, credibility: 90
       },
       policy: { policyRate: 2.75, ltvLimit: 75, taxWedge: 31, tlReserveReq: 4, govSpending: 41.0, dstiLimit: 40, corpTaxRate: 26, fxIntervention: 0.0, corridorUpper: 0.5, corridorLower: -0.5, rediscountQuota: 4.5, tariffRate: 3.5, exportSubsidy: 2.0, guidance: 'neutral' },
-      institutional: { cbIndependence: 92, fiscalCredibility: 84, ruleOfLaw: 92 }
+      institutional: { cbIndependence: 92, fiscalCredibility: 84, ruleOfLaw: 92, isReserveCurrency: true, piTarget: 2.0, rStar: 0.75, nairu: 6.0 }
     },
     {
       code: 'BR', iso3: 'BRA', currency: 'BRL', fredRate: 'IRSTCI01BRM156N', fredUnemp: '',
@@ -147,7 +147,7 @@
         depositRate: 13.5, commercialLoanRate: 19.6, currentAccount: -1.8, nim: 5.2, npl: 3.4, car: 16.8, pmi: 51.6, capitalFlow: 1.0, credibility: 74
       },
       policy: { policyRate: 13.75, ltvLimit: 70, taxWedge: 33, tlReserveReq: 15, govSpending: 38.0, dstiLimit: 42, corpTaxRate: 34, fxIntervention: 0.0, corridorUpper: 1.5, corridorLower: -1.5, rediscountQuota: 5.5, tariffRate: 12.0, exportSubsidy: 2.5, guidance: 'hawkish' },
-      institutional: { cbIndependence: 78, fiscalCredibility: 58, ruleOfLaw: 64 }
+      institutional: { cbIndependence: 78, fiscalCredibility: 58, ruleOfLaw: 64, isReserveCurrency: false, piTarget: 3.0, rStar: 4.0, nairu: 6.8 }
     }
   ];
 
@@ -800,8 +800,11 @@
     var curQuarter = (inst && typeof inst.currentQuarter === 'number') ? inst.currentQuarter : 1;
     var mandatePriority = (inst && inst.mandatePriority) ? String(inst.mandatePriority) : null;
 
-    // Eq. (11) Taylor Rule, Expectation Regimes (Rational vs. Mixed vs. Adaptive) & Real Rate
-    var piTarget = s.inflation < 2.0 ? 2.0 : 5.0;
+    // Eq. (11) Taylor Rule, Expectation Regimes (Rational vs. Mixed vs. Adaptive) & Real Rate (v2.1.6 E4 SSOT)
+    var initRefTop = (inst && inst.initialState) ? inst.initialState : s;
+    var piTarget = (inst && isFinite(Number(inst.piTarget)))
+      ? Number(inst.piTarget)
+      : ((Number(initRefTop.inflation || s.inflation || 0) <= 8.0) ? 2.0 : 5.0);
     var prevRegime = prevTrust >= 68 ? 'rational' : (prevTrust >= 45 ? 'mixed' : 'adaptive');
     var adaptiveWeight;
     if (prevRegime === 'rational') {
@@ -813,7 +816,7 @@
     }
     var expectedInflation = clamp(adaptiveWeight * s.inflation + (1 - adaptiveWeight) * piTarget + fg.expShift, -3.0, 130.0);
     var realRate = effectiveRate - expectedInflation;
-    var rStar = 2.0;
+    var rStar = (inst && isFinite(Number(inst.rStar))) ? Number(inst.rStar) : ((inst && inst.isReserveCurrency) ? 0.75 : 2.0);
     var taylorRate = clamp(rStar + s.inflation + 0.5 * (s.inflation - piTarget) + 0.5 * s.outputGap, 0.25, 70.0);
     var taylorGap = effectiveRate - taylorRate;
 
@@ -900,24 +903,32 @@
     var rrrDec = clamp(p.tlReserveReq / 100.0, 0.01, 0.40);
     var creditMultiplier = roundTo((1 + cRatio) / (cRatio + rrrDec + eRes), 2);
 
-    var ltvFactor = (p.ltvLimit - 70) / 22;
-    var dstiFactor = (p.dstiLimit - 42) / 20;
-    var rrDrag = (p.tlReserveReq - 12) / 10;
-    var rqVal = isFinite(Number(p.rediscountQuota)) ? clamp(Number(p.rediscountQuota), 0.0, 20.0) : 4.0;
-    var rediscountBoost = (rqVal - 4.0) / 6.0;
+    var initPolRef = (inst && inst.initialPolicy) ? inst.initialPolicy : null;
+    var baseLtv = (initPolRef && isFinite(Number(initPolRef.ltvLimit))) ? Number(initPolRef.ltvLimit) : ((inst && inst.isReserveCurrency) ? 80 : 70);
+    var baseDsti = (initPolRef && isFinite(Number(initPolRef.dstiLimit))) ? Number(initPolRef.dstiLimit) : 42;
+    var baseRrr = (initPolRef && isFinite(Number(initPolRef.tlReserveReq))) ? Number(initPolRef.tlReserveReq) : ((inst && inst.isReserveCurrency) ? 4 : 12);
+    var baseRq = (initPolRef && isFinite(Number(initPolRef.rediscountQuota))) ? Number(initPolRef.rediscountQuota) : ((inst && inst.isReserveCurrency) ? 6.0 : 4.0);
+    var ltvFactor = (p.ltvLimit - baseLtv) / 22;
+    var dstiFactor = (p.dstiLimit - baseDsti) / 20;
+    var rrDrag = (p.tlReserveReq - baseRrr) / 10;
+    var rqVal = isFinite(Number(p.rediscountQuota)) ? clamp(Number(p.rediscountQuota), 0.0, 20.0) : baseRq;
+    var rediscountBoost = (rqVal - baseRq) / 6.0;
     var bondOp = isFinite(Number(p.bondOperation)) ? clamp(Number(p.bondOperation), -15.0, 15.0) : 0.0;
     var bondLiquidityImpulse = bondOp * 0.11;
     var bondDemandImpulse = bondOp * 0.065;
-    var creditImpulse = clamp(0.84 * ltvFactor + 0.68 * dstiFactor - 1.38 * rrDrag + 0.95 * rediscountBoost + bondLiquidityImpulse, -3.5, 3.5);
+    var bankCreditCrunch = Math.max(0, Number(s.npl || 0) - 7.5) * 0.18 + Math.max(0, 11.5 - Number(s.car || 15)) * 0.36;
+    var creditImpulse = clamp(0.84 * ltvFactor + 0.68 * dstiFactor - 1.38 * rrDrag + 0.95 * rediscountBoost + bondLiquidityImpulse - bankCreditCrunch, -4.5, 3.5);
     if (transmissionBroken && creditImpulse > 0) creditImpulse *= 0.45; // Broken transmission weakens credit easing
 
     // v1.8.2 (E4) + v1.8.3 (K3): Country-specific structural fiscal anchor with smooth high-inflation dampening
     var initGovAnchor = (inst && isFinite(Number(inst.initialGovSpending))) ? Number(inst.initialGovSpending) : 25.5;
     var highInfFiscalW = 1.0 / (1.0 + Math.exp(-(s.inflation - 18.0) / 3.0));
-    var fiscalSlope = 0.085 - 0.023 * highInfFiscalW;
+    var fiscalSlope = 0.24 - 0.08 * highInfFiscalW;
     var fiscalImpulse = (p.govSpending - initGovAnchor) * fiscalSlope;
-    var corpTaxDrag = (p.corpTaxRate - 22.0) * 0.115;
-    var taxWedgeDrag = (p.taxWedge - 30.0) * 0.045;
+    var baseCorpTax = (inst && isFinite(Number(inst.initialCorpTaxRate))) ? Number(inst.initialCorpTaxRate) : ((initPolRef && isFinite(Number(initPolRef.corpTaxRate))) ? Number(initPolRef.corpTaxRate) : 22.0);
+    var baseTaxWedge = (inst && isFinite(Number(inst.initialTaxWedge))) ? Number(inst.initialTaxWedge) : ((initPolRef && isFinite(Number(initPolRef.taxWedge))) ? Number(initPolRef.taxWedge) : 30.0);
+    var corpTaxDrag = (p.corpTaxRate - baseCorpTax) * 0.115;
+    var taxWedgeDrag = (p.taxWedge - baseTaxWedge) * 0.045;
     // v1.8.1 (E2) + v1.8.3 (K3): Smooth continuous HANK stress & macro-prudential credit-consumption channel
     var hhStressDrag = (householdSummary && isFinite(Number(householdSummary.avgStress)))
       ? -((Number(householdSummary.avgStress) - 24.0) / 42.0) * 2.15 : 0;
@@ -961,7 +972,8 @@
     var isReserveCcyStep = !!(inst && inst.isReserveCurrency);
     var effDebtPressure = isReserveCcyStep ? (debtPressure * 0.24) : debtPressure;
     var fxBurnAmt = p.fxIntervention < 0 ? Math.abs(p.fxIntervention) : 0;
-    var fxBurnCdsPen = fxBurnAmt > 0 ? (fxBurnAmt * 22.0 * (1 + Math.max(0, 6.0 - s.reserveMonths) * 0.30) + (realRate < 0 ? fxBurnAmt * 10.0 : 0)) : 0;
+    var fxBurnScale = isReserveCcyStep ? 0.12 : 1.0;
+    var fxBurnCdsPen = fxBurnAmt > 0 ? fxBurnScale * (fxBurnAmt * 22.0 * (1 + Math.max(0, 6.0 - s.reserveMonths) * 0.30) + (realRate < 0 ? fxBurnAmt * 10.0 : 0)) : 0;
     var effReserveBuffer = isReserveCcyStep ? (reserveBuffer * 0.15) : reserveBuffer;
     var effDeficitPressure = isReserveCcyStep ? (deficitPressure * 0.35) : deficitPressure;
     var effInflCds = Math.max(0, s.inflation - 6) * (isReserveCcyStep ? 2.6 : 5.8);
@@ -990,23 +1002,28 @@
     }
 
     var fxIntUipCoef = (p.fxIntervention < 0 && realRate < 0) ? 0.10 : 0.30;
-    var uipDep = ((s.inflation - 2.5) / 4.0) * 0.52 - ((effectiveRate - 4.0) / 4.0) * 0.40 - rrDrag * 0.42 + ((nextCds - s.cds) / 100.0) * 1.7 + p.fxIntervention * fxIntUipCoef + bondOp * 0.13 + (sh.fxShockPct || 0);
+    var uipInfAnchor = isReserveCcyStep ? Math.max(2.0, Number(initRefTop.inflation || piTarget)) : 2.5;
+    var uipRateAnchor = isReserveCcyStep ? Math.max(0.5, Number(initRefTop.policyRate || (piTarget + rStar))) : 4.0;
+    var uipExpInf = 0.55 * expectedInflation + 0.45 * s.inflation;
+    var uipDep = ((uipExpInf - uipInfAnchor) / 4.0) * 0.52 - ((effectiveRate - uipRateAnchor) / 4.0) * 0.40 - rrDrag * 0.28 + ((nextCds - s.cds) / 100.0) * (isReserveCcyStep ? 0.85 : 1.7) + p.fxIntervention * fxIntUipCoef + bondOp * 0.13 + (sh.fxShockPct || 0);
     uipDep = clamp(uipDep, -8.5, 26.0);
     var nextFxRate = s.fxRate * (1 + uipDep / 100.0);
-    var nextReer = clamp(s.reer * (1 + ((s.inflation - 2.5) / 400.0) - (uipDep / 100.0)), 48.0, 150.0);
+    var nextReer = clamp(s.reer * (1 + ((s.inflation - uipInfAnchor) / 400.0) - (uipDep / 100.0)), 48.0, 150.0);
 
     var capitalFlow = clamp(0.16 * realRate - (nextCds - 200) / 290 + 1.6 * lawCred + structuralDividend * 0.35 - (sh.cdsShock || 0) / 95, -12.0, 12.0);
-    var nextFxReserves = clamp(s.fxReserves + p.fxIntervention + capitalFlow * 0.8 + s.currentAccount * 0.42 + (sh.reserveShock || 0), 3.0, 5000.0);
-    var monthlyImports = isReserveCcyStep ? Math.max(4.0, (s.gdp * 0.01) / 12.0) : Math.max(4.0, (s.gdp * 0.24) / 12.0);
-    var nextReserveMonths = clamp(nextFxReserves / monthlyImports, 0.2, 24.0);
+    var initFxResVal = Number(initRefTop.fxReserves || s.fxReserves || 100.0);
+    var resFloor = isReserveCcyStep ? Math.max(40.0, initFxResVal * 0.35) : 3.0;
+    var nextFxReserves = clamp(s.fxReserves + (isReserveCcyStep ? p.fxIntervention * 0.35 : p.fxIntervention) + capitalFlow * 0.8 + s.currentAccount * (isReserveCcyStep ? 0.15 : 0.42) + (sh.reserveShock || 0), resFloor, 5000.0);
+    var monthlyImports = isReserveCcyStep ? Math.max(4.0, (s.gdp * 0.08) / 12.0) : Math.max(4.0, (s.gdp * 0.24) / 12.0);
+    var nextReserveMonths = isReserveCcyStep ? clamp(nextFxReserves / monthlyImports, 5.0, 24.0) : clamp(nextFxReserves / monthlyImports, 0.2, 24.0);
 
     // Eq. (9) Dynamic Phillips Curve
     var fxPassThrough = Math.max(-1.8, uipDep) * (0.26 + 0.14 * (1 - cbCred));
     var demandPull = 0.32 * nextOutputGap;
     var tariffCostPush = Math.max(0, dTariff) * 0.14 - Math.max(0, -dTariff) * 0.05;
-    var costPush = 0.045 * (p.taxWedge - 30) + 0.035 * (p.corpTaxRate - 22) + tariffCostPush;
+    var costPush = 0.045 * (p.taxWedge - baseTaxWedge) + 0.035 * (p.corpTaxRate - baseCorpTax) + tariffCostPush;
     var rawBrake = -0.18 * clamp(laggedRealRate - rStar, -8, 16) * (0.60 + 0.40 * cbCred);
-    var lowInfTaper = (rawBrake < 0) ? clamp((s.inflation - 2.2) / 5.0, 0.05, 1.0) : 1.0;
+    var lowInfTaper = (rawBrake < 0) ? clamp((s.inflation - (piTarget - 0.5)) / 3.5, 0.28, 1.0) : 1.0;
     var monetaryBrake = rawBrake * lowInfTaper;
     var rawNextInf = expectedInflation + demandPull + fxPassThrough + costPush + monetaryBrake + bondOp * 0.045 - structuralDividend * 0.25 + (sh.inflationShock || 0);
     if (rawNextInf < s.inflation && !(sh.inflationShock < -2.0)) {
@@ -1032,7 +1049,10 @@
     }
 
     // v1.1.0 Calibrated Okun's Law + NAIRU Labor Market Clearing + SME Credit Hiring Channel
-    var nairu = clamp(6.0 + 0.08 * (p.taxWedge - 30) + 0.05 * (p.corpTaxRate - 22), 3.5, 11.5);
+    var baseNairu = (inst && isFinite(Number(inst.nairu))) ? Number(inst.nairu) : (isFinite(Number(initRefTop.unemployment)) ? clamp(Number(initRefTop.unemployment), 2.5, 9.0) : 6.0);
+    var initTwN = (inst && isFinite(Number(inst.initialTaxWedge))) ? Number(inst.initialTaxWedge) : p.taxWedge;
+    var initCtN = (inst && isFinite(Number(inst.initialCorpTaxRate))) ? Number(inst.initialCorpTaxRate) : p.corpTaxRate;
+    var nairu = clamp(baseNairu + 0.08 * (p.taxWedge - initTwN) + 0.05 * (p.corpTaxRate - initCtN), 2.2, 11.5);
     var okunDelta = -0.22 * (nextGdpGrowth - potentialGrowth);
     var laborPull = (nextGdpGrowth > 1.0) ? (-0.18 * (s.unemployment - nairu)) : (-0.08 * (s.unemployment - nairu));
     var creditJobsBoost = (creditImpulse > 0 && nextGdpGrowth > 1.0) ? (-0.18 * creditImpulse) : 0;
@@ -1095,10 +1115,10 @@
     var rqMoralHazard = Math.max(0, rqVal - 10.0) * 0.025;
     var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (1.0 - 0.35 * shieldStrength) + 0.028 * Math.max(0, realRate - 5.0) * prudentialShield + 0.022 * Math.max(0, p.dstiLimit - 42) + 0.015 * Math.max(0, p.ltvLimit - 72) + crisisNplPush + hhDefaultPush + rqMoralHazard - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - 0.08 * rediscountBoost - disinfRelief;
     var nextNpl = clamp(s.npl + nplDrift, 0.6, 32.0);
-    var effectiveCarNim = (nextCds > 500 || nextNpl > 12.0) ? Math.min(nextNim, 4.8) : Math.min(nextNim, 6.2);
-    var recapCushion = 1.22 * shieldStrength * sigFn((12.5 - s.car) / 1.5) * sigFn((1150.0 - nextCds) / 160.0);
-    var nplStockProvisionDrag = Math.max(0, nextNpl - 8.5) * (0.18 - 0.13 * shieldStrength);
-    var nextCar = clamp(s.car + (effectiveCarNim - 2.3) * 0.13 + recapCushion - Math.max(0, nextNpl - s.npl) * (0.44 - 0.16 * shieldStrength) - nplStockProvisionDrag, 4.5, 22.0);
+    var effectiveCarNim = (nextCds > 350 || nextNpl > 6.0) ? Math.min(nextNim, 3.1) : Math.min(nextNim, 5.4);
+    var recapCushion = (nextNpl > s.npl + 0.5) ? 0 : (1.22 * shieldStrength * sigFn((12.5 - s.car) / 1.5) * sigFn((1150.0 - nextCds) / 160.0));
+    var nplStockProvisionDrag = Math.max(0, nextNpl - 6.0) * (0.20 - 0.11 * shieldStrength);
+    var nextCar = clamp(s.car + (effectiveCarNim - 2.4) * 0.11 + recapCushion - Math.max(0, nextNpl - s.npl) * (0.52 - 0.12 * shieldStrength) - nplStockProvisionDrag, 4.5, 22.0);
     var nextPmi = clamp(50.0 + nextOutputGap * 1.4 - 0.11 * (p.corpTaxRate - 22) + 0.45 * creditImpulse, 30.0, 66.0);
 
     // FAZ 5 (v1.0): Optional Political Economy & Feasibility Layer (active only when toggled ON)
@@ -1380,7 +1400,7 @@
   }
 
   function computeScorecard(history, initialState, finalState, institutional) {
-    var piStar = initialState.inflation <= 8.0 ? 2.0 : 5.0;
+    var piStar = (institutional && isFinite(Number(institutional.piTarget))) ? Number(institutional.piTarget) : (initialState.inflation <= 8.0 ? 2.0 : 5.0);
     var rows = (history && history.length) ? history : [{ state: finalState, policy: null }];
     var T = Math.max(1, rows.length);
     var sumPiDev = 0, sumPi = 0, sumG = 0, sumU = 0;
@@ -1557,9 +1577,10 @@
     }
 
     if (Number(finalState.unemployment || 0) >= 13.0 && uDelta > 2.0) {
-      var uPenScale = (initInf >= 20.0 && progressRatio >= 0.35) ? 0.65 : 1.0;
-      var uCapScore = (uDelta >= 3.5) ? 58 : 68;
-      var uCapGrade = (uDelta >= 3.5) ? 'D' : 'C';
+      var credibleSacrifice = (initInf >= 20.0 && finInf <= 8.0 && finalTrust >= 60 && Number(finalState.unemployment) < 15.0);
+      var uPenScale = credibleSacrifice ? 0.45 : ((initInf >= 20.0 && progressRatio >= 0.35) ? 0.65 : 1.0);
+      var uCapScore = credibleSacrifice ? 74 : ((uDelta >= 3.5) ? 58 : 68);
+      var uCapGrade = credibleSacrifice ? 'B' : ((uDelta >= 3.5) ? 'D' : 'C');
       applyPenalty(
         'MASS_UNEMPLOYMENT', roundTo((8 + (Number(finalState.unemployment) - 13.0) * 1.6) * uPenScale, 1), uCapScore, uCapGrade,
         'Kitlesel İşsizlik Krizi', 'Mass Unemployment Crisis',
@@ -1596,6 +1617,18 @@
         'Dönem İçi İstikrarsızlık ve Zikzak Cezası', 'Mid-Term Instability & Whiplash Penalty',
         'Dönem içinde sert enflasyon sıçraması (+' + maxPiSpike.toFixed(1) + ' puan) veya güven çöküşü (min ' + Math.round(minTrustPath) + ') yaşandı.',
         'Severe mid-term inflation spike (+' + maxPiSpike.toFixed(1) + ' pp) or trust collapse (min ' + Math.round(minTrustPath) + ') incurred a path-stability penalty.'
+      );
+    }
+
+    // v2.1.6 (K5): Early-exit Goodhart guard — completing fewer than 4 quarters cannot earn A/B (Friedman lags haven't materialized)
+    if (T < 4 && !finalState.terminalCollapse) {
+      var lastPolRow = rows[rows.length - 1] && rows[rows.length - 1].policy;
+      var recklessZero = lastPolRow && Number(lastPolRow.policyRate) <= 0.5 && initInf >= 2.0;
+      applyPenalty(
+        'EARLY_EXIT_INCOMPLETE', recklessZero ? 28 : 16, recklessZero ? 48 : 58, recklessZero ? 'D' : 'C',
+        'Eksik Görev Süresi (Erken Çıkış Kısıtı)', 'Incomplete Mandate (Early-Exit Cap)',
+        'Simülasyon 4 çeyrek tamamlanmadan (' + T + ' çeyrek) bitirildiği için parasal aktarım gecikmeleri ölçülemedi; skor sınırlandırıldı.',
+        'Simulation ended before 4 quarters (' + T + 'Q), before monetary transmission lags materialized; score capped.'
       );
     }
 
