@@ -289,5 +289,14 @@ const percyTxtP4 = fs.readFileSync(path.join(ROOT, 'scripts', 'percy_snapshots.m
 assert.ok(percyTxtP4.includes('if (!process.env.PERCY_TOKEN)') && percyTxtP4.includes('process.exit(0)'), 'Part 4 percy_snapshots.mjs missing safe skip');
 pass('Part 4 v3.0 Export, Report, Percy/Codecov & Sentry Gate', 'TR/EN export parity, final report strip, conditional Percy/Codecov CI, zero-overhead Sentry guard verified');
 
-console.log('\nALL ECONCHESS CI GATES PASSED (11/11).');
+// 12. Part 5 v3.0 95% CI Certification, K5 Fiscal Blowout Wall & Report Gate
+const mathTxtP5 = fs.readFileSync(path.join(JS_DIR, 'math_engine.js'), 'utf8');
+assert.ok(mathTxtP5.includes('FISCAL_BLOWOUT'), 'Part 5 K5 FISCAL_BLOWOUT wall missing in math_engine.js');
+assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'certify_v3_95ci.mjs')), 'Part 5 scripts/certify_v3_95ci.mjs missing');
+assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'CERTIFICATION_V3_REPORT.md')), 'Part 5 docs/CERTIFICATION_V3_REPORT.md missing');
+const certOut = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'certify_v3_95ci.mjs')], { encoding: 'utf8' });
+assert.ok(certOut.includes('CERTIFIED_95CI_PASS'), 'Part 5 95% CI certification failed');
+pass('Part 5 v3.0 95% CI Certification Gate', 'K1-K5, E1-E8, Wilson 95% CI [99.24%, 100%], K5 FISCAL_BLOWOUT wall & report verified');
+
+console.log('\nALL ECONCHESS CI GATES PASSED (12/12).');
 

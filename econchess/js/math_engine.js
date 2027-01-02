@@ -1717,6 +1717,22 @@
       );
     }
 
+    // 2b. Part 5 (K5 Goodhart): Reserve-independent Chronic Fiscal Blowout Wall
+    var finBudget = Number(finalState.budgetBalance !== undefined ? finalState.budgetBalance : -3.0);
+    var initBudget = Number(initialState.budgetBalance !== undefined ? initialState.budgetBalance : -3.0);
+    if (finBudget <= -9.0 && finBudget < initBudget - 3.0) {
+      var defExcess = Math.abs(finBudget) - 9.0;
+      var defPenPts = roundTo(Math.min(30, 10 + defExcess * 2.6), 1);
+      var defCapScore = finBudget <= -12.0 ? 59 : 68;
+      var defCapGrade = finBudget <= -12.0 ? 'D' : 'C';
+      applyPenalty(
+        'FISCAL_BLOWOUT', defPenPts, defCapScore, defCapGrade,
+        'Kronik Mali Patlama (Goodhart Duvarı)', 'Chronic Fiscal Blowout (Goodhart Wall)',
+        'Bütçe açığı GSYH\'nin %' + Math.abs(finBudget).toFixed(1) + ' düzeyine genişleyerek sürdürülemez mali patlama yarattı.',
+        'Fiscal deficit blew out to -' + Math.abs(finBudget).toFixed(1) + '% of GDP, breaching fiscal sustainability.'
+      );
+    }
+
     // 3. Goodhart High-Inflation Wall (Part 2 v3.0: honors active disinflation from inherited high-inflation crisis)
     if (finInf >= 6.5 && finDist >= 2.5) {
       var inheritedCrisisDisinf = (initInf >= 20.0 && progressRatio >= 0.35 && finInf < initInf * 0.68);
