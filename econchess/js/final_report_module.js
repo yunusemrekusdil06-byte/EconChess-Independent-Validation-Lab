@@ -66,7 +66,7 @@
     var repIsRes = !!((fin && fin.isReserveCurrency) ||
       (repG20 && { US: 1, DE: 1, FR: 1, IT: 1, GB: 1, JP: 1 }[repG20]) ||
       { hist_2008: 1, hist_1970s: 1, hist_2022: 1, tip6: 1 }[repArchId]);
-    var scorecard = M.computeScorecard(app.history.slice(1), init, fin, { isReserveCurrency: repIsRes });
+    var scorecard = M.computeScorecard(app.history.slice(1), init, fin, { isReserveCurrency: repIsRes, piTarget: app.institutional && app.institutional.piTarget });
     scorecard.baseTotalScore = scorecard.totalScore;
     scorecard.baseLetterGrade = scorecard.letterGrade;
     scorecard.pressBonus = 0;
@@ -240,7 +240,7 @@
         { lbl: isEn ? 'Growth & Employment (25%)' : 'Büyüme ve İstihdam (%25)',                  v: scorecard.growthJobs },
         { lbl: isEn ? 'Fiscal & External Discipline (15%)' : 'Mali ve Dış Denge (%15)',          v: scorecard.fiscalDiscipline },
         { lbl: isEn ? 'Income Equity & Resilience (15%)' : 'Gelir Adaleti ve Dayanıklılık (%15)', v: scorecard.incomeEquity },
-        { lbl: isEn ? 'Policy Credibility & Agent Trust (15%)' : 'Politika Güvenilirliği ve Kredibilite (%15)', v: scorecard.policyCredibility != null ? scorecard.policyCredibility : audit.finalTrustIndex }
+        { lbl: isEn ? 'Policy Credibility & Agent Trust (15%)' : 'Politika Güvenilirliği ve Ajan Güveni (%15)', v: scorecard.policyCredibility != null ? scorecard.policyCredibility : audit.finalTrustIndex }
       ];
       scBox.innerHTML =
         '<div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">' +
@@ -835,7 +835,10 @@
     }
   }
 
-  function computeLetterGrade(score) {
+  function computeLetterGrade(score, gradeCap) {
+    if (root.EconChessMath && typeof root.EconChessMath.computeLetterGrade === 'function') {
+      return root.EconChessMath.computeLetterGrade(score, gradeCap);
+    }
     if (score >= 90) return 'A+';
     if (score >= 80) return 'A';
     if (score >= 70) return 'B';
@@ -856,7 +859,7 @@
       delta = Math.round(Math.max(-8.0, Math.min(8.0, rawDelta)) * 10) / 10;
     }
     var newTotal = isCollapsed ? 0.0 : Math.round(Math.max(0, Math.min(100, base + delta)) * 10) / 10;
-    var newGrade = isCollapsed ? 'F' : computeLetterGrade(newTotal);
+    var newGrade = isCollapsed ? 'F' : computeLetterGrade(newTotal, sc.gradeCap);
 
     sc.pressBonus = delta;
     sc.totalScore = newTotal;

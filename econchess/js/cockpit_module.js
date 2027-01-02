@@ -205,7 +205,7 @@
       var finDrivers = [];
       if (Number(stC.npl || 0) > 4.5) finDrivers.push(isEn ? ('NPL ' + Number(stC.npl).toFixed(1) + '%') : ('Takipteki Kredi %' + Number(stC.npl).toFixed(1)));
       if (Number(stC.cds || 0) > 220) finDrivers.push('CDS ' + Math.round(stC.cds) + 'bp');
-      if (Math.abs(dRateC) >= 3.0) finDrivers.push((isEn ? 'Rate jump ' : 'Ani faiz ') + (dRateC > 0 ? '+' : '') + dRateC.toFixed(1) + 'p');
+      if (Math.abs(dRateC) >= 3.0) finDrivers.push((isEn ? 'Rate jump ' : 'Ani faiz ') + (dRateC > 0 ? '+' : '') + dRateC.toFixed(1) + (isEn ? 'pp' : 'p'));
       if (realRateC < 0) finDrivers.push(isEn ? 'Neg. real rate' : 'Negatif reel faiz');
       var finHint = rc.financialStability < 68 && finDrivers.length ? finDrivers.slice(0, 2).join(' • ') : '';
 
@@ -1045,7 +1045,7 @@
     // 1. LIVE YIELD CURVE (Expectations Hypothesis + Term/CDS Risk Premium, 3M-1Y-2Y-5Y-10Y)
     var ecYc = getOrInitEChart('yieldcurve', 'chart-yield-curve');
     if (ecYc && root.EconChessMath && typeof root.EconChessMath.computeYieldCurve === 'function') {
-      var isLightMode = document.documentElement.classList.contains('theme-light');
+      var isLightMode = document.documentElement.classList.contains('ec-theme-light');
       var baseHistEntry = hist.length ? hist[0] : null;
       var baseStYc = baseHistEntry ? baseHistEntry.state : (app.initialState || st);
       var basePolYc = baseHistEntry ? baseHistEntry.policy : (app.policy || {});

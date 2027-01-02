@@ -415,13 +415,13 @@
     var pens = sc.penalties || [];
     var gradeRationale = '';
     if (isEn) {
-      gradeRationale = 'Executive Macroeconomic Review: The policy trajectory closed with a composite grade of ' + sc.letterGrade + ' (' + sc.totalScore + '/100), reflecting Price Stability (' + (sc.priceStability || 0) + '/100), Growth & Employment (' + (sc.growthJobs || 0) + '/100), Fiscal & External Balance (' + (sc.fiscalDiscipline || 0) + '/100), and Social & Banking Resilience (' + (sc.incomeEquity || 0) + '/100). ' +
+      gradeRationale = 'Executive Macroeconomic Review: The policy trajectory closed with a composite grade of ' + sc.letterGrade + ' (' + sc.totalScore + '/100), reflecting Price Stability (' + (sc.priceStability || 0) + '/100), Growth & Employment (' + (sc.growthJobs || 0) + '/100), Fiscal & External Discipline (' + (sc.fiscalDiscipline || 0) + '/100), Income Equity & Resilience (' + (sc.incomeEquity || 0) + '/100), and Policy Credibility & Agent Trust (' + (sc.policyCredibility || 0) + '/100). ' +
         'Ex-post simple real policy rate closed at ' + (realRateFin >= 0 ? '+' : '') + realRateFin.toFixed(1) + '% (distinct from the Taylor Rule benchmark gap).\n\n' +
         (pens.length
           ? ('Structural risk thresholds triggered during the term (' + pens.length + '): ' + pens.map(function (p) { return p.titleEn + ' (' + p.points + ' pts)'; }).join('; ') + '. Addressing these balance-sheet bottlenecks earlier would have lifted the overall institutional score.')
           : 'No structural crisis thresholds (deflation spiral, deep recession, banking NPL surge, or reserve depletion) were breached; monetary and fiscal instruments stayed within macro-stability corridors.');
     } else {
-      gradeRationale = 'Yönetici Makroekonomik Değerlendirmesi: Politika patikası, Fiyat İstikrarı (' + (sc.priceStability || 0) + '/100), Büyüme ve İstihdam (' + (sc.growthJobs || 0) + '/100), Mali ve Dış Denge (' + (sc.fiscalDiscipline || 0) + '/100) ile Sosyal ve Finansal Dayanıklılık (' + (sc.incomeEquity || 0) + '/100) eksenlerinin birleşimiyle ' + sc.letterGrade + ' (' + sc.totalScore + '/100) notunu aldı. ' +
+      gradeRationale = 'Yönetici Makroekonomik Değerlendirmesi: Politika patikası, Fiyat İstikrarı (' + (sc.priceStability || 0) + '/100), Büyüme ve İstihdam (' + (sc.growthJobs || 0) + '/100), Mali ve Dış Denge (' + (sc.fiscalDiscipline || 0) + '/100), Gelir Adaleti ve Dayanıklılık (' + (sc.incomeEquity || 0) + '/100) ve Politika Güvenilirliği ve Ajan Güveni (' + (sc.policyCredibility || 0) + '/100) eksenlerinin birleşimiyle ' + sc.letterGrade + ' (' + sc.totalScore + '/100) notunu aldı. ' +
         'Dönem sonu basit reel politika faizi ' + (realRateFin >= 0 ? '+' : '') + realRateFin.toFixed(1) + '% olarak gerçekleşti (bu gösterge Taylor Kuralı politika açığından ayrıdır).\n\n' +
         (pens.length
           ? ('Dönem içinde aşılan yapısal risk eşikleri (' + pens.length + '): ' + pens.map(function (p) { return p.titleTr + ' (' + p.points + ' puan)'; }).join('; ') + '. Bu bilanço darboğazlarına daha erken müdahale edilmesi genel performans puanını belirgin biçimde yükseltebilirdi.')
@@ -525,7 +525,7 @@
       'Quarter-by-Quarter Ledger: ' + ledgerCompact + '\n' +
       'Verified Multi-Axis Scorecard: FinalScore=' + Number(sc.totalScore || 0).toFixed(1) + '/100, LetterGrade=' + (sc.letterGrade || 'N/A') +
       ' (PriceStability=' + (sc.priceStability || 0) + ', GrowthJobs=' + (sc.growthJobs || 0) +
-      ', FiscalExternal=' + (sc.fiscalDiscipline || 0) + ', SocialBanking=' + (sc.incomeEquity || 0) + ')\n' +
+      ', FiscalExternal=' + (sc.fiscalDiscipline || 0) + ', IncomeEquity=' + (sc.incomeEquity || 0) + ', PolicyCredibility=' + (sc.policyCredibility || 0) + ')\n' +
       'Final Ex-Post Simple Real Rate: ' + realRateFin + '%\n' +
       'Structural Risk Thresholds Triggered: ' + penaltyCompact + '\n' +
       '12 Household & Sectoral Profiles: ' + agentCompact;

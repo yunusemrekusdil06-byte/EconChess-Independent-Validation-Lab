@@ -102,10 +102,11 @@
         var sumHdr = wsSum.addRow(['Gosterge', 'Deger', 'Alt_Eksen', 'Puan']);
         sumHdr.eachCell(function (c) { c.fill = navyFill; c.font = hdrFont; c.border = border; });
         var metaRows = [
-          ['Senaryo / Ulke', (app.setup && app.setup.archetypeName) || 'EconChess', 'Fiyat Istikrari (%35)', sc.priceStability],
+          ['Senaryo / Ulke', (app.setup && app.setup.archetypeName) || 'EconChess', 'Fiyat Istikrari (%30)', sc.priceStability],
           ['Tamamlanan Ufuk', Math.max(0, hist.length - 1) + ' Ceyrek', 'Buyume ve Istihdam (%25)', sc.growthJobs],
-          ['Bilesik Skor / Harf', sc.totalScore + ' / 100 (' + sc.letterGrade + ')', 'Mali Disiplin (%20)', sc.fiscalDiscipline],
-          ['Dogrulama Kodu', rep.verifyHash || 'EC7-LOCAL', 'Gelir Adaleti (%20)', sc.incomeEquity]
+          ['Bilesik Skor / Harf', sc.totalScore + ' / 100 (' + sc.letterGrade + ')', 'Mali ve Dis Denge (%15)', sc.fiscalDiscipline],
+          ['Dogrulama Kodu', rep.verifyHash || 'EC7-LOCAL', 'Gelir Adaleti (%15)', sc.incomeEquity],
+          ['Guven Endeksi', (sc.credibilityAudit && sc.credibilityAudit.finalTrustIndex) || '-', 'Politika Guvenilirligi (%15)', sc.policyCredibility != null ? sc.policyCredibility : 0]
         ];
         metaRows.forEach(function (r) {
           var row = wsSum.addRow(r);

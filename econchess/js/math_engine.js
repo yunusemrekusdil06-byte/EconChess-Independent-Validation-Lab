@@ -352,11 +352,16 @@
     orthodox: {
       id: 'orthodox', labelTr: 'Ortodoks Dezenflasyon', labelEn: 'Orthodox Disinflation',
       apply: function (state) {
+        var piT = Number(state.inflation || 0) <= 8.0 ? 2.0 : 5.0;
+        var rStar = Number(state.inflation || 0) <= 8.0 ? 1.0 : 2.5;
+        var infNow = Number(state.inflation || 0);
+        var taylorRate = piT + rStar + 1.5 * (infNow - piT) + (infNow > 12 ? 1.5 : 0);
+        var baseGov = Number(state.govSpending || (infNow <= 8.0 ? 34.0 : 24.5));
         return {
-          policyRate: clamp(Math.round((state.inflation + 4.5) * 2) / 2, 1.5, 65.0),
-          ltvLimit: 55, taxWedge: 32, tlReserveReq: 22, govSpending: 22.0,
-          dstiLimit: 32, corpTaxRate: 24, fxIntervention: 1.0,
-          corridorUpper: 4.5, corridorLower: -2.0, rediscountQuota: 2.5, guidance: 'hawkish'
+          policyRate: clamp(Math.round(taylorRate * 2) / 2, 0.5, 65.0),
+          ltvLimit: 65, taxWedge: 32, tlReserveReq: infNow > 10 ? 18 : 10, govSpending: clamp(roundTo(baseGov - 1.0, 1), 18.0, 48.0),
+          dstiLimit: 36, corpTaxRate: 24, fxIntervention: 0.5,
+          corridorUpper: 3.5, corridorLower: -1.5, rediscountQuota: 2.5, guidance: infNow > piT + 1.5 ? 'hawkish' : 'neutral'
         };
       }
     },
@@ -566,6 +571,7 @@
       transmissionBroken: !!s.transmissionBroken,
       prevInflationDelta: s.prevInflationDelta !== undefined && isFinite(Number(s.prevInflationDelta)) ? roundTo(Number(s.prevInflationDelta), 2) : 0,
       effectiveRate: s.effectiveRate !== undefined && isFinite(Number(s.effectiveRate)) ? roundTo(Number(s.effectiveRate), 2) : roundTo(clamp(s.policyRate, 0.0, 75.0), 2),
+      expectedInflation: (s.expectedInflation !== undefined && isFinite(Number(s.expectedInflation))) ? roundTo(clamp(Number(s.expectedInflation), -5.0, 180.0), 2) : roundTo(clamp(s.inflation, -5.0, 180.0), 2),
       isReserveCurrency: !!s.isReserveCurrency,
       terminalCollapse: s.terminalCollapse || null
     };
@@ -1109,11 +1115,12 @@
     var cdsPrud = sigFn((1150.0 - nextCds) / 180.0);
     var shieldStrength = clamp((0.52 * dstiPrud + 0.48 * ltvPrud) * ratePrud * cdsPrud, 0.0, 1.0);
     var prudentialShield = 1.0 - 0.64 * shieldStrength; // continuous [0.36, 1.0]
-    var crisisNplPush = (nextCds > 600 ? (nextCds - 600) / 480.0 : 0) * prudentialShield + (realLoanRate > 12.0 ? (realLoanRate - 12.0) * 0.035 * prudentialShield : 0);
+    var crisisNplPush = (nextCds > 600 ? (nextCds - 600) / 480.0 : 0) * prudentialShield + (realLoanRate > 12.0 ? Math.tanh((realLoanRate - 12.0) / 28.0) * 0.85 * prudentialShield : 0);
     var hhDefaultPush = hhDefRate * 0.042 * prudentialShield;
     var disinfRelief = (s.inflation > 12.0 && nextInflation < s.inflation && realRate >= 0 && nextCds < 1150) ? 0.78 : 0;
     var rqMoralHazard = Math.max(0, rqVal - 10.0) * 0.025;
-    var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (1.0 - 0.35 * shieldStrength) + 0.028 * Math.max(0, realRate - 5.0) * prudentialShield + 0.022 * Math.max(0, p.dstiLimit - 42) + 0.015 * Math.max(0, p.ltvLimit - 72) + crisisNplPush + hhDefaultPush + rqMoralHazard - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - 0.08 * rediscountBoost - disinfRelief;
+    var realRateStress = Math.tanh(Math.max(0, realRate - 5.0) / 22.0) * 0.52;
+    var nplDrift = 0.14 * (nextUnemployment - s.unemployment) * (1.0 - 0.35 * shieldStrength) + realRateStress * prudentialShield + 0.022 * Math.max(0, p.dstiLimit - 42) + 0.015 * Math.max(0, p.ltvLimit - 72) + crisisNplPush + hhDefaultPush + rqMoralHazard - 0.08 * Math.max(0, nextGdpGrowth - 1.5) - 0.08 * rediscountBoost - disinfRelief;
     var nextNpl = clamp(s.npl + nplDrift, 0.6, 32.0);
     var effectiveCarNim = (nextCds > 350 || nextNpl > 6.0) ? Math.min(nextNim, 3.1) : Math.min(nextNim, 5.4);
     var recapCushion = (nextNpl > s.npl + 0.5) ? 0 : (1.22 * shieldStrength * sigFn((12.5 - s.car) / 1.5) * sigFn((1150.0 - nextCds) / 160.0));
@@ -1178,6 +1185,7 @@
       structuralDividend: structuralDividend,
       transmissionBroken: transmissionBroken,
       effectiveRate: roundTo(effectiveRate, 2),
+      expectedInflation: roundTo(expectedInflation, 2),
       isReserveCurrency: isReserveCcyStep
     });
     nextState.prevInflationDelta = roundTo(nextInflation - s.inflation, 2);
@@ -1399,6 +1407,28 @@
     return sanitizeState(s);
   }
 
+  var SCORECARD_WEIGHTS = {
+    priceStability: 0.30,
+    growthJobs: 0.25,
+    fiscalDiscipline: 0.15,
+    incomeEquity: 0.15,
+    policyCredibility: 0.15
+  };
+
+  function computeLetterGrade(score, gradeCap) {
+    var order = ['F', 'D', 'C', 'B', 'A', 'A+'];
+    var g = 'F';
+    if (score >= 90) g = 'A+';
+    else if (score >= 80) g = 'A';
+    else if (score >= 70) g = 'B';
+    else if (score >= 55) g = 'C';
+    else if (score >= 40) g = 'D';
+    if (gradeCap && order.indexOf(gradeCap) !== -1 && order.indexOf(g) > order.indexOf(gradeCap)) {
+      return gradeCap;
+    }
+    return g;
+  }
+
   function computeScorecard(history, initialState, finalState, institutional) {
     var piStar = (institutional && isFinite(Number(institutional.piTarget))) ? Number(institutional.piTarget) : (initialState.inflation <= 8.0 ? 2.0 : 5.0);
     var rows = (history && history.length) ? history : [{ state: finalState, policy: null }];
@@ -1479,7 +1509,7 @@
     var compliancePct = Math.round((compliantQuarters / T) * 100);
     var sC = clamp(finalTrust * 0.72 + compliancePct * 0.28 - (breachCount + mandateBreaches) * 4, 5, 100);
 
-    var rawTotal = roundTo(sPi * 0.29 + sY * 0.22 + sD * 0.15 + sG * 0.13 + sC * 0.21, 1);
+    var rawTotal = roundTo(sPi * SCORECARD_WEIGHTS.priceStability + sY * SCORECARD_WEIGHTS.growthJobs + sD * SCORECARD_WEIGHTS.fiscalDiscipline + sG * SCORECARD_WEIGHTS.incomeEquity + sC * SCORECARD_WEIGHTS.policyCredibility, 1);
     // Term-2 sustainability reward for keeping macro stability over 12-16 quarters (eliminates artificial T2 erosion)
     if (T >= 12 && finDist <= 4.5 && finalTrust >= 58 && !finalState.terminalCollapse) {
       rawTotal = roundTo(clamp(rawTotal + 6.0, 0, 100), 1);
@@ -1552,13 +1582,23 @@
       );
     }
 
-    // 3. Goodhart High-Inflation Wall (blocks double-digit inflation from earning A/B, while allowing crisis-inheritance disinflators that cut inflation >35% to survive)
+    // 3. Goodhart High-Inflation Wall (Part 2 v3.0: honors active disinflation from inherited high-inflation crisis)
     if (finInf >= 6.5 && finDist >= 2.5) {
       var inheritedCrisisDisinf = (initInf >= 20.0 && progressRatio >= 0.35 && finInf < initInf * 0.68);
+      var earlyCrisisDisinf = (initInf >= 18.0 && T < 4 && finInf < initInf - 1.5 && (Number(finalState.policyRate || 0) - finInf) >= 4.0);
       var rawInfPen = Math.min(38, Math.pow(Math.max(0, finInf - 6.5), 1.25) * 2.35);
-      var infPenPts = roundTo(inheritedCrisisDisinf ? rawInfPen * (1 - 0.65 * progressRatio) : rawInfPen, 1);
-      var infCap = inheritedCrisisDisinf ? 72 : (finInf >= 16.0 ? 48 : (finInf >= 10.0 ? 64 : (finInf >= 8.5 ? 69 : Math.round(clamp(96 - (finInf - 6.5) * 8.5, 65, 96)))));
-      var infCapGrade = inheritedCrisisDisinf ? 'B' : (finInf >= 16.0 ? 'D' : (finInf >= 8.5 ? 'C' : null));
+      var infPenPts;
+      if (inheritedCrisisDisinf) {
+        infPenPts = roundTo(rawInfPen * (1 - 0.65 * progressRatio), 1);
+      } else if (earlyCrisisDisinf) {
+        var disinfPaceBonus = clamp((initInf - finInf) / Math.max(4.0, initInf * 0.18), 0.15, 0.72);
+        var horizonScale = 0.32 + 0.14 * T;
+        infPenPts = roundTo(rawInfPen * horizonScale * (1 - 0.55 * disinfPaceBonus), 1);
+      } else {
+        infPenPts = roundTo(rawInfPen, 1);
+      }
+      var infCap = inheritedCrisisDisinf ? 72 : (earlyCrisisDisinf ? 66 : (finInf >= 16.0 ? 48 : (finInf >= 10.0 ? 64 : (finInf >= 8.5 ? 69 : Math.round(clamp(96 - (finInf - 6.5) * 8.5, 65, 96))))));
+      var infCapGrade = inheritedCrisisDisinf ? 'B' : (earlyCrisisDisinf ? 'C' : (finInf >= 16.0 ? 'D' : (finInf >= 8.5 ? 'C' : null)));
       applyPenalty(
         'HIGH_INFLATION_BREACH', infPenPts, infCap, infCapGrade,
         'Yüksek Enflasyon Çıpa Kaybı', 'High Inflation Anchor Loss',
@@ -1632,28 +1672,38 @@
       );
     }
 
+    // Part 2 v3.0 (K4 & E8-3): Non-finite guard + unflagged collapse zero-leakage
+    var hasNonFiniteCore = !Number.isFinite(Number(finalState.inflation)) ||
+      !Number.isFinite(Number(finalState.gdpGrowth)) ||
+      !Number.isFinite(Number(finalState.unemployment)) ||
+      !Number.isFinite(Number(finalState.cds)) ||
+      !Number.isFinite(Number(finalState.debtGdp));
+    var implicitCollapse = (!hasNonFiniteCore) && (
+      (Number(finalState.car) <= 6.5 && Number(finalState.npl) >= 24.0) ||
+      (Number(finalState.cds) >= 1600 && Number(finalState.debtGdp) >= 180)
+    );
+
     var total;
     var grade;
-    if (finalState.terminalCollapse) {
-      // v1.8.1 (E8-3): Zero ghost-score leakage on terminal collapse
+    if (hasNonFiniteCore) {
+      applyPenalty('NON_FINITE_STATE', 100, 0, 'F', 'Geçersiz Sayısal Durum', 'Invalid Non-Finite State', 'Makroekonomik durum değişkenlerinde NaN/Infinity tespit edildi.', 'NaN/Infinity detected in core macroeconomic state.');
+      total = 0.0;
+      grade = 'F';
+    } else if (finalState.terminalCollapse || implicitCollapse) {
+      var tcObj = finalState.terminalCollapse || {};
       applyPenalty(
         'TERMINAL_COLLAPSE', 100, 0, 'F',
-        finalState.terminalCollapse.titleTr || 'Terminal Kriz Çöküşü',
-        finalState.terminalCollapse.titleEn || 'Terminal Crisis Collapse',
-        finalState.terminalCollapse.reasonTr || 'Makroekonomik ödeme gücü eşiği aşıldı.',
-        finalState.terminalCollapse.reasonEn || 'Macroeconomic solvency threshold was breached.'
+        tcObj.titleTr || 'Terminal Kriz Çöküşü',
+        tcObj.titleEn || 'Terminal Crisis Collapse',
+        tcObj.reasonTr || 'Makroekonomik ödeme gücü eşiği aşıldı.',
+        tcObj.reasonEn || 'Macroeconomic solvency threshold was breached.'
       );
       total = 0.0;
       grade = 'F';
     } else {
       var inheritedStabilizer = (initInf >= 20.0 && progressRatio >= 0.35 && finInf < initInf * 0.68 && Number(finalState.car || 12) >= 8.0);
       total = roundTo(clamp(rawTotal - totalPenalty, inheritedStabilizer ? 24.0 : (rawTotal > 0 ? 5.0 : 0), scoreCap), 1);
-      grade = 'F';
-      if (total >= 90) grade = 'A+';
-      else if (total >= 80) grade = 'A';
-      else if (total >= 70) grade = 'B';
-      else if (total >= 55) grade = 'C';
-      else if (total >= 40) grade = 'D';
+      grade = computeLetterGrade(total, gradeCap);
     }
 
     return {
@@ -1876,6 +1926,8 @@
     autoCalibrateScenario: autoCalibrateScenario,
     estimateFxReserves: estimateFxReserves,
     formatReserves: formatReserves,
+    SCORECARD_WEIGHTS: SCORECARD_WEIGHTS,
+    computeLetterGrade: computeLetterGrade,
     computeScorecard: computeScorecard
   };
 

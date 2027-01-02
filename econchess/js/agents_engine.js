@@ -297,7 +297,7 @@
       case 'A11': // Market Economist
         return 18 + (100 - macroTrust) * 0.62 + (transmissionBroken ? 12 : 0) + (breach ? 8 : 0) + Math.abs(realRate - 2.0) * 0.55;
       case 'A12': // High-Income Asset Holder
-        return 22 - realDepRate * 2.15 + Math.max(0, fxPct) * 1.35 + cds * 0.04 + Math.max(0, corpT - 24) * 1.15 + (breach ? 8 : 0) + Math.max(0, bondOp) * 0.45;
+        return 24 - Math.tanh(realDepRate / 12.0) * 14.0 + Math.max(0, fxPct) * 1.35 + cds * 0.04 + Math.max(0, corpT - 24) * 1.15 + (breach ? 8 : 0) + Math.max(0, bondOp) * 0.45;
       default:
         return 20 + a.mutfakEnflasyonu * 0.8 + a.dsti * 0.5;
     }
@@ -632,7 +632,7 @@
       } else if (cid === 'A06') {
         incMultDelta = (realRate / 400.0) * 0.85 - Math.max(0, ctx.cds - 250) * 0.00018 + ctx.capFlow * 0.003;
       } else if (cid === 'A09') {
-        incMultDelta = (growth / 400.0) * 1.35 + ctx.capFlow * 0.006 - (corpT - 20) * 0.0022 - Math.max(0, realRate) * 0.0015;
+        incMultDelta = (growth / 400.0) * 1.35 + ctx.capFlow * 0.006 - (corpT - 20) * 0.0022 - Math.max(0, pi - 10) * 0.0009 - Math.max(0, loanRate - 18) * 0.0009;
       } else if (cid === 'A10') {
         incMultDelta = (growth / 400.0) * 1.20 + (ltv - 70) * 0.0018 - Math.max(0, loanRate - 18) * 0.0016;
       } else if (cid === 'A11') {
@@ -645,7 +645,9 @@
       a.realIncome = roundTo(Math.max(8.0, a.realIncome * clamp(1 + incMultDelta + idioIncShock, 0.82, 1.16)), 1);
       a.liquidWealth = roundTo(Math.max(1.0, a.liquidWealth * clamp(1 + (realDepRate / 400.0) + (isHigh && fxPct > 2 ? fxPct * 0.0015 : 0), 0.80, 1.20)), 1);
 
-      var annService = a.debtStock * (loanRate / 100.0 + 0.08);
+      if (a.baseLoanRate === undefined) a.baseLoanRate = loanRate;
+      var effStockLoan = a.baseLoanRate * 0.55 + loanRate * 0.45;
+      var annService = a.debtStock * (effStockLoan / 100.0 * 0.65 + 0.055);
       a.dsti = roundTo(clamp((annService / Math.max(10, a.realIncome)) * 100, 2.0, 92.0), 1);
 
       var subsistence = a.baseIncome * 0.68;

@@ -646,7 +646,7 @@
     var scArchId = (app.setup && app.setup.archetypeId) ? String(app.setup.archetypeId) : '';
     var scIsRes = !!((scG20 && { US: 1, DE: 1, FR: 1, IT: 1, GB: 1, JP: 1 }[scG20]) ||
       { hist_2008: 1, hist_1970s: 1, hist_2022: 1, tip6: 1 }[scArchId]);
-    var sc = M.computeScorecard(app.history.slice(1), app.initialState, app.currentState, { isReserveCurrency: scIsRes });
+    var sc = M.computeScorecard(app.history.slice(1), app.initialState, app.currentState, { isReserveCurrency: scIsRes, piTarget: app.institutional && app.institutional.piTarget });
     var trust = Number(app.currentState && app.currentState.trustIndex != null ? app.currentState.trustIndex : (app.currentState && app.currentState.credibility || 0));
     if (app.terminalCollapsed || app.quarter < 8 || sc.totalScore < 60 || trust < 45) {
       showToast(app.lang === 'en'
