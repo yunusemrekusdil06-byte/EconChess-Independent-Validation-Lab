@@ -569,9 +569,10 @@
             if (root.EconChessCockpit && root.EconChessCockpit.renderAiPulseBanner) root.EconChessCockpit.renderAiPulseBanner(app);
           }
         }, 16000);
-        root.EconChessAI.generateUnifiedQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, prevPolicy, app.lang, activeAiMode, app.households, app.latestAgents, app.activeProjectId).then(function (briefRes) {
+        var targetLang = app.lang;
+        root.EconChessAI.generateUnifiedQuarterBriefing(targetQ, prevSt, res.nextState, app.policy, res.equations, shock, guidanceEval, prevPolicy, targetLang, activeAiMode, app.households, app.latestAgents, app.activeProjectId).then(function (briefRes) {
           clearTimeout(pulseSafetyTimer);
-          if (app.quarter !== targetQ) return;
+          if (app.quarter !== targetQ || app.lang !== targetLang) return;
           app.aiPulseLoading = false;
           app.aiBriefing = briefRes;
           app.aiQuarterPulse = briefRes;

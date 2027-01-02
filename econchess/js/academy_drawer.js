@@ -780,13 +780,84 @@
       showDrawerTab(activeDrawerTab);
     }
 
-    // Re-render current active page & headlines
-    if (app.currentState && root.EconChessAI && root.EconChessAI.buildDeterministicHeadlines) {
-      var prevSt = app.history.length > 1 ? app.history[app.history.length - 2].state : app.currentState;
-      app.breakingHeadlines = root.EconChessAI.buildDeterministicHeadlines(app.quarter, app.currentState, app.policy, prevSt, isEn);
+    // Sync quick theme toggle label to active language immediately
+    var curDisplay = loadDisplayPrefs();
+    var qLblLang = document.getElementById('quick-theme-label');
+    if (qLblLang) {
+      qLblLang.textContent = (curDisplay.theme === 'light')
+        ? (isEn ? 'Dark Theme' : 'Koyu Tema')
+        : (isEn ? 'Light Theme' : 'Açık Tema');
     }
+
+    // Re-render current active page, headlines, agent quotes & quarter AI briefing in target language
+    if (app.currentState) {
+      var histLen = Array.isArray(app.history) ? app.history.length : 0;
+      var lastRec = histLen >= 1 ? app.history[histLen - 1] : null;
+      var prevRec = histLen >= 2 ? app.history[histLen - 2] : null;
+      var prevSt = prevRec ? prevRec.state : app.currentState;
+      var prevPol = prevRec ? prevRec.policy : app.policy;
+
+      if (root.EconChessAI && root.EconChessAI.buildDeterministicHeadlines) {
+        app.breakingHeadlines = root.EconChessAI.buildDeterministicHeadlines(app.quarter, app.currentState, app.policy, prevSt, isEn);
+      }
+
+      // Immediately refresh deterministic agent reactions in the target language (zero stale cross-language AI quotes)
+      if (root.EconChessAgents && typeof root.EconChessAgents.getTenAgentReactions === 'function' && app.households) {
+        app.latestAgents = root.EconChessAgents.getTenAgentReactions(app.households, app.currentState, prevSt, app.policy, prevPol, app.lang, app.lastGuidanceResult);
+      }
+
+      // Immediately replace stale wrong-language AI briefing with target-language deterministic briefing,
+      // then refresh live AI in the target language if in smart/deep mode
+      if (app.quarter > 0 && root.EconChessAI && typeof root.EconChessAI.buildDeterministicQuarterBriefing === 'function') {
+        var activeAiModeL = app.aiMode || 'smart';
+        var instantBrief = root.EconChessAI.buildDeterministicQuarterBriefing(
+          app.quarter, prevSt, app.currentState, app.policy,
+          lastRec ? lastRec.equations : null, lastRec ? lastRec.shock : null,
+          app.lastGuidanceResult || null, app.lang, activeAiModeL, prevPol
+        );
+        app.aiBriefing = instantBrief;
+        app.aiQuarterPulse = instantBrief;
+        app.aiPulseLoading = false;
+
+        if (activeAiModeL !== 'fast' && typeof root.EconChessAI.generateUnifiedQuarterBriefing === 'function') {
+          var targetQ = app.quarter;
+          var targetLang = app.lang;
+          root.EconChessAI.generateUnifiedQuarterBriefing(
+            targetQ, prevSt, app.currentState, app.policy,
+            lastRec ? lastRec.equations : null, lastRec ? lastRec.shock : null,
+            app.lastGuidanceResult || null, prevPol, targetLang, activeAiModeL,
+            app.households, app.latestAgents, app.activeProjectId
+          ).then(function (liveRes) {
+            if (app.quarter !== targetQ || app.lang !== targetLang) return;
+            app.aiBriefing = liveRes;
+            app.aiQuarterPulse = liveRes;
+            if (liveRes && liveRes.agentReactions && Array.isArray(app.latestAgents)) {
+              for (var i = 0; i < app.latestAgents.length; i++) {
+                var aItem = app.latestAgents[i];
+                if (aItem && aItem.code && liveRes.agentReactions[aItem.code]) {
+                  aItem.quote = liveRes.agentReactions[aItem.code];
+                  aItem.aiVoiced = true;
+                }
+              }
+              if (app.currentPage === 'cockpit' && root.EconChessCockpit && typeof root.EconChessCockpit.renderPersonas === 'function') {
+                root.EconChessCockpit.renderPersonas(app, app.latestAgents);
+              }
+            }
+            if (app.currentPage === 'cockpit' && root.EconChessCockpit && typeof root.EconChessCockpit.renderAiPulseBanner === 'function') {
+              root.EconChessCockpit.renderAiPulseBanner(app);
+            }
+          }).catch(function () {});
+        }
+      } else {
+        app.aiBriefing = null;
+        app.aiQuarterPulse = null;
+      }
+    }
+
     if (app.currentPage === 'setup' && root.EconChessSetup) root.EconChessSetup.renderSetupPage(app);
+    if (app.currentPage === 'briefing' && root.EconChessBriefing) root.EconChessBriefing.renderBriefingPage(app);
     if (app.currentPage === 'cockpit' && root.EconChessCockpit) root.EconChessCockpit.renderCockpit(app);
+    if (app.currentPage === 'cockpit' && root.EconChessTerminal && typeof root.EconChessTerminal.renderTerminalAndSynthesis === 'function') root.EconChessTerminal.renderTerminalAndSynthesis(app);
     if (app.currentPage === 'report' && root.EconChessReport) root.EconChessReport.renderFinalReport(app);
     if (root.EconChessInfo) root.EconChessInfo.hideInfoPopover();
     if (root.EconChessChatWidget) root.EconChessChatWidget.syncLayoutOffset(app);

@@ -214,8 +214,8 @@
     var realRateSignEn = realRateVal >= 0 ? 'POSITIVE (+' + realRateVal.toFixed(1) + ' pp)' : 'NEGATIVE (' + realRateVal.toFixed(1) + ' pp)';
 
     var sys = isEn
-      ? 'You are Gökbörü AI, EconChess Chief Macroeconomic Strategist. Return ONLY valid JSON matching {"tips":["...","...","...","..."]} with exactly 4 concise, concrete opening policy moves (each 1 sentence, max 24 words) tailored to this starting economy. NO markdown asterisks (**), NO greeting, NO "Run #", and NEVER invert the sign of the given simple real rate.'
-      : 'Sen EconChess başekonomisti Gökbörü AI\u2019sın. YALNIZCA {"tips":["...","...","...","..."]} şemasına uyan geçerli JSON döndür. Tam 4 adet, bu başlangıç ekonomisi için ilk 2 çeyrekte atılacak somut politika adımı yaz (her madde akıcı Türkçe tek cümle, en fazla 24 kelime). ASLA markdown yıldızı (**), selamlama, "Merhaba", "Run #" veya "önceki denemelerden farklı" yazma; verilen Basit Reel Faiz işaretini (POZİTİF/NEGATİF) ASLA tersine çevirme.';
+      ? 'You are Gökbörü AI, EconChess Chief Macroeconomic Strategist. Return ONLY valid JSON matching {"tips":["...","...","...","..."]} with exactly 4 sharp, realistic, concrete opening policy moves (each 1 sentence, max 24 words) using ONLY real macroeconomic levers (policy rate, forward guidance, FX intervention, LTV cap, fiscal spending/taxes, reserve requirement). NEVER invent fictional acronyms (like AMM), NEVER recommend cutting interest rates when inflation >= 15% or real rate < 0, NO markdown asterisks (**), NO greetings, NO "Run #", and write 100% pure English with ZERO Turkish words or characters.'
+      : 'Sen EconChess başekonomisti Gökbörü AI\u2019sın. YALNIZCA {"tips":["...","...","...","..."]} şemasına uyan geçerli JSON döndür. Tam 4 adet, bu başlangıç ekonomisi için ilk 2 çeyrekte atılacak gerçekçi, ciddi ve somut makroekonomik politika adımı yaz (her madde akıcı ve %100 saf Türkçe tek cümle, en fazla 24 kelime). Yalnızca gerçek makro araçları kullan (politika faizi, sözlü yönlendirme, döviz müdahalesi, konut kredisi LTV sınırı, vergi/kamu harcaması, TL zorunlu karşılık). ASLA uydurma kısaltma (AMM, Varlık Yönetim Modeli vb.) üretme; enflasyon >= %15 veya reel faiz negatifken faiz indirimi önerme; ASLA markdown yıldızı (**), selamlama, "Merhaba", "Run #" veya "önceki denemelerden farklı / spesifik bilançoya yönelik" gibi yapay giriş cümleleri yazma; verilen Basit Reel Faiz işaretini (POZİTİF/NEGATİF) ASLA tersine çevirme.';
 
     var usr = (isEn ? 'Economy: ' : 'Ekonomi: ') + econName +
       ' | ' + (isEn ? 'Inflation: ' : 'Enflasyon: %') + infVal.toFixed(1) + (isEn ? '%' : '') +
@@ -247,6 +247,7 @@
             if (m) parsed = JSON.parse(m[0]);
           }
         } catch (_) {}
+        if (app && app.lang !== (isEn ? 'en' : 'tr')) return;
         if (Array.isArray(parsed) && parsed.length >= 3 && document.body.contains(ulEl)) {
           var clean = parsed.map(function (x) {
             return String(x || '')
@@ -259,7 +260,11 @@
           }).filter(function (line) {
             if (!line || line.length < 20) return false;
             if (/\bRun\s*#/i.test(line)) return false;
-            if (/(önceki denemelerden|spesifik duruma özgü|aşağıda sunuyorum|merhaba,?\s*(ben\s*)?gökbörü|verilen parametreler:|işte bu bilançoya özgü)/i.test(line)) return false;
+            if (/\bAMM\b|varlık yönetim modeli/i.test(line)) return false;
+            if (/(önceki denemelerden|spesifik (duruma|bilançoya)|aşağıda sunuyorum|merhaba,?\s*(ben\s*)?gökbörü|verilen parametreler:|işte bu bilançoya özgü|verdiğin \d{4}|üç taze ilk hamle)/i.test(line)) return false;
+            if (infVal >= 15 && /(faiz[^.]{0,18}indir|rate[^.]{0,14}cut|cut[^.]{0,14}rate)/i.test(line)) return false;
+            if (isEn && (/[çğıöşüÇĞİÖŞÜ]/.test(line) || /\b(enflasyon|faiz|çeyrek|bütçe|rezerv|kredi|güven|piyasa)\b/i.test(line))) return false;
+            if (!isEn && /\b(policy rate|rate cut|rate hike|tightening|inflation expectations|fiscal discipline)\b/i.test(line)) return false;
             if (realRateVal >= 0.5 && /(reel\s*faiz[^.]{0,30}(negatif|-\d)|real\s*rate[^.]{0,30}(negative|-\d))/i.test(line)) return false;
             if (realRateVal <= -0.5 && /(reel\s*faiz[^.]{0,30}(pozitif|\+\d)|real\s*rate[^.]{0,30}(positive|\+\d))/i.test(line)) return false;
             return true;
@@ -334,16 +339,16 @@
     var budgetBal = Number(st.budgetBalance != null ? st.budgetBalance : -3.0);
     // 10 Critical Macro Indicators (5x2 Balanced Grid — Mobile 2x5, Desktop 5x2)
     var kpis = [
-      { lbl: isEn ? 'Inflation (CPI)' : 'Enflasyon (TÜFE)', val: '%' + inf.toFixed(1), cls: inf >= 15 ? 'text-rose-400' : (inf >= 6 ? 'text-amber-300' : 'text-emerald-300') },
-      { lbl: isEn ? 'Unemployment' : 'İşsizlik Oranı', val: '%' + unemp.toFixed(1), cls: unemp >= 11 ? 'text-rose-400' : (unemp >= 8 ? 'text-amber-300' : 'text-emerald-300') },
-      { lbl: isEn ? 'Real GDP Growth' : 'Reel GSYH Büyümesi', val: (growth >= 0 ? '+%' : '-%') + Math.abs(growth).toFixed(1), cls: growth < 0 ? 'text-rose-400' : 'text-emerald-300' },
-      { lbl: isEn ? 'Public Debt / GDP' : 'Kamu Borcu / GSYH', val: '%' + debt.toFixed(1), cls: debt >= 100 ? 'text-rose-400' : (debt >= 70 ? 'text-amber-300' : 'text-sky-300') },
+      { lbl: isEn ? 'Inflation (CPI)' : 'Enflasyon (TÜFE)', val: isEn ? (inf.toFixed(1) + '%') : ('%' + inf.toFixed(1)), cls: inf >= 15 ? 'text-rose-400' : (inf >= 6 ? 'text-amber-300' : 'text-emerald-300') },
+      { lbl: isEn ? 'Unemployment' : 'İşsizlik Oranı', val: isEn ? (unemp.toFixed(1) + '%') : ('%' + unemp.toFixed(1)), cls: unemp >= 11 ? 'text-rose-400' : (unemp >= 8 ? 'text-amber-300' : 'text-emerald-300') },
+      { lbl: isEn ? 'Real GDP Growth' : 'Reel GSYH Büyümesi', val: isEn ? ((growth >= 0 ? '+' : '-') + Math.abs(growth).toFixed(1) + '%') : ((growth >= 0 ? '+%' : '-%') + Math.abs(growth).toFixed(1)), cls: growth < 0 ? 'text-rose-400' : 'text-emerald-300' },
+      { lbl: isEn ? 'Public Debt / GDP' : 'Kamu Borcu / GSYH', val: isEn ? (debt.toFixed(1) + '%') : ('%' + debt.toFixed(1)), cls: debt >= 100 ? 'text-rose-400' : (debt >= 70 ? 'text-amber-300' : 'text-sky-300') },
       { lbl: isEn ? 'Income Inequality (Gini)' : 'Gelir Dağılımı (Gini)', val: gini.toFixed(3), cls: gini >= 0.42 ? 'text-rose-400' : 'text-amber-200' },
       { lbl: isEn ? 'CB Credibility' : 'MB Kredibilitesi', val: cred + '/100', cls: cred < 45 ? 'text-rose-400' : (cred < 65 ? 'text-amber-300' : 'text-emerald-300') },
       { lbl: isEn ? 'FX Reserves (Imports)' : 'MB Döviz Rezervleri', val: reserves.toFixed(1) + (isEn ? ' mo' : ' Ay') + fxResLabel, cls: reserves < 3.5 ? 'text-rose-400' : (reserves < 5.5 ? 'text-amber-300' : 'text-emerald-300') },
       { lbl: isEn ? 'Sovereign Risk (CDS)' : 'Ülke Risk Primi (CDS)', val: cds + ' bps', cls: cds >= 400 ? 'text-rose-400' : (cds >= 220 ? 'text-amber-300' : 'text-emerald-300') },
-      { lbl: isEn ? 'Policy / Real Rate' : 'Politika / Reel Faiz', val: '%' + rateStr + ' (' + (realRate >= 0 ? '+' : '') + realRate.toFixed(1) + ')', cls: realRate < -3 ? 'text-rose-400' : (realRate < 0 ? 'text-amber-300' : 'text-sky-300') },
-      { lbl: isEn ? 'Budget Balance / GDP' : 'Bütçe Dengesi / GSYH', val: (budgetBal >= 0 ? '+%' : '-%') + Math.abs(budgetBal).toFixed(1), cls: budgetBal <= -5 ? 'text-rose-400' : (budgetBal < -2.5 ? 'text-amber-300' : 'text-emerald-300') }
+      { lbl: isEn ? 'Policy / Real Rate' : 'Politika / Reel Faiz', val: (isEn ? (rateStr + '%') : ('%' + rateStr)) + ' (' + (realRate >= 0 ? '+' : '') + realRate.toFixed(1) + ')', cls: realRate < -3 ? 'text-rose-400' : (realRate < 0 ? 'text-amber-300' : 'text-sky-300') },
+      { lbl: isEn ? 'Budget Balance / GDP' : 'Bütçe Dengesi / GSYH', val: isEn ? ((budgetBal >= 0 ? '+' : '-') + Math.abs(budgetBal).toFixed(1) + '%') : ((budgetBal >= 0 ? '+%' : '-%') + Math.abs(budgetBal).toFixed(1)), cls: budgetBal <= -5 ? 'text-rose-400' : (budgetBal < -2.5 ? 'text-amber-300' : 'text-emerald-300') }
     ];
 
     var kpiHtml = kpis.map(function (k) {
@@ -393,7 +398,7 @@
       '<div class="rounded-xl ec-subcard border border-sky-400/30 p-4 space-y-3">' +
       '<div class="flex items-center justify-between gap-2 flex-wrap">' +
       '<div class="text-[11px] font-mono-ec font-bold uppercase tracking-wider text-sky-300">' +
-      (isEn ? 'STRATEGIC FIRST-MOVE CHECKLIST (INITIAL PRIORITIES)' : 'İLK YAPILACAK İŞLER — STRATEJİK BAŞLANGIÇ SUFLESİ') +
+      (isEn ? 'STRATEGIC OPENING REPORT' : 'STRATEJİK BAŞLANGIÇ RAPORU') +
       '</div>' +
 
       '</div>' +

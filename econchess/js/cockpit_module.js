@@ -562,19 +562,18 @@
       var iconHtml = '<div class="ec-inst-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0">' + svgIcon + '</div>';
 
       return (
-        '<div data-agent-idx="' + idx + '" class="ec-sector-card w-full min-w-0 p-4 space-y-2.5">' +
-        '<div class="flex flex-wrap items-start justify-between gap-2">' +
-        '<div class="flex items-center gap-3 min-w-0">' +
+        '<div data-agent-idx="' + idx + '" class="ec-sector-card w-full min-w-0 max-w-full overflow-hidden p-4 space-y-2.5">' +
+        '<div class="flex flex-wrap items-start justify-between gap-2 min-w-0">' +
+        '<div class="flex items-center gap-3 min-w-0 max-w-full">' +
         iconHtml +
         '<div class="min-w-0">' +
         '<div class="text-[13px] font-bold text-[#F5DC9B] leading-snug">' + (isEn ? p.roleEn : p.roleTr) + '</div>' +
         '<div class="ec-sector-sub text-[11px] font-medium text-slate-300">' + (isEn ? p.sectorEn : p.sectorTr) + ' • <span class="' + sTxt + ' font-semibold">' + moodLbl + '</span>' + (p.cohortCount ? (' <span class="text-[10px] font-mono-ec text-slate-400">(' + p.cohortCount + (isEn ? ' agents' : ' ajan') + (p.representedPopM ? (' • ~' + p.representedPopM + 'M') : '') + ')</span>') : '') + '</div>' +
         '</div>' +
         '</div>' +
-        '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
-        (p.aiVoiced ? '<span class="text-[9.5px] font-mono-ec px-1.5 py-0.5 rounded-lg border border-cyan-400/45 bg-cyan-500/15 text-cyan-200">' + (isEn ? 'Live AI' : 'Canlı AI') + '</span>' : '') +
-        '<span class="text-[10px] font-mono-ec px-2 py-0.5 rounded-lg border ' + trustCls + '">' + (isEn ? 'Trust ' : 'Güven ') + trustVal + ' • ' + regTag + '</span>' +
-        '<span class="text-[10px] font-mono-ec px-2.5 py-0.5 rounded-lg border ' + badgeCls + '">' + p.metricLabel + ': ' + p.metricVal + '</span>' +
+        '<div class="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">' +
+        '<span class="text-[10px] font-mono-ec px-2 py-0.5 rounded-lg border max-w-full whitespace-normal break-words leading-tight ' + trustCls + '">' + (isEn ? 'Trust ' : 'Güven ') + trustVal + ' • ' + regTag + '</span>' +
+        '<span class="text-[10px] font-mono-ec px-2 py-0.5 rounded-lg border max-w-full whitespace-normal break-words leading-tight ' + badgeCls + '">' + p.metricLabel + ': ' + p.metricVal + '</span>' +
         '</div>' +
         '</div>' +
         '<p class="text-[12.5px] text-slate-100 leading-relaxed pl-0.5">' + p.quote + '</p>' +
@@ -708,9 +707,9 @@
       '<div class="min-w-0">' +
       '<div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#F5DC9B]"><span>' + (isEn ? 'Taylor Rule Benchmark' : 'Taylor Kuralı Kıyaslaması') + '</span><button type="button" class="ec-info-btn !w-3.5 !h-3.5 !text-[9px]" data-info-key="taylorRule" aria-label="Taylor Rule Info">i</button></div>' +
       '<div class="text-[11px] font-mono-ec text-slate-200 mt-0.5">' +
-      (isEn ? 'Rule: ' : 'Reçete: ') + '<b class="text-[#F5DC9B]">%' + prescribed.toFixed(1) + '</b>' +
+      (isEn ? 'Rule: ' : 'Reçete: ') + '<b class="text-[#F5DC9B]">' + (isEn ? (prescribed.toFixed(1) + '%') : ('%' + prescribed.toFixed(1))) + '</b>' +
       ' <span class="text-slate-400">|</span> ' +
-      (isEn ? 'Yours: ' : 'Seçili: ') + '<b>%' + curRate.toFixed(1) + '</b>' +
+      (isEn ? 'Yours: ' : 'Seçili: ') + '<b>' + (isEn ? (curRate.toFixed(1) + '%') : ('%' + curRate.toFixed(1))) + '</b>' +
       '</div></div>' +
       '<div class="flex items-center gap-1.5 shrink-0">' +
       '<span class="px-2 py-0.5 rounded-lg border text-[9.5px] font-mono-ec font-semibold ' + devCls + '">' + devLabel + '</span>' +
@@ -727,7 +726,7 @@
         '</div>' +
         '<div class="flex items-center gap-1.5">' +
         '<button type="button" id="btn-apply-taylor-rate" class="flex-1 py-1.5 px-2.5 rounded-lg border border-[#D4AF37]/55 bg-[#D4AF37]/15 text-[#F5DC9B] text-[10.5px] font-bold hover:bg-[#D4AF37]/25">' +
-        (isEn ? ('Apply Taylor Rate (%' + prescribed.toFixed(1) + ')') : ('Taylor Reçetesini Uygula (%' + prescribed.toFixed(1) + ')')) +
+        (isEn ? ('Apply Taylor Rate (' + prescribed.toFixed(1) + '%)') : ('Taylor Reçetesini Uygula (%' + prescribed.toFixed(1) + ')')) +
         '</button>' +
         '<button type="button" class="ec-info-btn !w-5 !h-5 !text-[10px] shrink-0" data-info-key="taylorApply" aria-label="Apply Taylor Info">i</button>' +
         '</div></div>'
@@ -1703,6 +1702,29 @@
     var pulse = app.aiQuarterPulse || null;
     var loading = !!app.aiPulseLoading;
     var brief = app.aiBriefing || (pulse && pulse.equationAutopsy ? pulse : null);
+    if (brief && brief.lang && brief.lang !== app.lang) {
+      brief = null;
+      pulse = null;
+    }
+    if (!brief && app.quarter > 0 && app.currentState && root.EconChessAI && typeof root.EconChessAI.buildDeterministicQuarterBriefing === 'function') {
+      var histLenB = Array.isArray(app.history) ? app.history.length : 0;
+      var lastRecB = histLenB >= 1 ? app.history[histLenB - 1] : null;
+      var prevRecB = histLenB >= 2 ? app.history[histLenB - 2] : null;
+      brief = root.EconChessAI.buildDeterministicQuarterBriefing(
+        app.quarter,
+        prevRecB ? prevRecB.state : app.currentState,
+        app.currentState,
+        app.policy,
+        lastRecB ? lastRecB.equations : null,
+        lastRecB ? lastRecB.shock : null,
+        app.lastGuidanceResult || null,
+        app.lang,
+        app.aiMode || 'smart',
+        prevRecB ? prevRecB.policy : app.policy
+      );
+      app.aiBriefing = brief;
+      app.aiQuarterPulse = brief;
+    }
     var badgeTxt = loading
       ? (isEn ? 'QUARTER ASSESSMENT (PREPARING...)' : 'DÖNEM DEĞERLENDİRMESİ (HAZIRLANIYOR...)')
       : (isEn ? 'QUARTER ASSESSMENT' : 'DÖNEM DEĞERLENDİRMESİ');
